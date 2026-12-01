@@ -44,3 +44,6 @@ jobs:
             echo "기준 브랜치에 콘텐츠 파일이 없어 비교 검사를 건너뛴다"
           fi
           bash .github/scripts/check_content.sh app/assets/content.json "$prev"
+
+      - name: 에셋 검사 (ADR 0011 §5)
+        run: cd app && dart run tool/check_assets.dart assets
