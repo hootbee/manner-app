@@ -37,7 +37,7 @@ ADR 0001 §3이 동기화 규칙(`synced`, `sync(table)`, push 500·pull 1000, `
 - **행** = 서버 insert 권한이 있는 컬럼(ADR 0001 §2의 `grant insert (…)`) + `synced`. `user_id`와 `created_at`은 두지 않는다. 게스트 행에는 `user_id`가 없고, `created_at`은 서버가 정하며, 둘 다 push로 보내면 권한 오류가 나기 때문이다. 이 규칙 하나로 앞으로 생길 같은 모양의 테이블(ADR 0001 §3)도 코드 수정 없이 들어간다.
 - **커서**는 테이블 이름마다 하나다. 로그아웃·탈퇴 때 파일을 통째로 지우므로 한 파일에는 한 사용자의 기록만 있다. 그래서 ADR 0001 §3의 "사용자마다"는 따로 키를 두지 않아도 지켜진다.
 - 키가 없으면 빈 것으로 읽는다. 버전 필드는 두지 않는다(형식을 호환되지 않게 바꿀 때 넣고, 없으면 1로 본다).
-- 날짜는 `YYYY-MM-DD` 문자열이다. `Attempt.solvedOn`의 연월일로 만든다(시각과 시간대는 버린다, ADR 0004 §1).
+- 날짜는 `YYYY-MM-DD` 문자열이다. `Attempt.solvedOn`의 연월일로 만든다(시각과 시간대는 버린다, ADR 0004 §1). 시각(`equips.equipped_at`)은 `toUtc().toIso8601String()`의 `Z` 문자열이다(ADR 0012 §5).
 
 ### 3. Supabase 클라이언트
 - `pubspec.yaml`에는 `supabase_flutter`만 넣는다. `auth/`가 세션 저장과 로그인 때문에 어차피 쓰고, `supabase_flutter`는 `package:supabase/supabase.dart`를 그대로 다시 내보낸다(2.18.3 소스에서 확인). `supabase`를 따로 넣으면 버전 두 개를 맞춰야 하므로 넣지 않는다.
@@ -50,7 +50,7 @@ import 'dart:io';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../engine/engine.dart';
 
-const tables = ['attempts', 'day_completions'];
+const tables = ['attempts', 'day_completions', 'purchases', 'equips']; // 뒤의 둘은 ADR 0012 §5
 
 /// 새 기록 id. UUID v4를 Random.secure()로 만든다(uuid 패키지 안 씀).
 String newId();
@@ -61,10 +61,14 @@ class Store {
 
   List<Attempt> get attempts;              // 엔진에 넘길 집합. 순서는 의미 없다
   List<DayCompletion> get dayCompletions;
+  List<Purchase> get purchases;            // ADR 0012
+  List<Equip> get equips;                  // ADR 0012
   int get unsynced;                        // 모든 테이블의 synced=false 행 수. 로그아웃 확인의 N
 
   void addAttempt(Attempt a);              // synced=false로 파일에 쓰고 돌아온다. 이미 있는 id면 아무것도 안 한다
   void addDayCompletion(DayCompletion d);  // 위와 같다
+  void addPurchase(Purchase p);            // 위와 같다
+  void addEquip(Equip e);                  // 위와 같다
 
   Future<void> sync(String table);         // ADR 0001 §3의 push 뒤 pull. 로그인 전이면 바로 끝난다. 오류는 그대로 던진다
   Future<void> clear();                    // 앞선 sync가 끝나면 파일과 메모리를 지우고 signOut(local)

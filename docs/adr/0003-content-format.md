@@ -14,6 +14,7 @@
 | 매너 | 양의 정수 | `1` |
 | 기본 시나리오 | `^[A-Za-z0-9]+(-[A-Za-z0-9]+)*$`, 40자 이하 | `A-sidewalk` |
 | 축 보기 `key` | `^[a-z0-9]+(-[a-z0-9]+)*$`, 16자 이하, 축 안에서 고유 | `partner` |
+| choice 보기 `key` | 축 보기 `key`와 같은 형식, 시나리오 안에서 고유(ADR 0011 §3) | `rack` |
 | 펼친 문제 | `vary` 없음: 기본 id. 있음: `<기본 id>~<key>.<key>` (축 순서대로) | `A-sidewalk~partner.right` |
 | 데일리 | `^[a-z0-9]+(-[a-z0-9]+)*$`, 40자 이하 | `day-01` |
 
@@ -21,7 +22,7 @@
 - `key`는 화면 문구와 따로 둔다. "연인"을 "애인"으로 고쳐도 id는 그대로다. ASCII로 둬서 PostgREST 필터와 로그에서 인코딩 문제가 없다.
 - 매너 id는 정수로 둔다. 서버에 저장되지 않고(기록은 시나리오만 가리킨다) 콘텐츠 안에서만 참조되며, 기획서 표 번호(1~30)와 같다. 두 PR이 같은 번호를 쓰면 CI의 중복 검사가 막는다.
 - id는 뜻을 담지 않는다. `A-` 접두는 쓸 때의 원칙일 뿐이고, 앱은 id를 쪼개서 원칙을 읽지 않는다. 예외는 하나다. 펼친 문제가 콘텐츠에 없으면 `~` 앞의 기본 id로 매너를 찾는다(5절).
-- 첫 공개 버전부터 매너, 기본 시나리오, 축 보기, 데일리 id는 지우거나 다른 뜻으로 다시 쓰지 않는다. 축 순서를 바꾸거나 기존 시나리오에 축을 더하면 id가 모두 바뀌므로 금지한다. 그럴 때는 새 기본 시나리오를 만들고 옛것을 은퇴시킨다.
+- 첫 공개 버전부터 매너, 기본 시나리오, 축 보기, choice 보기 key, 데일리 id는 지우거나 다른 뜻으로 다시 쓰지 않는다. 축 순서를 바꾸거나 기존 시나리오에 축을 더하면 id가 모두 바뀌므로 금지한다. 그럴 때는 새 기본 시나리오를 만들고 옛것을 은퇴시킨다.
 
 ### 2. 은퇴 `retired: true`
 매너, 시나리오, 축 보기, 데일리에 붙인다. 값은 `true`만 허용하고, 은퇴하지 않았으면 필드를 쓰지 않는다. 은퇴한 매너의 시나리오와 은퇴한 보기를 포함한 펼친 문제는 은퇴한 것으로 본다.
@@ -35,8 +36,8 @@
 - `domain`은 `area`로 이름을 바꾼다(ADR 0002 `Question.area`). 값은 `연애, 친구, 어른·가족, 직장, 공공장소, 메시지`(가운뎃점 U+00B7)이고, 이 순서가 스테이터스 표시 순서다. A-sidewalk의 조카 보기는 `어른·가족`으로 옮긴다.
 - 축 보기는 `{key, retired?, area?, feedback?, vars?}`이다. 문장 변수는 `vars`에 넣는다(`{"key": "partner", "area": "연애", "vars": {"other": "연인"}}`). 펼칠 때 보기의 `area`, `feedback`이 기본값을 덮어쓴다(얕은 병합). 그 밖의 필드(`answer`, `spots` 등)는 보기에서 바꿀 수 없다.
 - 문장 자리 표시는 `{변수}`나 `{변수+조사}`(조사: 와 과 은 는 이 가 을 를)이다. 견본 `fill()`과 같다.
-- 형식별 필드: `position`은 `template`, `spots[{id, label}]`, `answer`(spot id)를 쓰고 `vars.other`가 상대 이름이다. `choice`는 `options[{text, grade, note?}]`를 쓰고 `best`가 정확히 하나다. `ox`는 `answer: true|false`를 쓴다. `order`는 `cards`(맞는 순서의 문장 배열)를 쓴다.
-- choice 보기 id와 order 카드 id는 배열 순번(`"0"`, `"1"`…)으로 앱이 붙인다. 기록에 남지 않으므로 고정할 필요가 없다.
+- 형식별 필드: `position`은 `template`, `spots[{id, label}]`, `answer`(spot id)를 쓰고 `vars.other`가 상대 이름이다. `choice`는 `options[{key, text, grade, note?}]`를 쓰고 `best`가 정확히 하나다. `ox`는 `answer: true|false`를 쓴다. `order`는 `cards`(맞는 순서의 문장 배열)를 쓴다.
+- choice 보기 id는 `key`다. order 카드 id는 맞는 순서의 순번이다(ADR 0011 §3).
 - `evidence`는 선택이다. `sources`가 비어 있으면 앱은 `Evidence`를 null로 넘긴다(ADR 0002). 출처 없는 관례라는 메모는 검토자를 위해 남겨 둔다. 출처의 `locator`(문서 안 위치)는 선택이다. 출처는 근거 색인(`pipeline/sources/sources.json`)과 맞아야 한다(ADR 0009 §6).
 - `tags`: 시나리오에 붙는 선택 배열(`key`와 같은 형식)이다. 카테고리 id를 하나 넣는다(ADR 0010 §3). 카테고리가 아닌 값은 앱이 읽지 않는다.
 - 데일리는 `{id, title, scenes[3], retired?}`이고 장면은 `{time, title, short, intro, manner}`이다. 배열 순서가 경로 순서다. 다음 하루는 `day_completions`와 배열 순서로 계산하므로 `locked`가 필요 없다. 장면당 2문제(2026-10-25 결정)는 엔진 상수로 두고 콘텐츠에 적지 않는다.
@@ -75,13 +76,13 @@ cd app && flutter pub get && dart run tool/validate_content.dart assets/content.
 | 검사 | 수준 |
 | --- | --- |
 | JSON Schema 통과 | 오류 |
-| 매너·기본 시나리오·데일리·원칙 id 중복, 축 안 `key` 중복, 펼친 문제 id 중복 | 오류 |
+| 매너·기본 시나리오·데일리·원칙 id 중복, 축 안 `key` 중복, 시나리오 안 choice 보기 `key` 중복, 펼친 문제 id 중복 | 오류 |
 | 시나리오의 `manner`, 매너의 `principle`, 장면의 `manner`가 있는 id를 가리킴 | 오류 |
 | 은퇴하지 않은 데일리의 장면이 은퇴한 매너를 가리킴 | 오류 |
 | 한 데일리 안에서 같은 매너가 두 장면에 나옴(장면마다 그 매너 문제 2개를 고르므로 모자란다, ADR 0004, 2026-10-27 결정) | 오류 |
 | 펼친 뒤 `area`, `feedback`이 있고 `{…}` 자리 표시가 남지 않음. position은 `vars.other`가 있고 `answer`가 `spots` 안에 있으며, spot id가 템플릿이 아는 자리(`lib/content/templates.dart` 상수)임 | 오류 |
 | choice의 `best`가 정확히 하나 | 오류 |
-| `--previous`에 있던 매너·기본 시나리오·펼친 문제·데일리 id가 사라짐 | 오류 |
+| `--previous`에 있던 매너·기본 시나리오·펼친 문제·데일리 id, choice 보기 key가 사라짐 | 오류 |
 | `--previous`와 같은 id인 시나리오의 `manner`가 바뀜(지난 기록의 복습 일정이 바뀐다) | 오류 |
 | `--previous`보다 `version`이 작음, 또는 내용이 다른데 `version`이 같음 | 오류 |
 | 은퇴하지 않은 매너의 출제 가능한 펼친 문제가 2개 미만(장면 2문제가 안 됨. 다시 풀기는 같은 문제를 쓴다, ADR 0004) | 오류 |

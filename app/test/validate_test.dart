@@ -122,6 +122,13 @@ void main() {
     test('출제 가능한 시나리오마다 카테고리가 있다(ADR 0010 작업 9)', () {
       expect(issues.map((i) => '$i'), isNot(has('경고: 카테고리 없음')));
     });
+    test('원칙 A~H마다 매너를 붙여도 없는 원칙 오류가 없다(ADR 0009 작업 A12)', () {
+      final c = jsonDecode(File('assets/content.json').readAsStringSync());
+      for (final (i, p) in 'ABCDEFGH'.split('').indexed) {
+        c['manners'].add({'id': 901 + i, 'name': 'n', 'principle': p, 'places': []});
+      }
+      expect(validate(parseContent(jsonEncode(c))).map((i) => '$i'), isNot(has('오류: 없는 원칙')));
+    });
   });
 
   test('CLI는 오류가 없으면 0, 있으면 1로 끝난다', () async {

@@ -115,8 +115,10 @@ Future<({String text, Map<String, int> usage})> callClaude(
     jsonEncode({
       'model': claudeModel,
       'max_tokens': 16000,
-      'cache_control': {'type': 'ephemeral'},
-      'system': system,
+      // 캐시 지점은 세 호출이 같은 시스템 블록 끝에 둔다. 최상위(자동)는 호출마다 다른 사용자 메시지 뒤에 두어 읽히지 않는다 (§8).
+      'system': [
+        {'type': 'text', 'text': system, 'cache_control': {'type': 'ephemeral'}},
+      ],
       'messages': [
         {'role': 'user', 'content': user},
       ],
