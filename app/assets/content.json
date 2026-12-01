@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": 6,
+  "version": 7,
   "principles": [
     {
       "id": "A",
@@ -599,20 +599,24 @@
       ],
       "options": [
         {
+          "key": "offer-inside",
           "text": "안쪽 자리를 권하고 나는 문 쪽에 앉는다",
           "grade": "best"
         },
         {
+          "key": "sit-inside-first",
           "text": "먼저 안쪽에 앉아 메뉴판을 펼쳐 놓는다",
           "grade": "avoid",
           "note": "편한 자리를 내가 먼저 차지하게 된다."
         },
         {
+          "key": "ask-and-wait",
           "text": "어느 자리가 편하신지 여쭤보고 기다린다",
           "grade": "ok",
           "note": "묻는 것도 괜찮지만, 안쪽을 먼저 권하면 상대가 고민하지 않아도 된다."
         },
         {
+          "key": "seat-by-door",
           "text": "출입문 바로 옆자리에 앉으시도록 안내한다",
           "grade": "avoid",
           "note": "사람이 드나드는 불편한 자리를 상대에게 주게 된다."
