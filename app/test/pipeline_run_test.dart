@@ -43,29 +43,32 @@ void main() {
       .firstWhere((s) => s['id'] == 'A-umbrella-01');
   final generated = {...original, 'id': 'A-umbrella-09'};
 
-  MockClient mock({String judge = '[{"id": "A-umbrella-09", "kind": "형식", "note": "메모"}]'}) =>
+  MockClient mock({String judge = '[{"id": "A-umbrella-09", "kind": "형식", "note": "메모"}]', Object? gen}) =>
       MockClient((r) async {
         final body = jsonDecode(r.body) as Map;
         users.add(((body['messages'] as List).single as Map)['content'] as String);
         return switch (users.length) {
           // 앞뒤 설명과 코드 블록 표시가 붙어도 읽는다(§8 "첫 { 부터 마지막 }까지").
-          1 => _reply('여기 있다\n```json\n${jsonEncode({'manner': null, 'scenarios': [generated]})}\n```'),
+          1 => _reply('여기 있다\n```json\n${jsonEncode(gen ?? {'manner': null, 'scenarios': [generated]})}\n```'),
           2 => _reply('[{"id": "A-umbrella-09", "picked": "블라인드답"}]'),
           _ => _reply(judge),
         };
       });
 
-  Future<String> run(http.Client client, {List<Map<String, Object?>> open = const [], String Function()? check}) =>
+  late String previousPath;
+  Future<String> run(http.Client client,
+          {List<Map<String, Object?>> open = const [], String Function()? check, int manner = 2}) =>
       runPipeline(
         client: client,
         apiKey: 'test-key-dummy',
-        manner: 2,
+        manner: manner,
         openPulls: open,
         root: root.path,
         runUrl: 'https://example.test/run/1',
         sha: 'abc1234',
         random: Random(1),
         check: (content, previous) async {
+          previousPath = previous;
           expect(File(previous).readAsStringSync(), before, reason: '이전 파일은 실행 전 content.json이다');
           expect(File(content).readAsStringSync(), contains('A-umbrella-09'));
           return check?.call() ?? 'app/assets/content.json valid';
@@ -74,7 +77,7 @@ void main() {
 
   setUp(() {
     users = [];
-    root = Directory.systemTemp.createTempSync('pipeline');
+    root = Directory.systemTemp.createTempSync('pipeline_run_test');
     for (final f in _files) {
       File('${root.path}/$f')
         ..createSync(recursive: true)
@@ -130,6 +133,73 @@ void main() {
     await expectLater(run(mock(judge: '표시 없음')), throwsA(isA<FormatException>()));
   });
 
+  Map<String, Object?> fileJson() =>
+      jsonDecode(File('${root.path}/app/assets/content.json').readAsStringSync()) as Map<String, Object?>;
+  const newManner = {'id': 99, 'name': '새 매너', 'principle': 'A', 'places': ['집']};
+
+  test('파일에 없는 매너면 모델이 준 매너 항목이 붙고 본문에 적힌다', () async {
+    final body = await run(mock(gen: {'manner': newManner, 'scenarios': [{...generated, 'manner': 99}]}), manner: 99);
+    expect([for (final m in fileJson()['manners'] as List) (m as Map)['id']], contains(99));
+    expect(body, contains('매너 99 "새 매너"'));
+    expect(body, contains('매너 항목도 더한다'));
+  });
+
+  test('이미 있는 매너면 모델이 준 매너 항목을 무시한다', () async {
+    final manners = jsonEncode((jsonDecode(before) as Map)['manners']);
+    final body = await run(mock(gen: {'manner': {...newManner, 'id': 2}, 'scenarios': [generated]}));
+    expect(jsonEncode(fileJson()['manners']), manners);
+    expect(body, isNot(contains('매너 항목도 더한다')));
+  });
+
+  test('시나리오의 매너가 입력과 다르면 검사 전에 실패한다', () async {
+    await expectLater(run(mock(gen: {'manner': null, 'scenarios': [{...generated, 'manner': 3}]})),
+        throwsA(isA<FormatException>()));
+    expect(users, hasLength(1));
+    expect(File('${root.path}/app/assets/content.json').readAsStringSync(), before);
+  });
+
+  test('새 매너 항목의 id가 입력과 다르면 실패한다', () async {
+    await expectLater(
+        run(mock(gen: {'manner': {...newManner, 'id': 98}, 'scenarios': [{...generated, 'manner': 99}]}), manner: 99),
+        throwsA(isA<FormatException>()));
+  });
+
+  test('이전 파일을 둔 임시 폴더는 실행 뒤 지운다', () async {
+    await run(mock());
+    expect(File(previousPath).parent.existsSync(), isFalse);
+  });
+
+  test('코드 검사가 실패하면 생성 응답을 stderr에 남긴다', () async {
+    final err = _Capture();
+    await IOOverrides.runZoned(
+      () => expectLater(run(mock(), check: () => throw Exception('검사 오류')), throwsA(isA<Exception>())),
+      stderr: () => err,
+    );
+    expect('${err.buf}', contains('A-umbrella-09'));
+    expect(File(previousPath).parent.existsSync(), isFalse, reason: '실패해도 지운다');
+  });
+
+  group('checkContent', () {
+    late Directory fake;
+    setUp(() {
+      fake = Directory.systemTemp.createTempSync('pipeline_check_test');
+      File('${fake.path}/.github/scripts/check_content.sh')
+        ..createSync(recursive: true)
+        ..writeAsStringSync('echo "key=\${ANTHROPIC_API_KEY-unset} args=\$*"; exit \${FAIL:-0}\n');
+    });
+    tearDown(() => fake.deleteSync(recursive: true));
+
+    test('Claude 키를 뺀 환경에서 check_content.sh를 부르고 출력을 돌려준다', () async {
+      final out = await checkContent(fake.path, 'new.json', 'prev.json', environment: {'ANTHROPIC_API_KEY': 'secret'});
+      expect(out, contains('key=unset'));
+      expect(out, contains('args=new.json prev.json'));
+    });
+
+    test('종료 코드가 0이 아니면 예외', () async {
+      await expectLater(checkContent(fake.path, 'a', 'b', environment: {'FAIL': '1'}), throwsException);
+    });
+  });
+
   group('modelJson', () {
     test('앞뒤 글과 코드 블록 표시를 떼고 읽는다', () {
       expect(modelJson('설명\n```json\n{"a": [1]}\n```\n끝'), {'a': [1]});
@@ -139,4 +209,13 @@ void main() {
       expect(() => modelJson('없다'), throwsFormatException);
     });
   });
+}
+
+// stderr 받기 (IOOverrides). writeln 말고는 쓰지 않는다.
+class _Capture implements Stdout {
+  final buf = StringBuffer();
+  @override
+  void writeln([Object? o = '']) => buf.writeln(o);
+  @override
+  dynamic noSuchMethod(Invocation i) => null;
 }
