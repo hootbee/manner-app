@@ -173,15 +173,16 @@ class Finished extends Phase {
   final List<String> retryTomorrow;
 }
 
-/// area: 영역 칩, motto: 원칙 문구.
+/// scenario: 기본 시나리오 id(연출을 찾는 키, ADR 0011 §3), area: 영역 칩, motto: 원칙 문구.
 sealed class Question {
-  const Question({required this.area, required this.prompt, required this.motto});
-  final String area, prompt, motto;
+  const Question({required this.scenario, required this.area, required this.prompt, required this.motto});
+  final String scenario, area, prompt, motto;
 }
 
 /// vars: mirror, direction 등.
 class PositionQuestion extends Question {
   const PositionQuestion({
+    required super.scenario,
     required super.area,
     required super.prompt,
     required super.motto,
@@ -198,17 +199,17 @@ class PositionQuestion extends Question {
 
 /// options는 이미 섞인 표시 순서.
 class ChoiceQuestion extends Question {
-  const ChoiceQuestion({required super.area, required super.prompt, required super.motto, required this.options});
+  const ChoiceQuestion({required super.scenario, required super.area, required super.prompt, required super.motto, required this.options});
   final List<Option> options;
 }
 
 class OxQuestion extends Question {
-  const OxQuestion({required super.area, required super.prompt, required super.motto});
+  const OxQuestion({required super.scenario, required super.area, required super.prompt, required super.motto});
 }
 
 /// cards는 이미 섞인 순서.
 class OrderQuestion extends Question {
-  const OrderQuestion({required super.area, required super.prompt, required super.motto, required this.cards});
+  const OrderQuestion({required super.scenario, required super.area, required super.prompt, required super.motto, required this.cards});
   final List<Option> cards;
 }
 
@@ -217,6 +218,7 @@ class Spot {
   final String id, label;
 }
 
+/// id: choice는 보기 key, order는 맞는 순서의 순번(ADR 0011 §3).
 class Option {
   const Option(this.id, this.text);
   final String id, text;
