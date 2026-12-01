@@ -1,7 +1,7 @@
 # 0009. 문제 생성·검토 파이프라인: 매너 하나 → 기본 시나리오 3개 → `dev` PR
 
 상태: 채택
-날짜: 2026-10-29 (2026-10-30 열린 질문의 사용자 답 반영, 2026-11-21 §5 초안 1단계 명령을 `openPipelinePr` 입력 모양에 맞춤, 2026-11-22 원칙 항목·카테고리 `tags`·근거 항목 칸 보정)
+날짜: 2026-10-29 (2026-10-30 열린 질문의 사용자 답 반영, 2026-11-21 §5 초안 1단계 명령을 `openPipelinePr` 입력 모양에 맞춤, 2026-11-22 원칙 항목·카테고리 `tags`·근거 항목 칸 보정, 2026-12-01 §8 캐시 지점을 시스템 블록으로 옮김)
 
 ## 배경
 `docs/decisions.md` "AI"에서 정한 것은 셋이다. 앱 실행 중에는 AI를 쓰지 않고, Claude는 문제 생성·검토 파이프라인에서만 쓴다. 파이프라인은 GitHub Actions에서 돌고 사람이 PR로 승인하면 Storage에 올라간다. 비용은 Claude Max의 월간 API 크레딧으로 내고, 급하지 않은 일은 Batch API로 돌린다. 기획서 `docs/concept.md` "AI 활용 방식"에는 원안 1~6단계(기획 에이전트, 생성, 코드 검사, 검토 에이전트의 블라인드 풀이·논란 검사·근거 검사(`pgvector`), 사람 승인, 출시 후 정답률로 재검토)가 있다.
@@ -148,7 +148,7 @@ jobs:
 ### 8. 프롬프트, 버전, 모델
 - 파일: `pipeline/prompts/common.md`, `generate.md`, `blind.md`, `judge.md`. `common.md`에는 역할, 출력은 JSON만, id 규칙은 스키마를 따른다, 기존 항목은 고치지 않는다, `evidence` 규칙을 쓴다.
 - 시스템 프롬프트는 세 호출이 같다: `common.md` + `docs/concept.md` 전문 + `content.schema.json` + `templateSpots`(`{장소: [자리 id 목록]}` JSON. Set은 `jsonEncode`가 못 쓰므로 목록으로 바꾼다) + `categories` + 그 매너에 묶인 색인 항목(§6). 이 순서로 잇는 순수 함수 `systemPrompt`를 둔다(작업 A13). 기획서의 콘텐츠 원칙(성별 중립, 의견이 갈리는 주제 제외, 조종 기술 제외, 3단계 채점, 정답 보기 길이)은 프롬프트에 옮겨 적지 않고 기획서를 그대로 넣는다. 기획서를 고치면 다음 실행부터 반영된다. 호출마다 다른 지시는 사용자 메시지에 넣는다.
-- 프롬프트 캐시를 쓴다. 요청 최상위에 `cache_control: {"type": "ephemeral"}` 한 줄을 넣어 자동 캐시를 켠다. 세 호출이 몇 분 안에 같은 시스템 프롬프트로 차례로 가므로 2·3번째 호출이 읽기(입력 가격의 0.05배)로 처리된다. 기본 수명은 5분이라 검사가 길어지면 놓칠 수 있고, 놓쳐도 실행당 약 $0.08이 더 들 뿐이다.
+- 프롬프트 캐시를 쓴다. `system`을 텍스트 블록 하나로 보내고 그 블록에 `cache_control: {"type": "ephemeral"}`을 단다. 세 호출이 몇 분 안에 같은 시스템 프롬프트로 차례로 가므로 2·3번째 호출이 읽기(입력 가격의 0.05배)로 처리된다. 요청 최상위의 자동 캐시는 쓰지 않는다. 자동 캐시는 지점을 마지막 블록(호출마다 다른 사용자 메시지)에 두어서, 첫 실행(2026-12-01, #98)에서 세 호출 모두 쓰기만 하고 읽기가 0이었다. 기본 수명은 5분이라 검사가 길어지면 놓칠 수 있고, 놓쳐도 실행당 약 $0.08이 더 들 뿐이다.
 - 버전은 git으로 관리하고 따로 번호를 두지 않는다. PR 본문에 실행한 커밋 SHA와 모델 id를 적는다. 워크플로가 `dev`에서만 비밀을 쓰므로 실제로 쓰이는 것은 머지된 프롬프트뿐이다. 프롬프트를 바꿔 볼 때는 개인 키로 로컬에서 돌린다.
 - 모델은 `claude-opus-5-5`(2026-10-29 공식 문서의 현재 모델) 상수 하나로 세 호출에 쓴다. 더 싼 `claude-sonnet-5-5`로는 §12의 조건에서 바꾼다. `effort`는 기본값이고 `max_tokens`는 16,000이다. 생각 토큰도 이 안에 들어가고 출력으로 과금된다.
 - 구조화 출력(`output_config.format`)은 쓰지 않는다. 우리 스키마의 `if/then`, `minLength`, `maxItems`, `minItems: 2`, 객체형 `additionalProperties`를 지원하지 않아서, 쓰려면 두 번째 스키마를 따로 만들어야 한다. 대신 응답 텍스트를 JSON으로 읽고(첫 `{`·`[`부터 마지막 `}`·`]`까지) ajv와 `validate.dart`가 검사한다.
@@ -297,7 +297,7 @@ ADR 0009 파이프라인 실행 <run 링크>
 | A4 | 콘텐츠 담당 + 사용자 | `A-sidewalk`, `A-alley`, `A-stairs`의 출처를 공공기관 문서로 바꾸거나 비운다(`summary`는 남긴다). 바꿀 문서는 `sources.json`에 요약 항목으로 먼저 더한다. 예: 매너 3은 사용자가 조사한 연수구 장애인 에티켓 문서. 매너 1은 원래 기사가 인용한 기관(질병관리본부, 경찰) 문서를 찾으면 쓰고, 못 찾으면 비운다. 그 뒤 `version`을 올리고 `check_content.sh`에 `--sources`를 켠다 | `check_content_test.sh`: 실제 `content.json`과 실제 색인으로 출처 대조를 돌리면 종료 코드 0이다. 지금은 세 시나리오 때문에 1이다 | 초안 PR에서 `content.yml` 통과 |
 | A5 | 사용자 | `templates.dart`에 `blindHidden`·`blindShuffled`, 스키마 형식 분기마다 `description` | `pipeline_test`: 스키마 `template` enum과 `templateSpots` 키가 같다. `description`이 없는 형식 분기가 있으면 실패한다 | `flutter test`. ajv가 지금 파일에 `valid` |
 | A6 | 사용자 | `app/tool/pipeline.dart` 순수 함수 `blind`, `addScenarios`, `openPipelinePr`, `prBody`. 프롬프트 검사 테스트 | `blind`: `A-umbrella-01`을 펼친 문제 어디에도 `grade`·`feedback`이 없고, `options`의 문장 집합은 같다. `addScenarios`: 지금 파일에 시나리오 하나를 붙이면 `version`이 하나 오르고 나머지 바이트는 그대로다. 매너 99가 없으면 매너 항목이 함께 붙는다. `openPipelinePr`: head가 `content/manner-2-1`인 PR이 목록에 있으면 참이다. `prBody`: 묶인 문서가 없으면 첫 줄이 "근거 문서 없음"이고, `kind: "형식"` 표시가 표의 한 줄이 된다. 프롬프트 파일에 스키마 `format`·`template` enum 값이 있으면 실패한다 | `cd app && flutter analyze && flutter test` |
-| A7 | 사용자 | Messages API 호출(`package:http`, `MockClient`) | 요청 본문에 `model: "claude-opus-5-5"`, `max_tokens: 16000`, 최상위 `cache_control`이 있고 헤더에 `anthropic-version`이 있다. `MockClient`가 `stop_reason: "max_tokens"`를 주면 예외가 난다. 429나 529를 주면 다시 보내지 않고 예외가 난다. 본문이 200KB를 넘으면 요청을 보내지 않는다 | 같은 명령 |
+| A7 | 사용자 | Messages API 호출(`package:http`, `MockClient`) | 요청 본문에 `model: "claude-opus-5-5"`, `max_tokens: 16000`, 시스템 블록 끝의 `cache_control`이 있고 헤더에 `anthropic-version`이 있다. `MockClient`가 `stop_reason: "max_tokens"`를 주면 예외가 난다. 429나 529를 주면 다시 보내지 않고 예외가 난다. 본문이 200KB를 넘으면 요청을 보내지 않는다 | 같은 명령 |
 | A8 | 콘텐츠 담당 | `pipeline/prompts/` 네 파일. `judge.md`에는 `정답`·`논란`·`근거`·`형식` 네 표시를 형식 이름 없이 쓴다(§4). `common.md`의 자료 목록은 §8 순서(카테고리 id, 근거 색인 항목 포함)를 따르고, `generate.md`는 `tags`에 카테고리 id 하나를 넣게 한다(§2) | A6의 프롬프트 검사 테스트가 이 파일들로 돈다 | 개인 키로 로컬 실행: `cd app && ANTHROPIC_API_KEY=… dart run tool/pipeline.dart 2 /tmp/open.json /tmp/pr.md`. 키는 셸에만 둔다 |
 | A9 | 사용자 | `validate.dart`의 `bannedWords`(§7 목록) | 선택지 문장에 "여자친구"가 있으면 오류다. 같은 낱말이 `evidence.sources[].title`에만 있으면 오류가 아니다. 지금 `content.json`은 오류가 없다 | `flutter test`. `validate_content` 종료 코드 0 |
 | A10 | 사용자 | `.github/workflows/content-pipeline.yml`(§5) | 워크플로라 테스트를 먼저 쓰지 않는다. 판단 로직은 A6·A7에 있다 | `dev` 머지 뒤 매너 2로 수동 실행 → 사람 손 없이 PR이 열리고 §11 본문이 채워지며, `content.yml`이 승인 클릭 없이 돌아 통과한다 |
@@ -339,7 +339,7 @@ String systemPrompt({required String common, required String concept, required S
 - 현재 모델 id는 `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`, `claude-fable-5-1`이다. 컨텍스트 1M, 동기 최대 출력 128K다. Opus 5.5는 생각이 늘 켜져 있고 기본 effort는 `medium`이며, 2027-09-22 이전에는 은퇴하지 않는다([모델 개요](https://platform.claude.com/docs/en/about-claude/models/overview)).
 - 가격: Opus 5.5는 $4·$20, 5분 캐시 쓰기 $5, 캐시 읽기 $0.20(0.05배)이고, Batch에서는 $2·$10이다. Sonnet 5.5는 $2·$10이다. 4.7 이후 토크나이저는 같은 글에 토큰이 약 30% 더 나온다([가격](https://platform.claude.com/docs/en/about-claude/pricing)).
 - Batch: 대부분 1시간 안에 끝나고, 24시간 안에 끝나지 않으면 만료된다. 결과는 29일 보관한다. 상태는 `processing_status`가 `ended`가 될 때까지 확인하고, 결과는 `results_url`에서 받는다. 결과 종류는 `succeeded`·`errored`·`canceled`·`expired`이고, 취소·만료된 요청은 과금되지 않는다. 비동기라 캐시 적중이 보장되지 않는다([Batch](https://platform.claude.com/docs/en/build-with-claude/batch-processing)).
-- 캐시: 5.5 모델의 최소 길이는 512토큰이고 기본 수명은 5분이다. 요청 최상위 `cache_control`로 자동 캐시를 쓴다. 캐시는 workspace별로 나뉜다([프롬프트 캐시](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)).
+- 캐시: 5.5 모델의 최소 길이는 512토큰이고 기본 수명은 5분이다. 시스템 블록에 `cache_control`을 단다(§8). 캐시는 workspace별로 나뉜다([프롬프트 캐시](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)).
 - 생각 토큰은 출력으로 과금되고 `max_tokens`에 들어간다([생각](https://platform.claude.com/docs/en/build-with-claude/thinking)).
 - 구조화 출력은 GA이고 `output_config.format`으로 쓴다. 숫자·문자열 길이 제약, 0·1이 아닌 `minItems`, `false`가 아닌 `additionalProperties`를 지원하지 않는다([구조화 출력](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)).
 - Max 5x는 월 $100, Max 20x는 월 $200의 API 크레딧을 받는다. 연결한 Console 조직에서 Claude API와 Agent SDK에 쓰이고, Claude Code에는 쓰이지 않는다. 다음 달로 넘어가지 않는다. 다 쓰면 산 크레딧이 없는 한 요청이 멈추고 플랜에는 청구되지 않는다. 가입 7일 뒤부터 받는다. workspace별로 월 지출 한도를 걸 수 있다([구독자 API 크레딧](https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers), [workspace](https://platform.claude.com/docs/en/manage-claude/workspaces)).
