@@ -69,7 +69,7 @@ String prBody({
       : [
           '| 문제 | 종류 | 메모 |',
           '| --- | --- | --- |',
-          for (final f in flags) '| `${f['id']}` | ${cell(f['kind'])} | ${cell(f['note'])} |',
+          for (final f in flags) '| `${cell(f['id'])}` | ${cell(f['kind'])} | ${cell(f['note'])} |',
         ].join('\n');
   return [
     if (!hasSources) '근거 문서 없음\n',
@@ -237,9 +237,13 @@ Future<String> runPipeline({
   final gen = modelJson(genText) as Json;
   final scenarios = (gen['scenarios'] as List).cast<Json>();
   final newManner = existing == null ? gen['manner'] as Json? : null;
+  if ((newManner != null && newManner['id'] != manner) || scenarios.any((s) => s['manner'] != manner)) {
+    throw FormatException('생성 응답에 매너 $manner가 아닌 항목이 있다: $genText');
+  }
 
   // 3단계: 코드 검사. 실패하면 모델 응답을 로그에 남긴다.
-  final prev = File('${Directory.systemTemp.createTempSync('pipeline').path}/prev.json')..writeAsStringSync(source);
+  final tmp = Directory.systemTemp.createTempSync('pipeline');
+  final prev = File('${tmp.path}/prev.json')..writeAsStringSync(source);
   File(contentPath).writeAsStringSync(addScenarios(source, scenarios, manner: newManner));
   final String checked;
   try {
@@ -247,6 +251,8 @@ Future<String> runPipeline({
   } catch (_) {
     stderr.writeln('생성 응답:\n$genText');
     rethrow;
+  } finally {
+    tmp.deleteSync(recursive: true);
   }
 
   // 4단계: 블라인드 풀이, 5단계: 판정
@@ -298,14 +304,22 @@ Future<void> main(List<String> args) async {
       runUrl: '${env['GITHUB_SERVER_URL']}/${env['GITHUB_REPOSITORY']}/actions/runs/${env['GITHUB_RUN_ID']}',
       sha: (await Process.run('git', ['rev-parse', '--short', 'HEAD'])).stdout.toString().trim(),
       random: Random(),
-      check: (content, previous) async {
-        final r = await Process.run('bash', ['$root/.github/scripts/check_content.sh', content, previous]);
-        if (r.exitCode != 0) throw Exception('코드 검사 실패:\n${r.stdout}${r.stderr}');
-        return '${r.stdout}';
-      },
+      check: (content, previous) => checkContent(root, content, previous),
     );
     File(args[2]).writeAsStringSync(body);
   } finally {
     client.close();
   }
+}
+
+/// 코드 검사 (§3 3단계). Claude 키를 뺀 환경에서 돈다: check_content.sh의 npx 패키지가 키를 읽지 못하게 한다.
+/// 종료 코드가 0이 아니면 예외, 아니면 출력을 돌려준다.
+Future<String> checkContent(String root, String content, String previous, {Map<String, String>? environment}) async {
+  final r = await Process.run(
+    'env',
+    ['-u', 'ANTHROPIC_API_KEY', 'bash', '$root/.github/scripts/check_content.sh', content, previous],
+    environment: environment,
+  );
+  if (r.exitCode != 0) throw Exception('코드 검사 실패:\n${r.stdout}${r.stderr}');
+  return '${r.stdout}';
 }

@@ -233,6 +233,13 @@ void _a6(Set<Object?> Function(String) enumOf) {
       expect(b, contains('| `B-door-01` | 정답 | a\\|b c |\n'));
     });
 
+    test('문제 id의 | 와 줄바꿈도 표를 깨지 않는다(모델 출력)', () {
+      final b = body(flags: [
+        {'id': 'x|y\nz', 'kind': '정답', 'note': 'n'},
+      ]);
+      expect(b, contains('| `x\\|y z` | 정답 | n |\n'));
+    });
+
     test('본문 구성: 무엇을·왜·새 문제(prompt만)·확인·체크리스트', () {
       final b = body(newManner: true);
       expect(b, contains('매너 4 "식당 자리"에 기본 시나리오 3개(펼친 문제 5개)를 더한다. content version 7 → 8.'));
