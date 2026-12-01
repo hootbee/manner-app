@@ -38,9 +38,9 @@ Content fixture(String format) => parseContent(jsonEncode({
           'prompt': '문제 $m$k',
           'answer': true,
           'options': [
-            {'text': '최선', 'grade': 'best'},
-            {'text': '괜찮음', 'grade': 'ok'},
-            {'text': '피함', 'grade': 'avoid'},
+            {'key': 'go', 'text': '최선', 'grade': 'best'},
+            {'key': 'wait', 'text': '괜찮음', 'grade': 'ok'},
+            {'key': 'run', 'text': '피함', 'grade': 'avoid'},
           ],
           'feedback': {'title': '제목', 'why': '이유'},
         },
@@ -233,12 +233,12 @@ void main() {
     final b = make(SupabaseClient('http://127.0.0.1:1', 'x'), fixture('choice'));
     final s = b.startDaily();
     final first = askNext(s);
-    s.answer(const PickOption('1'));
+    s.answer(const PickOption('wait'));
     expect((s.phase.value as Answered).e.grade, Grade.ok);
     expect((s.phase.value as Answered).last, isFalse);
     for (var i = 0; i < 5; i++) {
       askNext(s);
-      s.answer(const PickOption('0'));
+      s.answer(const PickOption('go'));
     }
     final again = askNext(s);
     expect([again.retry, again.q], [true, same(first.q)]);

@@ -103,7 +103,7 @@ void main() {
     }
     final umbrella = askNext(s);
     expect(umbrella.q, isA<ChoiceQuestion>());
-    s.answer(const PickOption('b')); // 가운데에 똑바로: ok
+    s.answer(const PickOption('hold-center')); // 가운데에 똑바로: ok (보기 id는 key, ADR 0011 §3)
     final e = (s.phase.value as Answered).e;
     expect((e.grade, e.xp), (Grade.ok, 5));
     expect(backend.home.value.xp, 45);

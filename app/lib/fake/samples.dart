@@ -62,6 +62,7 @@ const samples = <({int scene, String manner, Question q, Explanation e})>[
     scene: 0,
     manner: '동행자를 인도 안쪽으로',
     q: PositionQuestion(
+      scenario: 'A-sidewalk',
       area: '연애',
       prompt: '연인과 인도를 걷는다. 차도는 오른쪽에 있다. 나는 어느 쪽에서 걸을까?',
       motto: motto,
@@ -97,6 +98,7 @@ const samples = <({int scene, String manner, Question q, Explanation e})>[
     scene: 0,
     manner: '동행자를 인도 안쪽으로',
     q: PositionQuestion(
+      scenario: 'A-alley',
       area: '친구',
       prompt: '인도가 없는 골목길. 뒤에서 차가 다가온다. 친구와 나란히 비켜설 때 나는 어느 쪽에 설까?',
       motto: motto,
@@ -123,6 +125,7 @@ const samples = <({int scene, String manner, Question q, Explanation e})>[
     scene: 1,
     manner: '계단에서는 상대보다 아래 칸',
     q: PositionQuestion(
+      scenario: 'A-stairs',
       area: '어른·가족',
       prompt: '할머니와 계단을 올라간다. 나는 어디에 있을까?',
       motto: motto,
@@ -158,13 +161,14 @@ const samples = <({int scene, String manner, Question q, Explanation e})>[
     scene: 1,
     manner: '계단에서는 상대보다 아래 칸',
     q: OrderQuestion(
+      scenario: 'A-stairs-down',
       area: '어른·가족',
       prompt: '할머니와 계단을 내려간다. 할 일을 순서대로 놓아 보세요.',
       motto: motto,
       cards: [
-        Option('c', '할머니 앞에서 한 칸씩 같이 내려간다'),
-        Option('a', '난간 쪽을 할머니에게 내준다'),
-        Option('b', '내가 먼저 한 칸 아래로 내려선다'),
+        Option('2', '할머니 앞에서 한 칸씩 같이 내려간다'),
+        Option('0', '난간 쪽을 할머니에게 내준다'),
+        Option('1', '내가 먼저 한 칸 아래로 내려선다'),
       ],
     ),
     e: Explanation(
@@ -173,21 +177,22 @@ const samples = <({int scene, String manner, Question q, Explanation e})>[
       combo: 0,
       title: '내려갈 땐 내가 먼저 아래 칸으로',
       why: '앞으로 넘어지기 쉬워요. 난간은 할머니에게 주고, 나는 항상 아래 칸이에요.',
-      correct: ['a', 'b', 'c'],
+      correct: ['0', '1', '2'],
     ),
   ),
   (
     scene: 2,
     manner: '우산은 상대 쪽으로',
     q: ChoiceQuestion(
+      scenario: 'A-umbrella-01',
       area: '연애',
       prompt: '비가 오는데 우산이 하나뿐이다. 둘이 같이 쓰고 걷는다. 어떻게 들까?',
       motto: motto,
       options: [
-        Option('b', '우산을 두 사람 가운데에 똑바로 세워 든다'),
-        Option('d', '키 큰 내가 드니까 내 쪽으로 기울여 든다'),
-        Option('a', '우산을 상대 쪽으로 기울이고 내 어깨는 좀 젖는다'),
-        Option('c', '우산은 상대에게 주고 나는 먼저 뛰어간다'),
+        Option('hold-center', '우산을 두 사람 가운데에 똑바로 세워 든다'),
+        Option('tilt-to-me', '키 큰 내가 드니까 내 쪽으로 기울여 든다'),
+        Option('tilt-to-them', '우산을 상대 쪽으로 기울이고 내 어깨는 좀 젖는다'),
+        Option('give-and-run', '우산은 상대에게 주고 나는 먼저 뛰어간다'),
       ],
     ),
     e: Explanation(
@@ -196,12 +201,12 @@ const samples = <({int scene, String manner, Question q, Explanation e})>[
       combo: 0,
       title: '우산은 상대 쪽으로 기울여요',
       why: '마른 쪽도 편한 쪽이에요. 내 바깥 어깨는 좀 젖어도 괜찮아요.',
-      correct: ['a'],
+      correct: ['tilt-to-them'],
       options: {
-        'a': (grade: Grade.best, note: null),
-        'b': (grade: Grade.ok, note: '나쁘진 않지만 바람이 불면 상대 쪽이 먼저 젖어요.'),
-        'c': (grade: Grade.avoid, note: '같이 걷다 혼자 떠나면 상대가 더 불편해요.'),
-        'd': (grade: Grade.avoid, note: '누가 들든 마른 쪽은 상대에게 줘요.'),
+        'tilt-to-them': (grade: Grade.best, note: null),
+        'hold-center': (grade: Grade.ok, note: '나쁘진 않지만 바람이 불면 상대 쪽이 먼저 젖어요.'),
+        'give-and-run': (grade: Grade.avoid, note: '같이 걷다 혼자 떠나면 상대가 더 불편해요.'),
+        'tilt-to-me': (grade: Grade.avoid, note: '누가 들든 마른 쪽은 상대에게 줘요.'),
       },
     ),
   ),
@@ -210,6 +215,7 @@ const samples = <({int scene, String manner, Question q, Explanation e})>[
     scene: 2,
     manner: '동행자를 인도 안쪽으로',
     q: OxQuestion(
+      scenario: 'A-crosswalk-01',
       area: '공공장소',
       prompt: '횡단보도에서 신호를 기다린다. 동행자를 차도와 가장 가까운 맨 앞에 세운다.',
       motto: motto,
