@@ -46,6 +46,10 @@ List<Issue> validate(Content c) {
         if (!seen.add(o['key'])) err('중복 key: ${s['id']} 축 $a ${o['key']}');
       }
     }
+    final seen = <Object?>{};
+    for (final o in ((s['options'] as List?) ?? const []).cast<Json>()) {
+      if (!seen.add(o['key'])) err('중복 key: ${s['id']} 보기 ${o['key']}');
+    }
   }
 
   final principles = {for (final p in c.principles) p['id']};
@@ -145,6 +149,21 @@ List<Issue> compare(Content prev, Content next) {
   gone('시나리오', prev.scenarios.map((s) => s['id']), next.scenarios.map((s) => s['id']));
   gone('펼친 문제', prev.questions.keys, next.questions.keys);
   gone('데일리', prev.days.map((d) => d['id']), next.days.map((d) => d['id']));
+
+  // choice 보기 key는 연출이 답을 묶는 id라 지우지 않는다(ADR 0011 §3). 시나리오가 사라진 경우는 위에서 알린다.
+  // key가 없던 이전 파일(key를 처음 붙이는 버전)은 비교할 것이 없다.
+  Set<Object?> keys(Json s) => {
+        for (final o in ((s['options'] as List?) ?? const []).cast<Json>())
+          if (o['key'] != null) o['key'],
+      };
+  final nextById = {for (final s in next.scenarios) s['id']: s};
+  for (final s in prev.scenarios) {
+    final now = nextById[s['id']];
+    if (now == null) continue;
+    for (final k in keys(s).difference(keys(now))) {
+      out.add(Issue(true, '사라진 key: ${s['id']} 보기 $k'));
+    }
+  }
 
   final before = {for (final s in prev.scenarios) s['id']: s['manner']};
   for (final s in next.scenarios) {

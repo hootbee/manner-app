@@ -45,8 +45,8 @@ final _fixture = {
       'tags': ['transport'],
       'prompt': 'p',
       'options': [
-        {'text': '짧다', 'grade': 'best'},
-        {'text': '조금 더 길다', 'grade': 'avoid'},
+        {'key': 'go', 'text': '짧다', 'grade': 'best'},
+        {'key': 'wait', 'text': '조금 더 길다', 'grade': 'avoid'},
       ],
       'feedback': _fb,
     },
@@ -161,6 +161,26 @@ void main() {
 
     test('내용과 version이 같으면 통과한다', () {
       expect(diff(same, same), isEmpty);
+    });
+    test('choice 보기 key가 사라지면 오류다 (ADR 0011 §3)', () {
+      expect(diff(same, (c) {
+        bump(c);
+        scenario(c, 'choice-1')['options'][1]['key'] = 'stay';
+      }), ['오류: 사라진 key: choice-1 보기 wait']);
+    });
+    test('이전 파일에 key가 없던 보기는 비교하지 않는다 (key를 처음 붙일 때)', () {
+      expect(diff((c) {
+        for (final o in scenario(c, 'choice-1')['options']) {
+          o.remove('key');
+        }
+      }, bump), isEmpty);
+    });
+    test('choice 보기 순서를 바꾸는 것은 오류가 아니다', () {
+      expect(diff(same, (c) {
+        bump(c);
+        final o = scenario(c, 'choice-1')['options'] as List;
+        o.add(o.removeAt(0));
+      }), isEmpty);
     });
     test('매너·기본 시나리오·펼친 문제·데일리 id가 사라지면 오류다', () {
       final out = diff((c) {
@@ -403,6 +423,9 @@ void main() {
             })),
         has('오류: 중복 key: pos-1 축 0 dad'),
       );
+    });
+    test('choice 보기 key (ADR 0011 §3)', () {
+      expect(run((c) => scenario(c, 'choice-1')['options'][1]['key'] = 'go'), has('오류: 중복 key: choice-1 보기 go'));
     });
     test('다른 축의 같은 key는 오류가 아니다', () {
       expect(

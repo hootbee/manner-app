@@ -364,20 +364,24 @@
       "prompt": "비가 오는데 우산이 하나뿐이다. 둘이 같이 쓰고 걷는다. 어떻게 들까?",
       "options": [
         {
+          "key": "tilt-to-them",
           "text": "우산을 상대 쪽으로 기울이고 내 어깨는 좀 젖는다",
           "grade": "best"
         },
         {
+          "key": "hold-center",
           "text": "우산을 두 사람 가운데에 똑바로 세워 든다",
           "grade": "ok",
           "note": "나쁘진 않지만 바람이 불면 상대 쪽이 먼저 젖어요."
         },
         {
+          "key": "give-and-run",
           "text": "우산은 상대에게 주고 나는 먼저 뛰어간다",
           "grade": "avoid",
           "note": "같이 걷다 혼자 떠나면 상대가 더 불편해요."
         },
         {
+          "key": "tilt-to-me",
           "text": "키 큰 내가 드니까 내 쪽으로 기울여 든다",
           "grade": "avoid",
           "note": "누가 들든 마른 쪽은 상대에게 줘요."
@@ -403,15 +407,18 @@
       "prompt": "장 본 짐을 든 어머니와 비 오는 길을 걷는다. 우산은 하나다. 어떻게 할까?",
       "options": [
         {
+          "key": "carry-and-tilt",
           "text": "짐을 받아 들고 우산을 어머니 쪽으로 기울인다",
           "grade": "best"
         },
         {
+          "key": "hold-straight",
           "text": "짐은 어머니가 들고 나는 우산을 똑바로 든다",
           "grade": "avoid",
           "note": "짐 부담도 그대로고 우산도 내 쪽이에요."
         },
         {
+          "key": "give-umbrella",
           "text": "우산을 어머니께 드리고 나는 비를 맞고 걷는다",
           "grade": "avoid",
           "note": "어머니 손에 짐과 우산이 다 들려요."
@@ -437,15 +444,18 @@
       "prompt": "버스 정류장까지 우산 하나로 선배와 걷는다. 선배가 나보다 키가 크다. 어떻게 할까?",
       "options": [
         {
+          "key": "raise-and-tilt",
           "text": "내가 우산을 높이 들고 선배 쪽으로 기울인다",
           "grade": "best"
         },
         {
+          "key": "ask-to-hold",
           "text": "키 큰 선배에게 우산을 들어 달라고 부탁한다",
           "grade": "ok",
           "note": "실례는 아니지만, 내가 드는 쪽이 더 무난해요."
         },
         {
+          "key": "give-umbrella",
           "text": "우산을 선배에게 드리고 나는 가방으로 비를 막는다",
           "grade": "avoid",
           "note": "같이 걷는데 혼자 비를 맞으면 선배가 더 불편해요."
@@ -514,20 +524,24 @@
       "prompt": "우산을 잃어버린 초등학생 조카를 학교 앞에서 만났다. 우산 하나로 같이 집까지 걷는다. 어떻게 할까?",
       "options": [
         {
+          "key": "lower-and-tilt",
           "text": "우산을 조카 키에 맞게 낮춰 조카 쪽으로 기울인다",
           "grade": "best"
         },
         {
+          "key": "tilt-my-height",
           "text": "우산을 내 키 높이 그대로 들고 조카 쪽으로 기울인다",
           "grade": "ok",
           "note": "기울인 건 좋지만, 너무 높으면 키 작은 조카에게 비가 들이쳐요."
         },
         {
+          "key": "let-them-hold",
           "text": "조카에게 우산을 맡기고 나는 옆에서 따라 걷는다",
           "grade": "avoid",
           "note": "아이가 들기엔 크고 무거워서 둘 다 젖기 쉬워요."
         },
         {
+          "key": "run-for-eaves",
           "text": "우산은 내 쪽에 두고 조카에게 처마 밑으로 뛰자고 한다",
           "grade": "avoid",
           "note": "비 오는 길에서 아이를 뛰게 하면 젖고 미끄러지기 쉬워요."
