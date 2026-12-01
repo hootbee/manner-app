@@ -227,7 +227,7 @@ ADR 0009 파이프라인 실행 <run 링크>
 
 | 바뀌는 것 | 고칠 곳 |
 | --- | --- |
-| 형식을 더하거나 빼거나 필드를 바꿈 | `content.schema.json`의 `format` enum과 형식 분기(`description` 포함). 형식만의 검사가 있으면 `validate.dart`(예: choice의 `best` 하나). 답이 담긴 새 필드가 있으면 `templates.dart`의 `blindHidden`·`blindShuffled` |
+| 형식을 더하거나 빼거나 필드를 바꿈 | `content.schema.json`의 `format` enum과 형식 분기(`description` 포함). 형식만의 검사가 있으면 `validate.dart`(예: choice의 `best` 하나). 답이 담긴 새 필드가 있으면 `templates.dart`의 `blindHidden`·`blindShuffled`. 예: choice 보기 `key`(ADR 0011 §3)는 `generate.md`에 "행동을 줄인 영어로 쓴다"를 적고, 정답 정보가 없으므로 `blindHidden`은 바꾸지 않는다 |
 | 위치 장소를 더함(택시, 식당, 엘리베이터 등) | `content.schema.json`의 `template` enum, `templates.dart`의 `templateSpots`(두 곳이 같은지 테스트가 본다) |
 | 근거 문서를 더함 | `pipeline/sources/sources.json`의 항목 하나(팀 요약 + 원문 링크) |
 

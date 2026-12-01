@@ -39,7 +39,7 @@ flowchart TB
 
   app -->|"ID 토큰"| google
   app -->|"로그인 세션"| auth
-  app -->|"풀이 기록, 완료 기록"| db
+  app -->|"풀이·완료·구매·장착 기록"| db
   app -->|"새 콘텐츠"| storage
   app -->|"탈퇴 요청"| del
   app -->|"크래시, 이벤트"| firebase

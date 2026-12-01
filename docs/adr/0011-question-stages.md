@@ -1,6 +1,6 @@
 # 0011. 문제 연출(stage): 그림과 상호작용은 시나리오 id에 붙는 선택 에셋이다
 
-상태: 제안
+상태: 채택
 날짜: 2026-12-01
 
 ## 배경
@@ -107,8 +107,7 @@ Widget answerArea(Question q, Explanation? e, void Function(Answer) answer) {
   - 축 보기마다 다른 그림: 필요해지면 `Question`에 `vars`를 공통으로 올린다. 지금은 `PositionQuestion`만 `vars`를 가진다.
 - **다시 볼 조건**: 비슷한 연출이 5개를 넘을 때(공통 위젯), 첫 출시 PR에서 schema 1을 확정할 때(choice `key`가 그 안에 들어가야 한다).
 
-## 다른 문서에 미치는 영향
-채택하면 사람이 고친다.
+## 다른 문서에 미치는 영향 (2026-12-01 채택 때 1~8번을 반영했다. 9번 코드 주석은 작업 2에서 고친다)
 
 1. `docs/decisions.md` "콘텐츠: 앱 번들 JSON이 기본이다. Supabase Storage에 올린 새 버전을 받아 덮어쓴다. 못 받으면 번들을 쓴다." 뒤에 "문제 연출(그림·상호작용)은 시나리오 id로 찾는 선택 에셋이고 번들에만 있다(ADR 0011)."를 더한다. "운영"이나 "콘텐츠"에 에셋 한도 한 줄(webp, 1536px, 300KB, CI 검사)을 더한다.
 2. ADR 0002 §2 `sealed class Question { final String area, prompt, motto; }`: `scenario`를 더한다. `class Option { final String id, text; }` 주석에 "choice는 key, order는 순번"을 적는다.
