@@ -1,16 +1,11 @@
 # 콘텐츠 자동 검사 (ADR 0003 §6)
 name: content
 
+# 모든 PR에서 돈다: dev 보호 규칙의 필수 체크라 경로를 가리면 체크가 없는 PR이 머지되지 못한다.
+# 필수 체크 + "브랜치를 최신으로"가 콘텐츠·스키마 PR이 옛 dev 기준으로 따로 머지되어 dev가 깨지는 일을 막는다(#103·#104).
 on:
   pull_request:
     branches: [dev]
-    paths:
-      - app/assets/content*.json
-      - pipeline/sources/**
-      - app/lib/content/**
-      - app/tool/**
-      - .github/scripts/**
-      - .github/workflows/content.yml
 
 permissions:
   contents: read
