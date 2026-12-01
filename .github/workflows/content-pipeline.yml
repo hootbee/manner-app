@@ -22,7 +22,7 @@ jobs:
     environment: content-pipeline
     timeout-minutes: 30 # 보통 10~15분
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -32,7 +32,7 @@ jobs:
           GH_TOKEN: ${{ secrets.CONTENT_PR_TOKEN }}
         run: gh api "repos/$GITHUB_REPOSITORY/pulls?base=dev&state=open&per_page=100" > "$RUNNER_TEMP/open.json"
 
-      - uses: subosito/flutter-action@v2
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           channel: stable
           flutter-version: 3.41.2 # content.yml과 같은 버전
