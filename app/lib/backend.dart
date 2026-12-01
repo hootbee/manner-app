@@ -14,7 +14,7 @@ abstract interface class Backend {
   Future<SignInResult> signIn();
   Future<SignOutResult> signOut({bool discardUnsynced = false});
   Future<DeleteResult> deleteAccount();
-  // 카테고리 연습: 넣을 때 `Session startPractice(String categoryId)` 하나를 더한다. 카테고리 기준은 ADR 0010 §3.
+  // 카테고리 연습: ADR 0011 작업 9에서 `Session startPractice(String categoryId)`와 주제 목록 값을 더한다. 문제 고르기는 ADR 0011 §6, 카테고리 기준은 ADR 0010 §3.
 }
 
 /// today가 null이면 준비된 하루가 없다.
