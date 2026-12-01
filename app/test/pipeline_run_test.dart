@@ -195,6 +195,12 @@ void main() {
       expect(out, contains('args=new.json prev.json'));
     });
 
+    test('dart run이 찍는 "Running build hooks..."는 출력에서 뺀다', () async {
+      File('${fake.path}/.github/scripts/check_content.sh')
+          .writeAsStringSync('printf "Running build hooks...Running build hooks...경고: x\\n"\n');
+      expect(await checkContent(fake.path, 'a', 'b'), '경고: x\n');
+    });
+
     test('종료 코드가 0이 아니면 예외', () async {
       await expectLater(checkContent(fake.path, 'a', 'b', environment: {'FAIL': '1'}), throwsException);
     });

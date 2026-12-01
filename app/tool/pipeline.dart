@@ -323,5 +323,5 @@ Future<String> checkContent(String root, String content, String previous, {Map<S
     environment: environment,
   );
   if (r.exitCode != 0) throw Exception('코드 검사 실패:\n${r.stdout}${r.stderr}');
-  return '${r.stdout}';
+  return '${r.stdout}'.replaceAll('Running build hooks...', ''); // dart run이 찍는 진행 표시. PR 본문에 남지 않게 뺀다
 }
