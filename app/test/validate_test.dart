@@ -485,6 +485,22 @@ void main() {
       expect(run((c) => scenario(c, 'choice-1')['options'][0]['text'] = '{who} 간다'),
           has('오류: 남은 자리 표시: choice-1 {who}'));
     });
+    test('조사를 자리 표시 밖에 쓰면 오류다 ({other}와 대신 {other와})', () {
+      expect(run((c) => scenario(c, 'pos-1')['feedback']['why'] = '{other}와 간다'),
+          has('오류: 조사 칸 밖: pos-1 {other}와'));
+      expect(run((c) => scenario(c, 'pos-1')['feedback']['why'] = '{other}와의 약속'),
+          has('오류: 조사 칸 밖: pos-1 {other}와'));
+      expect(run((c) => scenario(c, 'pos-1')['feedback']['why'] = '({other}를)'),
+          has('오류: 조사 칸 밖: pos-1 {other}를'));
+      expect(run((c) => scenario(c, 'pos-1')['feedback']['why'] = '{other}가.'),
+          has('오류: 조사 칸 밖: pos-1 {other}가'));
+      expect(run((c) => scenario(c, 'pos-1')['vary'][0][0]['feedback'] = {'title': 't', 'why': '{other}과 간다'}),
+          has('오류: 조사 칸 밖: pos-1 {other}과'));
+      expect(run((c) => scenario(c, 'pos-1')['feedback']['why'] = '{other와} 간다'),
+          isNot(has('오류: 조사 칸 밖')));
+      expect(run((c) => scenario(c, 'pos-1')['feedback']['why'] = '{other}이용 안내'),
+          isNot(has('오류: 조사 칸 밖')));
+    });
     test('position에 vars.other가 없으면 오류다', () {
       expect(run((c) => scenario(c, 'pos-1')['vary'][0][0].remove('vars')),
           has('오류: vars.other 없음: pos-1~dad'));
