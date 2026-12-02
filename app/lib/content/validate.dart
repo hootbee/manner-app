@@ -15,6 +15,9 @@ class Issue {
 
 final _placeholder = RegExp(r'\{[^{}]*\}');
 
+/// 조사를 자리 표시 밖에 쓴 것: `{other}와`는 받침을 못 맞춘다. `{other와}`로 쓴다(ADR 0003).
+final _josaOutside = RegExp(r'''\{\w+\}(와|과|은|는|이|가|을|를)(?=[\s.,!?…'"]|$)''');
+
 /// 금지 표현 (ADR 0009 §7). 펼친 문제의 문자열에 들어 있으면 오류다. 예외 표시는 없다.
 const bannedWords = <String>['여자친구', '남자친구', '여친', '남친', '여자', '남자', '여성', '남성', '밀당', '꼬시'];
 
@@ -60,6 +63,9 @@ List<Issue> validate(Content c) {
   // 출제 가능한 펼친 문제가 하나라도 있는 기본 시나리오 id.
   final live = {for (final q in c.selectable) (q['id'] as String).split('~').first};
   for (final s in c.scenarios) {
+    for (final p in {..._strings(s).expand((t) => _josaOutside.allMatches(t).map((m) => m[0]))}) {
+      err('조사 칸 밖: ${s['id']} $p');
+    }
     if (!manners.containsKey(s['manner'])) err('없는 매너: 시나리오 ${s['id']} → ${s['manner']}');
     // 카테고리 (ADR 0010 §3): tags 중 카테고리 id는 하나다. 축 보기는 tags를 덮어쓸 수 없어 기본 시나리오만 본다.
     final cats = [for (final t in (s['tags'] as List?) ?? const []) if (categories.contains(t)) t];
