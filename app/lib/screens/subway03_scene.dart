@@ -75,6 +75,11 @@ class Subway03SceneConfig {
         yield completedScene(p);
         yield profile(p);
       }
+      for (final step in json['correctSequence'] ?? const []) {
+        for (final path in (step['scenes'] as Map).values) {
+          yield '$root$path';
+        }
+      }
       return;
     }
     yield background;
@@ -102,7 +107,7 @@ class Subway03SceneRenderer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (config.usesCompletedScenes) {
-      return AspectRatio(
+      final scene = AspectRatio(
         aspectRatio: config.canvas.aspectRatio,
         child: Image.asset(
           config.completedScene(partner),
@@ -110,6 +115,16 @@ class Subway03SceneRenderer extends StatelessWidget {
           fit: BoxFit.contain,
           semanticLabel: '${partner.name} ${config.json['sceneDescription']}',
         ),
+      );
+      if (config.json['sceneFrame'] != true) return scene;
+      return Container(
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          color: const Color(0xFFF3F3F3),
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: const Color(0xFF191D1A)),
+        ),
+        child: scene,
       );
     }
     final r = config.rect(partner, pose);

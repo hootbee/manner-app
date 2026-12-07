@@ -6,15 +6,22 @@ class MannersLessonProgress extends StatelessWidget {
     super.key,
     required this.number,
     this.application = false,
+    this.categoryName = '대중교통',
+    this.categoryIcon = Icons.directions_subway,
+    this.basicLabel,
   });
   final int number;
   final bool application;
+  final String categoryName;
+  final IconData categoryIcon;
+  final String? basicLabel;
   String get label => application
       ? '응용 ${number.toString().padLeft(2, "0")}/20 · 2/2'
-      : '기본 문제 ${number.toString().padLeft(2, "0")}/20';
+      : basicLabel ?? '기본 문제 ${number.toString().padLeft(2, "0")}/20';
   @override
   Widget build(BuildContext context) {
-    if (MediaQuery.textScalerOf(context).scale(14) > 14) {
+    if (categoryName != '대중교통' ||
+        MediaQuery.textScalerOf(context).scale(14) > 14) {
       return Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
@@ -30,9 +37,9 @@ class MannersLessonProgress extends StatelessWidget {
               runSpacing: 8,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                const Icon(Icons.directions_subway),
-                const Text(
-                  '대중교통',
+                Icon(categoryIcon),
+                Text(
+                  categoryName,
                   style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
                 ),
                 Text(
@@ -70,18 +77,14 @@ class MannersLessonProgress extends StatelessWidget {
           width: application ? 380 : 340,
           child: Row(
             children: [
-              const CircleAvatar(
+              CircleAvatar(
                 radius: 17,
                 backgroundColor: Color(0xFFECECEC),
-                child: Icon(
-                  Icons.directions_subway,
-                  color: Colors.black,
-                  size: 23,
-                ),
+                child: Icon(categoryIcon, color: Colors.black, size: 23),
               ),
               const SizedBox(height: 24, child: VerticalDivider(width: 16)),
-              const Text(
-                '대중교통',
+              Text(
+                categoryName,
                 style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
               ),
               const SizedBox(width: 10),

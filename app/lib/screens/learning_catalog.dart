@@ -24,6 +24,16 @@ class LearningLesson {
       return _status;
     }
     final session = TransportProgress.instance.sessions[id];
+    if ((id == 'dining-1' ||
+            id == 'dining-2' ||
+            id == 'dining-3' ||
+            id == 'dining-4' ||
+            id == 'public-1' ||
+            id == 'digital-1' ||
+            id == 'conversation-1') &&
+        session?.phase == 'complete') {
+      return LessonStatus.completed;
+    }
     return session?.firstCompletedAt != null
         ? LessonStatus.completed
         : session != null
@@ -116,9 +126,9 @@ final List<LearningCategory> learningCategories = List.unmodifiable([
     artIndex: 1,
     description: '함께하는 식사 시간을 즐겁게!\n서로를 배려하는 식사 매너를 배워요.',
     lessons: _lessons('dining', [
-      ('식사 전 손 위생 지키기', '식사 전 손 위생 지키기'),
-      ('함께 식사 시작하기', '함께 식사를 시작할 때 배려하기'),
-      ('공용 식기 위생 지키기', '공용 음식과 집게 위생 지키기'),
+      ('한국식 밥상 차리기와 함께 식사하는 배려', '밥 국 반찬 숟가락 젓가락 물컵 상차림'),
+      ('음식이 나오는 시간 차이를 배려하기', '식사 시작 의사 확인 주문 누락 직원 문의'),
+      ('공용 반찬과 집게 위생 지키기', '공용 집게 개인 젓가락 떨어진 도구 김치'),
       ('식사 중 대화 예절', '식사 중 대화 예절 지키기'),
       ('상대방에게 물 따라주기', '상대방에게 물 따라주기'),
       ('자리 비울 때 배려하기', '식사 도중 자리 비울 때 배려하기'),
@@ -152,7 +162,7 @@ final List<LearningCategory> learningCategories = List.unmodifiable([
     artIndex: 3,
     description: '말 한마디에 배려를 담아\n기분 좋은 대화를 시작해 봐요.',
     lessons: _lessons('conversation', [
-      ('상대방 말 끝까지 듣기', '상대방의 말을 끝까지 경청하기 경청'),
+      ('호칭과 말 놓기', '동갑 존댓말 반말 상대방 의사 확인 존중'),
       ('말할 차례 존중하기', '상대방이 말할 차례 존중하기'),
       ('오해를 차분히 확인하기', '오해가 생겼을 때 차분하게 확인하기'),
       ('서로 다른 의견 존중하기', '서로 다른 의견 존중하기'),

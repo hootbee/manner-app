@@ -79,6 +79,43 @@ flutter:
           weight: 700
 
   assets:
+    - assets/dining03/03_spec/
+    - assets/dining03/education_content.json
+    - assets/public01/
+    - assets/public01/assets/
+    - assets/digital01/content.json
+    - assets/dining04/content.json
+    - assets/conversation01/content.json
+    - assets/conversation01/scene_asset_mapping.json
+    - assets/conversation01/assets/
+    - assets/dining04/state_mapping.json
+    - assets/dining04/assets/basic/
+    - assets/dining04/assets/application/
+    - assets/digital01/asset_mapping.json
+    - assets/digital01/assets/basic/
+    - assets/digital01/assets/application/
+    - assets/dining03/01_basic/shared_tools/
+    - assets/dining03/02_application/scenes/
+    - assets/dining03/01_basic/dangdang/scenes/
+    - assets/dining03/01_basic/dangdang/tools/
+    - assets/dining03/01_basic/mongmong/scenes/
+    - assets/dining03/01_basic/mongmong/tools/
+    - assets/dining03/01_basic/nyangnyang/scenes/
+    - assets/dining03/01_basic/nyangnyang/tools/
+
+    - assets/dining02/01_basic/scenes/
+    - assets/dining02/02_application/scenes/
+    - assets/dining02/02_application/order_icons/
+    - assets/dining02/03_spec/
+    - assets/dining02/
+    - assets/dining01/01_basic/scenes/
+    - assets/dining01/01_basic/draggable/
+    - assets/dining01/01_basic/spec/
+    - assets/dining01/02_application/scenes/
+    - assets/dining01/02_application/draggable/
+    - assets/dining01/02_application/spec/
+    - assets/dining01/
+
     - assets/application06/assets/scenes/
     - assets/application06/spec/
     - assets/application06/content/

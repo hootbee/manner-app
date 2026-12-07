@@ -58,7 +58,15 @@ class PreviewTopicCompletion implements TopicCompletionGateway {
           .fold(0, (sum, e) => sum + (e.value['xp'] as int));
       applyTotal(total());
       final before = profile();
-      if (ledger.containsKey(key)) {
+      final previous = ledger[key];
+      final canRecover =
+          config.allowSuccessAfterReveal &&
+          outcome.direct &&
+          previous != null &&
+          previous['xp'] == 0 &&
+          (previous['basic'] == 'answerRevealed' ||
+              previous['application'] == 'answerRevealed');
+      if (ledger.containsKey(key) && !canRecover) {
         return TopicCompletionReceipt(
           kind: TopicCompletionKind.review,
           awarded: 0,
@@ -70,7 +78,9 @@ class PreviewTopicCompletion implements TopicCompletionGateway {
       if (amount < 0) throw StateError('Negative reward configuration');
       ledger[key] = {
         'xp': amount,
-        'firstCompletionAt': DateTime.now().toUtc().toIso8601String(),
+        'firstCompletionAt':
+            previous?['firstCompletionAt'] ??
+            DateTime.now().toUtc().toIso8601String(),
         'basic': outcome.basic!.name,
         'application': outcome.application!.name,
       };

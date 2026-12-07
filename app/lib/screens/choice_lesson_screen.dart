@@ -35,6 +35,8 @@ class ChoiceLessonScreen extends StatefulWidget {
     this.keyPrefix = "subway03",
     this.enhancedFeedback = false,
     this.application = false,
+    this.progressHeader,
+    this.filledHints = false,
     this.dataLoader,
     this.applicationBuilder,
     this.shortDetails,
@@ -43,8 +45,12 @@ class ChoiceLessonScreen extends StatefulWidget {
     this.revealExplanation,
     this.onLearningComplete,
     this.openSource,
+    this.showSituation = true,
   });
   final MannerPartner partner;
+  final Widget? progressHeader;
+  final bool filledHints;
+  final bool showSituation;
   final String assetRoot, questionFile, keyPrefix;
   final int number;
   final bool enhancedFeedback;
@@ -72,6 +78,62 @@ class _ChoiceLessonScreenState extends State<ChoiceLessonScreen>
   bool _openingExplanation = false;
   String? _error;
   Timer? _timer;
+  Timer? _sceneTimer;
+  int _sceneIndex = -1;
+  bool _sceneAnimating = false, _feedbackFinished = false;
+  List<Map> get _correctSequence =>
+      (_art?.json['correctSequence'] as List? ?? const []).cast<Map>();
+
+  void _finishJudgment(ChoiceLessonState s) {
+    if (!mounted || !s.busy) return;
+    s.settle();
+    unawaited(
+      _resultPopup.show(
+        context,
+        partner: widget.partner,
+        correct: s.success,
+        finalFailure: s.phase == ChoicePhase.finalFailure,
+        muted: widget.soundMuted,
+      ),
+    );
+  }
+
+  void _startCorrectSequence(ChoiceLessonState s) {
+    final steps = _correctSequence;
+    if (steps.isEmpty) return;
+    _sceneTimer?.cancel();
+    _sceneAnimating = true;
+    void show(int index) {
+      if (!mounted) return;
+      setState(() => _sceneIndex = index);
+      if (index == steps.length - 1) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted) return;
+          _sceneAnimating = false;
+          if (_feedbackFinished) _finishJudgment(s);
+        });
+      } else {
+        _sceneTimer = Timer(
+          Duration(milliseconds: steps[index]['durationMs'] as int),
+          () => show(index + 1),
+        );
+      }
+    }
+
+    show(0);
+  }
+
+  Subway03SceneConfig _visibleArt(ChoiceLessonState s) {
+    final steps = _correctSequence;
+    final index = s.solutionRevealed ? steps.length - 1 : _sceneIndex;
+    if (index < 0 || steps.isEmpty) return _art!;
+    return Subway03SceneConfig({
+      ..._art!.json,
+      'completedScenes': steps[index]['scenes'],
+      'sceneDescription': steps[index]['description'],
+    }, root: widget.assetRoot);
+  }
+
   final _resultPopup = LessonResultPresenter();
   late final _effect = AnimationController(
     vsync: this,
@@ -128,6 +190,7 @@ class _ChoiceLessonScreenState extends State<ChoiceLessonScreen>
   void dispose() {
     _resultPopup.dispose();
     _timer?.cancel();
+    _sceneTimer?.cancel();
     _effect.dispose();
     _state?.dispose();
     super.dispose();
@@ -152,24 +215,16 @@ class _ChoiceLessonScreenState extends State<ChoiceLessonScreen>
       unawaited(HapticFeedback.lightImpact().catchError((Object _) {}));
     }
     _effect.forward(from: 0);
+    _feedbackFinished = false;
+    if (s.success) _startCorrectSequence(s);
     _timer?.cancel();
     _timer = Timer(
       widget.enhancedFeedback
           ? ResultFeedbackOverlay.duration
           : const Duration(milliseconds: 250),
       () {
-        if (mounted) {
-          s.settle();
-          unawaited(
-            _resultPopup.show(
-              context,
-              partner: widget.partner,
-              correct: s.success,
-              finalFailure: s.phase == ChoicePhase.finalFailure,
-              muted: widget.soundMuted,
-            ),
-          );
-        }
+        _feedbackFinished = true;
+        if (!_sceneAnimating) _finishJudgment(s);
       },
     );
   }
@@ -230,10 +285,11 @@ class _ChoiceLessonScreenState extends State<ChoiceLessonScreen>
                 children: [
                   const MannersLearningHeader(),
                   const SizedBox(height: 12),
-                  MannersLessonProgress(
-                    number: widget.number,
-                    application: widget.application,
-                  ),
+                  widget.progressHeader ??
+                      MannersLessonProgress(
+                        number: widget.number,
+                        application: widget.application,
+                      ),
                   const Divider(height: 28, color: Color(0xFFEEEEEE)),
                   Text(
                     _words(s.problem.title),
@@ -245,19 +301,21 @@ class _ChoiceLessonScreenState extends State<ChoiceLessonScreen>
                       height: 1.45,
                     ),
                   ),
-                  const SizedBox(height: 10),
-                  Text(
-                    s.problem.situations[widget.partner.name] ??
-                        s.problem.situation,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      height: 1.5,
-                      color: Colors.black54,
+                  if (widget.showSituation) ...[
+                    const SizedBox(height: 10),
+                    Text(
+                      s.problem.situations[widget.partner.name] ??
+                          s.problem.situation,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        height: 1.5,
+                        color: Colors.black54,
+                      ),
                     ),
-                  ),
+                  ],
                   const SizedBox(height: 16),
                   Subway03SceneRenderer(
-                    config: _art!,
+                    config: _visibleArt(s),
                     partner: widget.partner,
                     pose: pose,
                   ),
@@ -317,7 +375,12 @@ class _ChoiceLessonScreenState extends State<ChoiceLessonScreen>
                                 s.showHint();
                               },
                               style: TextButton.styleFrom(
-                                foregroundColor: const Color(0xFF191D1A),
+                                foregroundColor: widget.filledHints
+                                    ? Colors.white
+                                    : const Color(0xFF191D1A),
+                                backgroundColor: widget.filledHints
+                                    ? const Color(0xFF191D1A)
+                                    : null,
                               ),
                               child: Text(
                                 s.hintStep == 0 ? '힌트 보기' : '다음 힌트 보기',
@@ -557,10 +620,12 @@ class _ChoiceLessonScreenState extends State<ChoiceLessonScreen>
         builder: (_) => LessonExplanationScreen(
           content: _education!,
           partner: widget.partner,
-          progressHeader: MannersLessonProgress(
-            number: widget.number,
-            application: widget.application,
-          ),
+          progressHeader:
+              widget.progressHeader ??
+              MannersLessonProgress(
+                number: widget.number,
+                application: widget.application,
+              ),
           profileAsset: _art!.profile(widget.partner),
           shortDetails: widget.shortDetails,
           inlineDetails: widget.inlineExplanation,
@@ -599,6 +664,10 @@ class _ChoiceLessonScreenState extends State<ChoiceLessonScreen>
     }
     if (result != ExplanationAction.replay) return;
     _timer?.cancel();
+    _sceneTimer?.cancel();
+    _sceneIndex = -1;
+    _sceneAnimating = false;
+    _feedbackFinished = false;
     _effect.reset();
     _viewingHint = false;
     _state!.resetAttempt();

@@ -13,6 +13,10 @@ import 'conversation_action_scene.dart';
 import 'dining_questions.dart';
 import 'dining_action_scene.dart';
 import 'public_questions.dart';
+import 'public01_screen.dart';
+import 'digital01_screen.dart';
+import 'dining04_screen.dart';
+import 'conversation01_screen.dart';
 import 'public_action_scene.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
@@ -82,6 +86,10 @@ class _TransportLessonScreenState extends State<TransportLessonScreen> {
   }
 
   void _prepare() {
+    if (widget.categoryId == 'conversation' && index == 0) return;
+    if (widget.categoryId == 'dining' && index == 3) return;
+    if (widget.categoryId == 'digital' && index == 0) return;
+    if (widget.categoryId == 'public' && index == 0) return;
     if (widget.categoryId == 'transport' && index < 6) return;
     if (s.phase == 'complete') store.restart(q.id);
     _wrong = s.lastCorrect == false;
@@ -157,6 +165,30 @@ class _TransportLessonScreenState extends State<TransportLessonScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.categoryId == 'conversation' && index == 0) {
+      return Conversation01Screen(
+        key: const ValueKey('conversation-1'),
+        partner: widget.partner,
+      );
+    }
+    if (widget.categoryId == 'dining' && index == 3) {
+      return Dining04Screen(
+        key: const ValueKey('dining-4'),
+        partner: widget.partner,
+      );
+    }
+    if (widget.categoryId == 'digital' && index == 0) {
+      return Digital01Screen(
+        key: const ValueKey('digital-1'),
+        partner: widget.partner,
+      );
+    }
+    if (widget.categoryId == 'public' && index == 0) {
+      return Public01Screen(
+        key: const ValueKey('public-1'),
+        partner: widget.partner,
+      );
+    }
     if (widget.categoryId == 'transport' && index == 0) {
       return Subway01Screen(
         key: const ValueKey('transport-1'),

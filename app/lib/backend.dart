@@ -265,9 +265,11 @@ class TopicSetOutcome {
 
 class TopicRewardConfig {
   TopicRewardConfig.fromJson(Map<String, dynamic> j)
-    : direct = j['rewards']['FIRST_DIRECT'] as int,
+    : allowSuccessAfterReveal = j['allow_success_after_reveal'] == true,
+      direct = j['rewards']['FIRST_DIRECT'] as int,
       reveal = j['rewards']['FIRST_ANSWER_REVEAL'] as int;
   final int direct, reveal;
+  final bool allowSuccessAfterReveal;
 }
 
 class CompletionProfile {

@@ -1,3 +1,6 @@
+import 'dining03_screen.dart';
+import 'dining02_screen.dart';
+import 'dining01_screen.dart';
 import 'challenges_screen.dart';
 import 'transport_progress.dart';
 import 'transport_lesson_screen.dart';
@@ -187,6 +190,30 @@ class _LearningLessonScreenState extends State<LearningLessonScreen> {
   void _open(LearningLesson lesson) {
     if (widget.onLessonSelected != null) {
       widget.onLessonSelected!(lesson);
+      return;
+    }
+    if (widget.category.id == 'dining' && lesson.id == 'dining-3') {
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => Dining03Screen(partner: widget.partner),
+        ),
+      );
+      return;
+    }
+    if (widget.category.id == 'dining' && lesson.id == 'dining-2') {
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => Dining02Screen(partner: widget.partner),
+        ),
+      );
+      return;
+    }
+    if (widget.category.id == 'dining' && lesson.id == 'dining-1') {
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => Dining01Screen(partner: widget.partner),
+        ),
+      );
       return;
     }
     if ((widget.category.id == 'transport' ||

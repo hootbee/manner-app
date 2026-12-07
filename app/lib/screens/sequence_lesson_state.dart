@@ -15,8 +15,10 @@ class SequenceCard {
 }
 
 class SequenceQuestion {
+  final bool requireChangedOrder;
   SequenceQuestion.fromJson(Map<String, dynamic> j)
-    : id = j['problemId'],
+    : requireChangedOrder = j['requireChangedOrder'] == true,
+      id = j['problemId'],
       title = j['title'],
       scenario = j['scenario'],
       instruction = j['instruction'],
@@ -116,9 +118,12 @@ class SequenceLessonState extends ChangeNotifier {
       phase == SequencePhase.correctComplete;
   bool get solutionRevealed => phase == SequencePhase.solutionRevealed;
   bool get canEdit => phase == SequencePhase.editing;
+  List<String>? lastSubmitted;
   bool get canSubmit =>
       canEdit &&
       hasReordered &&
+      (!question.requireChangedOrder ||
+          !listEquals(_order, lastSubmitted ?? question.initialOrder)) &&
       !dragging &&
       validSubmissions < question.maxSubmissions;
   bool get canHint =>
@@ -166,6 +171,7 @@ class SequenceLessonState extends ChangeNotifier {
 
   bool submit() {
     if (!question.gradingApproved || !canSubmit) return false;
+    lastSubmitted = List.of(_order);
     validSubmissions++;
     phase = question.acceptedOrders.any((order) => listEquals(_order, order))
         ? SequencePhase.correctJustJudged
@@ -206,6 +212,7 @@ class SequenceLessonState extends ChangeNotifier {
   }
 
   void resetAttempt() {
+    lastSubmitted = null;
     _shuffle();
     phase = SequencePhase.editing;
     validSubmissions = 0;

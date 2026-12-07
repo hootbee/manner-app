@@ -35,6 +35,8 @@ class SequenceLessonScreen extends StatefulWidget {
     this.random,
     this.question,
     this.application = false,
+    this.progressHeader,
+    this.filledHints = false,
     this.clipScene = true,
     this.applicationBuilder,
     this.educationContent,
@@ -53,6 +55,8 @@ class SequenceLessonScreen extends StatefulWidget {
   final double sceneAspectRatio;
   final int number;
   final MannerPartner partner;
+  final Widget? progressHeader;
+  final bool filledHints;
   final String? profileAsset;
   final LessonSoundPlayer? playSound;
   final bool soundMuted;
@@ -271,10 +275,11 @@ class _SequenceLessonScreenState extends State<SequenceLessonScreen>
                           children: [
                             const MannersLearningHeader(),
                             const SizedBox(height: 12),
-                            MannersLessonProgress(
-                              number: widget.number,
-                              application: widget.application,
-                            ),
+                            widget.progressHeader ??
+                                MannersLessonProgress(
+                                  number: widget.number,
+                                  application: widget.application,
+                                ),
                             const Divider(height: 28, color: Color(0xFFEEEEEE)),
                             Text(
                               _words(s.question.title),
@@ -373,9 +378,12 @@ class _SequenceLessonScreenState extends State<SequenceLessonScreen>
                                           s.showHint();
                                         },
                                         style: TextButton.styleFrom(
-                                          foregroundColor: const Color(
-                                            0xFF191D1A,
-                                          ),
+                                          foregroundColor: widget.filledHints
+                                              ? Colors.white
+                                              : const Color(0xFF191D1A),
+                                          backgroundColor: widget.filledHints
+                                              ? const Color(0xFF191D1A)
+                                              : null,
                                         ),
                                         child: Text(
                                           s.hintStep == 0
@@ -560,10 +568,12 @@ class _SequenceLessonScreenState extends State<SequenceLessonScreen>
         builder: (_) => LessonExplanationScreen(
           content: _education!,
           partner: widget.partner,
-          progressHeader: MannersLessonProgress(
-            number: widget.number,
-            application: widget.application,
-          ),
+          progressHeader:
+              widget.progressHeader ??
+              MannersLessonProgress(
+                number: widget.number,
+                application: widget.application,
+              ),
           profileAsset: widget.profileAsset,
           shortDetails: widget.shortDetails,
           inlineDetails: widget.inlineExplanation,
