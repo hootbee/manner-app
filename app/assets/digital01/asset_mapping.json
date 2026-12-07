@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "category_id": "digital",
+  "question_number": "01",
+  "question_type": "choice",
+  "path_base": "handoff_root",
+  "crop_box_convention": "[left, top, right, bottom), source pixels",
+  "assets": [
+    {
+      "category_id": "digital",
+      "question_number": "01",
+      "stage": "basic",
+      "character_id": "dangdang",
+      "asset_path": "assets/basic/basic_01_dangdang_scene.png",
+      "width": 978,
+      "height": 577,
+      "aspect_ratio": 1.6949740034662044,
+      "aspect_ratio_fraction": "978:577",
+      "approved_source_filename": "image(20261204-150712).png",
+      "available_source_filename": "basic_01_dangdang_initial_v3.png",
+      "source_width": 1024,
+      "source_height": 1536,
+      "crop_box_xyxy": [
+        23,
+        311,
+        1001,
+        888
+      ],
+      "source_sha256": "9d9cfc7fec79b027954bf988bbe75d9e95217a77f60c2d97123132e4e77b5ca2",
+      "asset_sha256": "106a9033b9412e743a4c5085561ccc7bf235c8bb08850873c2aae4639eed9498"
+    },
+    {
+      "category_id": "digital",
+      "question_number": "01",
+      "stage": "basic",
+      "character_id": "nyangnyang",
+      "asset_path": "assets/basic/basic_01_nyangnyang_scene.png",
+      "width": 978,
+      "height": 577,
+      "aspect_ratio": 1.6949740034662044,
+      "aspect_ratio_fraction": "978:577",
+      "approved_source_filename": "image(20261204-152523).png",
+      "available_source_filename": "매너스_디지털_매너_퀴즈_화면.png",
+      "source_width": 1024,
+      "source_height": 1536,
+      "crop_box_xyxy": [
+        23,
+        311,
+        1001,
+        888
+      ],
+      "source_sha256": "0cf21629d1971e411c83e87b76f03489dcc69dd5ef34df10cf1def8f6d67cc11",
+      "asset_sha256": "bac1e0335e6c59b341afa50e42419b63748550e7be96524d57c69a89c75c1051"
+    },
+    {
+      "category_id": "digital",
+      "question_number": "01",
+      "stage": "basic",
+      "character_id": "mongmong",
+      "asset_path": "assets/basic/basic_01_mongmong_scene.png",
+      "width": 978,
+      "height": 577,
+      "aspect_ratio": 1.6949740034662044,
+      "aspect_ratio_fraction": "978:577",
+      "approved_source_filename": "image(20261204-152537).png",
+      "available_source_filename": "몽몽이와_함께하는_디지털_매너_퀴즈.png",
+      "source_width": 1024,
+      "source_height": 1536,
+      "crop_box_xyxy": [
+        23,
+        311,
+        1001,
+        888
+      ],
+      "source_sha256": "946d48b06dbae7054af34bc1e176eceafdf2e09ddd1df3b0b6cb21390fa3d871",
+      "asset_sha256": "32b19ef64485556046d6d7756ef191109defb6368dd90933ba0e166e85af8e66"
+    },
+    {
+      "category_id": "digital",
+      "question_number": "01",
+      "stage": "application",
+      "character_id": "dangdang",
+      "asset_path": "assets/application/application_01_dangdang_scene.png",
+      "width": 976,
+      "height": 448,
+      "aspect_ratio": 2.1785714285714284,
+      "aspect_ratio_fraction": "61:28",
+      "approved_source_filename": "image(20261204-150723).png",
+      "available_source_filename": "application_01_dangdang_initial_v3.png",
+      "source_width": 1024,
+      "source_height": 1536,
+      "crop_box_xyxy": [
+        24,
+        459,
+        1000,
+        907
+      ],
+      "source_sha256": "a638db0042a61915dff4662888925701ee38ae9bf3c4449dfe1373f8d830e455",
+      "asset_sha256": "f28ea7fee2a90c7ec359705058db9940362ab59cf4468e12544058242544e337"
+    },
+    {
+      "category_id": "digital",
+      "question_number": "01",
+      "stage": "application",
+      "character_id": "nyangnyang",
+      "asset_path": "assets/application/application_01_nyangnyang_scene.png",
+      "width": 976,
+      "height": 448,
+      "aspect_ratio": 2.1785714285714284,
+      "aspect_ratio_fraction": "61:28",
+      "approved_source_filename": "image(20261204-152530).png",
+      "available_source_filename": "매너스_디지털_매너_응용_문제.png",
+      "source_width": 1024,
+      "source_height": 1536,
+      "crop_box_xyxy": [
+        24,
+        459,
+        1000,
+        907
+      ],
+      "source_sha256": "d4c4807b690781af5be3a3631f13390e57abccb03f7123e5714139248e63e25f",
+      "asset_sha256": "248d58b107a09320cbea6a70a2b29127fec149a13ed78756980ee8cd43b52ac0"
+    },
+    {
+      "category_id": "digital",
+      "question_number": "01",
+      "stage": "application",
+      "character_id": "mongmong",
+      "asset_path": "assets/application/application_01_mongmong_scene.png",
+      "width": 976,
+      "height": 448,
+      "aspect_ratio": 2.1785714285714284,
+      "aspect_ratio_fraction": "61:28",
+      "approved_source_filename": "image(20261204-160447).png",
+      "available_source_filename": "application_01_mongmong_initial_final_v2.png",
+      "source_width": 1024,
+      "source_height": 1536,
+      "crop_box_xyxy": [
+        24,
+        459,
+        1000,
+        907
+      ],
+      "source_sha256": "b6e7cc7085ffde4214c4b44da15c340f5c98e89987079851617bc546f2207782",
+      "asset_sha256": "2edcfedd2faa6f213ba0280c46f53457d7a14c44a36cf15a7d233c8d4263256f"
+    }
+  ]
+}
