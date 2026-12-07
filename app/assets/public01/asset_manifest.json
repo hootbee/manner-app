@@ -1,0 +1,289 @@
+{
+  "category": "public",
+  "question_id": "01",
+  "type": "choice",
+  "correct_option": "C",
+  "asset_canvas": {
+    "width": 880,
+    "height": 528,
+    "aspect_ratio": "5:3",
+    "format": "RGBA PNG",
+    "fit": "contain",
+    "background": "transparent; Flutter scene container neutral background",
+    "outer_border": "removed; draw in Flutter"
+  },
+  "source_identification": "Timestamp filenames are not present in the mounted chat files. The latest approved outputs are matched by chat sequence and visual inspection; original timestamp identity cannot be independently verified.",
+  "qa_type": "static compositing with approved dog UI template, not Flutter runtime",
+  "assets": [
+    {
+      "filename": "basic_dang_scene.png",
+      "path": "assets/basic_dang_scene.png",
+      "problem": "basic",
+      "character": "dang",
+      "width": 880,
+      "height": 528,
+      "aspect_ratio": "5:3",
+      "source_requested_name": "image(20261203-173726).png",
+      "source_chat_filename": "a_clean_high_contrast_black_and_white_with_small.png",
+      "reference": "references/basic_dang_approved.png",
+      "source_resolution": [
+        981,
+        1602
+      ],
+      "source_crop_xyxy_exclusive": [
+        23,
+        400,
+        956,
+        916
+      ],
+      "crop_resolution": [
+        933,
+        516
+      ],
+      "content_rect_xywh": [
+        0,
+        20,
+        880,
+        487
+      ],
+      "transparent_padding_ltrb": [
+        0,
+        20,
+        0,
+        21
+      ],
+      "qa": "qa/basic_dang_qa.png",
+      "sha256": "0232edea8646792b5be983c583f57c402a1d9eb3e79d7a66c78a0894def80867",
+      "source_sha256": "c62e91ec2dd1a244c35d49b64cd30c10d5558deb8d0b396389a3f1ab2eb3025d",
+      "qa_resolution": [
+        982,
+        1644
+      ]
+    },
+    {
+      "filename": "basic_nyang_scene.png",
+      "path": "assets/basic_nyang_scene.png",
+      "problem": "basic",
+      "character": "nyang",
+      "width": 880,
+      "height": 528,
+      "aspect_ratio": "5:3",
+      "source_requested_name": "image(20261204-140333).png",
+      "source_chat_filename": "고양이와_함께_배우는_공공장소_매너.png",
+      "reference": "references/basic_nyang_approved.png",
+      "source_resolution": [
+        941,
+        1672
+      ],
+      "source_crop_xyxy_exclusive": [
+        23,
+        417,
+        917,
+        956
+      ],
+      "crop_resolution": [
+        894,
+        539
+      ],
+      "content_rect_xywh": [
+        2,
+        0,
+        876,
+        528
+      ],
+      "transparent_padding_ltrb": [
+        2,
+        0,
+        2,
+        0
+      ],
+      "qa": "qa/basic_nyang_qa.png",
+      "sha256": "771cdf6b8302530eb2fb3783f1c1787cd73b7cf39377b6d28b0bc9918faf6624",
+      "source_sha256": "6d676c05489712b65a918548845c066244b6f87e9130730277d229f8bd36c000",
+      "qa_resolution": [
+        982,
+        1644
+      ]
+    },
+    {
+      "filename": "basic_mong_scene.png",
+      "path": "assets/basic_mong_scene.png",
+      "problem": "basic",
+      "character": "mong",
+      "width": 880,
+      "height": 528,
+      "aspect_ratio": "5:3",
+      "source_requested_name": "image(20261204-140348).png",
+      "source_chat_filename": "매너스_화면_속_줄_서기_원숭이.png",
+      "reference": "references/basic_mong_approved.png",
+      "source_resolution": [
+        941,
+        1672
+      ],
+      "source_crop_xyxy_exclusive": [
+        23,
+        418,
+        917,
+        956
+      ],
+      "crop_resolution": [
+        894,
+        538
+      ],
+      "content_rect_xywh": [
+        1,
+        0,
+        877,
+        528
+      ],
+      "transparent_padding_ltrb": [
+        1,
+        0,
+        2,
+        0
+      ],
+      "qa": "qa/basic_mong_qa.png",
+      "sha256": "095dcd3bda425ce24d2376400b94b70180f769576a4c01cff9ea29a6c7a36cfd",
+      "source_sha256": "9bf8d5bf9c2224f7c4b24be8d217b19c23c95c6e438aaa09c07534ab7f2394f2",
+      "qa_resolution": [
+        982,
+        1644
+      ]
+    },
+    {
+      "filename": "application_dang_scene.png",
+      "path": "assets/application_dang_scene.png",
+      "problem": "application",
+      "character": "dang",
+      "width": 880,
+      "height": 528,
+      "aspect_ratio": "5:3",
+      "source_requested_name": "image(20261203-175038).png",
+      "source_chat_filename": "a_vertical_smartphone_app_ui_screenshot_identical.png",
+      "reference": "references/application_dang_approved.png",
+      "source_resolution": [
+        982,
+        1602
+      ],
+      "source_crop_xyxy_exclusive": [
+        25,
+        400,
+        957,
+        924
+      ],
+      "crop_resolution": [
+        932,
+        524
+      ],
+      "content_rect_xywh": [
+        0,
+        16,
+        880,
+        495
+      ],
+      "transparent_padding_ltrb": [
+        0,
+        16,
+        0,
+        17
+      ],
+      "qa": "qa/application_dang_qa.png",
+      "sha256": "9a86232a28604214d69f38a4eecdb8085b7c3071a904b1f0997cfdd813d56450",
+      "source_sha256": "e7c8ffe179444df212a39a671c962aa9ca3ea3667f05aafca512c39482940865",
+      "qa_resolution": [
+        982,
+        1637
+      ]
+    },
+    {
+      "filename": "application_nyang_scene.png",
+      "path": "assets/application_nyang_scene.png",
+      "problem": "application",
+      "character": "nyang",
+      "width": 880,
+      "height": 528,
+      "aspect_ratio": "5:3",
+      "source_requested_name": "image(20261203-180006).png",
+      "source_chat_filename": "public_01_application_nyang.png",
+      "reference": "references/application_nyang_approved.png",
+      "source_resolution": [
+        982,
+        1602
+      ],
+      "source_crop_xyxy_exclusive": [
+        24,
+        400,
+        956,
+        925
+      ],
+      "crop_resolution": [
+        932,
+        525
+      ],
+      "content_rect_xywh": [
+        0,
+        16,
+        880,
+        496
+      ],
+      "transparent_padding_ltrb": [
+        0,
+        16,
+        0,
+        16
+      ],
+      "qa": "qa/application_nyang_qa.png",
+      "sha256": "8375c797e1bdac0cd7364f90b58097622f323283ce33363abf1fe5616ce7a921",
+      "source_sha256": "751650dabafd7ca667aed255654557b464baeae20a250bc120d4fac0149daa70",
+      "qa_resolution": [
+        982,
+        1637
+      ]
+    },
+    {
+      "filename": "application_mong_scene.png",
+      "path": "assets/application_mong_scene.png",
+      "problem": "application",
+      "character": "mong",
+      "width": 880,
+      "height": 528,
+      "aspect_ratio": "5:3",
+      "source_requested_name": "image(20261203-181452).png",
+      "source_chat_filename": "public01_revised/public_01_application_mong.png",
+      "reference": "references/application_mong_approved.png",
+      "source_resolution": [
+        982,
+        1602
+      ],
+      "source_crop_xyxy_exclusive": [
+        26,
+        400,
+        956,
+        925
+      ],
+      "crop_resolution": [
+        930,
+        525
+      ],
+      "content_rect_xywh": [
+        0,
+        15,
+        880,
+        497
+      ],
+      "transparent_padding_ltrb": [
+        0,
+        15,
+        0,
+        16
+      ],
+      "qa": "qa/application_mong_qa.png",
+      "sha256": "fdbd1e9dd68509312dc02ffba25e9f417655d269eabd50db93038690f3bd065a",
+      "source_sha256": "07022b36e1da7831531f1aed097c153cf93cfbb19d453197aad7b92c02aad933",
+      "qa_resolution": [
+        982,
+        1637
+      ]
+    }
+  ]
+}
