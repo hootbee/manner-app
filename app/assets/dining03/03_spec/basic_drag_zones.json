@@ -1,0 +1,547 @@
+{
+  "schema_version": "2.0",
+  "status": "static_approved_runtime_pending",
+  "category_key": "dining",
+  "problem_key": "dining03_basic",
+  "project_problem_id": null,
+  "project_category_id": null,
+  "id_status": "handoff aliases; actual Flutter IDs require confirmation",
+  "stage": "basic",
+  "path_base": "ZIP root",
+  "coordinate_space": {
+    "width": 903,
+    "height": 637,
+    "origin": "top_left_scene_png",
+    "rect_format": "left_top_right_bottom",
+    "normalization": "x/width, y/height",
+    "crop_source_screen_ltrb": [
+      19,
+      529,
+      922,
+      1166
+    ],
+    "fit": "contain; transform through actual painted image rect, not widget outer rect"
+  },
+  "scene_mapping": "03_spec/scene_asset_mapping.json",
+  "shared_tongs_idle_patch": {
+    "path": "01_basic/shared_tools/tongs_idle_patch.png",
+    "rect": {
+      "px": [
+        434,
+        499,
+        595,
+        563
+      ],
+      "normalized": [
+        0.48062016,
+        0.7833595,
+        0.65891473,
+        0.88383046
+      ]
+    },
+    "purpose": "exact source pixels incl occlusion/shadow; fixed initial position only; NOT draggable sprite"
+  },
+  "objects": {
+    "shared_tongs": {
+      "path": "01_basic/shared_tools/shared_tongs.png",
+      "image_size_px": [
+        151,
+        56
+      ],
+      "initial_sprite_rect": {
+        "px": [
+          438,
+          501,
+          589,
+          557
+        ],
+        "normalized": [
+          0.48504983,
+          0.78649922,
+          0.65227021,
+          0.8744113
+        ]
+      },
+      "display_size_px": [
+        151,
+        56
+      ],
+      "display_size_normalized": [
+        0.16722038,
+        0.08791209
+      ],
+      "rotation_deg": 0,
+      "grip_in_display_px": [
+        137,
+        16
+      ],
+      "grip_in_display_normalized": [
+        0.9072847682119205,
+        0.2857142857142857
+      ],
+      "initial_grip": {
+        "px": [
+          575,
+          517
+        ],
+        "normalized": [
+          0.63676633,
+          0.81161695
+        ]
+      },
+      "pickup_zone": {
+        "shape": "rect",
+        "px": [
+          430,
+          496,
+          596,
+          563
+        ],
+        "normalized": [
+          0.47619048,
+          0.77864992,
+          0.66002215,
+          0.88383046
+        ]
+      },
+      "correct_zone": {
+        "shape": "rect",
+        "px": [
+          311,
+          295,
+          415,
+          381
+        ],
+        "normalized": [
+          0.34440753,
+          0.46310832,
+          0.45957918,
+          0.59811617
+        ]
+      },
+      "wrong_zone": null,
+      "drop_test_point": "translated_grip_point",
+      "drag_background_state_key": "drag_tongs"
+    },
+    "personal_chopsticks": {
+      "path": "01_basic/shared_tools/personal_chopsticks.png",
+      "image_size_px": [
+        527,
+        655
+      ],
+      "initial_sprite_rect": {
+        "px": [
+          337,
+          278,
+          449,
+          417
+        ],
+        "normalized": [
+          0.37320044,
+          0.43642072,
+          0.49723145,
+          0.65463108
+        ]
+      },
+      "display_size_px": [
+        112,
+        139
+      ],
+      "display_size_normalized": [
+        0.12403101,
+        0.21821036
+      ],
+      "rotation_deg": 0,
+      "grip_in_display_px": [
+        51,
+        68
+      ],
+      "grip_in_display_normalized": [
+        0.45535714285714285,
+        0.4892086330935252
+      ],
+      "tip_in_display_px": [
+        106,
+        130
+      ],
+      "tip_in_display_normalized": [
+        0.9464285714285714,
+        0.935251798561151
+      ],
+      "initial_grip": {
+        "px": [
+          388,
+          346
+        ],
+        "normalized": [
+          0.42967885,
+          0.54317111
+        ]
+      },
+      "initial_tip_reference": {
+        "px": [
+          443,
+          407
+        ],
+        "normalized": [
+          0.49058693,
+          0.6389325
+        ]
+      },
+      "pickup_zones": [
+        {
+          "shape": "polygon",
+          "px": [
+            [
+              332,
+              286
+            ],
+            [
+              359,
+              280
+            ],
+            [
+              383,
+              310
+            ],
+            [
+              358,
+              321
+            ]
+          ],
+          "normalized": [
+            [
+              0.36766334,
+              0.44897959
+            ],
+            [
+              0.39756368,
+              0.43956044
+            ],
+            [
+              0.42414175,
+              0.4866562
+            ],
+            [
+              0.39645626,
+              0.50392465
+            ]
+          ]
+        },
+        {
+          "shape": "polygon",
+          "px": [
+            [
+              383,
+              340
+            ],
+            [
+              403,
+              336
+            ],
+            [
+              455,
+              404
+            ],
+            [
+              439,
+              420
+            ]
+          ],
+          "normalized": [
+            [
+              0.42414175,
+              0.53375196
+            ],
+            [
+              0.44629014,
+              0.52747253
+            ],
+            [
+              0.50387597,
+              0.63422292
+            ],
+            [
+              0.48615725,
+              0.65934066
+            ]
+          ]
+        }
+      ],
+      "wrong_zone": {
+        "shape": "polygon",
+        "px": [
+          [
+            451,
+            410
+          ],
+          [
+            501,
+            399
+          ],
+          [
+            544,
+            413
+          ],
+          [
+            567,
+            441
+          ],
+          [
+            546,
+            476
+          ],
+          [
+            457,
+            477
+          ],
+          [
+            416,
+            451
+          ],
+          [
+            429,
+            428
+          ]
+        ],
+        "normalized": [
+          [
+            0.49944629,
+            0.64364207
+          ],
+          [
+            0.55481728,
+            0.62637363
+          ],
+          [
+            0.60243632,
+            0.64835165
+          ],
+          [
+            0.62790698,
+            0.69230769
+          ],
+          [
+            0.60465116,
+            0.74725275
+          ],
+          [
+            0.50609081,
+            0.74882261
+          ],
+          [
+            0.4606866,
+            0.70800628
+          ],
+          [
+            0.47508306,
+            0.67189953
+          ]
+        ]
+      },
+      "correct_zone": null,
+      "drop_test_point": "translated_tip_point",
+      "note": "new unoccluded supplement; reference grip and tip approx; confirm on device. idle exact via fixed patch, not by portable sprite.",
+      "drag_background_state_key": "drag_chopsticks"
+    }
+  },
+  "characters": {
+    "mongmong": {
+      "project_character_id": null,
+      "hand_reference": {
+        "method": "Scene visual overlay + actual visible hand geometry; common tool positions confirmed on initial scenes.",
+        "hand_center_reference": {
+          "px": [
+            365,
+            340
+          ],
+          "normalized": [
+            0.40420819,
+            0.53375196
+          ]
+        },
+        "hand_contact_reference": {
+          "px": [
+            388,
+            346
+          ],
+          "normalized": [
+            0.42967885,
+            0.54317111
+          ]
+        },
+        "common_geometry": true
+      },
+      "chopsticks_idle_patch": {
+        "path": "01_basic/mongmong/tools/chopsticks_idle_patch.png",
+        "rect": {
+          "px": [
+            336,
+            285,
+            456,
+            418
+          ],
+          "normalized": [
+            0.37209302,
+            0.44740973,
+            0.50498339,
+            0.65620094
+          ]
+        },
+        "purpose": "exact source pixels incl occlusion/shadow; fixed initial position only; NOT draggable sprite"
+      },
+      "state_mapping_key": "mongmong"
+    },
+    "dangdang": {
+      "project_character_id": null,
+      "hand_reference": {
+        "method": "Scene visual overlay + actual visible hand geometry; common tool positions confirmed on initial scenes.",
+        "hand_center_reference": {
+          "px": [
+            365,
+            339
+          ],
+          "normalized": [
+            0.40420819,
+            0.5321821
+          ]
+        },
+        "hand_contact_reference": {
+          "px": [
+            388,
+            346
+          ],
+          "normalized": [
+            0.42967885,
+            0.54317111
+          ]
+        },
+        "common_geometry": true
+      },
+      "chopsticks_idle_patch": {
+        "path": "01_basic/dangdang/tools/chopsticks_idle_patch.png",
+        "rect": {
+          "px": [
+            336,
+            285,
+            456,
+            418
+          ],
+          "normalized": [
+            0.37209302,
+            0.44740973,
+            0.50498339,
+            0.65620094
+          ]
+        },
+        "purpose": "exact source pixels incl occlusion/shadow; fixed initial position only; NOT draggable sprite"
+      },
+      "state_mapping_key": "dangdang"
+    },
+    "nyangnyang": {
+      "project_character_id": null,
+      "hand_reference": {
+        "method": "Scene visual overlay + actual visible hand geometry; common tool positions confirmed on initial scenes.",
+        "hand_center_reference": {
+          "px": [
+            365,
+            340
+          ],
+          "normalized": [
+            0.40420819,
+            0.53375196
+          ]
+        },
+        "hand_contact_reference": {
+          "px": [
+            388,
+            346
+          ],
+          "normalized": [
+            0.42967885,
+            0.54317111
+          ]
+        },
+        "common_geometry": true
+      },
+      "chopsticks_idle_patch": {
+        "path": "01_basic/nyangnyang/tools/chopsticks_idle_patch.png",
+        "rect": {
+          "px": [
+            336,
+            285,
+            456,
+            418
+          ],
+          "normalized": [
+            0.37209302,
+            0.44740973,
+            0.50498339,
+            0.65620094
+          ]
+        },
+        "purpose": "exact source pixels incl occlusion/shadow; fixed initial position only; NOT draggable sprite"
+      },
+      "state_mapping_key": "nyangnyang"
+    }
+  },
+  "drag_pointer": {
+    "source_rule": "On pointer down keep offset from actual touch to sprite origin. During drag, origin = current pointer - offset (after inverse contain transform). Drop uses translated grip for tongs, translated tip for chopsticks, not pointer unless offset is zero.",
+    "inverse_contain": "s=min(widgetWidth/903,widgetHeight/637); imageOrigin=(widgetOrigin+(widgetSize-sceneSize*s)/2); scenePoint=(pointer-imageOrigin)/s",
+    "pointer_down_offset_px": "pointer_scene_px - initial_sprite_rect top_left",
+    "pointer_down_offset_normalized": "[offset_x/903, offset_y/637]",
+    "sprite_origin_px": "pointer_scene_px - saved_offset_px",
+    "drop_test_point": "sprite_origin_px + grip_in_display_px for tongs OR tip_in_display_px for chopsticks",
+    "rotation_deg": 0,
+    "out_of_scene_pointer": "invalid; restore initial",
+    "notes": "Offset computed from actual touch; preserve throughout drag, not a fixed center offset."
+  },
+  "outcomes": {
+    "tongs_hand": {
+      "result": "correct",
+      "attempt_delta": 1,
+      "sequence": [
+        "correct_holding_tongs",
+        "success_serving_kimchi"
+      ],
+      "feedback": "O"
+    },
+    "chopsticks_kimchi": {
+      "result": "wrong",
+      "attempt_delta": 1,
+      "sequence": [
+        "initial"
+      ],
+      "feedback": "X before return"
+    },
+    "invalid_drop": {
+      "result": "invalid",
+      "attempt_delta": 0,
+      "sequence": [
+        "initial"
+      ],
+      "feedback": "none"
+    },
+    "cancel": {
+      "result": "invalid",
+      "attempt_delta": 0,
+      "sequence": [
+        "initial"
+      ]
+    },
+    "lock_during_feedback": true
+  },
+  "attempt_policy": {
+    "max_valid_attempts": 4,
+    "invalid_consumes_attempt": false,
+    "hint_consumes_attempt": false,
+    "valid_submission": "immediate feedback; no submit button"
+  },
+  "notes": [
+    "공통 영역은 V2 승인 좌표 유지. 캐릭터별 손 참고 좌표는 characters에 기록. 실제 단말 조작성 미검증.",
+    "고정 패치는 원본 위치 전용(그림자·가림 포함), 이동 스프라이트와 구분.",
+    "초기 및 복귀는 initial.png 직접 사용. 드래그 중 해당 배경과 이동 도구 1개만 렌더링.",
+    "정답·성공 장면은 완성 PNG, 도구 오버레이 중복 금지.",
+    "가려진 영역은 신규 보완 픽셀이며 실제 원본 레이어가 아님."
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "basic": {
+    "mongmong": {
+      "scene": "01_basic/scenes/basic_mongmong_scene.png",
+      "scene_size_px": [
+        906,
+        640
+      ],
+      "approved_screen_sha256": "48c4a57363f77d249ffb0417bfbbc813d61821c8870b85537d2a35081116ceeb",
+      "screen_scene_crop_xyxy_exclusive": [
+        17,
+        499,
+        923,
+        1139
+      ],
+      "character_name_ko": "몽몽이",
+      "nameplate_baked": false,
+      "friend_seat_label_baked": true
+    },
+    "dangdang": {
+      "scene": "01_basic/scenes/basic_dangdang_scene.png",
+      "scene_size_px": [
+        906,
+        640
+      ],
+      "approved_screen_sha256": "1d78150c1d01b1d4dd5f64753570dec1936a3f8082c2f477e4d5be3c44133e2b",
+      "screen_scene_crop_xyxy_exclusive": [
+        17,
+        499,
+        923,
+        1139
+      ],
+      "character_name_ko": "댕댕이",
+      "nameplate_baked": false,
+      "friend_seat_label_baked": true
+    },
+    "nyangnyang": {
+      "scene": "01_basic/scenes/basic_nyangnyang_scene.png",
+      "scene_size_px": [
+        906,
+        640
+      ],
+      "approved_screen_sha256": "cc36326796f41ff8d27e676418691b2538473d6f6d7ee7469a9a2b874c35b5c4",
+      "screen_scene_crop_xyxy_exclusive": [
+        17,
+        499,
+        923,
+        1139
+      ],
+      "character_name_ko": "냥냥이",
+      "nameplate_baked": false,
+      "friend_seat_label_baked": true
+    }
+  },
+  "application": {
+    "mongmong": {
+      "scene": "02_application/scenes/application_mongmong_scene.png",
+      "scene_size_px": [
+        906,
+        604
+      ],
+      "approved_screen_sha256": "79204cbd3aaf54392cabbca51cecfda514f35dea12eda60a023d7fcf8bfd4968",
+      "screen_scene_crop_xyxy_exclusive": [
+        17,
+        499,
+        923,
+        1103
+      ],
+      "character_name_ko": "몽몽이",
+      "nameplate_baked": true,
+      "friend_seat_label_baked": false
+    },
+    "dangdang": {
+      "scene": "02_application/scenes/application_dangdang_scene.png",
+      "scene_size_px": [
+        906,
+        604
+      ],
+      "approved_screen_sha256": "f586527f1689c0a5db44b02c883ca27885a4d217dadedeb2123bbe06d053bc34",
+      "screen_scene_crop_xyxy_exclusive": [
+        17,
+        499,
+        923,
+        1103
+      ],
+      "character_name_ko": "댕댕이",
+      "nameplate_baked": true,
+      "friend_seat_label_baked": false
+    },
+    "nyangnyang": {
+      "scene": "02_application/scenes/application_nyangnyang_scene.png",
+      "scene_size_px": [
+        906,
+        604
+      ],
+      "approved_screen_sha256": "6faffe383cf8ffd79219321ad6e95e0ff94443f36015b5901ab0059e75541073",
+      "screen_scene_crop_xyxy_exclusive": [
+        17,
+        499,
+        923,
+        1103
+      ],
+      "character_name_ko": "냥냥이",
+      "nameplate_baked": true,
+      "friend_seat_label_baked": false
+    }
+  },
+  "ui": {
+    "render_in_flutter": [
+      "header/logo/back/notification",
+      "category/progress capsule",
+      "question title",
+      "description",
+      "instruction capsule",
+      "drag cards (icon PNGs, existing widgets)",
+      "hint/next buttons",
+      "feedback/retry/XP"
+    ],
+    "baked_scene": [
+      "frame border and rounded corners (do not draw duplicate border)",
+      "restaurant, table, characters and fixed props",
+      "basic friend-seat label",
+      "application all three nameplates and existing utensils"
+    ],
+    "titles_ko": {
+      "basic": "한국식 밥상, 어떻게 차려야 할까요?",
+      "application": "함께 식사하는 사람을 위해 무엇을 챙기면 좋을까요?"
+    },
+    "description_ko": {
+      "basic": [
+        "{name}는 친구와 함께 식사하기 위해 밥상을 준비하고 있어요.",
+        "맞은편 친구가 앉을 자리에 밥과 국, 반찬, 숟가락, 젓가락을 아직 놓지 않았어요.",
+        "한국식 기본 상차림에 맞게 밥상을 완성해 보세요!"
+      ],
+      "application": [
+        "{name}는 학과 선배 두 명과 함께 식당에 왔어요.",
+        "음식이 나오기 전 식탁을 둘러보니, 아직 준비가 덜 된 자리가 보여요.",
+        "선배들이 부탁하기 전에 필요한 물건을 살펴 챙겨 볼까요?"
+      ]
+    },
+    "instruction_ko": {
+      "basic": "음식과 식기를 드래그해 알맞은 위치에 놓아 보세요.",
+      "application": "부족한 식기를 찾아 알맞은 자리에 놓아 보세요."
+    },
+    "progress_ko": {
+      "basic": "기본 01/20 · 1/2",
+      "application": "응용 01/20 · 2/2"
+    }
+  }
+}

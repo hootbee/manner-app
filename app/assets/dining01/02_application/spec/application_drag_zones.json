@@ -1,0 +1,372 @@
+{
+  "schema_version": "1.0",
+  "problem": "application",
+  "coordinate_system": {
+    "origin": "top_left_of_scene_png",
+    "x_direction": "right",
+    "y_direction": "down",
+    "scene_size_px": [
+      906,
+      604
+    ],
+    "approved_full_screen_size_px": [
+      941,
+      1672
+    ],
+    "scene_crop_xyxy_exclusive": [
+      17,
+      499,
+      923,
+      1103
+    ],
+    "normalized": "x/scene_width, y/scene_height; start coordinates use full-screen dimensions",
+    "angle": "degrees_clockwise_about_center",
+    "rect_format": "[left,top,right,bottom] inclusive for hit test; image crop right/bottom exclusive",
+    "hit_test_anchor": "dragged PNG center, not finger location"
+  },
+  "table_polygon_px": [
+    [
+      96,
+      398
+    ],
+    [
+      812,
+      398
+    ],
+    [
+      895,
+      530
+    ],
+    [
+      895,
+      590
+    ],
+    [
+      12,
+      590
+    ],
+    [
+      12,
+      530
+    ]
+  ],
+  "table_polygon_normalized": [
+    [
+      0.10596026,
+      0.6589404
+    ],
+    [
+      0.89624724,
+      0.6589404
+    ],
+    [
+      0.98785872,
+      0.87748344
+    ],
+    [
+      0.98785872,
+      0.97682119
+    ],
+    [
+      0.01324503,
+      0.97682119
+    ],
+    [
+      0.01324503,
+      0.87748344
+    ]
+  ],
+  "fixed_no_place_rects_px": {
+    "senior_a_cup": [
+      116,
+      400,
+      186,
+      480
+    ],
+    "protagonist_cup": [
+      370,
+      403,
+      438,
+      481
+    ],
+    "protagonist_cutlery": [
+      449,
+      408,
+      540,
+      507
+    ],
+    "senior_b_cutlery": [
+      699,
+      408,
+      797,
+      507
+    ]
+  },
+  "fixed_no_place_rects_normalized": {
+    "senior_a_cup": [
+      0.12803532,
+      0.66225166,
+      0.20529801,
+      0.79470199
+    ],
+    "protagonist_cup": [
+      0.40838852,
+      0.66721854,
+      0.48344371,
+      0.79635762
+    ],
+    "protagonist_cutlery": [
+      0.49558499,
+      0.67549669,
+      0.59602649,
+      0.83940397
+    ],
+    "senior_b_cutlery": [
+      0.77152318,
+      0.67549669,
+      0.87969095,
+      0.83940397
+    ]
+  },
+  "classification": {
+    "already_placed": "ignore/no new attempt; locked",
+    "cancel_or_outside_scene_or_outside_table_polygon": "invalid; return to card; no attempt charged",
+    "inside_table_and_inside_item_correct_rect": "correct; snap to final center/size/angle; lock item",
+    "inside_table_otherwise": "wrong; return to card; O/X immediate feedback",
+    "priority": "locked/cancel > invalid > correct > wrong",
+    "note": "correct rectangle is center-based; on correct drop snap to validated position, not release point. Wrong region = table polygon minus that item correct rectangle. Fixed items/label are not correct targets. No separate guessed retry cost. water_cup has an expanded B-side empty-table rectangle; it does not include the existing B cutlery or protagonist place."
+  },
+  "state_support": {
+    "initial": "no placed ids",
+    "partial": "set of successfully placed ids",
+    "success": "all ids placed",
+    "wrong": "unchanged set; failed item returned",
+    "reveal": "render all items at final transforms; completion/XP governed by common UX",
+    "retry_charge_unit": null,
+    "max_attempt_policy": "initial 1 + up to 3 retries; multi-drag charge unit pending"
+  },
+  "items": [
+    {
+      "asset_id": "cutlery_set",
+      "label_ko": "수저 한 벌",
+      "png_path": "02_application/draggable/cutlery_set.png",
+      "png_size_px": [
+        133,
+        173
+      ],
+      "drag_start": {
+        "coordinate_space": "approved_full_screen_reference",
+        "center_px": [
+          303.5,
+          1341.5
+        ],
+        "center_normalized": [
+          0.32252922,
+          0.80233254
+        ],
+        "icon_rect_px": [
+          237,
+          1255,
+          370,
+          1428
+        ],
+        "icon_rect_normalized": [
+          0.25185972,
+          0.75059809,
+          0.39319872,
+          0.85406699
+        ],
+        "card_rect_px": [
+          139,
+          1241,
+          452,
+          1446
+        ],
+        "card_rect_normalized": [
+          0.1477152,
+          0.74222488,
+          0.48034006,
+          0.86483254
+        ],
+        "runtime": "derive actual center from Flutter card RenderBox; use reference values only for design alignment"
+      },
+      "drag_display_size_px": [
+        65,
+        84
+      ],
+      "drag_display_size_normalized": [
+        0.07174393,
+        0.13907285
+      ],
+      "correct_region": {
+        "type": "rect",
+        "px": [
+          201,
+          415,
+          305,
+          509
+        ],
+        "normalized": [
+          0.2218543,
+          0.68708609,
+          0.33664459,
+          0.84271523
+        ]
+      },
+      "wrong_region": {
+        "type": "polygon_difference",
+        "include": "table_polygon_px",
+        "exclude": "this_item.correct_region.px"
+      },
+      "invalid_region": {
+        "type": "complement_of_table_polygon_or_cancel",
+        "include": "outside_scene"
+      },
+      "final_placement": {
+        "center_px": [
+          246,
+          457
+        ],
+        "center_normalized": [
+          0.27152318,
+          0.75662252
+        ],
+        "size_px_before_rotation": [
+          65,
+          84
+        ],
+        "size_normalized_before_rotation": [
+          0.07174393,
+          0.13907285
+        ],
+        "rotation_deg_clockwise": -14,
+        "qa_raster_top_left_px": [
+          204,
+          408
+        ],
+        "qa_raster_size_after_rotation_px": [
+          85,
+          98
+        ],
+        "qa_alpha_bounds_px": [
+          207,
+          410,
+          282,
+          505
+        ]
+      },
+      "asset_source": "approved card icon, alpha-separated; original colors/shape retained except antialias unmatting"
+    },
+    {
+      "asset_id": "water_cup",
+      "label_ko": "물컵",
+      "png_path": "02_application/draggable/water_cup.png",
+      "png_size_px": [
+        118,
+        140
+      ],
+      "drag_start": {
+        "coordinate_space": "approved_full_screen_reference",
+        "center_px": [
+          646.0,
+          1344.0
+        ],
+        "center_normalized": [
+          0.68650372,
+          0.80382775
+        ],
+        "icon_rect_px": [
+          587,
+          1274,
+          705,
+          1414
+        ],
+        "icon_rect_normalized": [
+          0.62380446,
+          0.76196172,
+          0.74920298,
+          0.84569378
+        ],
+        "card_rect_px": [
+          488,
+          1241,
+          802,
+          1446
+        ],
+        "card_rect_normalized": [
+          0.51859724,
+          0.74222488,
+          0.8522848,
+          0.86483254
+        ],
+        "runtime": "derive actual center from Flutter card RenderBox; use reference values only for design alignment"
+      },
+      "drag_display_size_px": [
+        65,
+        77
+      ],
+      "drag_display_size_normalized": [
+        0.07174393,
+        0.12748344
+      ],
+      "correct_region": {
+        "type": "rect",
+        "px": [
+          565,
+          398,
+          698,
+          530
+        ],
+        "normalized": [
+          0.62362031,
+          0.6589404,
+          0.77041943,
+          0.87748344
+        ]
+      },
+      "wrong_region": {
+        "type": "polygon_difference",
+        "include": "table_polygon_px",
+        "exclude": "this_item.correct_region.px"
+      },
+      "invalid_region": {
+        "type": "complement_of_table_polygon_or_cancel",
+        "include": "outside_scene"
+      },
+      "final_placement": {
+        "center_px": [
+          656,
+          443
+        ],
+        "center_normalized": [
+          0.72406181,
+          0.73344371
+        ],
+        "size_px_before_rotation": [
+          65,
+          77
+        ],
+        "size_normalized_before_rotation": [
+          0.07174393,
+          0.12748344
+        ],
+        "rotation_deg_clockwise": 0,
+        "qa_raster_top_left_px": [
+          624,
+          404
+        ],
+        "qa_raster_size_after_rotation_px": [
+          65,
+          77
+        ],
+        "qa_alpha_bounds_px": [
+          624,
+          404,
+          689,
+          481
+        ]
+      },
+      "asset_source": "approved card icon, alpha-separated; original colors/shape retained except antialias unmatting"
+    }
+  ]
+}

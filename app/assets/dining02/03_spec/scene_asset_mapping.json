@@ -1,0 +1,182 @@
+{
+  "category_id": "dining",
+  "category_id_status": "handoff alias; Flutter official ID unverified",
+  "character_id_status": "Prior dining01 V3 handoff keys reused; official Flutter IDs unverified",
+  "problem_id_status": "handoff aliases; confirm actual Flutter IDs before binding",
+  "basic": {
+    "mongmong": {
+      "category_id": "dining",
+      "problem_id": "dining_02_basic",
+      "stage": "basic",
+      "character_id": "mongmong",
+      "character_name_ko": "몽몽이",
+      "scene": "01_basic/scenes/dining02_basic_mongmong_scene.png",
+      "scene_size_px": [
+        907,
+        549
+      ],
+      "nameplate_baked": false,
+      "frame_baked": true,
+      "approved_screen_file": "basic_02_initial.png",
+      "approved_screen_sha256": "50765dc80a9079cf52c71f7091d876682b8c59741f2194ae020ecc6dc0714ed0",
+      "approved_screen_size_px": [
+        941,
+        1672
+      ],
+      "screen_scene_crop_xyxy_exclusive": [
+        17,
+        480,
+        924,
+        1029
+      ]
+    },
+    "dangdang": {
+      "category_id": "dining",
+      "problem_id": "dining_02_basic",
+      "stage": "basic",
+      "character_id": "dangdang",
+      "character_name_ko": "댕댕이",
+      "scene": "01_basic/scenes/dining02_basic_dangdang_scene.png",
+      "scene_size_px": [
+        907,
+        549
+      ],
+      "nameplate_baked": false,
+      "frame_baked": true,
+      "approved_screen_file": "basic_dangdang_final.png",
+      "approved_screen_sha256": "c437177dbda50dc7b9121c2f776d02b8885f9ab5adb887ca88a1378f5eade720",
+      "approved_screen_size_px": [
+        941,
+        1672
+      ],
+      "screen_scene_crop_xyxy_exclusive": [
+        17,
+        480,
+        924,
+        1029
+      ]
+    },
+    "nyangnyang": {
+      "category_id": "dining",
+      "problem_id": "dining_02_basic",
+      "stage": "basic",
+      "character_id": "nyangnyang",
+      "character_name_ko": "냥냥이",
+      "scene": "01_basic/scenes/dining02_basic_nyangnyang_scene.png",
+      "scene_size_px": [
+        907,
+        549
+      ],
+      "nameplate_baked": false,
+      "frame_baked": true,
+      "approved_screen_file": "basic_nyangnyang_final.png",
+      "approved_screen_sha256": "2d917694809b6aa0fe1a2eacbfc1cd5a37a2b869f8c733de49ec9562f996fe02",
+      "approved_screen_size_px": [
+        941,
+        1672
+      ],
+      "screen_scene_crop_xyxy_exclusive": [
+        17,
+        480,
+        924,
+        1029
+      ]
+    }
+  },
+  "application": {
+    "mongmong": {
+      "category_id": "dining",
+      "problem_id": "dining_02_application",
+      "stage": "application",
+      "character_id": "mongmong",
+      "character_name_ko": "몽몽이",
+      "scene": "02_application/scenes/dining02_application_mongmong_scene.png",
+      "scene_size_px": [
+        907,
+        486
+      ],
+      "nameplate_baked": true,
+      "frame_baked": true,
+      "approved_screen_file": "application_02_initial.png",
+      "approved_screen_sha256": "94e8ef9f0f0c340372fd7ff7828a49092d6a2d1448e7b74c02332d63cf983251",
+      "approved_screen_size_px": [
+        941,
+        1672
+      ],
+      "screen_scene_crop_xyxy_exclusive": [
+        17,
+        517,
+        924,
+        1003
+      ]
+    },
+    "dangdang": {
+      "category_id": "dining",
+      "problem_id": "dining_02_application",
+      "stage": "application",
+      "character_id": "dangdang",
+      "character_name_ko": "댕댕이",
+      "scene": "02_application/scenes/dining02_application_dangdang_scene.png",
+      "scene_size_px": [
+        907,
+        486
+      ],
+      "nameplate_baked": true,
+      "frame_baked": true,
+      "approved_screen_file": "application_dangdang_final.png",
+      "approved_screen_sha256": "4892aad8784b3ccd9f7d80814747747d2b4453f29a9b89dcf58822012dc7b99a",
+      "approved_screen_size_px": [
+        941,
+        1672
+      ],
+      "screen_scene_crop_xyxy_exclusive": [
+        17,
+        517,
+        924,
+        1003
+      ]
+    },
+    "nyangnyang": {
+      "category_id": "dining",
+      "problem_id": "dining_02_application",
+      "stage": "application",
+      "character_id": "nyangnyang",
+      "character_name_ko": "냥냥이",
+      "scene": "02_application/scenes/dining02_application_nyangnyang_scene.png",
+      "scene_size_px": [
+        907,
+        486
+      ],
+      "nameplate_baked": true,
+      "frame_baked": true,
+      "approved_screen_file": "application_nyangnyang_final.png",
+      "approved_screen_sha256": "3bbdfbc925f02e1eb0b5bd1518db68b03bed22331947939fe99b9e4a19fa6f8e",
+      "approved_screen_size_px": [
+        941,
+        1672
+      ],
+      "screen_scene_crop_xyxy_exclusive": [
+        17,
+        517,
+        924,
+        1003
+      ]
+    }
+  },
+  "ui": {
+    "render_in_flutter": [
+      "header/logo/back/notification",
+      "category/progress",
+      "title/description",
+      "instruction capsule",
+      "choice/sequence card frame, text, handle",
+      "hint/submit",
+      "feedback/retry/XP"
+    ],
+    "baked_scene": [
+      "restaurant/table/food/utensils/characters",
+      "illustration frame (do not duplicate)",
+      "application: all three nameplates (do not duplicate)"
+    ]
+  }
+}

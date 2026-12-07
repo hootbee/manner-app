@@ -1,0 +1,1098 @@
+{
+  "schema_version": "1.0",
+  "category_id": "dining",
+  "problem_id": "04",
+  "problem_type": "choice",
+  "integration_status": "review_before_flutter_integration",
+  "id_note": "category/character IDs proposed from supplied filenames; match actual Flutter registry before integration",
+  "asset_path_base": "ZIP root; prepend project asset root when installing",
+  "scene_rendering": {
+    "baked_border": true,
+    "baked_rounded_corners": true,
+    "outer_corner_background": "opaque white from original screen",
+    "flutter_apply_extra_border": false,
+    "flutter_apply_extra_corner_radius": false,
+    "fit": "contain",
+    "keep_same_bounds_during_transition": true,
+    "precache_all_states": true
+  },
+  "ux": {
+    "max_attempts": 4,
+    "max_retries": 3,
+    "initial_selection": null,
+    "submit_enabled_when": "selected_choice != null AND awaiting_answer",
+    "judge_on_submit_only": true,
+    "lock_choice_after_correct": true,
+    "hint_steps": 2,
+    "wrong_scene": "initial",
+    "during_transition_allow_submit": false,
+    "during_transition_allow_next": false,
+    "on_attempts_exhausted": "use existing shared quiz policy; final behavior not specified",
+    "feedback_placement": "Flutter shared component, not embedded in PNG"
+  },
+  "characters": {
+    "dang": {
+      "character_id": "dang",
+      "display_name_ko": "댕댕이",
+      "problems": {
+        "basic": {
+          "category_id": "dining",
+          "problem_id": "04",
+          "phase": "basic",
+          "character_id": "dang",
+          "problem_type": "choice",
+          "correct_choice_id": "B",
+          "choice_ids": [
+            "A",
+            "B",
+            "C"
+          ],
+          "initial_state": "initial",
+          "incorrect_state": "initial",
+          "incorrect_asset_path": "assets/basic/basic_dang_initial.png",
+          "state_assets": {
+            "initial": {
+              "source_file": "댕댕이의_식사_매너_퀴즈.png",
+              "source_archive": null,
+              "requested_approval_filename": "image(20261203-174024).png",
+              "source_identification": "conversation attachment alias, visually matched; timestamp filename not independently verified",
+              "source_sha256": "afb8cd9502e386ea0bd0a09e548824303e8270ba3b6817b3d1284bfac9af1e67",
+              "source_size_px": {
+                "width": 941,
+                "height": 1672
+              },
+              "crop_px": {
+                "x": 19,
+                "y": 454,
+                "width": 903,
+                "height": 515
+              },
+              "crop_normalized": {
+                "x": 0.020191285866099893,
+                "y": 0.2715311004784689,
+                "width": 0.9596174282678002,
+                "height": 0.30801435406698563
+              },
+              "asset_path": "assets/basic/basic_dang_initial.png",
+              "scene_size_px": {
+                "width": 903,
+                "height": 515
+              },
+              "alignment": {
+                "translation_applied_px": {
+                  "x": 0,
+                  "y": 0
+                },
+                "static_region_phase_correlation_score": 1.0,
+                "fixed_background_reference": "initial",
+                "method": "original crop",
+                "table_mask_exact_match_to_initial": true
+              },
+              "asset_sha256": "9b9d97f7e645c7be31827c730c138f605bf11931ff4144e9824a3ff5a29e5d3c"
+            },
+            "correct": {
+              "source_file": "매너스_식사_매너_퀴즈.png",
+              "source_archive": null,
+              "requested_approval_filename": "image(20261204-140130).png",
+              "source_identification": "conversation attachment alias, visually matched; timestamp filename not independently verified",
+              "source_sha256": "78c8525c7f870c64eb06c092c8c501599044161d2efa6651cd247fd9673ee16a",
+              "source_size_px": {
+                "width": 941,
+                "height": 1672
+              },
+              "crop_px": {
+                "x": 19,
+                "y": 454,
+                "width": 903,
+                "height": 515
+              },
+              "crop_normalized": {
+                "x": 0.020191285866099893,
+                "y": 0.2715311004784689,
+                "width": 0.9596174282678002,
+                "height": 0.30801435406698563
+              },
+              "asset_path": "assets/basic/basic_dang_correct.png",
+              "scene_size_px": {
+                "width": 903,
+                "height": 515
+              },
+              "alignment": {
+                "translation_applied_px": {
+                  "x": 0,
+                  "y": 0
+                },
+                "static_region_phase_correlation_score": 0.9593,
+                "fixed_background_reference": "initial",
+                "method": "initial static base + feathered local approved-state patches; integer translation only",
+                "table_mask_exact_match_to_initial": true
+              },
+              "asset_sha256": "01ee17e1a1ce7ca8d76191724d3ef7d4b25f809e29c9be75fce1cfd67f21691a"
+            }
+          },
+          "correct_transition_sequence": [
+            "correct"
+          ],
+          "full_state_sequence": [
+            "initial",
+            "correct"
+          ],
+          "next_enabled_by_state": {
+            "initial": false,
+            "correct": true
+          },
+          "next_enable_condition": "correct judgment AND final state rendered AND sequence complete",
+          "next_destination": "basic_detailed_explanation",
+          "state_duration_ms": {
+            "correct": null
+          },
+          "state_duration_note": "TBD by Flutter implementation; final state stays until Next",
+          "feedback_ko": "음식물이 보이지 않도록 씹고 불필요한 소리를 줄이는 것은 함께 식사하는 사람을 배려하는 행동이에요!"
+        },
+        "application": {
+          "category_id": "dining",
+          "problem_id": "04",
+          "phase": "application",
+          "character_id": "dang",
+          "problem_type": "choice",
+          "correct_choice_id": "B",
+          "choice_ids": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "initial_state": "initial",
+          "incorrect_state": "initial",
+          "incorrect_asset_path": "assets/application/application_dang_initial.png",
+          "state_assets": {
+            "initial": {
+              "source_file": "댕댕이의_식사_매너_퀴즈_2.png",
+              "source_archive": null,
+              "requested_approval_filename": "image(20261203-174051).png",
+              "source_identification": "Recovered separate conversation attachment (2026-12-03T17:40:00Z), visually compared against superseded initial: chopsticks lowered, matched corrected states. Timestamp-named user download itself not available for byte-level comparison.",
+              "source_sha256": "6644d738ce698b9207ecc26e3837a5bd2e41092a86d43dfac851289007e3db0e",
+              "source_size_px": {
+                "width": 941,
+                "height": 1672
+              },
+              "crop_px": {
+                "x": 20,
+                "y": 451,
+                "width": 901,
+                "height": 506
+              },
+              "crop_normalized": {
+                "x": 0.021253985122210415,
+                "y": 0.26973684210526316,
+                "width": 0.9574920297555791,
+                "height": 0.3026315789473684
+              },
+              "asset_path": "assets/application/application_dang_initial.png",
+              "scene_size_px": {
+                "width": 901,
+                "height": 506
+              },
+              "alignment": {
+                "translation_applied_px": {
+                  "x": 0,
+                  "y": 0
+                },
+                "measured_source_offset_px": {
+                  "x": 0.0,
+                  "y": 0.0
+                },
+                "static_region_phase_correlation_score": 1.0,
+                "measurement_region_scene_px": {
+                  "x": 5,
+                  "y": 400,
+                  "width": 891,
+                  "height": 100
+                },
+                "fixed_background_reference": "initial",
+                "method": "exact crop of recovered corrected initial",
+                "patch_rects_scene_xyxy": [],
+                "table_mask_exact_match_to_initial": true,
+                "outside_patch_exact_match_to_initial": true,
+                "changed_pixel_count_vs_initial": 0
+              },
+              "asset_sha256": "3b58a2eb058e1e8d7acdbb99e9ba3acbeb8a1cf883bb90cbbd2ff6de8bd93676",
+              "source_attachment_id": "file_000000000f70820994158630ef33007b"
+            },
+            "correct_01": {
+              "source_file": "양해_구하는_귀여운_강아지_식사_매너.png",
+              "source_archive": null,
+              "requested_approval_filename": "image(20261204-140102).png",
+              "source_identification": "Final detail-edit output in this conversation, matched by displayed approved action and speech bubble; timestamp-named user download itself not available for byte-level comparison.",
+              "source_sha256": "4e742aac013c2335e7006432ffae58758a35aff8152ee4dbeee00a945b3f7ed3",
+              "source_size_px": {
+                "width": 941,
+                "height": 1672
+              },
+              "crop_px": {
+                "x": 20,
+                "y": 451,
+                "width": 901,
+                "height": 506
+              },
+              "crop_normalized": {
+                "x": 0.021253985122210415,
+                "y": 0.26973684210526316,
+                "width": 0.9574920297555791,
+                "height": 0.3026315789473684
+              },
+              "asset_path": "assets/application/application_dang_correct_01.png",
+              "scene_size_px": {
+                "width": 901,
+                "height": 506
+              },
+              "alignment": {
+                "translation_applied_px": {
+                  "x": 0,
+                  "y": 0
+                },
+                "measured_source_offset_px": {
+                  "x": 0.0086,
+                  "y": 0.33019
+                },
+                "static_region_phase_correlation_score": 1.00961,
+                "measurement_region_scene_px": {
+                  "x": 5,
+                  "y": 400,
+                  "width": 891,
+                  "height": 100
+                },
+                "fixed_background_reference": "initial",
+                "method": "new initial static base + local approved-action patches with 4px edge feather; remeasured integer translation",
+                "patch_rects_scene_xyxy": [
+                  [
+                    684,
+                    273,
+                    810,
+                    403
+                  ]
+                ],
+                "table_mask_exact_match_to_initial": true,
+                "outside_patch_exact_match_to_initial": true,
+                "changed_pixel_count_vs_initial": 14867
+              },
+              "asset_sha256": "580b7a4b2d5cfcde32ac1f0f454b0ee0d1ae0a36c2a0ab2a858d4535496564aa",
+              "source_attachment_id": "file_00000000a8a08209ba335eea513326a7"
+            },
+            "correct_02": {
+              "source_file": "음식을_삼키기_매너스_화면.png",
+              "source_archive": null,
+              "requested_approval_filename": "image(20261204-140110).png",
+              "source_identification": "Final detail-edit output in this conversation, matched by displayed approved action and speech bubble; timestamp-named user download itself not available for byte-level comparison.",
+              "source_sha256": "a7a9ee460f5ea82733a93eb8114f6dae6e59317c2e03249198e9cb693b4634a9",
+              "source_size_px": {
+                "width": 941,
+                "height": 1672
+              },
+              "crop_px": {
+                "x": 20,
+                "y": 451,
+                "width": 901,
+                "height": 506
+              },
+              "crop_normalized": {
+                "x": 0.021253985122210415,
+                "y": 0.26973684210526316,
+                "width": 0.9574920297555791,
+                "height": 0.3026315789473684
+              },
+              "asset_path": "assets/application/application_dang_correct_02.png",
+              "scene_size_px": {
+                "width": 901,
+                "height": 506
+              },
+              "alignment": {
+                "translation_applied_px": {
+                  "x": 0,
+                  "y": 0
+                },
+                "measured_source_offset_px": {
+                  "x": -0.06286,
+                  "y": -0.01223
+                },
+                "static_region_phase_correlation_score": 0.99223,
+                "measurement_region_scene_px": {
+                  "x": 5,
+                  "y": 400,
+                  "width": 891,
+                  "height": 100
+                },
+                "fixed_background_reference": "initial",
+                "method": "new initial static base + local approved-action patches with 4px edge feather; remeasured integer translation",
+                "patch_rects_scene_xyxy": [
+                  [
+                    472,
+                    278,
+                    534,
+                    335
+                  ],
+                  [
+                    609,
+                    251,
+                    680,
+                    294
+                  ]
+                ],
+                "table_mask_exact_match_to_initial": true,
+                "outside_patch_exact_match_to_initial": true,
+                "changed_pixel_count_vs_initial": 5748
+              },
+              "asset_sha256": "874f0618acfd382bb2281550bd3d00dfccd2ec31c5b35ee15044e4251739699d",
+              "source_attachment_id": "file_000000002ab88209ba6323907bc234fc"
+            },
+            "correct_03": {
+              "source_file": "매너스_식사_예절_퀴즈.png",
+              "source_archive": null,
+              "requested_approval_filename": "image(20261204-140123).png",
+              "source_identification": "Final detail-edit output in this conversation, matched by displayed approved action and speech bubble; timestamp-named user download itself not available for byte-level comparison.",
+              "source_sha256": "a73bd6e2da734874a8d8997a236ea7a41ed6288e52d191a3740e0296d9c3b35d",
+              "source_size_px": {
+                "width": 941,
+                "height": 1672
+              },
+              "crop_px": {
+                "x": 20,
+                "y": 451,
+                "width": 901,
+                "height": 506
+              },
+              "crop_normalized": {
+                "x": 0.021253985122210415,
+                "y": 0.26973684210526316,
+                "width": 0.9574920297555791,
+                "height": 0.3026315789473684
+              },
+              "asset_path": "assets/application/application_dang_correct_03.png",
+              "scene_size_px": {
+                "width": 901,
+                "height": 506
+              },
+              "alignment": {
+                "translation_applied_px": {
+                  "x": 0,
+                  "y": 0
+                },
+                "measured_source_offset_px": {
+                  "x": -0.03534,
+                  "y": -0.01765
+                },
+                "static_region_phase_correlation_score": 0.99371,
+                "measurement_region_scene_px": {
+                  "x": 5,
+                  "y": 400,
+                  "width": 891,
+                  "height": 100
+                },
+                "fixed_background_reference": "initial",
+                "method": "new initial static base + local approved-action patches with 4px edge feather; remeasured integer translation",
+                "patch_rects_scene_xyxy": [
+                  [
+                    472,
+                    278,
+                    534,
+                    335
+                  ],
+                  [
+                    609,
+                    250,
+                    682,
+                    297
+                  ],
+                  [
+                    201,
+                    14,
+                    579,
+                    201
+                  ]
+                ],
+                "table_mask_exact_match_to_initial": true,
+                "outside_patch_exact_match_to_initial": true,
+                "changed_pixel_count_vs_initial": 69375
+              },
+              "asset_sha256": "46f9e3b430d5b8d5bab9d1d646718ff01eea4a9b938946aa68b6688553e403a3",
+              "source_attachment_id": "file_000000006f388209b1e404e34b17bbf6"
+            }
+          },
+          "correct_transition_sequence": [
+            "correct_01",
+            "correct_02",
+            "correct_03"
+          ],
+          "full_state_sequence": [
+            "initial",
+            "correct_01",
+            "correct_02",
+            "correct_03"
+          ],
+          "next_enabled_by_state": {
+            "initial": false,
+            "correct_01": false,
+            "correct_02": false,
+            "correct_03": true
+          },
+          "next_enable_condition": "correct judgment AND final state rendered AND sequence complete",
+          "next_destination": "application_brief_explanation",
+          "state_duration_ms": {
+            "correct_01": null,
+            "correct_02": null,
+            "correct_03": null
+          },
+          "state_duration_note": "TBD by Flutter implementation; final state stays until Next",
+          "feedback_ko": "상대방을 배려하면서 식사 예절도 지켰어요!"
+        }
+      }
+    },
+    "nyang": {
+      "character_id": "nyang",
+      "display_name_ko": "냥냥이",
+      "problems": {
+        "basic": {
+          "category_id": "dining",
+          "problem_id": "04",
+          "phase": "basic",
+          "character_id": "nyang",
+          "problem_type": "choice",
+          "correct_choice_id": "B",
+          "choice_ids": [
+            "A",
+            "B",
+            "C"
+          ],
+          "initial_state": "initial",
+          "incorrect_state": "initial",
+          "incorrect_asset_path": "assets/basic/basic_nyang_initial.png",
+          "state_assets": {
+            "initial": {
+              "source_file": "nyangnyang/basic_04_nyang_initial.png",
+              "source_archive": "MANNERS_dining04_character_expansion_v4.zip",
+              "requested_approval_filename": null,
+              "source_identification": "exact ZIP member",
+              "source_sha256": "f0337b1cdf10c0ab70404971a0121f07864057be425ad09fe6dc88aa697dc0ec",
+              "source_size_px": {
+                "width": 941,
+                "height": 1672
+              },
+              "crop_px": {
+                "x": 19,
+                "y": 454,
+                "width": 903,
+                "height": 515
+              },
+              "crop_normalized": {
+                "x": 0.020191285866099893,
+                "y": 0.2715311004784689,
+                "width": 0.9596174282678002,
+                "height": 0.30801435406698563
+              },
+              "asset_path": "assets/basic/basic_nyang_initial.png",
+              "scene_size_px": {
+                "width": 903,
+                "height": 515
+              },
+              "alignment": {
+                "translation_applied_px": {
+                  "x": 0,
+                  "y": 0
+                },
+                "static_region_phase_correlation_score": 1.0,
+                "fixed_background_reference": "initial",
+                "method": "original crop",
+                "table_mask_exact_match_to_initial": true
+              },
+              "asset_sha256": "b62628ea5e2d8642e0847001e322c2cbb2440512ca114aeda4bb50f8b9da5d3f"
+            },
+            "correct": {
+              "source_file": "nyangnyang/basic_04_nyang_correct.png",
+              "source_archive": "MANNERS_dining04_character_expansion_v4.zip",
+              "requested_approval_filename": null,
+              "source_identification": "exact ZIP member",
+              "source_sha256": "d0c78d501fcc69fadaddbf5f823d93d4a73b8bac79bb2641ec1a9ecfeb7050dd",
+              "source_size_px": {
+                "width": 941,
+                "height": 1672
+              },
+              "crop_px": {
+                "x": 19,
+                "y": 454,
+                "width": 903,
+                "height": 515
+              },
+              "crop_normalized": {
+                "x": 0.020191285866099893,
+                "y": 0.2715311004784689,
+                "width": 0.9596174282678002,
+                "height": 0.30801435406698563
+              },
+              "asset_path": "assets/basic/basic_nyang_correct.png",
+              "scene_size_px": {
+                "width": 903,
+                "height": 515
+              },
+              "alignment": {
+                "translation_applied_px": {
+                  "x": 0,
+                  "y": 0
+                },
+                "static_region_phase_correlation_score": 0.9614,
+                "fixed_background_reference": "initial",
+                "method": "initial static base + feathered local approved-state patches; integer translation only",
+                "table_mask_exact_match_to_initial": true
+              },
+              "asset_sha256": "8dbd3061563a293c68945640d672204ab03c01acca8ac6d947c7cdd8d81acb33"
+            }
+          },
+          "correct_transition_sequence": [
+            "correct"
+          ],
+          "full_state_sequence": [
+            "initial",
+            "correct"
+          ],
+          "next_enabled_by_state": {
+            "initial": false,
+            "correct": true
+          },
+          "next_enable_condition": "correct judgment AND final state rendered AND sequence complete",
+          "next_destination": "basic_detailed_explanation",
+          "state_duration_ms": {
+            "correct": null
+          },
+          "state_duration_note": "TBD by Flutter implementation; final state stays until Next",
+          "feedback_ko": "음식물이 보이지 않도록 씹고 불필요한 소리를 줄이는 것은 함께 식사하는 사람을 배려하는 행동이에요!"
+        },
+        "application": {
+          "category_id": "dining",
+          "problem_id": "04",
+          "phase": "application",
+          "character_id": "nyang",
+          "problem_type": "choice",
+          "correct_choice_id": "B",
+          "choice_ids": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "initial_state": "initial",
+          "incorrect_state": "initial",
+          "incorrect_asset_path": "assets/application/application_nyang_initial.png",
+          "state_assets": {
+            "initial": {
+              "source_file": "nyangnyang/application_04_nyang_initial.png",
+              "source_archive": "MANNERS_dining04_character_expansion_v4.zip",
+              "requested_approval_filename": null,
+              "source_identification": "exact ZIP member",
+              "source_sha256": "40d2b8048c8e245fce585a8a4d4aa6a86d06bbbf381b50d92e9cb03cbed91f44",
+              "source_size_px": {
+                "width": 941,
+                "height": 1672
+              },
+              "crop_px": {
+                "x": 20,
+                "y": 451,
+                "width": 901,
+                "height": 506
+              },
+              "crop_normalized": {
+                "x": 0.021253985122210415,
+                "y": 0.26973684210526316,
+                "width": 0.9574920297555791,
+                "height": 0.3026315789473684
+              },
+              "asset_path": "assets/application/application_nyang_initial.png",
+              "scene_size_px": {
+                "width": 901,
+                "height": 506
+              },
+              "alignment": {
+                "translation_applied_px": {
+                  "x": 0,
+                  "y": 0
+                },
+                "static_region_phase_correlation_score": 1.0,
+                "fixed_background_reference": "initial",
+                "method": "original crop",
+                "table_mask_exact_match_to_initial": true
+              },
+              "asset_sha256": "a6d951bc5d48e3ae215088401af87e34cd97a2aa724611b7c0638675ee95d668"
+            },
+            "correct_01": {
+              "source_file": "nyangnyang/application_04_nyang_correct_01.png",
+              "source_archive": "MANNERS_dining04_character_expansion_v4.zip",
+              "requested_approval_filename": null,
+              "source_identification": "exact ZIP member",
+              "source_sha256": "8bdbca829686e245c54e91e48d642d2d9ead88ac14252ef3d63ee53c587c6aab",
+              "source_size_px": {
+                "width": 941,
+                "height": 1672
+              },
+              "crop_px": {
+                "x": 20,
+                "y": 451,
+                "width": 901,
+                "height": 506
+              },
+              "crop_normalized": {
+                "x": 0.021253985122210415,
+                "y": 0.26973684210526316,
+                "width": 0.9574920297555791,
+                "height": 0.3026315789473684
+              },
+              "asset_path": "assets/application/application_nyang_correct_01.png",
+              "scene_size_px": {
+                "width": 901,
+                "height": 506
+              },
+              "alignment": {
+                "translation_applied_px": {
+                  "x": -1,
+                  "y": 0
+                },
+                "static_region_phase_correlation_score": 0.9319,
+                "fixed_background_reference": "initial",
+                "method": "initial static base + feathered local approved-state patches; integer translation only",
+                "table_mask_exact_match_to_initial": true
+              },
+              "asset_sha256": "dc464d28f80c283d91593826b9c98bf0d79e0933b1c75cdb71ec324aed8da588"
+            },
+            "correct_02": {
+              "source_file": "nyangnyang/application_04_nyang_correct_02.png",
+              "source_archive": "MANNERS_dining04_character_expansion_v4.zip",
+              "requested_approval_filename": null,
+              "source_identification": "exact ZIP member",
+              "source_sha256": "c01aa0ec33dd216d3b31217cf10eb4d723e66d05b865a7797def4a51e4ad19d8",
+              "source_size_px": {
+                "width": 941,
+                "height": 1672
+              },
+              "crop_px": {
+                "x": 20,
+                "y": 451,
+                "width": 901,
+                "height": 506
+              },
+              "crop_normalized": {
+                "x": 0.021253985122210415,
+                "y": 0.26973684210526316,
+                "width": 0.9574920297555791,
+                "height": 0.3026315789473684
+              },
+              "asset_path": "assets/application/application_nyang_correct_02.png",
+              "scene_size_px": {
+                "width": 901,
+                "height": 506
+              },
+              "alignment": {
+                "translation_applied_px": {
+                  "x": -1,
+                  "y": 0
+                },
+                "static_region_phase_correlation_score": 0.9769,
+                "fixed_background_reference": "initial",
+                "method": "initial static base + feathered local approved-state patches; integer translation only",
+                "table_mask_exact_match_to_initial": true
+              },
+              "asset_sha256": "7260cb09fc3807457ffc4e1d53ca0417bfe524de2266fc451e4853509c5f656a"
+            },
+            "correct_03": {
+              "source_file": "nyangnyang/application_04_nyang_correct_03.png",
+              "source_archive": "MANNERS_dining04_character_expansion_v4.zip",
+              "requested_approval_filename": null,
+              "source_identification": "exact ZIP member",
+              "source_sha256": "ef1d525548662e66f54f16d2e2deef7867b0e5ed4a29d9e774d59bb185ab334e",
+              "source_size_px": {
+                "width": 941,
+                "height": 1672
+              },
+              "crop_px": {
+                "x": 20,
+                "y": 451,
+                "width": 901,
+                "height": 506
+              },
+              "crop_normalized": {
+                "x": 0.021253985122210415,
+                "y": 0.26973684210526316,
+                "width": 0.9574920297555791,
+                "height": 0.3026315789473684
+              },
+              "asset_path": "assets/application/application_nyang_correct_03.png",
+              "scene_size_px": {
+                "width": 901,
+                "height": 506
+              },
+              "alignment": {
+                "translation_applied_px": {
+                  "x": -1,
+                  "y": 0
+                },
+                "static_region_phase_correlation_score": 0.9696,
+                "fixed_background_reference": "initial",
+                "method": "initial static base + feathered local approved-state patches; integer translation only",
+                "table_mask_exact_match_to_initial": true
+              },
+              "asset_sha256": "47286c08546e9470adc24c9a5a58d602c55565bc0546715c33e39019c50b7959"
+            }
+          },
+          "correct_transition_sequence": [
+            "correct_01",
+            "correct_02",
+            "correct_03"
+          ],
+          "full_state_sequence": [
+            "initial",
+            "correct_01",
+            "correct_02",
+            "correct_03"
+          ],
+          "next_enabled_by_state": {
+            "initial": false,
+            "correct_01": false,
+            "correct_02": false,
+            "correct_03": true
+          },
+          "next_enable_condition": "correct judgment AND final state rendered AND sequence complete",
+          "next_destination": "application_brief_explanation",
+          "state_duration_ms": {
+            "correct_01": null,
+            "correct_02": null,
+            "correct_03": null
+          },
+          "state_duration_note": "TBD by Flutter implementation; final state stays until Next",
+          "feedback_ko": "상대방을 배려하면서 식사 예절도 지켰어요!"
+        }
+      }
+    },
+    "mong": {
+      "character_id": "mong",
+      "display_name_ko": "몽몽이",
+      "problems": {
+        "basic": {
+          "category_id": "dining",
+          "problem_id": "04",
+          "phase": "basic",
+          "character_id": "mong",
+          "problem_type": "choice",
+          "correct_choice_id": "B",
+          "choice_ids": [
+            "A",
+            "B",
+            "C"
+          ],
+          "initial_state": "initial",
+          "incorrect_state": "initial",
+          "incorrect_asset_path": "assets/basic/basic_mong_initial.png",
+          "state_assets": {
+            "initial": {
+              "source_file": "mongmong/basic_04_mong_initial.png",
+              "source_archive": "MANNERS_dining04_character_expansion_v4.zip",
+              "requested_approval_filename": null,
+              "source_identification": "exact ZIP member",
+              "source_sha256": "f68ebc08b1da24cbb8f97d966e9c99bf00fb5d0575f66f8c096cb531d518a0ff",
+              "source_size_px": {
+                "width": 941,
+                "height": 1672
+              },
+              "crop_px": {
+                "x": 19,
+                "y": 454,
+                "width": 903,
+                "height": 515
+              },
+              "crop_normalized": {
+                "x": 0.020191285866099893,
+                "y": 0.2715311004784689,
+                "width": 0.9596174282678002,
+                "height": 0.30801435406698563
+              },
+              "asset_path": "assets/basic/basic_mong_initial.png",
+              "scene_size_px": {
+                "width": 903,
+                "height": 515
+              },
+              "alignment": {
+                "translation_applied_px": {
+                  "x": 0,
+                  "y": 0
+                },
+                "static_region_phase_correlation_score": 1.0,
+                "fixed_background_reference": "initial",
+                "method": "original crop",
+                "table_mask_exact_match_to_initial": true
+              },
+              "asset_sha256": "9b332594c8f6054297830e9ed9c50cb885ea41afc20007f50ee9722a439b6e31"
+            },
+            "correct": {
+              "source_file": "mongmong/basic_04_mong_correct.png",
+              "source_archive": "MANNERS_dining04_character_expansion_v4.zip",
+              "requested_approval_filename": null,
+              "source_identification": "exact ZIP member",
+              "source_sha256": "658df7d752e91e0b5ea5d56bdce75dba29eb8cfdba0617762b66248f38dd7d39",
+              "source_size_px": {
+                "width": 941,
+                "height": 1672
+              },
+              "crop_px": {
+                "x": 19,
+                "y": 454,
+                "width": 903,
+                "height": 515
+              },
+              "crop_normalized": {
+                "x": 0.020191285866099893,
+                "y": 0.2715311004784689,
+                "width": 0.9596174282678002,
+                "height": 0.30801435406698563
+              },
+              "asset_path": "assets/basic/basic_mong_correct.png",
+              "scene_size_px": {
+                "width": 903,
+                "height": 515
+              },
+              "alignment": {
+                "translation_applied_px": {
+                  "x": 0,
+                  "y": 0
+                },
+                "static_region_phase_correlation_score": 0.9706,
+                "fixed_background_reference": "initial",
+                "method": "initial static base + feathered local approved-state patches; integer translation only",
+                "table_mask_exact_match_to_initial": true
+              },
+              "asset_sha256": "aba7526ae067c283d2eb899e460f2346216e306b36663f696c17958a039bcc36"
+            }
+          },
+          "correct_transition_sequence": [
+            "correct"
+          ],
+          "full_state_sequence": [
+            "initial",
+            "correct"
+          ],
+          "next_enabled_by_state": {
+            "initial": false,
+            "correct": true
+          },
+          "next_enable_condition": "correct judgment AND final state rendered AND sequence complete",
+          "next_destination": "basic_detailed_explanation",
+          "state_duration_ms": {
+            "correct": null
+          },
+          "state_duration_note": "TBD by Flutter implementation; final state stays until Next",
+          "feedback_ko": "음식물이 보이지 않도록 씹고 불필요한 소리를 줄이는 것은 함께 식사하는 사람을 배려하는 행동이에요!"
+        },
+        "application": {
+          "category_id": "dining",
+          "problem_id": "04",
+          "phase": "application",
+          "character_id": "mong",
+          "problem_type": "choice",
+          "correct_choice_id": "B",
+          "choice_ids": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "initial_state": "initial",
+          "incorrect_state": "initial",
+          "incorrect_asset_path": "assets/application/application_mong_initial.png",
+          "state_assets": {
+            "initial": {
+              "source_file": "mongmong/application_04_mong_initial.png",
+              "source_archive": "MANNERS_dining04_character_expansion_v4.zip",
+              "requested_approval_filename": null,
+              "source_identification": "exact ZIP member",
+              "source_sha256": "2cf71c7be40b1f256e9a949b3697f7f91450ac38035551ad686a6aa251c97f9e",
+              "source_size_px": {
+                "width": 941,
+                "height": 1672
+              },
+              "crop_px": {
+                "x": 20,
+                "y": 451,
+                "width": 901,
+                "height": 506
+              },
+              "crop_normalized": {
+                "x": 0.021253985122210415,
+                "y": 0.26973684210526316,
+                "width": 0.9574920297555791,
+                "height": 0.3026315789473684
+              },
+              "asset_path": "assets/application/application_mong_initial.png",
+              "scene_size_px": {
+                "width": 901,
+                "height": 506
+              },
+              "alignment": {
+                "translation_applied_px": {
+                  "x": 0,
+                  "y": 0
+                },
+                "static_region_phase_correlation_score": 1.0,
+                "fixed_background_reference": "initial",
+                "method": "original crop",
+                "table_mask_exact_match_to_initial": true
+              },
+              "asset_sha256": "e28482412b23f68f4ac1e4e09e64f5712fad79dd77eecffc2b3837649e3a455c"
+            },
+            "correct_01": {
+              "source_file": "mongmong/application_04_mong_correct_01.png",
+              "source_archive": "MANNERS_dining04_character_expansion_v4.zip",
+              "requested_approval_filename": null,
+              "source_identification": "exact ZIP member",
+              "source_sha256": "209ea88e4569202e73cc31cebe04f43c125af0604f7a82a3112e64b345d0133c",
+              "source_size_px": {
+                "width": 941,
+                "height": 1672
+              },
+              "crop_px": {
+                "x": 20,
+                "y": 451,
+                "width": 901,
+                "height": 506
+              },
+              "crop_normalized": {
+                "x": 0.021253985122210415,
+                "y": 0.26973684210526316,
+                "width": 0.9574920297555791,
+                "height": 0.3026315789473684
+              },
+              "asset_path": "assets/application/application_mong_correct_01.png",
+              "scene_size_px": {
+                "width": 901,
+                "height": 506
+              },
+              "alignment": {
+                "translation_applied_px": {
+                  "x": -1,
+                  "y": 0
+                },
+                "static_region_phase_correlation_score": 0.9582,
+                "fixed_background_reference": "initial",
+                "method": "initial static base + feathered local approved-state patches; integer translation only",
+                "table_mask_exact_match_to_initial": true
+              },
+              "asset_sha256": "5d38f492982f0460d5954fe17e376c0d67b652638dc3546605f41d938baf7b56"
+            },
+            "correct_02": {
+              "source_file": "mongmong/application_04_mong_correct_02.png",
+              "source_archive": "MANNERS_dining04_character_expansion_v4.zip",
+              "requested_approval_filename": null,
+              "source_identification": "exact ZIP member",
+              "source_sha256": "d8715737b0d078b67b9f9a7da401e8923055417d48fd39c2e5d800a07cdc0715",
+              "source_size_px": {
+                "width": 941,
+                "height": 1672
+              },
+              "crop_px": {
+                "x": 20,
+                "y": 451,
+                "width": 901,
+                "height": 506
+              },
+              "crop_normalized": {
+                "x": 0.021253985122210415,
+                "y": 0.26973684210526316,
+                "width": 0.9574920297555791,
+                "height": 0.3026315789473684
+              },
+              "asset_path": "assets/application/application_mong_correct_02.png",
+              "scene_size_px": {
+                "width": 901,
+                "height": 506
+              },
+              "alignment": {
+                "translation_applied_px": {
+                  "x": -1,
+                  "y": 0
+                },
+                "static_region_phase_correlation_score": 0.9738,
+                "fixed_background_reference": "initial",
+                "method": "initial static base + feathered local approved-state patches; integer translation only",
+                "table_mask_exact_match_to_initial": true
+              },
+              "asset_sha256": "9c728272a73c97083094b359d214f078655371e0c0ff0bc163f8e12bbb8a605e"
+            },
+            "correct_03": {
+              "source_file": "mongmong/application_04_mong_correct_03.png",
+              "source_archive": "MANNERS_dining04_character_expansion_v4.zip",
+              "requested_approval_filename": null,
+              "source_identification": "exact ZIP member",
+              "source_sha256": "399dc38a36cf29b5f3b2025af60192bb325f0cc17441ccbce8374b12dccc99f2",
+              "source_size_px": {
+                "width": 941,
+                "height": 1672
+              },
+              "crop_px": {
+                "x": 20,
+                "y": 451,
+                "width": 901,
+                "height": 506
+              },
+              "crop_normalized": {
+                "x": 0.021253985122210415,
+                "y": 0.26973684210526316,
+                "width": 0.9574920297555791,
+                "height": 0.3026315789473684
+              },
+              "asset_path": "assets/application/application_mong_correct_03.png",
+              "scene_size_px": {
+                "width": 901,
+                "height": 506
+              },
+              "alignment": {
+                "translation_applied_px": {
+                  "x": -1,
+                  "y": 0
+                },
+                "static_region_phase_correlation_score": 0.9649,
+                "fixed_background_reference": "initial",
+                "method": "initial static base + feathered local approved-state patches; integer translation only",
+                "table_mask_exact_match_to_initial": true
+              },
+              "asset_sha256": "f75d4140e6982d96f35d64bbd3945c1633cee786aab20a464f41c873715b2bfe"
+            }
+          },
+          "correct_transition_sequence": [
+            "correct_01",
+            "correct_02",
+            "correct_03"
+          ],
+          "full_state_sequence": [
+            "initial",
+            "correct_01",
+            "correct_02",
+            "correct_03"
+          ],
+          "next_enabled_by_state": {
+            "initial": false,
+            "correct_01": false,
+            "correct_02": false,
+            "correct_03": true
+          },
+          "next_enable_condition": "correct judgment AND final state rendered AND sequence complete",
+          "next_destination": "application_brief_explanation",
+          "state_duration_ms": {
+            "correct_01": null,
+            "correct_02": null,
+            "correct_03": null
+          },
+          "state_duration_note": "TBD by Flutter implementation; final state stays until Next",
+          "feedback_ko": "상대방을 배려하면서 식사 예절도 지켰어요!"
+        }
+      }
+    }
+  },
+  "application_dialogue": {
+    "question": "이번 팀 프로젝트는 어떻게 진행되고 있어?",
+    "answer": "자료 조사를 마치고 발표를 준비하고 있어요!",
+    "gesture_optional": true
+  }
+}

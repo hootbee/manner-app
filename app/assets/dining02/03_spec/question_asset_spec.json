@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "category_id": "dining",
+  "id_status": "Handoff IDs; match existing Flutter IDs before integration",
+  "basic": {
+    "problem_id": "dining_02_basic",
+    "stage": "basic",
+    "type": "choice",
+    "progress_ko": "기본 02/20 · 1/2",
+    "title_ko": "내 음식이 먼저 나왔다면 어떻게 해야 할까요?",
+    "description_ko": "{name}는 친구와 함께 식당에 왔어요.\n{name}의 음식은 먼저 나왔지만, 친구의 음식은 아직 준비 중이에요.\n음식이 식기 전에 먹고 싶지만 친구도 신경 쓰여요. 어떻게 행동하는 것이 가장 좋을까요?",
+    "instruction_ko": "가장 적절한 행동을 선택해 주세요.",
+    "scenes": {
+      "mongmong": "01_basic/scenes/dining02_basic_mongmong_scene.png",
+      "dangdang": "01_basic/scenes/dining02_basic_dangdang_scene.png",
+      "nyangnyang": "01_basic/scenes/dining02_basic_nyangnyang_scene.png"
+    },
+    "choices": [
+      {
+        "id": "A",
+        "text_ko": "친구에게 부담을 주지 않기 위해 아무 말 없이 음식이 나올 때까지 기다린다.",
+        "icon_path": null
+      },
+      {
+        "id": "B",
+        "text_ko": "친구에게 먼저 먹어도 괜찮을지, 함께 기다리는 게 좋을지 자연스럽게 물어본다.",
+        "icon_path": null
+      },
+      {
+        "id": "C",
+        "text_ko": "음식이 식으면 맛이 떨어지므로 친구에게 양해를 구하지 않고 먼저 먹는다.",
+        "icon_path": null
+      }
+    ],
+    "initial_selected_id": null,
+    "correct_id": "B",
+    "submit_enabled_initial": false,
+    "evaluation_trigger": "submit",
+    "touch_zones": null,
+    "education_note_ko": "A도 배려가 될 수 있으며, 상대 의사를 확인하는 B가 가장 권장된다."
+  },
+  "application": {
+    "problem_id": "dining_02_application",
+    "stage": "application",
+    "type": "sequence",
+    "progress_ko": "응용 02/20 · 2/2",
+    "title_ko": "선배의 음식이 나오지 않는다면 어떻게 대처할까요?",
+    "description_ko": "{name}는 학과 선배 두 명과 식사하러 왔어요.\n{name}와 선배 A의 음식은 나왔지만, 선배 B의 음식은 한참이 지나도 나오지 않고 있어요.\n선배 B는 주문이 누락된 것 같다며 난처해하고 있어요.\n이 상황을 배려하며 해결하려면 어떤 순서로 행동하면 좋을까요?",
+    "instruction_ko": "행동 카드를 적절한 순서로 정렬해 보세요.",
+    "scenes": {
+      "mongmong": "02_application/scenes/dining02_application_mongmong_scene.png",
+      "dangdang": "02_application/scenes/dining02_application_dangdang_scene.png",
+      "nyangnyang": "02_application/scenes/dining02_application_nyangnyang_scene.png"
+    },
+    "cards": [
+      {
+        "id": "A",
+        "text_ko": "선배 B에게 함께 주문을 확인해 볼지 먼저 물어본다.",
+        "icon_path": "02_application/order_icons/order_ask_senior.png"
+      },
+      {
+        "id": "B",
+        "text_ko": "선배가 확인을 원하면 직원에게 주문 상태를 정중히 문의한다.",
+        "icon_path": "02_application/order_icons/order_check_with_staff.png"
+      },
+      {
+        "id": "C",
+        "text_ko": "확인한 내용을 바탕으로 함께 식사를 어떻게 시작할지 조율한다.",
+        "icon_path": "02_application/order_icons/order_coordinate_meal.png"
+      }
+    ],
+    "initial_order": [
+      "C",
+      "B",
+      "A"
+    ],
+    "correct_order": [
+      "A",
+      "B",
+      "C"
+    ],
+    "submit_enabled_initial": false,
+    "evaluation_trigger": "submit",
+    "education_note_ko": "선배가 아직 도움을 요청하지 않은 상황에서의 권장 순서이며, 실제 상황에서는 다를 수 있다."
+  },
+  "shared": {
+    "retry_policy": "최초 1회 + 재도전 최대 3회 (기존 공통 정책); 세부 차감 및 상태 관리는 개발 단계 확정",
+    "max_attempts": 4,
+    "retry_consumption_detail": null,
+    "hint_policy": "existing common UX",
+    "relearning_reward": "no_duplicate_xp_or_reward",
+    "flutter_widgets": "reuse existing shared UI; no code included"
+  }
+}

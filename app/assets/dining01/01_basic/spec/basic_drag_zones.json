@@ -1,0 +1,653 @@
+{
+  "schema_version": "1.0",
+  "problem": "basic",
+  "coordinate_system": {
+    "origin": "top_left_of_scene_png",
+    "x_direction": "right",
+    "y_direction": "down",
+    "scene_size_px": [
+      906,
+      640
+    ],
+    "approved_full_screen_size_px": [
+      941,
+      1672
+    ],
+    "scene_crop_xyxy_exclusive": [
+      17,
+      499,
+      923,
+      1139
+    ],
+    "normalized": "x/scene_width, y/scene_height; start coordinates use full-screen dimensions",
+    "angle": "degrees_clockwise_about_center",
+    "rect_format": "[left,top,right,bottom] inclusive for hit test; image crop right/bottom exclusive",
+    "hit_test_anchor": "dragged PNG center, not finger location"
+  },
+  "table_polygon_px": [
+    [
+      175,
+      339
+    ],
+    [
+      729,
+      339
+    ],
+    [
+      871,
+      624
+    ],
+    [
+      35,
+      624
+    ]
+  ],
+  "table_polygon_normalized": [
+    [
+      0.19315673,
+      0.5296875
+    ],
+    [
+      0.80463576,
+      0.5296875
+    ],
+    [
+      0.96136865,
+      0.975
+    ],
+    [
+      0.03863135,
+      0.975
+    ]
+  ],
+  "fixed_no_place_rects_px": {
+    "friend_seat_label": [
+      318,
+      558,
+      591,
+      610
+    ]
+  },
+  "fixed_no_place_rects_normalized": {
+    "friend_seat_label": [
+      0.35099338,
+      0.871875,
+      0.65231788,
+      0.953125
+    ]
+  },
+  "classification": {
+    "already_placed": "ignore/no new attempt; locked",
+    "cancel_or_outside_scene_or_outside_table_polygon": "invalid; return to card; no attempt charged",
+    "inside_table_and_inside_item_correct_rect": "correct; snap to final center/size/angle; lock item",
+    "inside_table_otherwise": "wrong; return to card; O/X immediate feedback",
+    "priority": "locked/cancel > invalid > correct > wrong",
+    "note": "correct rectangle is center-based; on correct drop snap to validated position, not release point. Wrong region = table polygon minus that item correct rectangle. Fixed items/label are not correct targets. No separate guessed retry cost. spoon and chopsticks intentionally share the same right-side correct rectangle; classify by dragged asset_id, not by target occupancy or nearest slot. The other placed cutlery does not block a valid drop; snap to the existing distinct final transform. Locked ID remains ignored."
+  },
+  "state_support": {
+    "initial": "no placed ids",
+    "partial": "set of successfully placed ids",
+    "success": "all ids placed",
+    "wrong": "unchanged set; failed item returned",
+    "reveal": "render all items at final transforms; completion/XP governed by common UX",
+    "retry_charge_unit": null,
+    "max_attempt_policy": "initial 1 + up to 3 retries; multi-drag charge unit pending"
+  },
+  "items": [
+    {
+      "asset_id": "rice_bowl",
+      "label_ko": "밥그릇",
+      "png_path": "01_basic/draggable/rice_bowl.png",
+      "png_size_px": [
+        128,
+        120
+      ],
+      "drag_start": {
+        "coordinate_space": "approved_full_screen_reference",
+        "center_px": [
+          112.0,
+          1357.0
+        ],
+        "center_normalized": [
+          0.11902232,
+          0.81160287
+        ],
+        "icon_rect_px": [
+          48,
+          1297,
+          176,
+          1417
+        ],
+        "icon_rect_normalized": [
+          0.05100956,
+          0.7757177,
+          0.18703507,
+          0.84748804
+        ],
+        "card_rect_px": [
+          25,
+          1277,
+          198,
+          1438
+        ],
+        "card_rect_normalized": [
+          0.02656748,
+          0.76375598,
+          0.21041445,
+          0.86004785
+        ],
+        "runtime": "derive actual center from Flutter card RenderBox; use reference values only for design alignment"
+      },
+      "drag_display_size_px": [
+        130,
+        122
+      ],
+      "drag_display_size_normalized": [
+        0.14348786,
+        0.190625
+      ],
+      "correct_region": {
+        "type": "rect",
+        "px": [
+          258,
+          440,
+          388,
+          531
+        ],
+        "normalized": [
+          0.28476821,
+          0.6875,
+          0.42825607,
+          0.8296875
+        ]
+      },
+      "wrong_region": {
+        "type": "polygon_difference",
+        "include": "table_polygon_px",
+        "exclude": "this_item.correct_region.px"
+      },
+      "invalid_region": {
+        "type": "complement_of_table_polygon_or_cancel",
+        "include": "outside_scene"
+      },
+      "final_placement": {
+        "center_px": [
+          323,
+          490
+        ],
+        "center_normalized": [
+          0.35651214,
+          0.765625
+        ],
+        "size_px_before_rotation": [
+          130,
+          122
+        ],
+        "size_normalized_before_rotation": [
+          0.14348786,
+          0.190625
+        ],
+        "rotation_deg_clockwise": 0,
+        "qa_raster_top_left_px": [
+          258,
+          429
+        ],
+        "qa_raster_size_after_rotation_px": [
+          130,
+          122
+        ],
+        "qa_alpha_bounds_px": [
+          259,
+          430,
+          387,
+          550
+        ]
+      },
+      "asset_source": "approved card icon, alpha-separated; original colors/shape retained except antialias unmatting"
+    },
+    {
+      "asset_id": "soup_bowl",
+      "label_ko": "국그릇",
+      "png_path": "01_basic/draggable/soup_bowl.png",
+      "png_size_px": [
+        132,
+        112
+      ],
+      "drag_start": {
+        "coordinate_space": "approved_full_screen_reference",
+        "center_px": [
+          297.0,
+          1360.0
+        ],
+        "center_normalized": [
+          0.31562168,
+          0.81339713
+        ],
+        "icon_rect_px": [
+          231,
+          1304,
+          363,
+          1416
+        ],
+        "icon_rect_normalized": [
+          0.24548353,
+          0.77990431,
+          0.38575983,
+          0.84688995
+        ],
+        "card_rect_px": [
+          210,
+          1277,
+          381,
+          1439
+        ],
+        "card_rect_normalized": [
+          0.22316684,
+          0.76375598,
+          0.40488842,
+          0.86064593
+        ],
+        "runtime": "derive actual center from Flutter card RenderBox; use reference values only for design alignment"
+      },
+      "drag_display_size_px": [
+        133,
+        113
+      ],
+      "drag_display_size_normalized": [
+        0.14679912,
+        0.1765625
+      ],
+      "correct_region": {
+        "type": "rect",
+        "px": [
+          432,
+          440,
+          564,
+          531
+        ],
+        "normalized": [
+          0.47682119,
+          0.6875,
+          0.62251656,
+          0.8296875
+        ]
+      },
+      "wrong_region": {
+        "type": "polygon_difference",
+        "include": "table_polygon_px",
+        "exclude": "this_item.correct_region.px"
+      },
+      "invalid_region": {
+        "type": "complement_of_table_polygon_or_cancel",
+        "include": "outside_scene"
+      },
+      "final_placement": {
+        "center_px": [
+          499,
+          490
+        ],
+        "center_normalized": [
+          0.55077263,
+          0.765625
+        ],
+        "size_px_before_rotation": [
+          133,
+          113
+        ],
+        "size_normalized_before_rotation": [
+          0.14679912,
+          0.1765625
+        ],
+        "rotation_deg_clockwise": 0,
+        "qa_raster_top_left_px": [
+          432,
+          434
+        ],
+        "qa_raster_size_after_rotation_px": [
+          133,
+          113
+        ],
+        "qa_alpha_bounds_px": [
+          433,
+          435,
+          564,
+          546
+        ]
+      },
+      "asset_source": "approved card icon, alpha-separated; original colors/shape retained except antialias unmatting"
+    },
+    {
+      "asset_id": "side_dish",
+      "label_ko": "반찬 접시",
+      "png_path": "01_basic/draggable/side_dish.png",
+      "png_size_px": [
+        130,
+        81
+      ],
+      "drag_start": {
+        "coordinate_space": "approved_full_screen_reference",
+        "center_px": [
+          477.0,
+          1356.5
+        ],
+        "center_normalized": [
+          0.50690755,
+          0.81130383
+        ],
+        "icon_rect_px": [
+          412,
+          1316,
+          542,
+          1397
+        ],
+        "icon_rect_normalized": [
+          0.43783209,
+          0.78708134,
+          0.575983,
+          0.83552632
+        ],
+        "card_rect_px": [
+          393,
+          1277,
+          559,
+          1439
+        ],
+        "card_rect_normalized": [
+          0.41764081,
+          0.76375598,
+          0.59404888,
+          0.86064593
+        ],
+        "runtime": "derive actual center from Flutter card RenderBox; use reference values only for design alignment"
+      },
+      "drag_display_size_px": [
+        133,
+        83
+      ],
+      "drag_display_size_normalized": [
+        0.14679912,
+        0.1296875
+      ],
+      "correct_region": {
+        "type": "rect",
+        "px": [
+          289,
+          350,
+          553,
+          428
+        ],
+        "normalized": [
+          0.31898455,
+          0.546875,
+          0.61037528,
+          0.66875
+        ]
+      },
+      "wrong_region": {
+        "type": "polygon_difference",
+        "include": "table_polygon_px",
+        "exclude": "this_item.correct_region.px"
+      },
+      "invalid_region": {
+        "type": "complement_of_table_polygon_or_cancel",
+        "include": "outside_scene"
+      },
+      "final_placement": {
+        "center_px": [
+          420,
+          384
+        ],
+        "center_normalized": [
+          0.46357616,
+          0.6
+        ],
+        "size_px_before_rotation": [
+          133,
+          83
+        ],
+        "size_normalized_before_rotation": [
+          0.14679912,
+          0.1296875
+        ],
+        "rotation_deg_clockwise": 0,
+        "qa_raster_top_left_px": [
+          354,
+          342
+        ],
+        "qa_raster_size_after_rotation_px": [
+          133,
+          83
+        ],
+        "qa_alpha_bounds_px": [
+          355,
+          343,
+          486,
+          424
+        ]
+      },
+      "asset_source": "approved card icon, alpha-separated; original colors/shape retained except antialias unmatting"
+    },
+    {
+      "asset_id": "spoon",
+      "label_ko": "숟가락",
+      "png_path": "01_basic/draggable/spoon.png",
+      "png_size_px": [
+        48,
+        132
+      ],
+      "drag_start": {
+        "coordinate_space": "approved_full_screen_reference",
+        "center_px": [
+          660.0,
+          1357.0
+        ],
+        "center_normalized": [
+          0.70138151,
+          0.81160287
+        ],
+        "icon_rect_px": [
+          636,
+          1291,
+          684,
+          1423
+        ],
+        "icon_rect_normalized": [
+          0.67587673,
+          0.77212919,
+          0.72688629,
+          0.85107656
+        ],
+        "card_rect_px": [
+          571,
+          1277,
+          737,
+          1439
+        ],
+        "card_rect_normalized": [
+          0.60680128,
+          0.76375598,
+          0.78320935,
+          0.86064593
+        ],
+        "runtime": "derive actual center from Flutter card RenderBox; use reference values only for design alignment"
+      },
+      "drag_display_size_px": [
+        42,
+        116
+      ],
+      "drag_display_size_normalized": [
+        0.04635762,
+        0.18125
+      ],
+      "correct_region": {
+        "type": "rect",
+        "px": [
+          575,
+          400,
+          755,
+          550
+        ],
+        "normalized": [
+          0.63465784,
+          0.625,
+          0.83333333,
+          0.859375
+        ]
+      },
+      "wrong_region": {
+        "type": "polygon_difference",
+        "include": "table_polygon_px",
+        "exclude": "this_item.correct_region.px"
+      },
+      "invalid_region": {
+        "type": "complement_of_table_polygon_or_cancel",
+        "include": "outside_scene"
+      },
+      "final_placement": {
+        "center_px": [
+          615,
+          482
+        ],
+        "center_normalized": [
+          0.67880795,
+          0.753125
+        ],
+        "size_px_before_rotation": [
+          42,
+          116
+        ],
+        "size_normalized_before_rotation": [
+          0.04635762,
+          0.18125
+        ],
+        "rotation_deg_clockwise": -12,
+        "qa_raster_top_left_px": [
+          582,
+          420
+        ],
+        "qa_raster_size_after_rotation_px": [
+          66,
+          124
+        ],
+        "qa_alpha_bounds_px": [
+          586,
+          424,
+          631,
+          542
+        ]
+      },
+      "asset_source": "approved card icon, alpha-separated; original colors/shape retained except antialias unmatting"
+    },
+    {
+      "asset_id": "chopsticks",
+      "label_ko": "젓가락",
+      "png_path": "01_basic/draggable/chopsticks.png",
+      "png_size_px": [
+        57,
+        135
+      ],
+      "drag_start": {
+        "coordinate_space": "approved_full_screen_reference",
+        "center_px": [
+          831.5,
+          1358.5
+        ],
+        "center_normalized": [
+          0.88363443,
+          0.8125
+        ],
+        "icon_rect_px": [
+          803,
+          1291,
+          860,
+          1426
+        ],
+        "icon_rect_normalized": [
+          0.8533475,
+          0.77212919,
+          0.91392136,
+          0.85287081
+        ],
+        "card_rect_px": [
+          749,
+          1277,
+          915,
+          1439
+        ],
+        "card_rect_normalized": [
+          0.79596174,
+          0.76375598,
+          0.97236982,
+          0.86064593
+        ],
+        "runtime": "derive actual center from Flutter card RenderBox; use reference values only for design alignment"
+      },
+      "drag_display_size_px": [
+        48,
+        114
+      ],
+      "drag_display_size_normalized": [
+        0.05298013,
+        0.178125
+      ],
+      "correct_region": {
+        "type": "rect",
+        "px": [
+          575,
+          400,
+          755,
+          550
+        ],
+        "normalized": [
+          0.63465784,
+          0.625,
+          0.83333333,
+          0.859375
+        ]
+      },
+      "wrong_region": {
+        "type": "polygon_difference",
+        "include": "table_polygon_px",
+        "exclude": "this_item.correct_region.px"
+      },
+      "invalid_region": {
+        "type": "complement_of_table_polygon_or_cancel",
+        "include": "outside_scene"
+      },
+      "final_placement": {
+        "center_px": [
+          669,
+          482
+        ],
+        "center_normalized": [
+          0.7384106,
+          0.753125
+        ],
+        "size_px_before_rotation": [
+          48,
+          114
+        ],
+        "size_normalized_before_rotation": [
+          0.05298013,
+          0.178125
+        ],
+        "rotation_deg_clockwise": -15,
+        "qa_raster_top_left_px": [
+          631,
+          420
+        ],
+        "qa_raster_size_after_rotation_px": [
+          76,
+          124
+        ],
+        "qa_alpha_bounds_px": [
+          646,
+          423,
+          695,
+          542
+        ]
+      },
+      "asset_source": "approved card icon, alpha-separated; original colors/shape retained except antialias unmatting"
+    }
+  ]
+}

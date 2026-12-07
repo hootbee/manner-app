@@ -1,0 +1,79 @@
+{
+  "status": "static_approved_runtime_pending",
+  "id_status": "aliases; project IDs unverified",
+  "basic": {
+    "id": "dining03_basic",
+    "type": "action_drag",
+    "title": "함께 먹는 반찬, 어떤 도구를 사용해야 할까요?",
+    "description": [
+      "{name}는 친구와 함께 식사하고 있어요.",
+      "식탁 가운데에는 모두가 나눠 먹는 반찬이 놓여 있어요.",
+      "{name}는 자신이 사용하던 젓가락으로 공용 반찬을 집으려고 해요.",
+      "하지만 반찬 옆에는 깨끗한 공용 집게도 준비되어 있어요.",
+      "{name}가 위생적인 식사 매너를 지킬 수 있도록 도와주세요!"
+    ],
+    "instruction": "{name}가 올바른 도구를 사용하도록 드래그해 보세요.",
+    "correct": {
+      "object": "shared_tongs",
+      "target": "character_hand"
+    },
+    "wrong": {
+      "object": "personal_chopsticks",
+      "target": "shared_kimchi"
+    },
+    "other": "invalid",
+    "max_valid_attempts": 4,
+    "judge": "immediate_valid_action",
+    "scene_mapping": "03_spec/scene_asset_mapping.json",
+    "zones": "03_spec/basic_drag_zones.json",
+    "success_asset_status": "static_approved",
+    "stage": "basic",
+    "project_problem_id": null,
+    "progress": "03/20 · 1/2",
+    "invalid_consumes_attempt": false,
+    "hint_consumes_attempt": false,
+    "submit_button": false
+  },
+  "application": {
+    "id": "dining03_application",
+    "type": "choice",
+    "title": "공용 집게를 떨어뜨렸다면 어떻게 해야 할까요?",
+    "description": [
+      "{name}는 학과 선배 두 명과 식당에서 식사하고 있어요.",
+      "공용 집게로 반찬을 덜어주려던 순간, 실수로 집게를 바닥에 떨어뜨리고 말았어요.",
+      "집게의 음식이 닿는 부분이 바닥에 닿았지만, 선배들은 반찬을 기다리고 있어요.",
+      "한 선배가 \"괜찮아, 닦아서 쓰면 되지 않을까?\"라고 말하자 {name}는 어떻게 해야 할지 고민해요."
+    ],
+    "instruction": "가장 적절한 행동을 선택해 주세요.",
+    "choices": [
+      {
+        "id": "A",
+        "text": "선배에게 상황을 설명하고, 떨어진 집게는 사용하지 않은 채 직원에게 깨끗한 집게를 부탁한다."
+      },
+      {
+        "id": "B",
+        "text": "선배가 괜찮다고 하셨으니 집게 끝을 물티슈로 꼼꼼히 닦은 뒤 사용한다."
+      },
+      {
+        "id": "C",
+        "text": "선배를 오래 기다리게 하지 않으려고 각자 사용하던 젓가락으로 반찬을 덜자고 제안한다."
+      }
+    ],
+    "correct_id": "A",
+    "initial_selection": null,
+    "judge": "on_submit",
+    "max_attempts": 4,
+    "scene_mapping": "03_spec/scene_asset_mapping.json",
+    "has_touch_zones": false,
+    "stage": "application",
+    "project_problem_id": null,
+    "progress": "03/20 · 2/2",
+    "hint_consumes_attempt": false,
+    "submit_button": true,
+    "submit_enabled_when": "choice_selected"
+  },
+  "schema_version": "2.0",
+  "category_key": "dining",
+  "project_category_id": null,
+  "path_base": "ZIP root"
+}
