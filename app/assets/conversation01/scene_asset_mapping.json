@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "category": "conversation",
+  "problem_number": "01",
+  "problem_type": "choice",
+  "problem_type_ko": "선택형",
+  "paths_relative_to": "MANNERS_conversation_01_assets/",
+  "source_resolution": {
+    "width": 1024,
+    "height": 1536
+  },
+  "crop_coordinate_convention": "pixel coordinates, origin top-left; left/top inclusive, right/bottom exclusive; no scaling",
+  "rendering": {
+    "fit": "contain",
+    "preserve_aspect_ratio": true,
+    "border_included": true,
+    "rounded_corners_included": true,
+    "corner_background": "opaque RGB original screen background",
+    "add_flutter_border": false,
+    "clip_radius_override": false,
+    "note_ko": "이미지에 외곽선과 둥근 모서리가 포함되어 있으므로 Flutter에서 테두리 또는 추가 ClipRRect를 중복 적용하지 않습니다. 원본 비율로 표시하고 자르지 않습니다. 현재 공통 컴포넌트 소스는 제공되지 않아 런타임 일치 여부는 별도 검증 대상입니다."
+  },
+  "interaction": {
+    "initial_selection": null,
+    "submit_enabled_before_selection": false,
+    "submit_enabled_after_selection": true,
+    "evaluate_on": "submit",
+    "feedback": "existing_common_choice_component",
+    "max_attempts": 4,
+    "max_retries": 3,
+    "hint_steps": 2
+  },
+  "stages": {
+    "basic": {
+      "stage": "basic",
+      "progress": "01/20",
+      "learning_step": "1/2",
+      "correct_answer": "B",
+      "crop": {
+        "left": 30,
+        "top": 414,
+        "right_exclusive": 995,
+        "bottom_exclusive": 880,
+        "width": 965,
+        "height": 466
+      },
+      "assets": {
+        "mong": {
+          "character_id": "mongmong",
+          "character_name_ko": "몽몽이",
+          "asset_path": "assets/basic_mong_scene.png",
+          "reference_path": "references/basic_mong_initial.png",
+          "approved_original_filename": "image(20261204-140502).png",
+          "actual_source_file": "conversation_01_basic_mongmong_initial.png",
+          "width": 965,
+          "height": 466,
+          "aspect_ratio": 2.070815450643777,
+          "aspect_ratio_fraction": "965:466",
+          "crop": {
+            "left": 30,
+            "top": 414,
+            "right_exclusive": 995,
+            "bottom_exclusive": 880,
+            "width": 965,
+            "height": 466
+          },
+          "border_included": true,
+          "rounded_corners_included": true,
+          "source_sha256": "00c5c43aeb9589806f3e3e0e6cd71e468a02fd84a1131720cd8a3d1eca95e609",
+          "asset_sha256": "5d105ffd55bfec72ba04fb9865e47b5ed15a68404e441956b3571fd177f97830",
+          "qa": {
+            "crop_pixel_difference_count": 0,
+            "reference_sha256_identical": true,
+            "outside_scene_difference_vs_stage_mong": 0
+          }
+        },
+        "dang": {
+          "character_id": "dangdang",
+          "character_name_ko": "댕댕이",
+          "asset_path": "assets/basic_dang_scene.png",
+          "reference_path": "references/basic_dang_initial.png",
+          "approved_original_filename": "image(20261204-154826).png",
+          "actual_source_file": "conversation01_precision_v2/conversation_01_basic_dangdang_initial.png",
+          "width": 965,
+          "height": 466,
+          "aspect_ratio": 2.070815450643777,
+          "aspect_ratio_fraction": "965:466",
+          "crop": {
+            "left": 30,
+            "top": 414,
+            "right_exclusive": 995,
+            "bottom_exclusive": 880,
+            "width": 965,
+            "height": 466
+          },
+          "border_included": true,
+          "rounded_corners_included": true,
+          "source_sha256": "6e9a5f290ff2a26679250df07ede1c70171640c6715517912449b20f6e3376d3",
+          "asset_sha256": "88d9cc17bad951bcd6380443cc8c943a4d69c3836ab0fecb950ca9b78156bd05",
+          "qa": {
+            "crop_pixel_difference_count": 0,
+            "reference_sha256_identical": true,
+            "outside_scene_difference_vs_stage_mong": 0
+          }
+        },
+        "nyang": {
+          "character_id": "nyangnyang",
+          "character_name_ko": "냥냥이",
+          "asset_path": "assets/basic_nyang_scene.png",
+          "reference_path": "references/basic_nyang_initial.png",
+          "approved_original_filename": "image(20261204-165632).png",
+          "actual_source_file": "conversation01_preservation_verified/conversation_01_basic_nyangnyang_initial.png",
+          "width": 965,
+          "height": 466,
+          "aspect_ratio": 2.070815450643777,
+          "aspect_ratio_fraction": "965:466",
+          "crop": {
+            "left": 30,
+            "top": 414,
+            "right_exclusive": 995,
+            "bottom_exclusive": 880,
+            "width": 965,
+            "height": 466
+          },
+          "border_included": true,
+          "rounded_corners_included": true,
+          "source_sha256": "d02f3283951b8666f244549c63c6574fcf9f91b167db5e0d33b2913d52c26474",
+          "asset_sha256": "98da36108481a712e45607a0a26712da2a121c777b85196649f9e0f7f4950f05",
+          "qa": {
+            "crop_pixel_difference_count": 0,
+            "reference_sha256_identical": true,
+            "outside_scene_difference_vs_stage_mong": 0
+          }
+        }
+      }
+    },
+    "application": {
+      "stage": "application",
+      "progress": "02/20",
+      "learning_step": "2/2",
+      "correct_answer": "D",
+      "crop": {
+        "left": 26,
+        "top": 384,
+        "right_exclusive": 998,
+        "bottom_exclusive": 885,
+        "width": 972,
+        "height": 501
+      },
+      "assets": {
+        "mong": {
+          "character_id": "mongmong",
+          "character_name_ko": "몽몽이",
+          "asset_path": "assets/application_mong_scene.png",
+          "reference_path": "references/application_mong_initial.png",
+          "approved_original_filename": "image(20261204-140531).png",
+          "actual_source_file": "conversation_01_application_mongmong_initial.png",
+          "width": 972,
+          "height": 501,
+          "aspect_ratio": 1.9401197604790419,
+          "aspect_ratio_fraction": "324:167",
+          "crop": {
+            "left": 26,
+            "top": 384,
+            "right_exclusive": 998,
+            "bottom_exclusive": 885,
+            "width": 972,
+            "height": 501
+          },
+          "border_included": true,
+          "rounded_corners_included": true,
+          "source_sha256": "c54dff701803c55fe85997a07c3e0ba9d1a77d6c9ea3fb2c777cc3d5f67670d3",
+          "asset_sha256": "65daeed5160ccd74e4d14337b31b64e6e905f07652279b770025b8db135037fb",
+          "qa": {
+            "crop_pixel_difference_count": 0,
+            "reference_sha256_identical": true,
+            "outside_scene_difference_vs_stage_mong": 0
+          }
+        },
+        "dang": {
+          "character_id": "dangdang",
+          "character_name_ko": "댕댕이",
+          "asset_path": "assets/application_dang_scene.png",
+          "reference_path": "references/application_dang_initial.png",
+          "approved_original_filename": "image(20261204-165644).png",
+          "actual_source_file": "conversation01_preservation_verified/conversation_01_application_dangdang_initial.png",
+          "width": 972,
+          "height": 501,
+          "aspect_ratio": 1.9401197604790419,
+          "aspect_ratio_fraction": "324:167",
+          "crop": {
+            "left": 26,
+            "top": 384,
+            "right_exclusive": 998,
+            "bottom_exclusive": 885,
+            "width": 972,
+            "height": 501
+          },
+          "border_included": true,
+          "rounded_corners_included": true,
+          "source_sha256": "e5d66ab966ec06538595fdf7b3741bb93eec2a3262784d77b20f6596dd49c5a9",
+          "asset_sha256": "bbbc9f8ba49290af6a4871e9493dad891fde2076e89e256e8f778f430c59b496",
+          "qa": {
+            "crop_pixel_difference_count": 0,
+            "reference_sha256_identical": true,
+            "outside_scene_difference_vs_stage_mong": 0
+          }
+        },
+        "nyang": {
+          "character_id": "nyangnyang",
+          "character_name_ko": "냥냥이",
+          "asset_path": "assets/application_nyang_scene.png",
+          "reference_path": "references/application_nyang_initial.png",
+          "approved_original_filename": "image(20261204-165654).png",
+          "actual_source_file": "conversation01_preservation_verified/conversation_01_application_nyangnyang_initial.png",
+          "width": 972,
+          "height": 501,
+          "aspect_ratio": 1.9401197604790419,
+          "aspect_ratio_fraction": "324:167",
+          "crop": {
+            "left": 26,
+            "top": 384,
+            "right_exclusive": 998,
+            "bottom_exclusive": 885,
+            "width": 972,
+            "height": 501
+          },
+          "border_included": true,
+          "rounded_corners_included": true,
+          "source_sha256": "fe0078c3a107c1eae082d809a2beaebb6e9cba742099883d711598ac4896a57a",
+          "asset_sha256": "cfa97d91aa8b5d0ab43d573194da06795cede7fc030296bf344eb6bf2b0007e9",
+          "qa": {
+            "crop_pixel_difference_count": 0,
+            "reference_sha256_identical": true,
+            "outside_scene_difference_vs_stage_mong": 0
+          }
+        }
+      }
+    }
+  }
+}
