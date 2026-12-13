@@ -4,10 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mannerfit/backend.dart';
+import 'package:mannerfit/fake/fake_backend.dart';
 import 'package:mannerfit/main_prototype.dart';
 import 'package:mannerfit/screens/partner_selection_screen.dart';
 
 void main() {
+  setUp(() => backend = FakeBackend()); // main_prototype.dart의 main()이 하는 준비
   testWidgets('start opens partner selection and back returns to welcome', (
     tester,
   ) async {

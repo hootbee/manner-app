@@ -1,0 +1,136 @@
+[
+  {
+    "state": "initial",
+    "layers": [
+      "background.webp",
+      "cat_uncomfortable.webp",
+      "backpack_initial_layer.webp",
+      "dog_default.webp",
+      "strap_front_overlay.webp",
+      "monkey_uncomfortable.webp"
+    ],
+    "effects": [],
+    "button": null
+  },
+  {
+    "state": "dragging",
+    "layers": [
+      "background.webp",
+      "cat_uncomfortable.webp",
+      "backpack_drag.webp (at initial x/y + pointer delta, below dog until travel>20px)",
+      "dog_default.webp",
+      "monkey_uncomfortable.webp"
+    ],
+    "effects": [],
+    "button": "힌트 보기"
+  },
+  {
+    "state": "hint_1",
+    "layers": [
+      "background.webp",
+      "cat_uncomfortable.webp",
+      "backpack_initial_layer.webp",
+      "dog_default.webp",
+      "strap_front_overlay.webp",
+      "monkey_uncomfortable.webp"
+    ],
+    "effects": [],
+    "button": "힌트 보기"
+  },
+  {
+    "state": "hint_2",
+    "layers": [
+      "background.webp",
+      "cat_uncomfortable.webp",
+      "backpack_initial_layer.webp",
+      "dog_default.webp",
+      "strap_front_overlay.webp",
+      "monkey_uncomfortable.webp"
+    ],
+    "effects": [],
+    "button": "힌트 보기"
+  },
+  {
+    "state": "correct_just_judged",
+    "layers": [
+      "background.webp",
+      "cat_comfortable.webp",
+      "dog_front_pose.webp",
+      "backpack_correct_layer.webp",
+      "dog_front_hands_overlay.webp",
+      "monkey_comfortable.webp"
+    ],
+    "effects": [
+      "effect_correct.webp"
+    ],
+    "button": "힌트 보기"
+  },
+  {
+    "state": "correct_complete",
+    "layers": [
+      "background.webp",
+      "cat_comfortable.webp",
+      "dog_front_pose.webp",
+      "backpack_correct_layer.webp",
+      "dog_front_hands_overlay.webp",
+      "monkey_comfortable.webp"
+    ],
+    "effects": [],
+    "button": "해설 보기"
+  },
+  {
+    "state": "wrong_just_judged",
+    "layers": [
+      "background.webp",
+      "cat_uncomfortable.webp",
+      "dog_default.webp",
+      "monkey_blocked.webp",
+      "backpack_wrong_layer.webp"
+    ],
+    "effects": [
+      "effect_wrong.webp"
+    ],
+    "button": "힌트 보기"
+  },
+  {
+    "state": "wrong_complete",
+    "layers": [
+      "background.webp",
+      "cat_uncomfortable.webp",
+      "dog_default.webp",
+      "monkey_blocked.webp",
+      "backpack_wrong_layer.webp"
+    ],
+    "effects": [],
+    "button": [
+      "힌트 보기",
+      "다시 시도하기"
+    ]
+  },
+  {
+    "state": "retry_reset",
+    "layers": [
+      "background.webp",
+      "cat_uncomfortable.webp",
+      "backpack_initial_layer.webp",
+      "dog_default.webp",
+      "strap_front_overlay.webp",
+      "monkey_uncomfortable.webp"
+    ],
+    "effects": [],
+    "button": "힌트 보기"
+  },
+  {
+    "state": "final_failure",
+    "layers": [
+      "background.webp",
+      "cat_comfortable.webp",
+      "dog_front_pose.webp",
+      "backpack_correct_layer.webp",
+      "dog_front_hands_overlay.webp",
+      "monkey_comfortable.webp"
+    ],
+    "effects": [],
+    "button": "힌트 보기"
+  }
+]
