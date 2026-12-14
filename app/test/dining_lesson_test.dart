@@ -93,6 +93,8 @@ void main() {
     },
   );
   for (var i = 0; i < 10; i++) {
+    // 4번은 Dining04Screen 전용 화면이고 dining04_test.dart가 확인한다.
+    if (i == 3) continue;
     testWidgets('dining topic ${i + 1} opens, input and explanation', (
       t,
     ) async {

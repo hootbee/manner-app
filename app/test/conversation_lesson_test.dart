@@ -124,6 +124,8 @@ void main() {
     },
   );
   for (var i = 0; i < 10; i++) {
+    // 1번은 Conversation01Screen 전용 화면이고 conversation01_test.dart가 확인한다.
+    if (i == 0) continue;
     testWidgets('conversation topic ${i + 1} opens, input and explanation', (
       t,
     ) async {
