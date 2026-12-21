@@ -12,7 +12,7 @@ ADR 0001 §3이 동기화 규칙(`synced`, `sync(table)`, push 500·pull 1000, `
 
 ## 결정
 ### 1. 저장소: JSON 파일 하나 (새 의존성 없음)
-- 기록과 커서를 파일 `records.json` 하나에 둔다. 앱을 켤 때 한 번 읽어 메모리에 두고, 바뀔 때마다 파일 전체를 다시 쓴다.
+- 기록, 커서, 고른 파트너(ADR 0014)를 파일 `records.json` 하나에 둔다. 앱을 켤 때 한 번 읽어 메모리에 두고, 바뀔 때마다 파일 전체를 다시 쓴다.
 - 쓰기는 `records.json.tmp`에 전부 쓰고(`flush: true`) `records.json`으로 `rename`한다. rename은 한 번에 바뀌므로 앱이 중간에 죽어도 옛 파일이나 새 파일 중 하나가 온전히 남는다(ADR 0003 §5 콘텐츠 받기와 같은 방법).
 - 쓰기는 동기(`writeAsStringSync`)로 한다. 함수가 돌아오면 이미 디스크에 있으므로 "로컬 기록을 쓴 뒤에 `Answered`를 낸다"(ADR 0002 결과 절)가 그대로 지켜진다.
 - 파일 위치는 `live/`가 `path_provider`의 `getApplicationSupportDirectory()` 아래로 정해서 `File`로 넘긴다. `sync/`는 경로를 모른다.
@@ -72,6 +72,9 @@ class Store {
 
   Future<void> sync(String table);         // ADR 0001 §3의 push 뒤 pull. 로그인 전이면 바로 끝난다. 오류는 그대로 던진다
   Future<void> clear();                    // 앞선 sync가 끝나면 파일과 메모리를 지우고 signOut(local)
+
+  String? get partner;                     // 최상위 키 "partner". 없거나 문자열이 아니면 null(ADR 0014)
+  void setPartner(String name);            // 파일에 쓰고 돌아온다. push·pull·unsynced는 이 키를 보지 않는다
 }
 ```
 규칙(한 줄씩)
