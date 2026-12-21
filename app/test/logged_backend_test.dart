@@ -33,6 +33,16 @@ void main() {
     expect(lines.where((l) => RegExp(r'^answer Answered \d+ms$').hasMatch(l)), hasLength(2));
   });
 
+  test('startPractice는 phase 클래스 이름과 카테고리·매너 id만 남긴다', () {
+    final lines = <String>[];
+    final b = LoggedBackend(FakeBackend(), log: lines.add);
+    final t = b.topics.value.first;
+
+    b.startPractice(t);
+    expect(lines.single, matches(RegExp('^startPractice Asking \\d+ms ${t.category} ${t.manner}\$')));
+    expect(lines.single, isNot(contains(t.title)));
+  });
+
   test('안쪽이 던지면 타입 이름 한 줄을 남기고 같은 예외를 다시 던진다', () async {
     final lines = <String>[];
 

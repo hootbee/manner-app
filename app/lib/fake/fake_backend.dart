@@ -24,6 +24,7 @@ class FakeBackend implements Backend {
         _solves = doneToday ? data.samples.length : 0,
         _todayXp = doneToday ? data.samples.length * 10 : 0,
         _xp = doneToday ? data.samples.length * 10 : 0,
+        _best = {if (doneToday) for (final s in data.samples) s.q.scenario},
         _noDay = noDay,
         _signIn = signIn,
         _unsynced = unsynced,
@@ -55,10 +56,12 @@ class FakeBackend implements Backend {
   bool _done;
   int _streak, _xp;
   int _solves, _todayXp; // 도전과제 일일: 오늘 풀이 수(다시 풀기 포함), 오늘 XP
+  final Set<String> _best; // best로 푼 적 있는 문제(scenario). 데일리와 연습을 같이 센다
 
   late final _challenges = ValueNotifier(_buildChallenges());
 
   late final _home = ValueNotifier(_build());
+  late final _topics = ValueNotifier(_buildTopics());
   final _stats = ValueNotifier(data.stats);
 
   @override
@@ -71,6 +74,8 @@ class FakeBackend implements Backend {
   ValueListenable<bool> get online => _online;
   @override
   ValueListenable<Challenges> get challenges => _challenges;
+  @override
+  ValueListenable<List<Topic>> get topics => _topics;
 
   void setOnline(bool v) => _online.value = v;
 
@@ -103,6 +108,19 @@ class FakeBackend implements Backend {
         weekXp: data.weekXp + _todayXp,
       );
 
+  /// samples에서 처음 나온 (category, mannerId) 순서.
+  List<Topic> _buildTopics() => [
+        for (final (category, manner) in {for (final s in data.samples) (s.category, s.mannerId)})
+          if (data.samples.where((s) => s.category == category && s.mannerId == manner) case final qs)
+            Topic(
+              category: category,
+              manner: manner,
+              title: qs.first.manner,
+              solved: qs.where((s) => _best.contains(s.q.scenario)).length,
+              total: qs.length,
+            ),
+      ];
+
   int _previewTopicXp = 0;
   /// Isolated prototype topic rewards; does not change the live backend.
   void setPreviewTopicXp(int total) {
@@ -111,7 +129,8 @@ class FakeBackend implements Backend {
     _home.value = _build();
   }
 
-  void _addXp(int xp) {
+  void _addXp(int xp, {String? best}) {
+    if (best != null && _best.add(best)) _topics.value = _buildTopics();
     _xp += xp;
     _solves++;
     _todayXp += xp;
@@ -128,6 +147,8 @@ class FakeBackend implements Backend {
     _done = false;
     _solves = 0;
     _todayXp = 0;
+    _best.clear();
+    _topics.value = _buildTopics();
     _home.value = _build();
     _challenges.value = _buildChallenges();
   }
@@ -144,6 +165,9 @@ class FakeBackend implements Backend {
     if (_noDay || _done) throw StateError('준비된 하루가 없거나 오늘 이미 마쳤다');
     return _FakeSession(this);
   }
+
+  @override
+  Session startPractice(Topic topic) => _FakeSession(this, topic);
 
   @override
   Future<SignInResult> signIn() async {
@@ -170,17 +194,22 @@ class FakeBackend implements Backend {
   }
 }
 
-/// day-01 세트. best가 아닌 문제는 같은 문제를 맨 뒤에 retry로 다시 넣는다(ADR 0004 §4).
+/// topic이 null이면 day-01 세트, 아니면 그 주제의 연습 세트(장면·Intro 없음, 하루 완료 없음, ADR 0013 §2).
+/// best가 아닌 문제는 같은 문제를 맨 뒤에 retry로 다시 넣는다(ADR 0004 §4).
 class _FakeSession implements Session {
-  _FakeSession(this._b);
+  _FakeSession(this._b, [this._topic]);
   final FakeBackend _b;
+  final Topic? _topic;
 
-  final _queue = [for (final s in data.samples) (s: s, retry: false)];
+  late final _queue = [
+    for (final s in data.samples)
+      if (_topic == null || (s.category == _topic.category && s.mannerId == _topic.manner)) (s: s, retry: false),
+  ];
   var _i = 0;
   int _xp = 0, _combo = 0, _bestCombo = 0, _firstTry = 0;
   final _missed = <String>{}; // 처음 나온 순서
 
-  late final _phase = ValueNotifier<Phase>(_intro(0));
+  late final _phase = ValueNotifier<Phase>(_topic == null ? _intro(0) : _asking());
   @override
   ValueListenable<Phase> get phase => _phase;
 
@@ -209,7 +238,7 @@ class _FakeSession implements Session {
       _queue.add((s: s, retry: true));
       _missed.add(s.manner);
     }
-    _b._addXp(xp);
+    _b._addXp(xp, best: grade == Grade.best ? s.q.scenario : null);
 
     final last = _i + 1 == _queue.length;
     final n = last ? null : _queue[_i + 1];
@@ -226,7 +255,7 @@ class _FakeSession implements Session {
         options: s.e.options,
         evidence: s.e.evidence,
       ),
-      nextScene: n != null && !n.retry && n.s.scene != s.scene ? data.scenes[n.s.scene].$1 : null,
+      nextScene: _topic == null && n != null && !n.retry && n.s.scene != s.scene ? data.scenes[n.s.scene].$1 : null,
       last: last,
     );
   }
@@ -237,20 +266,20 @@ class _FakeSession implements Session {
       case Intro():
         _phase.value = _asking();
       case Answered(last: true):
-        _b._finishDay();
+        if (_topic == null) _b._finishDay();
         _phase.value = Finished(
           xpGained: _xp,
           firstTry: _firstTry,
-          total: data.samples.length,
+          total: _queue.where((x) => !x.retry).length,
           bestCombo: _bestCombo,
-          streak: _b._streak,
+          streak: _topic == null ? _b._streak : null,
           retryTomorrow: _missed.toList(),
         );
       case Answered():
         final scene = _queue[_i].s.scene;
         _i++;
         final n = _queue[_i];
-        _phase.value = !n.retry && n.s.scene != scene ? _intro(n.s.scene) : _asking();
+        _phase.value = _topic == null && !n.retry && n.s.scene != scene ? _intro(n.s.scene) : _asking();
       case Asking() || Finished():
         return;
     }
