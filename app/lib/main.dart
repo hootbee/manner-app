@@ -16,6 +16,7 @@ import 'logged_backend.dart';
 import 'screens/activity_preview.dart';
 import 'screens/activity_screen.dart';
 import 'screens/common_result_popup.dart';
+import 'screens/home_screen.dart';
 import 'screens/lesson_result_audio.dart';
 import 'screens/partner_selection_screen.dart';
 import 'screens/topic_completion.dart';
@@ -98,6 +99,10 @@ class _MannersPrototypeState extends State<MannersPrototype> {
   final _wardrobe = WardrobePreview();
   final _activity = ActivityPreview();
   PreviewTopicCompletion? _topicRewards;
+
+  // ADR 0014 §3. 시작할 때 한 번만 읽는다. MaterialApp은 다시 그릴 때 home을 다시 읽어
+  // 맨 아래 경로를 바꾸므로(테스트로 확인) build에서 읽지 않는다.
+  late final _partner = MannerPartner.values.asNameMap()[backend.partner.value];
   @override
   void initState() {
     super.initState();
@@ -171,7 +176,10 @@ class _MannersPrototypeState extends State<MannersPrototype> {
         fontFamily: 'Pretendard',
         splashFactory: InkRipple.splashFactory,
       ),
-      home: _WelcomeRoute(preview: widget.preview),
+      home: switch (_partner) {
+        final p? => HomeScreen(partner: p, preview: widget.preview),
+        null => _WelcomeRoute(preview: widget.preview),
+      },
     );
     final rewards = _topicRewards;
     return rewards == null

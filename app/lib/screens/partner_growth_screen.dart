@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../backend.dart';
 import 'partner_selection_screen.dart';
 import 'partner_artwork.dart';
 import 'home_screen.dart';
@@ -109,13 +110,17 @@ class PartnerGrowthScreen extends StatelessWidget {
                 child: WelcomeButton(
                   label: '이 파트너 선택하기',
                   primary: true,
-                  onPressed: () => Navigator.of(context).pushAndRemoveUntil(
-                    MaterialPageRoute<void>(
-                      builder: (_) =>
-                          HomeScreen(partner: partner, preview: preview),
-                    ),
-                    (_) => false,
-                  ),
+                  onPressed: () {
+                    // ADR 0014 §1. MannerPartner.name은 표시 이름('댕댕이')이라 enum 이름('dog')을 따로 꺼낸다.
+                    backend.choosePartner(EnumName(partner).name);
+                    Navigator.of(context).pushAndRemoveUntil(
+                      MaterialPageRoute<void>(
+                        builder: (_) =>
+                            HomeScreen(partner: partner, preview: preview),
+                      ),
+                      (_) => false,
+                    );
+                  },
                 ),
               ),
             ],
