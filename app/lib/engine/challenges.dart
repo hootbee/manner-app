@@ -45,7 +45,7 @@ class _Counts {
   for (final a in attempts) {
     final r = c.lookup(a.scenarioId);
     final q = r?.question;
-    final cat = (q?['tags'] as List?)?.whereType<String>().where(categories.contains).firstOrNull;
+    final cat = category(q);
     final best = a.grade == Grade.best;
     for (final (i, inPeriod) in periods.indexed) {
       if (!inPeriod(day(a.solvedOn))) continue;

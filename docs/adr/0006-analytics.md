@@ -36,7 +36,7 @@
 - `scenario_id`는 펼친 문제 id이고 최대 91자다(ADR 0003 §1). 문자열 값 한도 100자 안에 들어간다([수집 한도](https://support.google.com/analytics/answer/9267744)).
 - `scene`은 그만둔 순간의 문제가 처음 나온 장면 번호다. 장면 소개(`Intro`)에서 그만두면 그 장면 번호다.
 - 앱을 강제로 닫으면 `daily_quit`은 오지 않는다. 그만둔 수는 `daily_start − daily_complete`로 세고, `daily_quit`은 장면별 분포를 볼 때만 쓴다.
-- `answer`는 데일리와 카테고리 연습에서 모두 보낸다. 카테고리 연습의 시작·완료 이벤트는 그 기능을 넣을 때 정한다.
+- `answer`는 데일리와 카테고리 연습에서 모두 보낸다. 카테고리 연습의 시작·완료 이벤트는 보내지 않는다(ADR 0013).
 
 ### 2. 어디서 보내나: `live/` 안에서만
 - 이벤트 시점은 화면이 이미 부르는 `Backend` 메서드(`startDaily`, `answer`, `quit`, `next`, `signIn`)와 같다. 그래서 `live/`의 구현 안에서 보낸다. 화면과 `backend.dart`는 분석을 모르고, 인터페이스는 바뀌지 않는다(ADR 0002 §1·§2).

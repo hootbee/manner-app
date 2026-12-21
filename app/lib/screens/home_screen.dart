@@ -1,3 +1,4 @@
+import '../backend.dart';
 import 'wardrobe_screen.dart';
 import 'activity_screen.dart';
 import 'my_page_screen.dart';
@@ -240,12 +241,18 @@ class _HomeScreenState extends State<HomeScreen> {
                         Positioned(
                           left: 10,
                           top: _expanded ? 46 : 65,
-                          child: const Text(
-                            '안녕하세요, 준님!',
-                            style: TextStyle(
-                              fontSize: 21,
-                              fontWeight: FontWeight.w800,
-                            ),
+                          child: ValueListenableBuilder<Account?>(
+                            valueListenable: backend.account,
+                            builder: (_, account, _) {
+                              final name = account?.name ?? '';
+                              return Text(
+                                name.isEmpty ? '안녕하세요!' : '안녕하세요, $name님!',
+                                style: const TextStyle(
+                                  fontSize: 21,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              );
+                            },
                           ),
                         ),
                         Positioned(
@@ -285,11 +292,14 @@ class _HomeScreenState extends State<HomeScreen> {
                                     ),
                                   ),
                                   const SizedBox(width: 5),
-                                  const Text(
-                                    '7일 연속 학습',
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w700,
+                                  ValueListenableBuilder<Home>(
+                                    valueListenable: backend.home,
+                                    builder: (_, home, _) => Text(
+                                      '${home.streak}일 연속 학습',
+                                      style: const TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w700,
+                                      ),
                                     ),
                                   ),
                                 ],
@@ -302,33 +312,36 @@ class _HomeScreenState extends State<HomeScreen> {
                           right: 0,
                           bottom: 0,
                           child: _card(
-                            Row(
-                              children: [
-                                Text(
-                                  'Lv. ${2 + store.xp ~/ 400}',
-                                  style: TextStyle(
-                                    fontSize: 17,
-                                    fontWeight: FontWeight.w800,
-                                  ),
-                                ),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                  child: SizedBox(
-                                    height: 11,
-                                    child: _LitGauge(
-                                      value: (store.xp % 400) / 400,
+                            ValueListenableBuilder<Home>(
+                              valueListenable: backend.home,
+                              builder: (_, home, _) => Row(
+                                children: [
+                                  Text(
+                                    'Lv. ${home.level}',
+                                    style: TextStyle(
+                                      fontSize: 17,
+                                      fontWeight: FontWeight.w800,
                                     ),
                                   ),
-                                ),
-                                const SizedBox(width: 12),
-                                Text(
-                                  '${store.xp % 400} / 400 XP',
-                                  style: TextStyle(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w600,
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: SizedBox(
+                                      height: 11,
+                                      child: _LitGauge(
+                                        value: home.levelProgress,
+                                      ),
+                                    ),
                                   ),
-                                ),
-                              ],
+                                  const SizedBox(width: 12),
+                                  Text(
+                                    '${home.xp} XP',
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                             padding: const EdgeInsets.symmetric(
                               horizontal: 14,
@@ -904,8 +917,9 @@ class _GaugePainter extends CustomPainter {
           Paint()
             ..style = PaintingStyle.stroke
             ..strokeWidth = 11
-            ..color = const Color(0xFF252825)
-                .withValues(alpha: .08 + .03 * math.sin(t * math.pi * 2))
+            ..color = const Color(
+              0xFF252825,
+            ).withValues(alpha: .08 + .03 * math.sin(t * math.pi * 2))
             ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3),
         );
       }
