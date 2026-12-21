@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mannerfit/backend.dart';
 import 'package:mannerfit/fake/fake_backend.dart';
 import 'package:mannerfit/screens/home_screen.dart';
+import 'package:mannerfit/screens/keep_words.dart';
 import 'package:mannerfit/screens/partner_artwork.dart';
 import 'package:mannerfit/screens/partner_selection_screen.dart';
 import 'package:mannerfit/screens/session_screen.dart';
@@ -92,7 +93,7 @@ void main() {
   ) async {
     backend = FakeBackend(noDay: true);
     await mount(tester);
-    expect(find.text('준비된 하루가 없어요'), findsOneWidget);
+    expect(find.text(keepWords('준비된 하루가 없어요')), findsOneWidget);
     expect(find.text('0%'), findsOneWidget);
     expect(dailyButton(tester).onPressed, isNull);
 
@@ -109,7 +110,7 @@ void main() {
   ) async {
     backend = FakeBackend();
     await mount(tester);
-    expect(find.text('평범한 화요일'), findsOneWidget);
+    expect(find.text(keepWords('평범한 화요일')), findsOneWidget);
     expect(find.text('0%'), findsOneWidget);
     expect(find.text('10문제'), findsNothing);
     expect(find.text('0 / 10'), findsNothing);
@@ -121,7 +122,7 @@ void main() {
       ('18:50', '퇴근길 비'),
     ]) {
       expect(find.text(time), findsOneWidget);
-      expect(find.text(title), findsOneWidget);
+      expect(find.text(keepWords(title)), findsOneWidget);
     }
     await tester.pumpWidget(const SizedBox());
   });
@@ -162,7 +163,7 @@ void main() {
     backend = FakeBackend();
     await mount(tester);
     await tapText(tester, '시작하기');
-    expect(find.textContaining('출근길 인도'), findsOneWidget);
+    expect(find.textContaining(keepWords('출근길 인도')), findsOneWidget);
 
     final s = tester.widget<SessionScreen>(find.byType(SessionScreen)).session;
     while (s.phase.value is! Finished) {
