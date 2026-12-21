@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../backend.dart';
 import 'common_result_popup.dart';
+import 'keep_words.dart';
 import 'manners_learning_header.dart';
 import 'partner_artwork.dart';
 import 'partner_selection_screen.dart';
@@ -105,7 +106,7 @@ class _SessionScreenState extends State<SessionScreen> {
   List<Widget> _intro(Intro p) => [
         Text(p.dayTitle, style: const TextStyle(color: Colors.black54)),
         const SizedBox(height: 8),
-        Text('${p.scene.time}  ${p.scene.title}', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+        Text(keepWords('${p.scene.time}  ${p.scene.title}'), semanticsLabel: '${p.scene.time}  ${p.scene.title}', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
         const SizedBox(height: 12),
         Text(p.intro, style: const TextStyle(fontSize: 16)),
       ];
@@ -136,7 +137,7 @@ class _SessionScreenState extends State<SessionScreen> {
       Row(children: [
         ResultFeedbackSymbol(correct: e.grade == Grade.best, size: 32),
         const SizedBox(width: 12),
-        Expanded(child: Text(e.title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700))),
+        Expanded(child: Text(keepWords(e.title), semanticsLabel: e.title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700))),
       ]),
       const SizedBox(height: 8),
       Text(e.why),

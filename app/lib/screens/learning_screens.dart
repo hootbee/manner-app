@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'learning_catalog.dart';
 import 'partner_artwork.dart';
 import 'partner_selection_screen.dart';
+import 'keep_words.dart';
 import 'session_screen.dart';
 
 const _ink = Color(0xFF202522);
@@ -792,7 +793,8 @@ class _LessonRow extends StatelessWidget {
                       children: [
                         if (wrap)
                           Text(
-                            title,
+                            keepWords(title),
+                            semanticsLabel: title,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: titleStyle,
