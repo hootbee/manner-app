@@ -49,6 +49,8 @@ abstract interface class Backend {
   Future<DeleteResult> deleteAccount();
   ValueListenable<List<Topic>> get topics;    // 카테고리 연습의 주제(카테고리 안의 매너). 카테고리 순서 다음 매너 id 순(ADR 0013 §2·§3)
   Session startPractice(Topic topic);         // 첫 Phase는 Asking. Finished.streak·coinsGained는 null(ADR 0013 §3)
+  ValueListenable<String?> get partner;       // 고른 파트너의 enum 이름('cat'·'dog'·'monkey'). null이면 환영 화면에서 시작(ADR 0014)
+  void choosePartner(String name);            // 기기에만 저장. 로그아웃·탈퇴로 기기 기록이 지워지면 null(ADR 0014)
 }
 
 class Home { final DayCard? today; final int streak, reviewsDue, xp, level, coins; final double levelProgress; } // today가 null이면 준비된 하루가 없다. coins는 잔액(음수일 수 있다, ADR 0012)
@@ -142,7 +144,7 @@ Future<void> main() async {
   - 같은 요청 두 번: `answer`는 `Asking`이 아니면 무시하고, `next`는 `Finished`에서 무시한다. 기록이 두 번 쓰이지 않는다. 실제 구현은 로컬 기록을 쓴 뒤에 `Answered`를 낸다.
   - 기기 두 대: pull 뒤 실제 구현이 `home`, `stats`를 다시 계산해 내보내면 화면은 저절로 다시 그려진다. 자정을 넘겨 켜 둔 앱도 앞으로 올 때 다시 계산한다.
   - 견본과 다른 점: 견본의 콤보 보너스 XP(+5)와 나가기 시트의 "XP는 하루를 마쳐야 받아요" 문구는 ADR 0001 §4와 어긋나므로 화면에 옮기지 않는다.
-- **다시 볼 조건**: 오류 신고(설정의 "해설 오류 신고"), 알림 설정을 넣을 때 메서드를 더한다. 오류 신고와 알림은 각자 ADR에서 정한다. 도전과제는 값 하나(`challenges`)로 더했다(ADR 0010). 카테고리 연습은 `topics`와 `startPractice`로 더했다(ADR 0013).
+- **다시 볼 조건**: 오류 신고(설정의 "해설 오류 신고"), 알림 설정을 넣을 때 메서드를 더한다. 오류 신고와 알림은 각자 ADR에서 정한다. 도전과제는 값 하나(`challenges`)로 더했다(ADR 0010). 카테고리 연습은 `topics`와 `startPractice`로 더했다(ADR 0013). 파트너는 `partner`와 `choosePartner`로 더했다(ADR 0014).
 
 ## 작업 목록 (1이 끝나면 2~6과 7~10을 동시에 한다. 11은 7~10 뒤)
 | # | 담당 | 작업 | 먼저 쓸 실패하는 테스트 |
