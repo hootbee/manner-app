@@ -63,6 +63,11 @@ void main() {
     expect(expanded('A-crosswalk-01').map((s) => s['id']), ['A-crosswalk-01']);
   });
 
+  // 출시 뒤 둘째 날부터 "준비된 하루가 없어요"가 뜨지 않게, 적어도 한 주는 이어진다.
+  test('은퇴하지 않은 데일리가 7개 이상이다', () {
+    expect(content.days.where((d) => d['retired'] != true).length, greaterThanOrEqualTo(7));
+  });
+
   group('은퇴와 조회', retiredTests);
 }
 
