@@ -49,7 +49,7 @@ abstract interface class Backend {
   Future<DeleteResult> deleteAccount();
   ValueListenable<List<Topic>> get topics;    // 카테고리 연습의 주제(카테고리 안의 매너). 카테고리 순서 다음 매너 id 순(ADR 0013 §2·§3)
   Session startPractice(Topic topic);         // 첫 Phase는 Asking. Finished.streak·coinsGained는 null(ADR 0013 §3)
-  ValueListenable<String?> get partner;       // 고른 파트너 이름(MannerPartner.name). null이면 환영 화면에서 시작(ADR 0014)
+  ValueListenable<String?> get partner;       // 고른 파트너의 enum 이름('cat'·'dog'·'monkey'). null이면 환영 화면에서 시작(ADR 0014)
   void choosePartner(String name);            // 기기에만 저장. 로그아웃·탈퇴로 기기 기록이 지워지면 null(ADR 0014)
 }
 
