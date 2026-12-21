@@ -50,6 +50,14 @@ class Store {
   void addDayCompletion(DayCompletion d) =>
       _add('day_completions', {'id': d.id, 'day_id': d.dayId, 'completed_on': _date(d.completedOn)});
 
+  /// ADR 0014: 고른 파트너 이름. 기기에만 두고 push·pull·unsynced는 보지 않는다. 문자열이 아니면 null.
+  String? get partner => _data['partner'] is String ? _data['partner'] : null;
+
+  void setPartner(String name) {
+    _data['partner'] = name;
+    _save();
+  }
+
   /// ADR 0001 §3의 push 뒤 pull. 로그인 전이면 바로 끝난다. 오류는 그대로 던진다.
   Future<void> sync(String table) => _inLine(() => _sync(table));
 
