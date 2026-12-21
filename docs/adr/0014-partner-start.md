@@ -64,7 +64,8 @@ abstract interface class Backend {
 2. ADR 0002 §2 `Backend`: `partner`, `choosePartner` 두 줄을 더했다. 결과 절 "다시 볼 조건"에 파트너를 더했다.
 3. ADR 0005 §1·§4: `records.json`에 고른 파트너를 두고 `Store`에 `partner`, `setPartner`를 더했다.
 4. ADR 0013 "팀원이 정할 것"의 게스트 인사 문구: "파트너는 화면 상태"를 `backend.partner`(ADR 0014)로 바꿨다.
-5. `docs/concept.md`: 바꾸지 않았다(온보딩은 처음 한 번이라는 뜻과 맞다).
+5. ADR 0007 §4 "남기지 않는 것": 메서드 인자 예외에 `choosePartner`의 파트너 이름을 더했다.
+6. `docs/concept.md`: 바꾸지 않았다(온보딩은 처음 한 번이라는 뜻과 맞다).
 
 ## 작업 목록
 PR 하나에 작업 하나다. 1 뒤에 3, 2 뒤에 3·4, 4 뒤에 5를 한다. 화면 테스트는 `FakeBackend`로 한다.
