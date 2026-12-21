@@ -23,7 +23,7 @@ import 'screens/topic_completion.dart';
 import 'screens/transport_progress.dart';
 import 'screens/wardrobe_preview.dart';
 import 'screens/wardrobe_screen.dart';
-import 'screens/welcome_screen.dart';
+import 'screens/welcome_route.dart';
 
 // ADR 0002 §3. FAKE를 주면 가짜(묶음 이름은 FakeBackend.preset), 아니면 실제. 릴리스는 항상 실제다.
 const fake = String.fromEnvironment('FAKE');
@@ -178,7 +178,7 @@ class _MannersPrototypeState extends State<MannersPrototype> {
       ),
       home: switch (_partner) {
         final p? => HomeScreen(partner: p, preview: widget.preview),
-        null => _WelcomeRoute(preview: widget.preview),
+        null => WelcomeRoute(preview: widget.preview),
       },
     );
     final rewards = _topicRewards;
@@ -186,37 +186,4 @@ class _MannersPrototypeState extends State<MannersPrototype> {
         ? app
         : TopicCompletionBinding(gateway: rewards, child: app);
   }
-}
-
-class _WelcomeRoute extends StatelessWidget {
-  const _WelcomeRoute({required this.preview});
-  final bool preview;
-
-  void _toPartner(BuildContext context) => Navigator.of(context).push(
-    MaterialPageRoute<void>(
-      builder: (_) => PartnerSelectionScreen(preview: preview),
-    ),
-  );
-
-  Future<void> _google(BuildContext context) async {
-    final r = await backend.signIn();
-    if (!context.mounted) return;
-    if (r == SignInResult.ok) return _toPartner(context);
-    if (r == SignInResult.cancelled) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          r == SignInResult.offline
-              ? '인터넷에 연결되지 않았어요.'
-              : '로그인하지 못했어요. 다시 시도해 주세요.',
-        ),
-      ),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) => WelcomeScreen(
-    onStart: () => _toPartner(context),
-    onGoogle: () => _google(context),
-  );
 }
