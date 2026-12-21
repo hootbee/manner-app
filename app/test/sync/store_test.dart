@@ -1,7 +1,10 @@
 // ADR 0005 §5: Supabase 없이 늘 도는 저장소 테스트.
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:mannerfit/engine/engine.dart';
 import 'package:mannerfit/sync/store.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -80,5 +83,63 @@ void main() {
     final s = Store(file, offline)..addAttempt(a);
     await s.sync('attempts');
     expect(s.unsynced, 1);
+  });
+
+  group('파트너 (ADR 0014)', () {
+    test('setPartner 뒤 같은 파일로 새 Store를 열면 partner가 남아 있다', () {
+      Store(file, offline).setPartner('cat');
+      expect(Store(file, offline).partner, 'cat');
+    });
+
+    test('clear() 뒤 partner가 null이고 새 Store도 null이다', () async {
+      final s = Store(file, offline)..setPartner('cat');
+      await s.clear();
+      expect(s.partner, isNull);
+      expect(Store(file, offline).partner, isNull);
+    });
+
+    test('partner 키가 없는 기존 형식 파일은 null이다', () {
+      file.writeAsStringSync('{"attempts": [], "cursors": {}}');
+      expect(Store(file, offline).partner, isNull);
+    });
+
+    test('"partner": 123이면 null이다', () {
+      file.writeAsStringSync('{"partner": 123}');
+      expect(Store(file, offline).partner, isNull);
+    });
+
+    test('setPartner 뒤 unsynced는 그대로이고 push 요청에 partner가 없다', () async {
+      final bodies = <String>[];
+      final client = SupabaseClient(
+        'http://sb.test',
+        'anon',
+        authOptions: const AuthClientOptions(autoRefreshToken: false),
+        httpClient: MockClient((r) async {
+          if (r.method == 'POST') bodies.add(r.body);
+          final res = r.method == 'GET'
+              ? http.Response('[]', 200, headers: {'content-type': 'application/json'})
+              : http.Response('', 201);
+          return http.Response.bytes(res.bodyBytes, res.statusCode, headers: res.headers, request: r); // postgrest는 응답의 request를 읽는다
+        }),
+      );
+      await client.auth.recoverSession(jsonEncode({
+        'access_token': 't',
+        'token_type': 'bearer',
+        'expires_in': 3600,
+        'refresh_token': 'r',
+        'user': {'id': 'u1', 'aud': 'authenticated', 'created_at': '2026-10-27T00:00:00Z', 'app_metadata': {}, 'user_metadata': {}},
+      }));
+      final s = Store(file, client)..addAttempt(a);
+      s.setPartner('cat');
+      expect(s.unsynced, 1);
+      for (final t in tables) {
+        await s.sync(t);
+      }
+      expect(bodies, hasLength(1));
+      final rows = (jsonDecode(bodies.single) as List).cast<Map<String, dynamic>>();
+      expect(rows.single.keys, unorderedEquals(['id', 'scenario_id', 'grade', 'solved_on'])); // partner 키 없음
+      expect(rows.single['id'], a.id);
+      await client.dispose();
+    });
   });
 }
