@@ -106,6 +106,12 @@ class LiveBackend implements Backend {
   ValueListenable<Challenges> get challenges => _challenges;
   @override
   ValueListenable<List<Topic>> get topics => _topics;
+  // ADR 0014 작업 3에서 Store에 잇는다. 그때까지는 메모리에만 두어 다시 켜면 null이다.
+  @override
+  ValueListenable<String?> get partner => _partner;
+  final _partner = ValueNotifier<String?>(null);
+  @override
+  void choosePartner(String name) => _partner.value = name;
 
   void _refresh() {
     final today = _now(), attempts = _store.attempts, done = _store.dayCompletions;

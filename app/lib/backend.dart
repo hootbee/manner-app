@@ -16,6 +16,8 @@ abstract interface class Backend {
   Future<DeleteResult> deleteAccount();
   ValueListenable<List<Topic>> get topics; // 카테고리 6개의 주제 전부. 카테고리 순서 다음 매너 id 순. 화면이 category로 거른다
   Session startPractice(Topic topic); // 첫 Phase는 Asking. Finished.streak·coinsGained는 null. 기록은 answer()에서만 쓴다
+  ValueListenable<String?> get partner; // 고른 파트너의 enum 이름('cat'·'dog'·'monkey'). `partner.name`이 아니라 `EnumName(partner).name`으로 만든다(ADR 0014 §2). null이면 아직 안 골랐다
+  void choosePartner(String name); // 기기에만 저장한다. 로그아웃·탈퇴로 기기 기록이 지워지면 null로 돌아간다
 }
 
 /// 카테고리 연습의 주제(ADR 0013 §2). 화면은 받은 값을 그대로 startPractice에 돌려준다.

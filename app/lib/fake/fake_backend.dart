@@ -17,7 +17,9 @@ class FakeBackend implements Backend {
     int unsynced = 0,
     DeleteResult delete = DeleteResult.ok,
     Duration delay = const Duration(milliseconds: 300),
+    String? partner,
   })  : _online = ValueNotifier(online),
+        _partner = ValueNotifier(partner),
         _account = ValueNotifier(account),
         _done = doneToday,
         _streak = streak ?? (doneToday ? 1 : 0),
@@ -48,6 +50,7 @@ class FakeBackend implements Backend {
 
   final ValueNotifier<bool> _online;
   final ValueNotifier<Account?> _account;
+  final ValueNotifier<String?> _partner;
   final bool _noDay;
   final SignInResult _signIn;
   final int _unsynced;
@@ -76,6 +79,10 @@ class FakeBackend implements Backend {
   ValueListenable<Challenges> get challenges => _challenges;
   @override
   ValueListenable<List<Topic>> get topics => _topics;
+  @override
+  ValueListenable<String?> get partner => _partner;
+  @override
+  void choosePartner(String name) => _partner.value = name;
 
   void setOnline(bool v) => _online.value = v;
 
@@ -141,6 +148,7 @@ class FakeBackend implements Backend {
   /// 실제 구현은 로그아웃·탈퇴 때 로컬 기록을 지운다(ADR 0001 §3·§5-3). 기록이 없으면 처음 상태다.
   void _signedOut() {
     _account.value = null;
+    _partner.value = null;
     _xp = 0;
     _previewTopicXp = 0;
     _streak = 0;
