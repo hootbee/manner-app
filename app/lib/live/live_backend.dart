@@ -106,14 +106,18 @@ class LiveBackend implements Backend {
   ValueListenable<Challenges> get challenges => _challenges;
   @override
   ValueListenable<List<Topic>> get topics => _topics;
-  // ADR 0014 작업 3에서 Store에 잇는다. 그때까지는 메모리에만 두어 다시 켜면 null이다.
   @override
   ValueListenable<String?> get partner => _partner;
-  final _partner = ValueNotifier<String?>(null);
+  final _partner = ValueNotifier<String?>(null); // 생성자의 _refresh()가 Store에서 채운다
+  /// ADR 0014: 기기 기록 파일에만 둔다. Store.clear(로그아웃·탈퇴) 뒤 _refresh()가 null로 돌린다.
   @override
-  void choosePartner(String name) => _partner.value = name;
+  void choosePartner(String name) {
+    _store.setPartner(name);
+    _partner.value = _store.partner;
+  }
 
   void _refresh() {
+    _partner.value = _store.partner;
     final today = _now(), attempts = _store.attempts, done = _store.dayCompletions;
     final boxes = engine.boxes(_content, attempts);
     final pos = engine.dailyPosition(_content, done, today);
