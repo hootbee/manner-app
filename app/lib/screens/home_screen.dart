@@ -3,14 +3,7 @@ import 'wardrobe_screen.dart';
 import 'activity_screen.dart';
 import 'my_page_screen.dart';
 import 'challenges_screen.dart';
-import 'digital_questions.dart';
-import 'school_questions.dart';
-import 'conversation_questions.dart';
-import 'dining_questions.dart';
-import 'public_questions.dart';
-import 'transport_progress.dart';
-import 'transport_questions.dart';
-import 'transport_lesson_screen.dart';
+import 'session_screen.dart';
 
 import 'dart:math' as math;
 
@@ -18,44 +11,17 @@ import 'package:flutter/material.dart';
 
 import 'partner_selection_screen.dart';
 import 'partner_artwork.dart';
-import 'daily_mission_progress.dart';
 import 'learning_screens.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({
-    super.key,
-    required this.partner,
-    this.progress = const DailyMissionProgress(
-      completed: int.fromEnvironment('DEMO_COMPLETED'),
-    ),
-    this.onLearn,
-    this.preview = false,
-  });
+  const HomeScreen({super.key, required this.partner, this.preview = false});
   final MannerPartner partner;
   final bool preview;
-  final DailyMissionProgress progress;
-  final VoidCallback? onLearn;
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  void _refresh() {
-    if (mounted) setState(() {});
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    TransportProgress.instance.addListener(_refresh);
-  }
-
-  @override
-  void dispose() {
-    TransportProgress.instance.removeListener(_refresh);
-    super.dispose();
-  }
-
   bool _attendanceChecked = false;
   @override
   void didChangeDependencies() {
@@ -77,7 +43,25 @@ class _HomeScreenState extends State<HomeScreen> {
     ),
   );
   bool _expanded = false;
-  int? _focusedRecord;
+  bool _opening = false; // 두 번 눌러도 데일리를 한 번만 연다
+
+  /// 데일리 진입(ADR 0013 §4). doneToday거나 하루가 없으면 버튼이 null이라 여기 오지 않는다.
+  Future<void> _openDaily() async {
+    if (_opening) return;
+    _opening = true;
+    try {
+      final session = backend.startDaily(); // builder는 여러 번 불릴 수 있어 밖에서 한 번만 연다
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) =>
+              SessionScreen(session: session, partner: widget.partner),
+        ),
+      );
+    } finally {
+      _opening = false; // startDaily가 던져도 버튼이 잠기지 않는다
+    }
+  }
+
   Future<void> _openLearning() async {
     final destination = await Navigator.of(context).push<String>(
       MaterialPageRoute(
@@ -130,11 +114,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final store = TransportProgress.instance;
-    final records = store.todayRecords;
-    final p = records.isEmpty
-        ? widget.progress
-        : DailyMissionProgress(completed: records.length.clamp(0, 10));
     final reduced = MediaQuery.disableAnimationsOf(context);
     return Scaffold(
       backgroundColor: const Color(0xFFF9F9F9),
@@ -403,344 +382,206 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 const SizedBox(height: 12),
                 _card(
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Row(
+                  ValueListenableBuilder<Home>(
+                    valueListenable: backend.home,
+                    builder: (_, home, _) {
+                      // 오늘 진행은 0 아니면 끝이다(ADR 0013 §4).
+                      final today = home.today;
+                      final done = today?.doneToday ?? false;
+                      final encouragement = today == null
+                          ? ''
+                          : done
+                          ? '오늘도 고생했어요!! 멋지게 해냈어요.'
+                          : '오늘도 화이팅! 작은 배려를 시작해 볼까요?';
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          const Icon(Icons.track_changes, size: 25),
-                          const SizedBox(width: 6),
-                          const Expanded(
-                            child: Text(
-                              '오늘의 데일리 미션',
-                              style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                          ),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 7,
-                              vertical: 3,
-                            ),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFF0F0F0),
-                              borderRadius: BorderRadius.circular(15),
-                            ),
-                            child: Text(
-                              '${p.total}문제',
-                              style: const TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(top: 6, bottom: 12),
-                        child: AnimatedSwitcher(
-                          duration: Duration(milliseconds: reduced ? 0 : 220),
-                          child: Text(
-                            p.encouragement,
-                            key: ValueKey(p.encouragement),
-                            style: const TextStyle(
-                              fontSize: 11,
-                              color: Colors.black54,
-                            ),
-                          ),
-                        ),
-                      ),
-                      Row(
-                        children: [
-                          SizedBox(
-                            width: _expanded ? 78 : 96,
-                            height: _expanded ? 78 : 96,
-                            child: Stack(
-                              alignment: Alignment.center,
-                              children: [
-                                Positioned.fill(
-                                  child: _LitGauge(
-                                    value: p.fraction,
-                                    circular: true,
+                          const Row(
+                            children: [
+                              Icon(Icons.track_changes, size: 25),
+                              SizedBox(width: 6),
+                              Expanded(
+                                child: Text(
+                                  '오늘의 데일리 미션',
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.w800,
                                   ),
                                 ),
-                                Column(
-                                  mainAxisSize: MainAxisSize.min,
+                              ),
+                            ],
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(top: 6, bottom: 12),
+                            child: AnimatedSwitcher(
+                              duration: Duration(
+                                milliseconds: reduced ? 0 : 220,
+                              ),
+                              child: Text(
+                                encouragement,
+                                key: ValueKey(encouragement),
+                                style: const TextStyle(
+                                  fontSize: 11,
+                                  color: Colors.black54,
+                                ),
+                              ),
+                            ),
+                          ),
+                          Row(
+                            children: [
+                              SizedBox(
+                                width: _expanded ? 78 : 96,
+                                height: _expanded ? 78 : 96,
+                                child: Stack(
+                                  alignment: Alignment.center,
                                   children: [
+                                    Positioned.fill(
+                                      child: _LitGauge(
+                                        value: done ? 1 : 0,
+                                        circular: true,
+                                      ),
+                                    ),
                                     Text(
-                                      '${(p.fraction * 100).round()}%',
+                                      done ? '100%' : '0%',
                                       maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
                                       style: const TextStyle(
                                         fontSize: 23,
                                         fontWeight: FontWeight.w800,
                                       ),
                                     ),
-                                    Text(
-                                      '${p.completed} / ${p.total}',
-                                      style: const TextStyle(fontSize: 11),
-                                    ),
                                   ],
                                 ),
-                              ],
-                            ),
-                          ),
-                          Container(
-                            width: 1,
-                            height: 85,
-                            margin: const EdgeInsets.symmetric(horizontal: 13),
-                            color: const Color(0xFFE1E1E1),
-                          ),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                const Text(
-                                  '오늘의 테마 학습',
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w800,
-                                  ),
+                              ),
+                              Container(
+                                width: 1,
+                                height: 85,
+                                margin: const EdgeInsets.symmetric(
+                                  horizontal: 13,
                                 ),
-                                const Padding(
-                                  padding: EdgeInsets.only(top: 5, bottom: 10),
-                                  child: Text(
-                                    '대중교통 상황 속 기본 매너 익히기',
-                                    style: TextStyle(
-                                      fontSize: 10,
-                                      height: 1.4,
-                                      color: Colors.black54,
-                                    ),
-                                  ),
-                                ),
-                                PrismaticButton(
-                                  label: p.action,
-                                  complete: p.isComplete,
-                                  onPressed:
-                                      widget.onLearn ??
-                                      () {
-                                        final next = transportQuestions
-                                            .indexWhere(
-                                              (q) =>
-                                                  store
-                                                      .sessions[q.id]
-                                                      ?.firstCompletedAt ==
-                                                  null,
-                                            );
-                                        Navigator.of(context).push(
-                                          MaterialPageRoute<void>(
-                                            builder: (_) =>
-                                                TransportLessonScreen(
-                                                  index: next < 0 ? 0 : next,
-                                                  partner: widget.partner,
-                                                ),
-                                          ),
-                                        );
-                                      },
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                      _MotionSize(
-                        duration: Duration(milliseconds: reduced ? 0 : 280),
-                        alignment: Alignment.topCenter,
-                        child: !_expanded
-                            ? const SizedBox.shrink()
-                            : Padding(
-                                padding: const EdgeInsets.only(top: 8),
+                                color: const Color(0xFFE1E1E1),
+                              ),
+                              Expanded(
                                 child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
                                   children: [
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: List.generate(
-                                        p.total,
-                                        (i) => Semantics(
-                                          label:
-                                              '${i + 1}번 문제 ${i < p.completed ? '완료' : '미완료'}',
-                                          child: SizedBox(
-                                            width: 26,
-                                            height: 24,
-                                            child: InkWell(
-                                              onTap: i < p.completed
-                                                  ? () => setState(
-                                                      () => _focusedRecord = i,
-                                                    )
-                                                  : null,
-                                              borderRadius:
-                                                  BorderRadius.circular(20),
-                                              child: Center(
-                                                child: Icon(
-                                                  i < p.completed
-                                                      ? Icons.check_circle
-                                                      : Icons.circle,
-                                                  color: i < p.completed
-                                                      ? Colors.black
-                                                      : const Color(0xFFDDDDDD),
-                                                  size: 17,
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
+                                    Text(
+                                      today?.title ?? '준비된 하루가 없어요',
+                                      style: const TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w800,
                                       ),
                                     ),
-                                    if (p.completed == 0)
-                                      const Padding(
-                                        padding: EdgeInsets.all(10),
+                                    if (done && today!.nextTitle != null)
+                                      Padding(
+                                        padding: const EdgeInsets.only(top: 5),
                                         child: Text(
-                                          '아직 학습 기록이 없어요. 첫 문제를 시작해 볼까요?',
-                                          style: TextStyle(
-                                            fontSize: 11,
+                                          '다음 하루: ${today.nextTitle}',
+                                          style: const TextStyle(
+                                            fontSize: 10,
+                                            height: 1.4,
                                             color: Colors.black54,
                                           ),
                                         ),
-                                      )
-                                    else ...[
-                                      if (_focusedRecord != null &&
-                                          _focusedRecord! < p.completed)
-                                        Container(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 12,
-                                            vertical: 4,
-                                          ),
-                                          margin: const EdgeInsets.only(
-                                            bottom: 6,
-                                          ),
-                                          decoration: BoxDecoration(
-                                            border: Border.all(),
-                                            borderRadius: BorderRadius.circular(
-                                              20,
-                                            ),
-                                          ),
-                                          child: Text(
-                                            '${_focusedRecord! + 1}번 문제 완료 · ${records.isEmpty ? p.timeAt(_focusedRecord!) : records[_focusedRecord!].value.firstCompletedAt!.toLocal().toString().substring(11, 16)}',
-                                            style: const TextStyle(
-                                              fontSize: 11,
-                                            ),
-                                          ),
-                                        ),
-                                      for (var i = 0; i < p.completed; i++)
-                                        InkWell(
-                                          onTap: () => setState(
-                                            () => _focusedRecord = i,
-                                          ),
-                                          child: Container(
-                                            padding: const EdgeInsets.symmetric(
-                                              vertical: 2,
-                                              horizontal: 2,
-                                            ),
-                                            decoration: BoxDecoration(
-                                              color: _focusedRecord == i
-                                                  ? const Color(0xFFF1F1F1)
-                                                  : null,
-                                              border: const Border(
-                                                top: BorderSide(
-                                                  color: Color(0xFFF0F0F0),
-                                                ),
-                                              ),
-                                            ),
-                                            child: Row(
-                                              children: [
-                                                CircleAvatar(
-                                                  radius: 9,
-                                                  backgroundColor: const Color(
-                                                    0xFFE7E7E7,
-                                                  ),
-                                                  child: Text(
-                                                    '${i + 1}',
-                                                    style: const TextStyle(
-                                                      fontSize: 10,
-                                                      color: Colors.black,
-                                                    ),
-                                                  ),
-                                                ),
-                                                const SizedBox(width: 8),
-                                                Expanded(
-                                                  child: Text(
-                                                    records.isEmpty
-                                                        ? p.titleAt(i)
-                                                        : [
-                                                                ...transportQuestions,
-                                                                ...publicQuestions,
-                                                                ...diningQuestions,
-                                                                ...conversationQuestions,
-                                                                ...schoolQuestions,
-                                                                ...digitalQuestions,
-                                                              ]
-                                                              .firstWhere(
-                                                                (q) =>
-                                                                    q.id ==
-                                                                    records[i]
-                                                                        .key,
-                                                              )
-                                                              .title
-                                                              .replaceAll(
-                                                                '\n',
-                                                                ' ',
-                                                              ),
-                                                    style: const TextStyle(
-                                                      fontSize: 10,
-                                                      fontWeight:
-                                                          FontWeight.w600,
-                                                    ),
-                                                  ),
-                                                ),
-                                                Text(
-                                                  records.isEmpty
-                                                      ? p.timeAt(i)
-                                                      : '${records[i].value.firstCompletedAt!.hour.toString().padLeft(2, '0')}:${records[i].value.firstCompletedAt!.minute.toString().padLeft(2, '0')}',
-                                                  style: const TextStyle(
-                                                    fontSize: 9,
-                                                    color: Colors.black54,
-                                                  ),
-                                                ),
-                                                const SizedBox(width: 6),
-                                                const Icon(
-                                                  Icons.check_circle,
-                                                  size: 16,
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                    ],
+                                      ),
+                                    const SizedBox(height: 10),
+                                    PrismaticButton(
+                                      label: done ? '오늘의 학습 완료' : '시작하기',
+                                      complete: done,
+                                      onPressed: today == null || done
+                                          ? null
+                                          : _openDaily,
+                                    ),
                                   ],
                                 ),
                               ),
-                      ),
-                      const SizedBox(height: 12),
-                      const Divider(height: 1, color: Color(0xFFE7E7E7)),
-                      InkWell(
-                        onTap: () => setState(() => _expanded = !_expanded),
-                        child: Padding(
-                          padding: const EdgeInsets.only(top: 10),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(
-                                _expanded ? '학습 기록 접기' : '학습 기록 펼치기',
-                                style: const TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                              const SizedBox(width: 5),
-                              Icon(
-                                _expanded
-                                    ? Icons.keyboard_arrow_up
-                                    : Icons.keyboard_arrow_down,
-                                size: 20,
-                              ),
                             ],
                           ),
-                        ),
-                      ),
-                    ],
+                          if (today != null) ...[
+                            _MotionSize(
+                              duration: Duration(
+                                milliseconds: reduced ? 0 : 280,
+                              ),
+                              alignment: Alignment.topCenter,
+                              child: !_expanded
+                                  ? const SizedBox.shrink()
+                                  : Padding(
+                                      padding: const EdgeInsets.only(top: 8),
+                                      child: Column(
+                                        children: [
+                                          for (final scene in today.scenes)
+                                            Container(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    vertical: 4,
+                                                    horizontal: 2,
+                                                  ),
+                                              decoration: const BoxDecoration(
+                                                border: Border(
+                                                  top: BorderSide(
+                                                    color: Color(0xFFF0F0F0),
+                                                  ),
+                                                ),
+                                              ),
+                                              child: Row(
+                                                children: [
+                                                  Text(
+                                                    scene.time,
+                                                    style: const TextStyle(
+                                                      fontSize: 10,
+                                                      color: Colors.black54,
+                                                    ),
+                                                  ),
+                                                  const SizedBox(width: 8),
+                                                  Expanded(
+                                                    child: Text(
+                                                      scene.title,
+                                                      style: const TextStyle(
+                                                        fontSize: 10,
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                        ],
+                                      ),
+                                    ),
+                            ),
+                            const SizedBox(height: 12),
+                            const Divider(height: 1, color: Color(0xFFE7E7E7)),
+                            InkWell(
+                              onTap: () =>
+                                  setState(() => _expanded = !_expanded),
+                              child: Padding(
+                                padding: const EdgeInsets.only(top: 10),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Text(
+                                      _expanded ? '오늘의 장면 접기' : '오늘의 장면 펼치기',
+                                      style: const TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 5),
+                                    Icon(
+                                      _expanded
+                                          ? Icons.keyboard_arrow_up
+                                          : Icons.keyboard_arrow_down,
+                                      size: 20,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ],
+                      );
+                    },
                   ),
                 ),
                 const SizedBox(height: 12),
