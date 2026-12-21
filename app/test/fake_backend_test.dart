@@ -236,4 +236,40 @@ void main() {
       expect(FakeBackend(doneToday: true).topics.value.every((t) => t.solved == t.total), isTrue);
     });
   });
+
+  group('고른 파트너 (ADR 0014 작업 2)', () {
+    test('처음에는 null이고 생성자 값으로 시작하며 프리셋은 null이다', () {
+      expect(FakeBackend().partner.value, isNull);
+      expect(FakeBackend(partner: 'cat').partner.value, 'cat');
+      expect(FakeBackend.preset('guest').partner.value, isNull);
+      expect(FakeBackend.preset('signedIn').partner.value, isNull);
+    });
+    test('choosePartner는 덮어쓴다. 같은 요청 두 번도 같다', () {
+      final fake = FakeBackend(partner: 'cat');
+      fake.choosePartner('dog');
+      expect(fake.partner.value, 'dog');
+      fake.choosePartner('dog');
+      expect(fake.partner.value, 'dog');
+    });
+    test('signOut이 SignedOut이면 null, WouldLose면 그대로다', () async {
+      final fake = FakeBackend(partner: 'cat', unsynced: 1, delay: Duration.zero);
+      expect(await fake.signOut(), isA<WouldLose>());
+      expect(fake.partner.value, 'cat');
+      expect(await fake.signOut(discardUnsynced: true), isA<SignedOut>());
+      expect(fake.partner.value, isNull);
+    });
+    test('deleteAccount가 ok면 null, failed면 그대로다', () async {
+      final ok = FakeBackend(account: const Account(name: 'a', email: 'b'), partner: 'cat', delay: Duration.zero);
+      expect(await ok.deleteAccount(), DeleteResult.ok);
+      expect(ok.partner.value, isNull);
+
+      final failed = FakeBackend(
+          account: const Account(name: 'a', email: 'b'),
+          partner: 'cat',
+          delete: DeleteResult.failed,
+          delay: Duration.zero);
+      expect(await failed.deleteAccount(), DeleteResult.failed);
+      expect(failed.partner.value, 'cat');
+    });
+  });
 }

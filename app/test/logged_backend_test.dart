@@ -105,4 +105,15 @@ void main() {
     expect(b.challenges, same(inner.challenges));
     expect(lines, isEmpty);
   });
+
+  test('choosePartner는 고른 이름을 남기고 안쪽에 넘긴다. partner 읽기는 기록하지 않는다 (ADR 0014)', () {
+    final lines = <String>[];
+    final inner = FakeBackend();
+    final b = LoggedBackend(inner, log: lines.add);
+
+    b.choosePartner('dog');
+    expect(inner.partner.value, 'dog');
+    expect(b.partner, same(inner.partner));
+    expect(lines, [matches(RegExp(r'^choosePartner dog \d+ms$'))]);
+  });
 }
