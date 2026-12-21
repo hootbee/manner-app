@@ -102,6 +102,11 @@ class LiveBackend implements Backend {
   ValueListenable<bool> get online => _online;
   @override
   ValueListenable<Challenges> get challenges => _challenges;
+  // ADR 0013 작업 6에서 실제 계산으로 바꾼다. 그때까지 화면은 부르지 않는다.
+  @override
+  ValueListenable<List<Topic>> get topics => ValueNotifier(const []);
+  @override
+  Session startPractice(Topic topic) => throw UnimplementedError('ADR 0013 작업 6');
 
   void _refresh() {
     final today = _now(), attempts = _store.attempts, done = _store.dayCompletions;
