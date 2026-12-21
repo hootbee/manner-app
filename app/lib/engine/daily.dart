@@ -30,21 +30,14 @@ List<List<String>> planDay(
     Content c, Json d, Iterable<Attempt> attempts, Map<int, Box> boxes, DateTime today, Random rng) {
   final scenes = [for (final s in (d['scenes'] as List).cast<Json>()) s['manner'] as int];
   final reviews = dueManners(c, boxes, today).where((m) => !scenes.contains(m)).toList();
-  final last = <String, DateTime>{}; // 문제 id → 마지막으로 푼 날
-  for (final a in attempts) {
-    final t = day(a.solvedOn);
-    if (last[a.scenarioId]?.isAfter(t) != true) last[a.scenarioId] = t;
-  }
-  final never = DateTime.utc(0);
+  final last = lastSolved(attempts);
   final picked = <String>{};
   String pick(int manner) {
     final ids = [
       for (final q in c.selectable)
         if (q['manner'] == manner && !picked.contains(q['id'])) q['id'] as String,
     ];
-    final oldest = ids.map((id) => last[id] ?? never).reduce((x, y) => x.isBefore(y) ? x : y);
-    final ties = ids.where((id) => (last[id] ?? never) == oldest).toList();
-    final id = ties[rng.nextInt(ties.length)];
+    final id = pickOldest(ids, last, rng);
     picked.add(id);
     return id;
   }
@@ -53,6 +46,24 @@ List<List<String>> planDay(
     for (final (i, m) in scenes.indexed)
       List.generate(perScene, (k) => pick(k == 1 && i < reviews.length ? reviews[i] : m)),
   ];
+}
+
+/// 문제 id → 마지막으로 푼 날(연월일).
+Map<String, DateTime> lastSolved(Iterable<Attempt> attempts) {
+  final last = <String, DateTime>{};
+  for (final a in attempts) {
+    final t = day(a.solvedOn);
+    if (last[a.scenarioId]?.isAfter(t) != true) last[a.scenarioId] = t;
+  }
+  return last;
+}
+
+/// ids(비어 있지 않음) 중 마지막으로 푼 날이 가장 오래된 것 하나. 안 푼 것이 가장 오래됐고 같으면 rng (ADR 0004 §4).
+String pickOldest(List<String> ids, Map<String, DateTime> last, Random rng) {
+  final never = DateTime.utc(0);
+  final oldest = ids.map((id) => last[id] ?? never).reduce((x, y) => x.isBefore(y) ? x : y);
+  final ties = ids.where((id) => (last[id] ?? never) == oldest).toList();
+  return ties[rng.nextInt(ties.length)];
 }
 
 /// 이 세트에서 best가 아닌 기록이 있는 매너 이름(처음 나온 순서). 매너를 찾지 못한 기록은 뺀다.
