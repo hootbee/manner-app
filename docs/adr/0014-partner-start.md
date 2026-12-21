@@ -21,11 +21,12 @@
 ```dart
 abstract interface class Backend {
   // ...기존 그대로
-  ValueListenable<String?> get partner; // 고른 파트너 이름(MannerPartner.name). null이면 아직 안 골랐다
+  ValueListenable<String?> get partner; // 고른 파트너의 enum 이름('cat'·'dog'·'monkey'). null이면 아직 안 골랐다
   void choosePartner(String name);      // 기기에만 저장한다. 로그아웃·탈퇴로 기기 기록이 지워지면 null로 돌아간다
 }
 ```
 - 화면은 `MannerPartner.values.asNameMap()[backend.partner.value]`로 바꾼다. null이면 환영 화면이다. `backend.dart`는 `screens/`의 enum을 모르므로 이름 문자열로 둔다.
+- **`partner.name`을 쓰지 않는다.** `MannerPartner`는 자기 필드 `name`(표시 이름 '댕댕이')을 가지고 있어 `Enum.name`을 가린다. 저장할 값은 `EnumName(partner).name`('dog')이다. `asNameMap()`은 enum 이름을 쓰므로 영향이 없다.
 - `sync/store.dart`: `String? get partner`(`_data['partner']`가 문자열이 아니면 null), `void setPartner(String name)`(`_save()`로 tmp→rename). `records.json`에 최상위 키 `"partner": "dog"`가 하나 는다. 키가 없으면 null이므로 기존 파일과 호환되고 버전을 올리지 않는다(ADR 0005 §2 "키가 없으면 빈 것으로 읽는다"). push·pull·`unsynced`는 이 키를 보지 않는다.
 - `live/`: `partner` 노티파이어를 `_store.partner`로 시작하고 `_refresh()`에서 다시 읽는다. `_forget()`(로그아웃, 다시 켰을 때 세션 없음)과 `deleteAccount()`(auth의 `clearLocal = store.clear`)가 이미 `_refresh()`를 부르므로 지운 뒤 null이 된다.
 - `fake/`: `FakeBackend({String? partner})` 메모리 값. `_signedOut()`에서 null. 프리셋은 그대로 null이다(`guest`는 "첫 실행"이다, ADR 0002 §3).
@@ -33,9 +34,9 @@ abstract interface class Backend {
 - 분석 이벤트는 더하지 않는다(ADR 0006 §1 그대로).
 
 ### 3. 화면
-- `main.dart`: `home:`을 `backend.partner`로 고른다. 파트너가 있으면 `HomeScreen(partner: p, preview: …)`, 없으면 환영 화면. 체험(`main_prototype.dart`, `--dart-define=FAKE=`)도 같은 코드를 탄다. `FakeBackend`는 메모리뿐이라 켤 때마다 환영 화면이고, 지금 동작과 같다. 갈림은 없다.
+- `main.dart`: `home:`을 `backend.partner`로 고른다. **파트너는 `State`에서 한 번만 읽는다**(`late final`). `MaterialApp.home`은 다시 그릴 때마다 다시 읽히므로, `build`에서 `backend.partner.value`를 읽으면 고르는 도중 `choosePartner`가 루트를 다시 그려 맨 아래 화면이 홈으로 바뀐다(작업 4 구현 중 확인). 파트너가 있으면 `HomeScreen(partner: p, preview: …)`, 없으면 환영 화면. 체험(`main_prototype.dart`, `--dart-define=FAKE=`)도 같은 코드를 탄다. `FakeBackend`는 메모리뿐이라 켤 때마다 환영 화면이고, 지금 동작과 같다. 갈림은 없다.
 - `_WelcomeRoute`를 `screens/welcome_route.dart`의 `WelcomeRoute`로 옮겨 `main.dart`와 `settings_screen.dart`의 `_guestHome()`이 같이 쓴다. 지금 `_guestHome()`은 `onGoogle` 없이 `WelcomeScreen`을 만들어 로그아웃·탈퇴 뒤 "구글로 계속하기"가 눌리지 않는다(스낵바만 뜬다).
-- `PartnerGrowthScreen` "이 파트너 선택하기": `backend.choosePartner(partner.name)` 뒤 지금처럼 `pushAndRemoveUntil(HomeScreen)`.
+- `PartnerGrowthScreen` "이 파트너 선택하기": `backend.choosePartner(EnumName(partner).name)` 뒤 지금처럼 `pushAndRemoveUntil(HomeScreen)`.
 
 ## 고려한 대안
 - **서버에 동기화**: `docs/decisions.md` 동기화는 추가 전용 기록 네 가지뿐이다. 파트너는 바뀌는 값이라 새 테이블, RLS, 기기 두 대가 다르게 고를 때의 규칙(마지막 쓰기 우선과 시각)이 필요하다. 얻는 것은 새 기기에서 파트너 화면 한 번을 건너뛰는 것뿐이다. 개인정보는 아니지만 계정에 묶을 이유도 없다.
@@ -75,7 +76,7 @@ PR 하나에 작업 하나다. 1 뒤에 3, 2 뒤에 3·4, 4 뒤에 5를 한다. 
 | 1 | 사용자 | `sync/store.dart` `partner`, `setPartner` | `setPartner('cat')` 뒤 같은 파일로 새 `Store`를 열면 `partner == 'cat'`이다. `clear()` 뒤 `partner`가 null이고 새 `Store`도 null이다. `partner` 키가 없는 기존 형식 파일은 null이다. `"partner": 123`이면 null이다. `setPartner` 뒤 `unsynced`는 그대로이고 push 요청에 `partner`가 없다 |
 | 2 | 사용자 | `backend.dart` `partner`·`choosePartner`, `fake/`, `LoggedBackend` | `FakeBackend()`의 `partner.value`가 null이고 `FakeBackend(partner: 'cat')`은 `'cat'`이다. `choosePartner('dog')` 뒤 `'dog'`이다. `signOut()`이 `SignedOut`이면 null, `deleteAccount()`가 `ok`면 null, `failed`면 그대로다. `LoggedBackend`로 `choosePartner('dog')`를 부르면 `log`에 `choosePartner dog` 줄이 남는다 |
 | 3 | 사용자 | `live/` `partner` 노티파이어와 `_refresh()` | 임시 폴더 `records.json`으로 만든 `LiveBackend`에서 `choosePartner('dog')` 뒤 같은 파일로 다시 만들면 `partner.value == 'dog'`다. `signOut()` 뒤 null이다. `delete-account`가 401을 주고 세션 갱신도 거절되면(ADR 0002 작업 10의 경우) 결과는 `failed`이고 `partner.value`는 null이다 |
-| 4 | 팀원 | `main.dart` 시작 경로, "이 파트너 선택하기"에서 `choosePartner` | `FakeBackend()`로 `MannersPrototype(preview: false)`를 띄우면 '시작하기'가 보이고 `HomeScreen`이 없다. `FakeBackend(partner: 'cat')`이면 `WelcomeScreen` 없이 `HomeScreen`이 뜨고 그 `partner`가 `MannerPartner.cat`이다. `FakeBackend(partner: 'rabbit')`이면 환영 화면이다. `FakeBackend()`에서 '시작하기' → '이 캐릭터로 시작하기'(기본 선택 댕댕이) → '이 파트너 선택하기'를 누르면 `HomeScreen`이 뜨고 `backend.partner.value == 'dog'`다. 끝나고 에뮬레이터에서 앱을 다시 켜 홈으로 바로 가는지 손으로 확인한다 |
+| 4 | 팀원 | `main.dart` 시작 경로, "이 파트너 선택하기"에서 `choosePartner` | `FakeBackend()`로 `MannersPrototype(preview: false)`를 띄우면 '시작하기'가 보이고 `HomeScreen`이 없다. `FakeBackend(partner: 'cat')`이면 `WelcomeScreen` 없이 `HomeScreen`이 뜨고 그 `partner`가 `MannerPartner.cat`이다. `FakeBackend(partner: 'rabbit')`이면 환영 화면이다. `FakeBackend()`에서 '시작하기' → '이 캐릭터로 시작하기'(기본 선택 댕댕이) → '이 파트너 선택하기'를 누르면 `HomeScreen`이 뜨고 `backend.partner.value == 'dog'`다('댕댕이'가 아니다). 고르는 도중 `choosePartner`를 불러도 앱 뿌리를 다시 그렸을 때 맨 아래 화면이 바뀌지 않는다. 끝나고 에뮬레이터에서 앱을 다시 켜 홈으로 바로 가는지 손으로 확인한다 |
 | 5 | 팀원 | `_WelcomeRoute`를 `screens/welcome_route.dart`로 옮겨 설정의 로그아웃·탈퇴 뒤에도 같이 쓴다 | `FakeBackend(account: …, partner: 'dog')`로 설정에서 로그아웃하면 환영 화면이 뜨고 `backend.partner.value`가 null이다. 그 화면에서 '구글로 계속하기'를 누르면 `signIn()`이 불리고 결과 `ok`면 파트너 고르기 화면이 뜬다(지금은 스낵바만 뜬다). 탈퇴 `ok`도 같다 |
 
 ## 열린 질문
@@ -88,7 +89,6 @@ PR 하나에 작업 하나다. 1 뒤에 3, 2 뒤에 3·4, 4 뒤에 5를 한다. 
 ## 확인하지 못한 것
 - 이 변경 전 버전에서 올라온 로그인 사용자가 환영 화면에서 "구글로 계속하기"를 누를 때, 이미 세션이 있는 상태에서 `Auth.signIn()`이 문제없이 `ok`를 주는지. 코드로 따라가지 않았다. 작업 4·5에서 에뮬레이터로 본다.
 - 재시작 뒤 기록·XP·연속 학습일이 남는다는 것은 요청자의 2026-12-21 에뮬레이터 확인이고, 이 ADR을 쓰며 직접 돌려 보지 않았다.
-- Flutter `MaterialApp.home`은 시작할 때 한 번만 쓰인다고 보고 `backend.partner`를 시작 때 한 번 읽는다. 앱이 떠 있는 동안 `home`이 다시 계산되어 루트가 바뀌는 일은 없다고 가정했고, 작업 4 테스트로 확인한다.
 
 ## 참고 (2026-12-21 확인, `dev` `f847122`)
 - 기준 문서: `docs/decisions.md`(동기화, 인증, 스탯 공유), ADR 0002 §1·§2·§3, ADR 0005 §1·§2·§4, ADR 0006 §1, ADR 0007 §4, ADR 0013 "팀원이 정할 것"
