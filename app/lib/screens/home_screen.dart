@@ -3,6 +3,7 @@ import 'wardrobe_screen.dart';
 import 'activity_screen.dart';
 import 'my_page_screen.dart';
 import 'challenges_screen.dart';
+import 'keep_words.dart';
 import 'session_screen.dart';
 
 import 'dart:math' as math;
@@ -469,7 +470,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                       CrossAxisAlignment.stretch,
                                   children: [
                                     Text(
-                                      today?.title ?? '준비된 하루가 없어요',
+                                      keepWords(today?.title ?? '준비된 하루가 없어요'),
+                                      semanticsLabel:
+                                          today?.title ?? '준비된 하루가 없어요',
                                       style: const TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.w800,
@@ -538,7 +541,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                                   const SizedBox(width: 8),
                                                   Expanded(
                                                     child: Text(
-                                                      scene.title,
+                                                      keepWords(scene.title),
+                                                      semanticsLabel:
+                                                          scene.title,
                                                       style: const TextStyle(
                                                         fontSize: 10,
                                                         fontWeight:

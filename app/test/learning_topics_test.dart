@@ -37,6 +37,11 @@ class _OneTopic implements Backend {
   dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
 }
 
+/// 화면에 보이는 제목 Text. 어절 줄바꿈용 문자를 넣은 Text도 semanticsLabel로 원래 제목을 읽는다.
+Finder titleText(String title) => find.byWidgetPredicate(
+  (w) => w is Text && (w.semanticsLabel ?? w.data) == title,
+);
+
 void main() {
   setUp(() => backend = FakeBackend(delay: Duration.zero));
   const output = String.fromEnvironment('CAPTURE_DIR');
@@ -92,8 +97,8 @@ void main() {
     expect(find.text('공공장소 매너'), findsNothing);
     await t.tap(find.text('학교 · 직장 매너'));
     await t.pumpAndSettle();
-    expect(find.text('우산은 상대 쪽으로'), findsOneWidget);
-    expect(find.text('계단에서는 상대보다 아래 칸'), findsNothing);
+    expect(titleText('우산은 상대 쪽으로'), findsOneWidget);
+    expect(titleText('계단에서는 상대보다 아래 칸'), findsNothing);
   });
 
   testWidgets(
@@ -102,7 +107,7 @@ void main() {
       await mount(t, const LearningCategoryScreen(preview: false));
       await t.tap(find.text('학교 · 직장 매너'));
       await t.pumpAndSettle();
-      final row = find.text('계단에서는 상대보다 아래 칸'); // 문제 2개인 주제
+      final row = titleText('계단에서는 상대보다 아래 칸'); // 문제 2개인 주제
       final topicRow = find.byKey(const ValueKey('topic-school-work-2'));
       expect(row, findsOneWidget);
       await t.tap(row);
@@ -198,17 +203,31 @@ void main() {
       ),
       fontFamily: 'Pretendard',
     );
-    final text = find.text(title);
+    final text = titleText(title);
     expect(
       find.ancestor(of: text, matching: find.byType(FittedBox)),
       findsNothing,
     );
     expect(t.widget<Text>(text).style!.fontSize, 13);
-    final paragraph = t.renderObject<RenderParagraph>(text);
+    final paragraph = t.renderObject<RenderParagraph>(
+      find.descendant(of: text, matching: find.byType(RichText)),
+    );
     expect(paragraph.textScaler.scale(13), 13);
     expect(paragraph.didExceedMaxLines, isFalse); // 두 줄 안에 다 들어간다
     expect(t.getSize(text).height, greaterThan(17)); // 한 줄 높이(17)보다 크다: 접혔다
     expect(t.takeException(), isNull);
+
+    // 한글이 글자 단위로 끊기지 않는다(예: '받/고'). 첫 줄은 공백에서 끝난다.
+    final data = t.widget<Text>(text).data!;
+    final end = paragraph
+        .getPositionForOffset(Offset(paragraph.size.width, 1))
+        .offset;
+    expect(end, lessThan(data.length));
+    expect(
+      [data[end - 1], data[end]],
+      contains(' '),
+      reason: '첫 줄: "${data.substring(0, end)}"',
+    );
 
     if (output.isEmpty) return;
     await t.runAsync(() async {
