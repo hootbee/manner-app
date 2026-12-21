@@ -20,6 +20,7 @@ import '../engine/challenges.dart' as engine;
 import '../engine/daily.dart' as engine;
 import '../engine/engine.dart' as engine;
 import '../engine/leitner.dart' as engine;
+import '../engine/practice.dart' as engine;
 import '../sync/store.dart';
 import 'content_update.dart';
 import 'question.dart';
@@ -88,6 +89,7 @@ class LiveBackend implements Backend {
   final _home = ValueNotifier(const Home(today: null, streak: 0, reviewsDue: 0, xp: 0, level: 1, levelProgress: 0));
   final _stats = ValueNotifier(const <AreaStat>[]);
   final _challenges = ValueNotifier(const Challenges(daily: [], weekly: [], achievements: [], todayXp: 0, weekXp: 0));
+  final _topics = ValueNotifier(const <Topic>[]);
   final ValueNotifier<Account?> _account;
   final _online = ValueNotifier(true); // 게스트는 항상 true. 로그인하면 마지막 Supabase 요청이 서버에 닿았는가
   var _deleting = false;
@@ -102,11 +104,8 @@ class LiveBackend implements Backend {
   ValueListenable<bool> get online => _online;
   @override
   ValueListenable<Challenges> get challenges => _challenges;
-  // ADR 0013 작업 6에서 실제 계산으로 바꾼다. 그때까지 화면은 부르지 않는다.
   @override
-  ValueListenable<List<Topic>> get topics => ValueNotifier(const []);
-  @override
-  Session startPractice(Topic topic) => throw UnimplementedError('ADR 0013 작업 6');
+  ValueListenable<List<Topic>> get topics => _topics;
 
   void _refresh() {
     final today = _now(), attempts = _store.attempts, done = _store.dayCompletions;
@@ -140,6 +139,10 @@ class LiveBackend implements Backend {
       todayXp: c.todayXp,
       weekXp: c.weekXp,
     );
+    _topics.value = [
+      for (final t in engine.topics(_content, attempts))
+        Topic(category: t.category, manner: t.manner, title: t.title, solved: t.solved, total: t.total),
+    ];
   }
 
   @override
@@ -151,6 +154,11 @@ class LiveBackend implements Backend {
     _log('daily_start', {'day_id': pos.day['id'] as String});
     return _LiveSession(this, pos.day, plan);
   }
+
+  /// 연습 세트(ADR 0013 §2): 하루가 없는 장면 하나짜리 세트. 시작·완료 이벤트는 보내지 않는다.
+  @override
+  Session startPractice(Topic topic) =>
+      _LiveSession(this, null, [engine.planPractice(_content, topic.category, topic.manner, _store.attempts, _rng)]);
 
   /// 앱이 앞으로 올 때. sync가 끝나면 다시 계산하므로 자정을 넘겨 켜 둔 앱도 새 날짜로 보인다. 게스트는 요청을 보내지 않는다.
   void onResume() => unawaited(sync());
@@ -236,8 +244,9 @@ List<Json> _scenes(Json day) => (day['scenes'] as List).cast<Json>();
 
 SceneCard _card(Json s) => SceneCard(time: s['time'] as String, title: s['title'] as String, short: s['short'] as String);
 
-/// 데일리 세트 하나. best가 아닌 문제는 같은 문제를 맨 뒤에 retry로 다시 넣는다(ADR 0004 §4).
-/// 답은 로컬 기록을 쓴 뒤에 Answered를 낸다. 마지막 next에서 하루 완료를 쓰고 Finished를 낸다.
+/// 세트 하나. best가 아닌 문제는 같은 문제를 맨 뒤에 retry로 다시 넣는다(ADR 0004 §4).
+/// 답은 로컬 기록을 쓴 뒤에 Answered를 낸다. 데일리는 마지막 next에서 하루 완료를 쓰고 Finished를 낸다.
+/// day가 null이면 연습 세트다(ADR 0013 §3): 장면이 하나라 Intro가 없고, 하루 완료와 daily_* 이벤트를 쓰지 않으며 streak은 null.
 class _LiveSession implements Session {
   _LiveSession(this._b, this._day, List<List<String>> plan) {
     for (final (i, ids) in plan.indexed) {
@@ -249,19 +258,19 @@ class _LiveSession implements Session {
   }
 
   final LiveBackend _b;
-  final Json _day;
+  final Json? _day;
   final _queue = <({Shown shown, int scene, bool retry})>[];
   late final int _total;
   var _i = 0;
   int _combo = 0, _bestCombo = 0, _firstTry = 0;
   final _attempts = <engine.Attempt>[]; // 이 세트의 기록. retryTomorrow에 쓴다
 
-  late final _phase = ValueNotifier<Phase>(_intro(0));
+  late final _phase = ValueNotifier<Phase>(_day == null ? _asking() : _intro(0));
   @override
   ValueListenable<Phase> get phase => _phase;
 
   Intro _intro(int scene) => Intro(_i / _queue.length,
-      dayTitle: _day['title'] as String, intro: _scenes(_day)[scene]['intro'] as String, scene: _card(_scenes(_day)[scene]));
+      dayTitle: _day!['title'] as String, intro: _scenes(_day)[scene]['intro'] as String, scene: _card(_scenes(_day)[scene]));
 
   Asking _asking() => Asking(_i / _queue.length, q: _queue[_i].shown.q, retry: _queue[_i].retry);
 
@@ -288,7 +297,7 @@ class _LiveSession implements Session {
       (_i + 1) / _queue.length,
       q: shown.q,
       e: shown.explain(grade, g.xp, _combo),
-      nextScene: n != null && !n.retry && n.scene != scene ? _card(_scenes(_day)[n.scene]) : null,
+      nextScene: n != null && !n.retry && n.scene != scene ? _card(_scenes(_day!)[n.scene]) : null,
       last: last,
     );
   }
@@ -299,15 +308,17 @@ class _LiveSession implements Session {
       case Intro():
         _phase.value = _asking();
       case Answered(last: true):
-        _b._store.addDayCompletion(engine.DayCompletion(id: newId(), dayId: _day['id'] as String, completedOn: _b._now()));
-        _b._log('daily_complete', {'day_id': _day['id'] as String});
-        _b._refresh();
+        if (_day case final day?) {
+          _b._store.addDayCompletion(engine.DayCompletion(id: newId(), dayId: day['id'] as String, completedOn: _b._now()));
+          _b._log('daily_complete', {'day_id': day['id'] as String});
+          _b._refresh();
+        }
         _phase.value = Finished(
           xpGained: engine.xp(_attempts),
           firstTry: _firstTry,
           total: _total,
           bestCombo: _bestCombo,
-          streak: _b._home.value.streak,
+          streak: _day == null ? null : _b._home.value.streak,
           retryTomorrow: engine.retryTomorrow(_b._content, _attempts),
         );
         unawaited(_b.sync());
@@ -326,7 +337,7 @@ class _LiveSession implements Session {
   /// Finished 뒤에는 세트를 버리므로 보내지 않는다(ADR 0002, ADR 0006 결과 "받아들여진 호출에서만").
   @override
   void quit() {
-    if (_phase.value is! Finished) {
+    if (_phase.value is! Finished && _day != null) {
       _b._log('daily_quit', {'day_id': _day['id'] as String, 'scene': _queue[_i].scene + 1});
     }
     unawaited(_b.sync());
