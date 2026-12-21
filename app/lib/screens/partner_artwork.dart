@@ -202,66 +202,73 @@ class PrismaticButton extends StatelessWidget {
     this.complete = false,
   });
   final String label;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed; // null이면 눌리지 않는다
   final bool complete;
   @override
   Widget build(BuildContext context) => AmbientMotion(
-    builder: (context, t) => Container(
-      padding: const EdgeInsets.all(1.5),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(30),
-        gradient: SweepGradient(
-          transform: GradientRotation(t * math.pi * 2),
-          colors: [
-            const Color(0xFFB8D8FF),
-            const Color(0xFFE4C7FF),
-            const Color(0xFFFFD5C4),
-            const Color(0xFFCFF2D8),
-            const Color(0xFFB8D8FF),
+    builder: (context, t) => Opacity(
+      // 눌리지 않는 버튼은 흐리게. 완료 버튼은 체크 표시로 끝났음을 보인다
+      opacity: onPressed == null && !complete ? .4 : 1,
+      child: Container(
+        padding: const EdgeInsets.all(1.5),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(30),
+          gradient: SweepGradient(
+            transform: GradientRotation(t * math.pi * 2),
+            colors: [
+              const Color(0xFFB8D8FF),
+              const Color(0xFFE4C7FF),
+              const Color(0xFFFFD5C4),
+              const Color(0xFFCFF2D8),
+              const Color(0xFFB8D8FF),
+            ],
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: Color.lerp(
+                const Color(0xFFBBCAFF),
+                const Color(0xFFE9C4FF),
+                t,
+              )!.withValues(alpha: complete ? .55 : .28),
+              blurRadius: complete ? 14 : 8,
+            ),
           ],
         ),
-        boxShadow: [
-          BoxShadow(
-            color: Color.lerp(
-              const Color(0xFFBBCAFF),
-              const Color(0xFFE9C4FF),
-              t,
-            )!.withValues(alpha: complete ? .55 : .28),
-            blurRadius: complete ? 14 : 8,
-          ),
-        ],
-      ),
-      child: Material(
-        color: const Color(0xFF191D1A),
-        borderRadius: BorderRadius.circular(30),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onPressed,
-          child: CustomPaint(
-            painter: _ButtonSheen(t),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Flexible(
-                    child: Text(
-                      label,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                        color: Colors.white,
+        child: Material(
+          color: const Color(0xFF191D1A),
+          borderRadius: BorderRadius.circular(30),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onPressed,
+            child: CustomPaint(
+              painter: _ButtonSheen(t),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 11,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        label,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 6),
-                  Icon(
-                    complete ? Icons.check : Icons.chevron_right,
-                    color: Colors.white,
-                    size: 18,
-                  ),
-                ],
+                    const SizedBox(width: 6),
+                    Icon(
+                      complete ? Icons.check : Icons.chevron_right,
+                      color: Colors.white,
+                      size: 18,
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
