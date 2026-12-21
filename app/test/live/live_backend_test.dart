@@ -1008,4 +1008,34 @@ void main() {
       expect([for (final t in b.topics.value) t.solved], [0, 0, 0, 1]);
     });
   });
+
+  group('고른 파트너 (ADR 0014 작업 3)', () {
+    test('choosePartner 뒤 같은 파일로 다시 만들면 그 파트너다', () {
+      final b = guest();
+      expect(b.partner.value, isNull);
+      b.choosePartner('dog');
+      expect(b.partner.value, 'dog');
+      expect(guest().partner.value, 'dog');
+    });
+
+    test('signOut() 뒤 null이다', () async {
+      final b = await signedIn(accepting);
+      b.choosePartner('dog');
+      expect(await b.signOut(), isA<SignedOut>());
+      expect(b.partner.value, isNull);
+      expect(guest().partner.value, isNull);
+    });
+
+    test('delete-account가 401이고 세션 갱신도 거절되면 failed이고 null이다(ADR 0002 작업 10)', () async {
+      final b = await signedIn((r) async => switch (r.url.path) {
+            '/auth/v1/token' => json({'code': 'refresh_token_not_found', 'msg': 'Invalid Refresh Token'}, 400),
+            '/functions/v1/delete-account' => status(401),
+            _ => status(204),
+          });
+      b.choosePartner('dog');
+      expect(await b.deleteAccount(), DeleteResult.failed);
+      expect(b.partner.value, isNull);
+      expect(guest().partner.value, isNull);
+    });
+  });
 }
