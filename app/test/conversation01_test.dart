@@ -68,6 +68,7 @@ void main() {
         home: LearningLessonScreen(
           category: category,
           partner: MannerPartner.dog,
+          preview: true,
         ),
       ),
     );

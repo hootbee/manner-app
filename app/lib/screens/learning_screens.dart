@@ -1,3 +1,4 @@
+import '../backend.dart';
 import 'dining03_screen.dart';
 import 'dining02_screen.dart';
 import 'dining01_screen.dart';
@@ -9,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'learning_catalog.dart';
 import 'partner_artwork.dart';
 import 'partner_selection_screen.dart';
+import 'session_screen.dart';
 
 const _ink = Color(0xFF202522);
 const _green = Color(0xFF385C4D);
@@ -16,7 +18,12 @@ const _border = Color(0xFFE6E8E8);
 
 class LearningCategoryScreen extends StatefulWidget {
   final MannerPartner partner;
-  const LearningCategoryScreen({super.key, this.partner = MannerPartner.dog});
+  final bool preview;
+  const LearningCategoryScreen({
+    super.key,
+    this.partner = MannerPartner.dog,
+    this.preview = false,
+  });
   @override
   State<LearningCategoryScreen> createState() => _LearningCategoryScreenState();
 }
@@ -29,23 +36,44 @@ class _LearningCategoryScreenState extends State<LearningCategoryScreen> {
   @override
   void initState() {
     super.initState();
-    TransportProgress.instance.addListener(_refresh);
+    if (widget.preview) TransportProgress.instance.addListener(_refresh);
   }
 
   @override
   void dispose() {
-    TransportProgress.instance.removeListener(_refresh);
+    if (widget.preview) TransportProgress.instance.removeListener(_refresh);
     super.dispose();
   }
 
   String _query = '';
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => widget.preview
+      ? _build(context, null)
+      : ValueListenableBuilder(
+          valueListenable: backend.topics,
+          builder: (context, topics, _) => _build(context, topics),
+        );
+
+  /// topics가 null이면 체험 목록(learningCategories의 주제), 아니면 실제 앱(backend.topics). 주제가 없는 카테고리는 숨긴다.
+  Widget _build(BuildContext context, List<Topic>? topics) {
+    final counts = {
+      for (final c in learningCategories)
+        c.id: topics == null
+            ? (done: c.completed, total: c.lessons.length)
+            : _count(topics.where((t) => t.category == c.id)),
+    };
+    bool matches(LearningCategory c) => topics == null
+        ? c.matches(_query)
+        : matchesLearningQuery('${c.title} ${c.description}', _query) ||
+              topics.any(
+                (t) =>
+                    t.category == c.id && matchesLearningQuery(t.title, _query),
+              );
     final categories = learningCategories
-        .where((c) => c.matches(_query))
+        .where((c) => counts[c.id]!.total > 0 && matches(c))
         .toList();
-    final completed = learningCategories.fold(0, (n, c) => n + c.completed);
-    final total = learningCategories.fold(0, (n, c) => n + c.lessons.length);
+    final completed = counts.values.fold(0, (n, c) => n + c.done);
+    final total = counts.values.fold(0, (n, c) => n + c.total);
     return Scaffold(
       backgroundColor: const Color(0xFFFAFAFA),
       bottomNavigationBar: _LearningNavigation(
@@ -125,6 +153,8 @@ class _LearningCategoryScreenState extends State<LearningCategoryScreen> {
                   delegate: SliverChildBuilderDelegate(
                     (context, i) => _CategoryCard(
                       category: categories[i],
+                      done: counts[categories[i].id]!.done,
+                      total: counts[categories[i].id]!.total,
                       onTap: () {
                         final category = categories[i];
                         final categoryTitleMatches = matchesLearningQuery(
@@ -136,6 +166,7 @@ class _LearningCategoryScreenState extends State<LearningCategoryScreen> {
                             builder: (_) => LearningLessonScreen(
                               category: category,
                               partner: widget.partner,
+                              preview: widget.preview,
                               initialQuery: categoryTitleMatches ? '' : _query,
                             ),
                           ),
@@ -160,9 +191,11 @@ class LearningLessonScreen extends StatefulWidget {
     this.initialQuery = '',
     this.onLessonSelected,
     this.partner = MannerPartner.dog,
+    this.preview = false,
   });
   final LearningCategory category;
   final MannerPartner partner;
+  final bool preview;
   final String initialQuery;
   final ValueChanged<LearningLesson>? onLessonSelected;
   @override
@@ -177,16 +210,28 @@ class _LearningLessonScreenState extends State<LearningLessonScreen> {
   @override
   void initState() {
     super.initState();
-    TransportProgress.instance.addListener(_refresh);
+    if (widget.preview) TransportProgress.instance.addListener(_refresh);
   }
 
   @override
   void dispose() {
-    TransportProgress.instance.removeListener(_refresh);
+    if (widget.preview) TransportProgress.instance.removeListener(_refresh);
     super.dispose();
   }
 
   late String _query = widget.initialQuery;
+
+  /// 실제 앱의 주제 입구(ADR 0013 §6). 세트는 라우트 빌더 밖에서 한 번 고른다.
+  void _practice(Topic topic) {
+    final session = backend.startPractice(topic);
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) =>
+            SessionScreen(session: session, partner: widget.partner),
+      ),
+    );
+  }
+
   void _open(LearningLesson lesson) {
     if (widget.onLessonSelected != null) {
       widget.onLessonSelected!(lesson);
@@ -244,7 +289,62 @@ class _LearningLessonScreenState extends State<LearningLessonScreen> {
   @override
   Widget build(BuildContext context) {
     final category = widget.category;
-    final lessons = category.search(_query);
+    if (widget.preview) {
+      final lessons = category.search(_query);
+      return _build(
+        context,
+        done: category.completed,
+        total: category.lessons.length,
+        rows: [
+          for (final lesson in lessons)
+            _LessonRow(
+              key: ValueKey('lesson-${lesson.id}'),
+              title: lesson.title,
+              status: lesson.status,
+              failed: lesson.hasFailed,
+              number: category.lessons.indexOf(lesson) + 1,
+              onTap: () => _open(lesson),
+            ),
+        ],
+      );
+    }
+    return ValueListenableBuilder(
+      valueListenable: backend.topics,
+      builder: (context, all, _) {
+        final topics = all.where((t) => t.category == category.id).toList();
+        final count = _count(topics);
+        return _build(
+          context,
+          done: count.done,
+          total: count.total,
+          rows: [
+            for (final (i, topic) in topics.indexed)
+              if (matchesLearningQuery(topic.title, _query))
+                _LessonRow(
+                  key: ValueKey('topic-${topic.category}-${topic.manner}'),
+                  title: topic.title,
+                  status: topic.solved == 0
+                      ? LessonStatus.notStarted
+                      : topic.solved == topic.total
+                      ? LessonStatus.completed
+                      : LessonStatus.inProgress,
+                  number: i + 1,
+                  wrap: true,
+                  onTap: () => _practice(topic),
+                ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _build(
+    BuildContext context, {
+    required int done,
+    required int total,
+    required List<Widget> rows,
+  }) {
+    final category = widget.category;
     return Scaffold(
       backgroundColor: const Color(0xFFFAFAFA),
       body: SafeArea(
@@ -343,7 +443,7 @@ class _LearningLessonScreenState extends State<LearningLessonScreen> {
                     left: 20,
                     bottom: 7,
                     child: Text(
-                      '${category.completed} / ${category.lessons.length} 완료',
+                      '$done / $total 완료',
                       style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
@@ -355,10 +455,7 @@ class _LearningLessonScreenState extends State<LearningLessonScreen> {
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: _ProgressLine(
-                completed: category.completed,
-                total: category.lessons.length,
-              ),
+              child: _ProgressLine(completed: done, total: total),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
@@ -369,22 +466,15 @@ class _LearningLessonScreenState extends State<LearningLessonScreen> {
               ),
             ),
             Expanded(
-              child: lessons.isEmpty
+              child: rows.isEmpty
                   ? const _EmptySearch()
                   : ListView.separated(
                       keyboardDismissBehavior:
                           ScrollViewKeyboardDismissBehavior.onDrag,
                       padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-                      itemCount: lessons.length,
+                      itemCount: rows.length,
                       separatorBuilder: (_, _) => const SizedBox(height: 6),
-                      itemBuilder: (context, i) {
-                        final lesson = lessons[i];
-                        return _LessonRow(
-                          lesson: lesson,
-                          number: category.lessons.indexOf(lesson) + 1,
-                          onTap: () => _open(lesson),
-                        );
-                      },
+                      itemBuilder: (context, i) => rows[i],
                     ),
             ),
           ],
@@ -393,6 +483,12 @@ class _LearningLessonScreenState extends State<LearningLessonScreen> {
     );
   }
 }
+
+/// 실제 앱의 카테고리 진행: 다 푼 주제 수 / 주제 수(ADR 0013 §2).
+({int done, int total}) _count(Iterable<Topic> topics) => (
+  done: topics.where((t) => t.solved == t.total).length,
+  total: topics.length,
+);
 
 class LearningSearchField extends StatefulWidget {
   const LearningSearchField({
@@ -460,14 +556,19 @@ class _LearningSearchFieldState extends State<LearningSearchField> {
 }
 
 class _CategoryCard extends StatelessWidget {
-  const _CategoryCard({required this.category, required this.onTap});
+  const _CategoryCard({
+    required this.category,
+    required this.done,
+    required this.total,
+    required this.onTap,
+  });
   final LearningCategory category;
+  final int done, total;
   final VoidCallback onTap;
   @override
   Widget build(BuildContext context) => Semantics(
     button: true,
-    label:
-        '${category.title}, ${category.completed}/${category.lessons.length} 완료',
+    label: '${category.title}, $done/$total 완료',
     child: Material(
       color: Colors.white,
       clipBehavior: Clip.antiAlias,
@@ -506,7 +607,7 @@ class _CategoryCard extends StatelessWidget {
                           ),
                           const SizedBox(height: 5),
                           Text(
-                            '${category.completed} / ${category.lessons.length} 완료',
+                            '$done / $total 완료',
                             style: const TextStyle(
                               fontSize: 11,
                               color: Colors.black54,
@@ -572,16 +673,17 @@ class _ProgressLine extends StatelessWidget {
   });
   final int completed, total;
   final bool showCount;
+  double get _ratio => total == 0 ? 0 : completed / total;
   @override
   Widget build(BuildContext context) => Semantics(
-    label: '${(completed / total * 100).round()}% 완료',
+    label: '${(_ratio * 100).round()}% 완료',
     child: Row(
       children: [
         Expanded(
           child: ClipRRect(
             borderRadius: BorderRadius.circular(10),
             child: LinearProgressIndicator(
-              value: completed / total,
+              value: _ratio,
               minHeight: showCount ? 12 : 10,
               backgroundColor: const Color(0xFFE6E7E8),
               valueColor: const AlwaysStoppedAnimation(_green),
@@ -597,7 +699,7 @@ class _ProgressLine extends StatelessWidget {
         ],
         const SizedBox(width: 12),
         Text(
-          '${(completed / total * 100).round()}%',
+          '${(_ratio * 100).round()}%',
           style: const TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.w800,
@@ -611,18 +713,32 @@ class _ProgressLine extends StatelessWidget {
 
 class _LessonRow extends StatelessWidget {
   const _LessonRow({
-    required this.lesson,
+    super.key,
+    required this.title,
+    required this.status,
+    this.failed = false,
     required this.number,
     required this.onTap,
+    this.wrap = false,
   });
-  final LearningLesson lesson;
+  final String title;
+  final LessonStatus status;
+  final bool failed;
   final int number;
   final VoidCallback onTap;
+
+  /// 실제 앱의 주제 제목(매너 이름, 최대 33자)은 줄이지 않고 두 줄까지 접는다. 체험 행은 한 줄로 줄인다.
+  final bool wrap;
   @override
   Widget build(BuildContext context) {
-    final failed = lesson.hasFailed;
-    final done = lesson.status == LessonStatus.completed;
-    final ongoing = lesson.status == LessonStatus.inProgress;
+    final done = status == LessonStatus.completed;
+    final ongoing = status == LessonStatus.inProgress;
+    final titleStyle = TextStyle(
+      fontSize: 13,
+      height: 1.3,
+      fontWeight: FontWeight.w600,
+      color: done ? const Color(0xFF526357) : _ink,
+    );
     final label = done
         ? '완료'
         : ongoing
@@ -630,9 +746,8 @@ class _LessonRow extends StatelessWidget {
         : '시작';
     return Semantics(
       button: true,
-      label: '$number. ${lesson.title}, $label',
+      label: '$number. $title, $label',
       child: Material(
-        key: ValueKey('lesson-${lesson.id}'),
         color: failed && !done
             ? const Color(0xFFFFF4EE)
             : done
@@ -675,24 +790,27 @@ class _LessonRow extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        SizedBox(
-                          height: 17,
-                          width: double.infinity,
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            alignment: Alignment.centerLeft,
-                            child: Text(
-                              lesson.title,
-                              maxLines: 1,
-                              style: TextStyle(
-                                fontSize: 13,
-                                height: 1.3,
-                                fontWeight: FontWeight.w600,
-                                color: done ? const Color(0xFF526357) : _ink,
+                        if (wrap)
+                          Text(
+                            title,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: titleStyle,
+                          )
+                        else
+                          SizedBox(
+                            height: 17,
+                            width: double.infinity,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.centerLeft,
+                              child: Text(
+                                title,
+                                maxLines: 1,
+                                style: titleStyle,
                               ),
                             ),
                           ),
-                        ),
                         if (failed)
                           Padding(
                             padding: const EdgeInsets.only(top: 4),

@@ -81,7 +81,10 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _openLearning() async {
     final destination = await Navigator.of(context).push<String>(
       MaterialPageRoute(
-        builder: (_) => LearningCategoryScreen(partner: widget.partner),
+        builder: (_) => LearningCategoryScreen(
+          partner: widget.partner,
+          preview: widget.preview,
+        ),
       ),
     );
     if (mounted && destination == 'profile') _openProfile();
