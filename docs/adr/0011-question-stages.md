@@ -84,7 +84,7 @@ Widget answerArea(Question q, Explanation? e, void Function(Answer) answer) {
 ### 6. 콘텐츠 업데이트와 파이프라인
 - **연출은 번들 전용이다.** Storage로 받는 것은 `content.json`뿐이다(ADR 0003 §5). 연출은 위젯 코드와 함께 있어야 하므로 앱을 새로 낼 때만 바뀐다.
 - 새 콘텐츠의 시나리오에 연출이 없으면 기본 화면이다. 받은 콘텐츠에서 형식이 바뀐 시나리오도 기본 화면이다(3절 `answerArea`). 연출이 쓰는 choice key는 지워지지 않는다(3절). 그래서 콘텐츠 버전이 달라도 깨지는 조합이 없다.
-- **연출은 어느 세트에서든 나온다**: 데일리와 카테고리 연습이다. 카테고리 연습은 `Session startPractice(String categoryId)`로 연다(ADR 0002 §2 주석, 2026-12-01 사용자). 문제 고르기는 `planDay`의 규칙(ADR 0004 결과)을 그 카테고리의 출제 가능한 문제에 쓰고, 세트는 데일리처럼 6문제와 다시 풀기다. `day_completions`를 쓰지 않으므로 연속 학습일과 출석(ADR 0012)에는 들어가지 않는다. 스택의 "대중교통 01~20" 주제 목록은 `tags`에 `transport`가 있는 기본 시나리오 목록이다. 목록이 쓸 값(제목, 푼 여부)은 `startPractice`를 더하는 작업에서 `backend.dart`에 함께 더한다.
+- **연출은 어느 세트에서든 나온다**: 데일리와 카테고리 연습이다. 카테고리 연습은 주제(카테고리 안의 매너)를 `startPractice(topic)`으로 연다. 주제 목록, 세트 고르기, 푼 정도는 ADR 0013 §2·§3이다(2026-12-14 사용자, 이전 `startPractice(categoryId)`와 "주제 = 기본 시나리오"를 대체). `day_completions`를 쓰지 않으므로 연속 학습일과 출석(ADR 0012)에는 들어가지 않는다.
 - 파이프라인(ADR 0009)은 연출을 만들지 않는다. 생성 결과는 스키마를 따르므로 choice 보기에 `key`가 붙는다. `key`에는 정답 정보가 없으므로 블라인드 풀이(`blindHidden`)에서 지우지 않는다.
 
 ## 고려한 대안
@@ -127,19 +127,19 @@ Widget answerArea(Question q, Explanation? e, void Function(Answer) answer) {
 | 1 | 사용자 | 스키마에 choice `key`(필수), `validate.dart`의 중복·`--previous` 검사, 지금 choice 3개(`A-umbrella-01~03`)에 key 붙이기 | ajv가 `key` 없는 choice 보기를 거절한다. 이전 파일에 있던 `A-umbrella-01`의 key 하나를 지우면 오류이고 종료 코드 1이다. 한 시나리오에 같은 key가 둘이면 오류다 |
 | 2 | 사용자 | `backend.dart` `Question.scenario`, `Option.id = key`, `live/question.dart`, `fake/samples.dart` | `A-sidewalk~partner.right`를 화면 문제로 옮기면 `scenario`가 `A-sidewalk`다. `A-umbrella-01`의 `ChoiceQuestion.options` id 집합이 콘텐츠 key 집합과 같고, 고른 key의 `grade`로 채점된다 |
 | 3 | 사용자 | `app/tool/check_assets.dart`, `content.yml` 단계와 `paths` | 임시 폴더에 `a.png`가 있으면 오류. 머리만 쓴 1600×900 webp, 307,201바이트 webp는 오류. `stages/x/` 하위 폴더, 한글이 든 `stages/X.json`은 오류. 지금 `dev`의 `app/assets`에서는 `transport/touch_success.webp`(1774×887)와 `transport/action_scenes.webp`(2172×724) 두 개만 오류다. 둘을 줄이면 종료 코드 0이다 |
-| 4 | 팀원 | `screens/stages/stages.dart`(목록, `answerArea`), 공통 문제 화면 연결, `pubspec.yaml`에 `assets/stages/` | 위젯 테스트: 목록에 없는 시나리오의 choice 문제는 기본 보기 버튼이 보인다. 목록에 있는 시나리오는 연출이 보인다. 목록에 `OrderQuestion`으로 등록된 시나리오가 choice로 오면 기본 버튼이 보인다 |
+| 4 | 팀원 | `screens/stages/stages.dart`(목록, `answerArea`), 공통 문제 화면 연결, `pubspec.yaml`에 `assets/stages/`. 빈 목록과 `answerArea`, 공통 문제 화면은 ADR 0013 작업 2에서 만든다 | 위젯 테스트: 목록에 없는 시나리오의 choice 문제는 기본 보기 버튼이 보인다(ADR 0013 작업 2). 목록에 `OrderQuestion`으로 등록된 시나리오가 choice로 오면 기본 버튼이 보인다. "목록에 있는 시나리오는 연출이 보인다"는 첫 연출이 들어오는 작업 7에서 쓴다 |
 | 5 | 팀원 | `app/test/stages_test.dart`(5절의 묶음 검사) | 목록에 콘텐츠에 없는 `Z-none`을 넣으면 실패한다. `ids`에 콘텐츠에 없는 key가 있으면 실패한다 |
 | 6 | 콘텐츠 담당 | 대중교통 01~06의 기본·응용 문제를 `content.json` 시나리오로 옮기기(지문, key 붙인 보기, `grade`, `feedback`, `evidence`, `tags: ["transport"]`). 스택의 `problem_*.json`, `explanation.json`이 원본이다. 힌트와 "실전 팁"은 옮기지 않고, 필요한 내용만 `feedback.why`에 합친다 | `check_content.sh`가 오류 없이 끝나고, 옮긴 시나리오마다 펼친 문제가 하나 이상 출제 가능하다 |
-| 7 | 팀원 | 대중교통 01~06 연출을 이 ADR 모양으로 옮기기: PNG → webp(1536px, 300KB), 평평한 이름, 좌표는 한글 없는 `<id>.json`, 답 하나만 넘기기, 결과 연출은 `Explanation`으로 | 연출마다 위젯 테스트: 정답 영역에 끌어 놓으면 `answer`가 그 key로 한 번 불린다. 영역 밖에 놓으면 불리지 않는다. 답한 뒤 또 끌어도 더 불리지 않는다 |
+| 7 | 팀원 | 대중교통 01~06 연출을 이 ADR 모양으로 옮기기: PNG → webp(1536px, 300KB), 평평한 이름, 좌표는 한글 없는 `<id>.json`, 답 하나만 넘기기, 결과 연출은 `Explanation`으로 | 목록에 있는 시나리오는 연출이 보인다(작업 4에서 옮김). 연출마다 위젯 테스트: 정답 영역에 끌어 놓으면 `answer`가 그 key로 한 번 불린다. 영역 밖에 놓으면 불리지 않는다. 답한 뒤 또 끌어도 더 불리지 않는다 |
 | 8 | 콘텐츠 담당·팀원 | `dev`의 `screens/*_questions.dart` 61문제를 `content.json`으로 옮기고(힌트는 버린다), 문제별 그림(`assets/<카테고리>/question_N.webp`)은 그림만 있는 연출(그림 + `defaultAnswer`)로 `stages/`에 옮긴 뒤 그 파일들을 지우기 | 그림을 `stages/`에 먼저 옮기면 `stages_test`가 "목록에 없는 id"로 실패한다. 시나리오와 목록 항목을 더해 통과시킨다. 화면에 문구가 남았는지는 리뷰에서 본다 |
-| 9 | 사용자 | `startPractice(categoryId)`와 주제 목록 값(`backend.dart`, `fake/`, `live/`, `LoggedBackend`) | `startPractice('transport')`로 낸 문제는 모두 기본 시나리오 `tags`에 `transport`가 있다. 세트를 끝내도 `day_completions`가 늘지 않고 `home.streak`도 그대로다. 답한 문제는 `attempts`에 남고 XP가 는다 |
+| 9 | 사용자 | ADR 0013 작업 4~6으로 대체했다(2026-12-14) | ADR 0013 작업 4~6 |
 
 ## 열린 질문 (사용자 결정 필요)
 없음.
 
 정해진 것(2026-12-01 사용자)
 - 힌트와 해설의 추가 칸("왜 중요한가요?", "실전 팁")은 뺀다. 필요한 내용은 `feedback.why`에 합친다.
-- 카테고리 연습은 `startPractice(categoryId)`로 카테고리를 받는다. "대중교통 01~20" 주제 목록은 `transport` 태그가 붙은 기본 시나리오다.
+- 카테고리 연습은 `startPractice(categoryId)`로 카테고리를 받는다. "대중교통 01~20" 주제 목록은 `transport` 태그가 붙은 기본 시나리오다. (ADR 0013으로 대체, 2026-12-14 사용자: 주제는 카테고리 안의 매너이고 `startPractice(topic)`으로 연다)
 
 ## 확인하지 못한 것
 - 스택의 PNG를 1536px·300KB webp로 바꿨을 때 투명 배경 가장자리와 글자 그림의 화질. 몇 장을 바꿔 보고 품질 값을 정한다.
