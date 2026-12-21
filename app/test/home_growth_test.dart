@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mannerfit/backend.dart';
+import 'package:mannerfit/fake/fake_backend.dart';
 import 'package:mannerfit/screens/home_screen.dart';
 import 'package:mannerfit/screens/transport_lesson_screen.dart';
 import 'package:mannerfit/screens/partner_selection_screen.dart';
@@ -11,6 +13,7 @@ import 'package:mannerfit/screens/partner_growth_screen.dart';
 import 'package:mannerfit/screens/daily_mission_progress.dart';
 
 void main() {
+  setUp(() => backend = FakeBackend());
   const output = String.fromEnvironment('CAPTURE_DIR');
   final capture = GlobalKey();
   Future<void> mount(
