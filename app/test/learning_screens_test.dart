@@ -102,7 +102,7 @@ void main() {
   testWidgets('global topic search opens only matching topics and clears', (
     tester,
   ) async {
-    await mount(tester, const LearningCategoryScreen());
+    await mount(tester, const LearningCategoryScreen(preview: true));
     await shot(tester, 'learning_categories');
     await tester.enterText(find.byType(TextField), '분실물');
     await tester.pumpAndSettle();
@@ -134,7 +134,7 @@ void main() {
     (tester) async {
       await mount(
         tester,
-        LearningLessonScreen(category: learningCategories.first),
+        LearningLessonScreen(category: learningCategories.first, preview: true),
       );
       await tester.enterText(find.byType(TextField), '임산부');
       await tester.pumpAndSettle();
@@ -160,7 +160,11 @@ void main() {
         final calls = <LearningLesson>[];
         await mount(
           tester,
-          LearningLessonScreen(category: category, onLessonSelected: calls.add),
+          LearningLessonScreen(
+            category: category,
+            onLessonSelected: calls.add,
+            preview: true,
+          ),
         );
         await shot(tester, 'learning_${category.id}');
         final last = category.lessons.last;
@@ -198,7 +202,7 @@ void main() {
   testWidgets('small phone can search and reach last topic', (tester) async {
     await mount(
       tester,
-      LearningLessonScreen(category: learningCategories[4]),
+      LearningLessonScreen(category: learningCategories[4], preview: true),
       size: const Size(320, 568),
     );
     final last = find.byKey(const ValueKey('lesson-school-work-10'));
