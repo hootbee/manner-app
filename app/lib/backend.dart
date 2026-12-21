@@ -14,7 +14,23 @@ abstract interface class Backend {
   Future<SignInResult> signIn();
   Future<SignOutResult> signOut({bool discardUnsynced = false});
   Future<DeleteResult> deleteAccount();
-  // 카테고리 연습: ADR 0011 작업 9에서 `Session startPractice(String categoryId)`와 주제 목록 값을 더한다. 문제 고르기는 ADR 0011 §6, 카테고리 기준은 ADR 0010 §3.
+  ValueListenable<List<Topic>> get topics; // 카테고리 6개의 주제 전부. 카테고리 순서 다음 매너 id 순. 화면이 category로 거른다
+  Session startPractice(Topic topic); // 첫 Phase는 Asking. Finished.streak·coinsGained는 null. 기록은 answer()에서만 쓴다
+}
+
+/// 카테고리 연습의 주제(ADR 0013 §2). 화면은 받은 값을 그대로 startPractice에 돌려준다.
+class Topic {
+  const Topic({
+    required this.category,
+    required this.manner,
+    required this.title,
+    required this.solved,
+    required this.total,
+  });
+  final String category; // 카테고리 id(ADR 0010 §3)
+  final int manner; // 매너 id
+  final String title; // 매너 name
+  final int solved, total; // total: 출제 가능한 펼친 문제 수, solved: 그중 best 기록이 있는 수
 }
 
 /// today가 null이면 준비된 하루가 없다.

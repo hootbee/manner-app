@@ -1,5 +1,6 @@
 // ADR 0007 §4: 화면 동작마다 `<메서드> <결과 종류> <걸린 ms>ms` 한 줄을 log로 남긴다.
-// backend.dart만 import한다. Firebase를 모른다. 인자, 결과 안의 값, 이름·이메일, 예외 메시지는 남기지 않는다.
+// backend.dart만 import한다. Firebase를 모른다. 결과 안의 값, 이름·이메일, 예외 메시지는 남기지 않는다.
+// 인자는 남기지 않는다. 예외: `startPractice`의 카테고리·매너 id(ADR 0013 §3).
 import 'backend.dart';
 
 class LoggedBackend implements Backend {
@@ -18,10 +19,20 @@ class LoggedBackend implements Backend {
   get online => _inner.online;
   @override
   get challenges => _inner.challenges;
+  @override
+  get topics => _inner.topics;
 
   @override
   Session startDaily() =>
       _timed(_log, 'startDaily', () => _LoggedSession(_inner.startDaily(), _log), (s) => _kind(s.phase.value));
+
+  /// ADR 0013 §3: 인자 중 카테고리와 매너 id만 줄 끝에 적는다(제목은 남기지 않는다).
+  @override
+  Session startPractice(Topic topic) => _timed(
+      (l) => _log('$l ${topic.category} ${topic.manner}'),
+      'startPractice',
+      () => _LoggedSession(_inner.startPractice(topic), _log),
+      (s) => _kind(s.phase.value));
 
   @override
   Future<SignInResult> signIn() => _timedAsync('signIn', _inner.signIn, (r) => r.name);

@@ -190,4 +190,50 @@ void main() {
       expect([...c.weekly, ...c.achievements].every((m) => m.value <= m.goal), isTrue);
     });
   });
+
+  group('카테고리 연습 (ADR 0013 작업 5)', () {
+    test('주제는 두세 개이고 처음에는 모두 solved 0이다', () {
+      final t = FakeBackend().topics.value;
+      expect(t.length, inInclusiveRange(2, 3));
+      expect(t.every((x) => x.solved == 0 && x.total > 0), isTrue);
+    });
+    test('첫 phase는 Asking이고, 끝까지 best로 풀면 streak null, 연속 학습일·doneToday는 그대로, XP와 solved가 는다', () {
+      final fake = FakeBackend(delay: Duration.zero);
+      final topic = fake.topics.value.first;
+      final before = fake.home.value;
+      final s = fake.startPractice(topic);
+      expect(s.phase.value, isA<Asking>());
+
+      while (s.phase.value is Asking) {
+        s.answer(right((s.phase.value as Asking).q));
+        expect((s.phase.value as Answered).nextScene, isNull);
+        s.next(); // Intro 없이 Asking 또는 Finished
+      }
+      final f = s.phase.value as Finished;
+      expect((f.streak, f.total, f.firstTry), (null, topic.total, topic.total));
+      expect(fake.home.value.streak, before.streak);
+      expect(fake.home.value.today!.doneToday, before.today!.doneToday);
+      expect(fake.home.value.xp, before.xp + 10 * topic.total);
+      expect(fake.topics.value.first.solved, topic.total);
+    });
+    test('데일리의 best는 solved에 들어가고 avoid는 안 들어간다. 로그아웃하면 모두 0, doneToday는 모두 푼 상태다', () async {
+      final fake = FakeBackend(delay: Duration.zero);
+      List<int> solved() => [for (final t in fake.topics.value) t.solved];
+      final s = fake.startDaily();
+      askNext(s);
+      s.answer(const PickSpot('inner')); // public/1의 A-sidewalk를 틀린다
+      expect(solved(), [0, 0, 0]);
+      while (true) {
+        s.answer(right(askNext(s).q));
+        if ((s.phase.value as Answered).last) break;
+      }
+      s.next();
+      expect(solved(), [for (final t in fake.topics.value) t.total]); // 다시 풀기에서 best로 맞혀 모두 센다
+
+      await fake.signOut();
+      expect(solved(), [0, 0, 0]);
+
+      expect(FakeBackend(doneToday: true).topics.value.every((t) => t.solved == t.total), isTrue);
+    });
+  });
 }

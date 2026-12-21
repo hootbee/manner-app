@@ -56,11 +56,14 @@ const _walkSafety = Source(
   url: 'https://medicaldaily.co.kr/news/8529',
 );
 
-/// 하루 세트. scene은 scenes의 순번, manner는 retryTomorrow에 쓰는 매너 이름, e는 정답을 골랐을 때의 해설.
-const samples = <({int scene, String manner, Question q, Explanation e})>[
+/// 하루 세트. scene은 scenes의 순번, manner는 retryTomorrow와 주제 제목에 쓰는 매너 이름, e는 정답을 골랐을 때의 해설.
+/// (category, mannerId)가 카테고리 연습의 주제다(ADR 0013 §2). 처음 나오는 순서가 카테고리 순서 다음 매너 id 순이 되게 둔다.
+const samples = <({int scene, int mannerId, String manner, String category, Question q, Explanation e})>[
   (
     scene: 0,
+    mannerId: 1,
     manner: '동행자를 인도 안쪽으로',
+    category: 'public',
     q: PositionQuestion(
       scenario: 'A-sidewalk',
       area: '연애',
@@ -96,7 +99,9 @@ const samples = <({int scene, String manner, Question q, Explanation e})>[
   ),
   (
     scene: 0,
+    mannerId: 1,
     manner: '동행자를 인도 안쪽으로',
+    category: 'public',
     q: PositionQuestion(
       scenario: 'A-alley',
       area: '친구',
@@ -123,7 +128,9 @@ const samples = <({int scene, String manner, Question q, Explanation e})>[
   ),
   (
     scene: 1,
+    mannerId: 2,
     manner: '계단에서는 상대보다 아래 칸',
+    category: 'school-work',
     q: PositionQuestion(
       scenario: 'A-stairs',
       area: '어른·가족',
@@ -159,7 +166,9 @@ const samples = <({int scene, String manner, Question q, Explanation e})>[
   // 가짜: 견본에 순서 형식 예가 없어서 만든 문제다.
   (
     scene: 1,
+    mannerId: 2,
     manner: '계단에서는 상대보다 아래 칸',
+    category: 'school-work',
     q: OrderQuestion(
       scenario: 'A-stairs-down',
       area: '어른·가족',
@@ -182,7 +191,9 @@ const samples = <({int scene, String manner, Question q, Explanation e})>[
   ),
   (
     scene: 2,
+    mannerId: 3,
     manner: '우산은 상대 쪽으로',
+    category: 'school-work',
     q: ChoiceQuestion(
       scenario: 'A-umbrella-01',
       area: '연애',
@@ -213,7 +224,9 @@ const samples = <({int scene, String manner, Question q, Explanation e})>[
   // 장면 매너가 아닌 문제: 복습 자리(장면의 둘째 문제, ADR 0004 §4)를 보여 준다. 출처가 없어 evidence는 null.
   (
     scene: 2,
+    mannerId: 1,
     manner: '동행자를 인도 안쪽으로',
+    category: 'public',
     q: OxQuestion(
       scenario: 'A-crosswalk-01',
       area: '공공장소',
