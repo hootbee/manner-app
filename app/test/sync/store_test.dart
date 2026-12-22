@@ -24,6 +24,9 @@ void main() {
   final a = Attempt(id: newId(), scenarioId: 'A-sidewalk~partner.right', grade: Grade.ok, solvedOn: DateTime(2026, 10, 27, 23, 59));
   final d = DayCompletion(id: newId(), dayId: 'day-01', completedOn: DateTime(2026, 10, 26, 8));
 
+  final p = Purchase(id: newId(), itemId: 'hat-beret', price: 80);
+  final e = Equip(id: newId(), slot: 'mongmong:hat', itemId: 'hat-beret', equippedAt: DateTime(2026, 12, 23, 9, 30, 15, 123, 456));
+
   setUp(() {
     dir = Directory.systemTemp.createTempSync('store_test');
     file = File('${dir.path}/records.json');
@@ -34,6 +37,8 @@ void main() {
     final s = Store(file, offline);
     expect(s.attempts, isEmpty);
     expect(s.dayCompletions, isEmpty);
+    expect(s.purchases, isEmpty);
+    expect(s.equips, isEmpty);
     expect(s.unsynced, 0);
   });
 
@@ -64,6 +69,42 @@ void main() {
     final gotD = s.dayCompletions.single;
     expect([gotD.id, gotD.dayId, day(gotD.completedOn)], [d.id, d.dayId, DateTime.utc(2026, 10, 26)]);
     expect(s.unsynced, 2);
+  });
+
+  group('꾸미기 기록 (ADR 0012 §5)', () {
+    test('같은 id로 addPurchase를 두 번 하면 1개, unsynced 1', () {
+      final s = Store(file, offline)
+        ..addPurchase(p)
+        ..addPurchase(Purchase(id: p.id, itemId: 'hat-cap', price: 0));
+      expect([for (final x in s.purchases) (x.id, x.itemId, x.price)], [(p.id, 'hat-beret', 80)]);
+      expect(s.unsynced, 1);
+    });
+
+    test('같은 id로 addEquip을 두 번 하면 1개, unsynced 1', () {
+      final s = Store(file, offline)
+        ..addEquip(e)
+        ..addEquip(Equip(id: e.id, slot: 'other', itemId: 'hat-cap', equippedAt: DateTime(2027)));
+      expect([for (final x in s.equips) (x.id, x.slot, x.itemId)], [(e.id, 'mongmong:hat', 'hat-beret')]);
+      expect(s.unsynced, 1);
+    });
+
+    test('같은 파일로 새 Store를 열면 같은 기록이고 equippedAt이 마이크로초까지 같다', () {
+      Store(file, offline)
+        ..addPurchase(p)
+        ..addEquip(e);
+      final s = Store(file, offline);
+      expect([for (final x in s.purchases) (x.id, x.itemId, x.price)], [(p.id, p.itemId, p.price)]);
+      expect(s.equips.single.equippedAt.isAtSameMomentAs(e.equippedAt), isTrue);
+      expect((s.equips.single.id, s.equips.single.slot, s.equips.single.itemId), (e.id, e.slot, e.itemId));
+      expect(s.unsynced, 2);
+    });
+
+    test('equipped_at은 Z로 끝나는 UTC 문자열로 저장한다', () {
+      Store(file, offline).addEquip(e);
+      final row = (jsonDecode(file.readAsStringSync())['equips'] as List).single as Map;
+      expect(row['equipped_at'], e.equippedAt.toUtc().toIso8601String());
+      expect(row['equipped_at'], endsWith('Z'));
+    });
   });
 
   test('records.json.tmp가 남아 있어도 records.json을 읽는다', () {

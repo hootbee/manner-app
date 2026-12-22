@@ -453,6 +453,8 @@ void main() {
         'POST /rest/v1/attempts',
         'GET /rest/v1/attempts',
         'GET /rest/v1/day_completions',
+        'GET /rest/v1/purchases',
+        'GET /rest/v1/equips',
         'POST /auth/v1/logout',
         'google.signOut',
       ]);
@@ -653,6 +655,34 @@ void main() {
       expect(file.existsSync(), isFalse);
       expect(b.home.value.xp, 0);
       expect(log.last, 'google.signOut');
+    });
+
+    test('세션이 없는데 synced=true 행이 있으면 못 올린 구매가 함께 있어도 로컬을 지우고 로그아웃한다(ADR 0012 §5)', () async {
+      file.writeAsStringSync(jsonEncode({
+        'attempts': [
+          {'id': '00000000-0000-4000-8000-000000000001', 'scenario_id': 'X-1a', 'grade': 'best', 'solved_on': '2026-10-27', 'synced': true},
+        ],
+        'purchases': [
+          {'id': '00000000-0000-4000-8000-000000000002', 'item_id': 'hat-beret', 'price': 80, 'synced': false},
+        ],
+      }));
+      await guest().sync();
+      expect(file.existsSync(), isFalse);
+      expect(log.last, 'google.signOut');
+    });
+
+    test('게스트의 구매·장착(synced=false)만 있으면 sync해도 그대로다(ADR 0012 §5)', () async {
+      file.writeAsStringSync(jsonEncode({
+        'purchases': [
+          {'id': '00000000-0000-4000-8000-000000000002', 'item_id': 'hat-beret', 'price': 80, 'synced': false},
+        ],
+        'equips': [
+          {'id': '00000000-0000-4000-8000-000000000003', 'slot': 'hat', 'item_id': 'hat-beret', 'equipped_at': '2026-10-27T00:00:00.000Z', 'synced': false},
+        ],
+      }));
+      await guest().sync();
+      expect([rows('purchases').length, rows('equips').length], [1, 1]);
+      expect(log, isEmpty);
     });
 
     test('게스트 기록(synced=false)만 있으면 sync해도 그대로다', () async {

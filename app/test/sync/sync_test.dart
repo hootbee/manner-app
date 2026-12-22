@@ -64,6 +64,10 @@ void main() {
 
     Attempt attempt() => Attempt(id: newId(), scenarioId: 'A-sidewalk~partner.right', grade: Grade.best, solvedOn: DateTime(2026, 10, 27));
 
+    // ADR 0012 작업 4: 구매와 장착도 attempts와 같은 규칙으로 오간다.
+    Purchase purchase() => Purchase(id: newId(), itemId: 'hat-beret', price: 80);
+    Equip equip() => Equip(id: newId(), slot: 'mongmong:hat', itemId: 'hat-beret', equippedAt: DateTime(2026, 12, 23, 9, 30, 15, 123, 456));
+
     test('push: 501행을 sync 한 번에 올린다(500개씩)', () async {
       final (uid, email) = await newUser();
       final s = Store(File('${dir.path}/records.json'), await signIn(email));
@@ -86,6 +90,23 @@ void main() {
       await again.sync('attempts');
       expect(await serverCount('attempts', uid), 1);
       expect(again.unsynced, 0);
+    });
+
+    test('구매·장착, 같은 요청 두 번: 복사한 파일로 다시 sync해도 오류 없이 서버 1행씩', () async {
+      final (uid, email) = await newUser();
+      final client = await signIn(email);
+      final file = File('${dir.path}/records.json');
+      final s = Store(file, client)
+        ..addPurchase(purchase())
+        ..addEquip(equip());
+      final again = Store(file.copySync('${dir.path}/copy.json'), client);
+      for (final x in [s, again]) {
+        await x.sync('purchases');
+        await x.sync('equips');
+        expect(x.unsynced, 0);
+      }
+      expect(await serverCount('purchases', uid), 1);
+      expect(await serverCount('equips', uid), 1);
     });
 
     Map<String, dynamic> serverAttempt(String uid, [String? createdAt]) => {
@@ -141,6 +162,32 @@ void main() {
       expect(a.dayCompletions, hasLength(2));
     });
 
+    test('구매·장착, 기기 두 대: A·B·A 순서로 sync하면 같은 기록이고 equippedAt이 마이크로초까지 같다', () async {
+      final (_, email) = await newUser();
+      final a = Store(File('${dir.path}/a.json'), await signIn(email));
+      final b = Store(File('${dir.path}/b.json'), await signIn(email));
+      final e = equip();
+      a
+        ..addPurchase(purchase())
+        ..addEquip(e);
+      b
+        ..addPurchase(purchase())
+        ..addEquip(equip());
+      for (final s in [a, b, a]) {
+        for (final t in tables) {
+          await s.sync(t);
+        }
+      }
+      Set<Object> purchases(Store s) => {for (final x in s.purchases) (x.id, x.itemId, x.price)};
+      Set<Object> equips(Store s) => {for (final x in s.equips) (x.id, x.slot, x.itemId, x.equippedAt.microsecondsSinceEpoch)};
+      expect(purchases(a), hasLength(2));
+      expect(purchases(a), purchases(b));
+      expect(equips(a), hasLength(2));
+      expect(equips(a), equips(b));
+      expect(equips(b), contains((e.id, e.slot, e.itemId, e.equippedAt.microsecondsSinceEpoch)));
+      expect([a.unsynced, b.unsynced], [0, 0]);
+    });
+
     test('네트워크 없음: sync는 예외를 던지고 unsynced와 파일이 그대로이고, 그 뒤 addAttempt가 된다', () async {
       final (_, email) = await newUser();
       final online = await signIn(email);
@@ -159,6 +206,28 @@ void main() {
       s.addAttempt(attempt());
       expect(s.attempts, hasLength(2));
       expect(s.unsynced, 2);
+    });
+
+    test('구매·장착, 네트워크 없음: sync는 예외를 던지고 행은 synced=false로 남고, 다시 이어지면 올라간다', () async {
+      final (uid, email) = await newUser();
+      final online = await signIn(email);
+      final offline = SupabaseClient('http://127.0.0.1:1', anonKey!, authOptions: opts);
+      clients.add(offline);
+      await offline.auth.recoverSession(jsonEncode(online.auth.currentSession));
+      final file = File('${dir.path}/records.json');
+      final s = Store(file, offline)
+        ..addPurchase(purchase())
+        ..addEquip(equip());
+      for (final t in ['purchases', 'equips']) {
+        await expectLater(s.sync(t), throwsA(isA<Exception>()));
+      }
+      expect((s.purchases.length, s.equips.length, s.unsynced), (1, 1, 2));
+
+      final again = Store(file, online);
+      await again.sync('purchases');
+      await again.sync('equips');
+      expect(again.unsynced, 0);
+      expect([await serverCount('purchases', uid), await serverCount('equips', uid)], [1, 1]);
     });
 
     test('clear: sync를 기다리지 않고 clear를 불러도 지운 뒤 다시 받아 오지 않는다', () async {

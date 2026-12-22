@@ -7,7 +7,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../engine/engine.dart';
 
-const tables = ['attempts', 'day_completions'];
+const tables = ['attempts', 'day_completions', 'purchases', 'equips'];
 
 /// 새 기록 id. UUID v4를 Random.secure()로 만든다(uuid 패키지 안 씀).
 String newId() {
@@ -40,8 +40,20 @@ class Store {
           DayCompletion(id: r['id'], dayId: r['day_id'], completedOn: DateTime.parse(r['completed_on'])),
       ];
 
+  List<Purchase> get purchases => [
+        for (final r in _rows('purchases')) Purchase(id: r['id'], itemId: r['item_id'], price: r['price']),
+      ];
+
+  List<Equip> get equips => [
+        for (final r in _rows('equips'))
+          Equip(id: r['id'], slot: r['slot'], itemId: r['item_id'], equippedAt: DateTime.parse(r['equipped_at'])),
+      ];
+
   /// 모든 테이블의 synced=false 행 수. 로그아웃 확인의 N.
   int get unsynced => tables.fold(0, (n, t) => n + _rows(t).where((r) => r['synced'] == false).length);
+
+  /// 서버에 있는 행이 하나라도 있는지. 게스트 행은 synced가 될 수 없다(ADR 0001 §5-5).
+  bool get hasSynced => tables.any((t) => _rows(t).any((r) => r['synced'] == true));
 
   /// synced=false로 파일에 쓰고 돌아온다. 이미 있는 id면 아무것도 안 한다.
   void addAttempt(Attempt a) =>
@@ -49,6 +61,11 @@ class Store {
 
   void addDayCompletion(DayCompletion d) =>
       _add('day_completions', {'id': d.id, 'day_id': d.dayId, 'completed_on': _date(d.completedOn)});
+
+  void addPurchase(Purchase p) => _add('purchases', {'id': p.id, 'item_id': p.itemId, 'price': p.price});
+
+  void addEquip(Equip e) =>
+      _add('equips', {'id': e.id, 'slot': e.slot, 'item_id': e.itemId, 'equipped_at': _utc(e.equippedAt)});
 
   /// ADR 0014: 고른 파트너 이름. 기기에만 두고 push·pull·unsynced는 보지 않는다. 문자열이 아니면 null.
   String? get partner => _data['partner'] is String ? _data['partner'] : null;
