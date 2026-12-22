@@ -1,0 +1,262 @@
+{
+  "project": "MANNERS",
+  "category": "public",
+  "problem": "05",
+  "topic": "쓰레기 배출 책임과 공동체 배려",
+  "runtime_asset_count": 6,
+  "hash_method": "SHA-256 of file bytes or raw row-major decoded RGB/RGBA bytes; dimensions recorded separately",
+  "assets": [
+    {
+      "path": "assets/basic/basic_dang_scene.png",
+      "character_id": "dang",
+      "stage": "basic",
+      "problem_type": "choice",
+      "answer": "C",
+      "resolution": [
+        960,
+        520
+      ],
+      "aspect_ratio": "24:13",
+      "mode": "RGB",
+      "alpha_min_max": [
+        255,
+        255
+      ],
+      "transparent": false,
+      "source_filename": "public_05_basic_dang_initial.png",
+      "requested_source_filename": "image(20261213-165939).png",
+      "source_zip": null,
+      "requested_source_zip": null,
+      "source_reference_path": "references/public_05_basic_dang_initial.png",
+      "source_resolution": [
+        1024,
+        1536
+      ],
+      "crop_xyxy": [
+        32,
+        394,
+        992,
+        914
+      ],
+      "coordinate_convention": "top-left origin; left/top inclusive, right/bottom exclusive",
+      "border_and_rounded_corners_included": true,
+      "source_sha256": "fe5cbf31e6ce713e25263df8516ec0fca38a1186384f7569175ce0bd23144ac6",
+      "source_rgb_sha256": "9aea325240834409d499e0f8b2d49d482cb372019e5b68084d3dcfd53261129f",
+      "source_rgba_sha256": "04fc1ccdb19dc636189dde6a17d1008dae81bc339db30b25746a0fce4b5f300b",
+      "sha256": "e4c1a45d653cc5d88b16ede9921cc3e0ebbe997b04dea24aeecf308ba3f83773",
+      "rgb_sha256": "dfdc58aa44757d5db29a1503738fc03538455f6e27c528bbedc4a2c8317c26cb",
+      "rgba_sha256": "38c2742f5f3e7c61971b5fbf88bd200c7a6b1e158ccd8b17d6c4900a980f569e",
+      "runtime": true
+    },
+    {
+      "path": "assets/basic/basic_nyang_scene.png",
+      "character_id": "nyang",
+      "stage": "basic",
+      "problem_type": "choice",
+      "answer": "C",
+      "resolution": [
+        960,
+        520
+      ],
+      "aspect_ratio": "24:13",
+      "mode": "RGB",
+      "alpha_min_max": [
+        255,
+        255
+      ],
+      "transparent": false,
+      "source_filename": "public_05_basic_nyang_initial.png",
+      "requested_source_filename": "public_05_basic_nyang_initial.png",
+      "source_zip": "MANNERS_public_05_character_expansion_revision_QA.zip",
+      "requested_source_zip": "MANNERS_public_05_character_expansion_revision_QA(1).zip",
+      "source_reference_path": "references/public_05_basic_nyang_initial.png",
+      "source_resolution": [
+        1024,
+        1536
+      ],
+      "crop_xyxy": [
+        32,
+        394,
+        992,
+        914
+      ],
+      "coordinate_convention": "top-left origin; left/top inclusive, right/bottom exclusive",
+      "border_and_rounded_corners_included": true,
+      "source_sha256": "67215bebd89b172ca3a698b788397ba8ab0da4764904e00edc66940ccf5f7b7f",
+      "source_rgb_sha256": "5b2b9a6c24a37ff321a5647a3f30fd6c0cac19ff6387e872a93159032e79e7e3",
+      "source_rgba_sha256": "b1c380e353c0d0e78c9bfc476a1fd70ddf8d17b69a99cbe97bce80440c4ffb48",
+      "sha256": "dd63c626f23b99dd3162c44de6ebc7e2b3426e280c51a031ff40b7d49407f16e",
+      "rgb_sha256": "5e81f1a78ac66802f650c28224cf101b7c08309d3d67e9689b8ae3f2f42197b7",
+      "rgba_sha256": "4aabfa0ea5a2b46352c90f0f7840fbfb7f5b9c97fc12fc77dba69c8f845be705",
+      "runtime": true
+    },
+    {
+      "path": "assets/basic/basic_mong_scene.png",
+      "character_id": "mong",
+      "stage": "basic",
+      "problem_type": "choice",
+      "answer": "C",
+      "resolution": [
+        960,
+        520
+      ],
+      "aspect_ratio": "24:13",
+      "mode": "RGB",
+      "alpha_min_max": [
+        255,
+        255
+      ],
+      "transparent": false,
+      "source_filename": "public_05_basic_mong_initial.png",
+      "requested_source_filename": "public_05_basic_mong_initial.png",
+      "source_zip": "MANNERS_public_05_character_expansion_revision_QA.zip",
+      "requested_source_zip": "MANNERS_public_05_character_expansion_revision_QA(1).zip",
+      "source_reference_path": "references/public_05_basic_mong_initial.png",
+      "source_resolution": [
+        1024,
+        1536
+      ],
+      "crop_xyxy": [
+        32,
+        394,
+        992,
+        914
+      ],
+      "coordinate_convention": "top-left origin; left/top inclusive, right/bottom exclusive",
+      "border_and_rounded_corners_included": true,
+      "source_sha256": "ffc5a0fb80791145f4c3e0d001e3570f6cdc0cfe7d2562690ae7e9d54db0029c",
+      "source_rgb_sha256": "bcf1e207db97347605d9f2f8fc4297ced921b7bf42f2c797c66ce8bad7accaef",
+      "source_rgba_sha256": "cf7984853c4d2260e7639164354e555fe268f7dfea0457228f3e38da62bd448b",
+      "sha256": "e8d484c5d28366e4b3f1c3aba41b4063fcc05f739de3382ad099320455736660",
+      "rgb_sha256": "abbc29159a18e581fbbeae9dfcb44b41ea14102f63ced6b45632b7dc9b3fa53c",
+      "rgba_sha256": "d2998ecb883e3da185c8ad1c6e07ef46f6a0e7c2e6d9017beaeaaddeba026c6e",
+      "runtime": true
+    },
+    {
+      "path": "assets/application/application_dang_scene.png",
+      "character_id": "dang",
+      "stage": "application",
+      "problem_type": "choice",
+      "answer": "B",
+      "resolution": [
+        960,
+        520
+      ],
+      "aspect_ratio": "24:13",
+      "mode": "RGB",
+      "alpha_min_max": [
+        255,
+        255
+      ],
+      "transparent": false,
+      "source_filename": "public_05_application_dang_initial_v4.png",
+      "requested_source_filename": "public_05_application_dang_initial_v4.png",
+      "source_zip": "MANNERS_public_05_application_v4_QA.zip",
+      "requested_source_zip": "MANNERS_public_05_application_v4_QA(1).zip",
+      "source_reference_path": "references/public_05_application_dang_initial_v4.png",
+      "source_resolution": [
+        1024,
+        1536
+      ],
+      "crop_xyxy": [
+        32,
+        394,
+        992,
+        914
+      ],
+      "coordinate_convention": "top-left origin; left/top inclusive, right/bottom exclusive",
+      "border_and_rounded_corners_included": true,
+      "source_sha256": "2e4fc83abd06aef4162ee8902ac6d5dbdb1d3d615c9521a351193540bc004e2c",
+      "source_rgb_sha256": "1f998825d2a12676726ddad4e95ea3f5f7f1e43be5bb2259c20fd8d1c7620c4e",
+      "source_rgba_sha256": "11c1461c44e1823b7911ca53eaa3e13643eab00889f5240efe143b11cb202115",
+      "sha256": "779670deded249181c92ff70c2ea01e17921cdc8d790f4acb5196d526b450cdf",
+      "rgb_sha256": "b459efce34eafa70ef651577efd1eefb83a6d41e8ceb4c085e925aeffd6fb5be",
+      "rgba_sha256": "623e821c9bd93e691e8d3e5b42600dcb338e4ff5c91e3c177ee1614b147aab73",
+      "runtime": true
+    },
+    {
+      "path": "assets/application/application_nyang_scene.png",
+      "character_id": "nyang",
+      "stage": "application",
+      "problem_type": "choice",
+      "answer": "B",
+      "resolution": [
+        960,
+        520
+      ],
+      "aspect_ratio": "24:13",
+      "mode": "RGB",
+      "alpha_min_max": [
+        255,
+        255
+      ],
+      "transparent": false,
+      "source_filename": "public_05_application_nyang_initial.png",
+      "requested_source_filename": "public_05_application_nyang_initial.png",
+      "source_zip": "MANNERS_public_05_character_expansion_revision_QA.zip",
+      "requested_source_zip": "MANNERS_public_05_character_expansion_revision_QA(1).zip",
+      "source_reference_path": "references/public_05_application_nyang_initial.png",
+      "source_resolution": [
+        1024,
+        1536
+      ],
+      "crop_xyxy": [
+        32,
+        394,
+        992,
+        914
+      ],
+      "coordinate_convention": "top-left origin; left/top inclusive, right/bottom exclusive",
+      "border_and_rounded_corners_included": true,
+      "source_sha256": "87c00ed6bf0e3f8bc95e3af7226934932579c45ebea6decabe14b3cda57551e3",
+      "source_rgb_sha256": "bda2057c400d3f00748f56a1ccc40e9bb0e5912131733fa10c22463e6444926b",
+      "source_rgba_sha256": "732d5a23ad0541dc10995a738546b47ab233dca78c15b0f395dd69dc5c519e01",
+      "sha256": "79fc576fba5f47dadd940e70bc7921c7b6a6f977c5321fc5c05b84c8462c091c",
+      "rgb_sha256": "7cf69d783eeeb8726b56bcdca593183a3986d9b41ff4a5cc0cc1ce9dba1990b4",
+      "rgba_sha256": "467ec2cd2776f0bf2f455bdf59d7c080c631555386f9cc4295cddcf38b99949c",
+      "runtime": true
+    },
+    {
+      "path": "assets/application/application_mong_scene.png",
+      "character_id": "mong",
+      "stage": "application",
+      "problem_type": "choice",
+      "answer": "B",
+      "resolution": [
+        960,
+        520
+      ],
+      "aspect_ratio": "24:13",
+      "mode": "RGB",
+      "alpha_min_max": [
+        255,
+        255
+      ],
+      "transparent": false,
+      "source_filename": "public_05_application_mong_initial.png",
+      "requested_source_filename": "public_05_application_mong_initial.png",
+      "source_zip": "MANNERS_public_05_character_expansion_revision_QA.zip",
+      "requested_source_zip": "MANNERS_public_05_character_expansion_revision_QA(1).zip",
+      "source_reference_path": "references/public_05_application_mong_initial.png",
+      "source_resolution": [
+        1024,
+        1536
+      ],
+      "crop_xyxy": [
+        32,
+        394,
+        992,
+        914
+      ],
+      "coordinate_convention": "top-left origin; left/top inclusive, right/bottom exclusive",
+      "border_and_rounded_corners_included": true,
+      "source_sha256": "3135ac4cd396d5d9b4c8c501436e7a78b37ede9cf8493accf4659ae9015f71c5",
+      "source_rgb_sha256": "e5e4f326fcc404c72adbe20becd85c58bd7b7a5adfb5b5459813feaa47b8c2f3",
+      "source_rgba_sha256": "91b392f29dd4419ef5aaf33c449b4b7c75d407ef827174bd3a7ea26394bd9e56",
+      "sha256": "f3a2d411fc1e32900525e2b80e7088b0da53282396a96f71c5e1c5a9b67fe9c5",
+      "rgb_sha256": "83007c101661516c7ab9fde171e7efc5e691ac901521cb670d32dbe366b73dba",
+      "rgba_sha256": "2d5a7d0815a57d417a75486492f1ff271907eae3243121e96f216001220b8771",
+      "runtime": true
+    }
+  ]
+}

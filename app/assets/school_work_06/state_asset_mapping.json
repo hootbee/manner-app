@@ -1,0 +1,177 @@
+{
+  "attempt_limit": 4,
+  "questions": {
+    "basic": {
+      "step": 1,
+      "progress_label": "기본 06/20 · 1/2",
+      "choice_order": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct": "B",
+      "correct_index_zero_based": 1,
+      "type": "choice_single",
+      "hint_count": 2,
+      "explanation_type": "detailed",
+      "assets": {
+        "dangdang": {
+          "scene": "basic_dangdang_scene.png",
+          "approved_screen_reference": "approved_full_screens/basic_dangdang_approved.png",
+          "scene_size_px": [
+            881,
+            500
+          ],
+          "crop_xyxy_exclusive": [
+            24,
+            380,
+            905,
+            880
+          ],
+          "source_filename": "school_work_06_basic_dangdang_initial.png",
+          "source_sha256": "4cd0f7f290fce7dadd3dfc6bb00b19c6d00fc5cab46890cb3eb107290c347019",
+          "source_status": "verified_exact_sha256"
+        },
+        "nyangnyang": {
+          "scene": "basic_nyangnyang_scene.png",
+          "approved_screen_reference": "approved_full_screens/basic_nyangnyang_approved.png",
+          "scene_size_px": [
+            881,
+            500
+          ],
+          "crop_xyxy_exclusive": [
+            24,
+            380,
+            905,
+            880
+          ],
+          "source_filename": "school_work_06_basic_nyangnyang_final.png",
+          "source_sha256": "0fd19e97e0a5685554988fff75a35523fa3afd3bec70ecc9a55397aeacfee9c7",
+          "source_status": "verified_exact_sha256"
+        },
+        "mongmong": {
+          "scene": "basic_mongmong_scene.png",
+          "approved_screen_reference": "approved_full_screens/basic_mongmong_approved.png",
+          "scene_size_px": [
+            881,
+            500
+          ],
+          "crop_xyxy_exclusive": [
+            24,
+            380,
+            905,
+            880
+          ],
+          "source_filename": "school_work_06_basic_mongmong_final.png",
+          "source_sha256": "cc57679750bfd772f0b9a25e3aea3c05dfc4ccf5ef05633c72d4d944f7d270fd",
+          "source_status": "verified_exact_sha256"
+        }
+      },
+      "question": "팀원들과 약속한 시간에 늦지 않기 위해 어떻게 계획하는 것이 가장 적절할까요?",
+      "instruction": "가장 적절한 행동을 선택해 주세요.",
+      "choices": {
+        "A": "평소 이동 시간이 40분이므로 오후 1시 20분에 맞춰 출발할 계획을 세운다.",
+        "B": "교통 상황과 예상하지 못한 지연을 고려하여 여유 있게 도착할 수 있도록 출발 시간을 계획한다.",
+        "C": "당일 교통 상황을 확인하고 약속 시간에 늦을 것 같으면 팀원들에게 연락하기로 한다.",
+        "D": "팀원들이 평소에 도착하는 시간을 고려하여 대부분의 팀원이 도착할 시간에 맞춰 출발한다."
+      },
+      "feedback": {
+        "A": "평소 이동 시간만 고려하면 예상하지 못한 지연에 대응할 여유가 없습니다.",
+        "B": "이동 시간의 변동 가능성까지 고려하여 지각을 예방하는 계획입니다.",
+        "C": "늦을 경우 연락하는 행동 자체는 적절하지만, 지각을 예방하기 위한 사전 계획이 부족합니다.",
+        "D": "다른 사람의 도착 습관과 관계없이 자신이 약속한 시간을 존중해야 합니다."
+      },
+      "hints": [
+        "평소에 40분이 걸리는 거리라도 매번 정확히 40분 만에 도착할 수 있을까요?",
+        "예상하지 못한 상황이 발생하더라도 약속 시간을 지킬 수 있는 계획을 세워 보세요."
+      ]
+    },
+    "application": {
+      "step": 2,
+      "progress_label": "응용 06/20 · 2/2",
+      "choice_order": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct": "D",
+      "correct_index_zero_based": 3,
+      "type": "choice_single",
+      "hint_count": 2,
+      "explanation_type": "brief",
+      "assets": {
+        "dangdang": {
+          "scene": "application_dangdang_scene.png",
+          "approved_screen_reference": "approved_full_screens/application_dangdang_approved.png",
+          "scene_size_px": [
+            881,
+            500
+          ],
+          "crop_xyxy_exclusive": [
+            24,
+            380,
+            905,
+            880
+          ],
+          "source_filename": "school_work_06_application_dangdang_initial.png",
+          "source_sha256": "3374a1dbf603b46434d5622f5a6c4b63c6604be5efc10939e38b02ac13770d10",
+          "source_status": "verified_exact_sha256"
+        },
+        "nyangnyang": {
+          "scene": "application_nyangnyang_scene.png",
+          "approved_screen_reference": "approved_full_screens/application_nyangnyang_approved.png",
+          "scene_size_px": [
+            881,
+            500
+          ],
+          "crop_xyxy_exclusive": [
+            24,
+            380,
+            905,
+            880
+          ],
+          "source_filename": "school_work_06_application_nyangnyang_final.png",
+          "source_sha256": "4fe8971012964b2a23aadacbab7b6c0b594ae4e0ca7d35a2326509e6c8567707",
+          "source_status": "verified_exact_sha256"
+        },
+        "mongmong": {
+          "scene": "application_mongmong_scene.png",
+          "approved_screen_reference": "approved_full_screens/application_mongmong_approved.png",
+          "scene_size_px": [
+            881,
+            500
+          ],
+          "crop_xyxy_exclusive": [
+            24,
+            380,
+            905,
+            880
+          ],
+          "source_filename": "school_work_06_application_mongmong_final.png",
+          "source_sha256": "a2b7a22f5b629fc3ac77ad8571d7b9f403723bc2935b76f2e9f78319bee3f369",
+          "source_status": "verified_exact_sha256"
+        }
+      },
+      "question": "약속한 업무 마감 시간을 지키기 어렵다는 사실을 미리 알게 되었다면 어떻게 전달하는 것이 가장 적절할까요?",
+      "instruction": "가장 적절한 답변을 선택해 주세요.",
+      "choices": {
+        "A": "팀장님, 일단 5시까지 최대한 해 보고 시간이 부족하면 그때 다시 말씀드리겠습니다.",
+        "B": "팀장님, 자료 확인이 오래 걸려서 보고서는 오늘 6시까지 보내드리겠습니다.",
+        "C": "팀장님, 5시까지 확인하지 못한 자료라도 일단 포함해서 보고서를 보내드리겠습니다.",
+        "D": "팀장님, 자료 검증 때문에 전체 보고서는 6시쯤 완료될 것 같습니다. 확인된 자료는 4시까지 먼저 전달할 수 있는데, 회의에 필요한 부분을 우선 정리할까요?"
+      },
+      "feedback": {
+        "A": "마감 지연 가능성을 미리 알고 있음에도 구체적인 상황 공유를 늦춥니다.",
+        "B": "마감 지연 사실을 전달했지만 팀장의 다음 일정을 고려하지 않고 제출 시간을 일방적으로 변경합니다.",
+        "C": "마감 시간을 맞추기 위해 자료의 정확성을 희생합니다.",
+        "D": "지연 사유와 예상 완료 시간을 미리 공유하고, 상대방의 다음 일정에 도움이 될 수 있는 대안을 제시합니다."
+      },
+      "hints": [
+        "팀장은 오후 5시 30분 회의에서 보고서를 사용할 예정이에요.",
+        "예상 완료 시간과 함께 상대방의 다음 일정에 도움이 될 수 있는 대안을 전달해 보세요."
+      ]
+    }
+  }
+}

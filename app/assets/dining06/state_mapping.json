@@ -1,0 +1,1292 @@
+{
+  "category_id": "dining",
+  "problem_number": 6,
+  "problem_id": "dining06",
+  "source_policy": "직전 제출 최종 ZIP 3개에서 원본 15장 직접 추출. 사용자 로컬 (1) 사본은 해시 대조 미검증.",
+  "source_archives": {
+    "MANNERS_dining06_dang_initial_v5.zip": {
+      "sha256": "b27a6f0e3911b4cc13419765fe591ccdf9d4efc191eadf92b5b24e5de3f106bc",
+      "requested_name": "MANNERS_dining06_dang_initial_v5(1).zip",
+      "alias_sha256_verified": false,
+      "alias_note": "직전 대화의 제출 ZIP 사용. 사용자 다운로드 사본 직접 비교 불가."
+    },
+    "MANNERS_dining06_dang_correct_v3.zip": {
+      "sha256": "14faa496df17392b5dd4508e0616ec8133c8655421b07c60c4444fedaa84c930",
+      "requested_name": "MANNERS_dining06_dang_correct_v3(1).zip",
+      "alias_sha256_verified": false,
+      "alias_note": "직전 대화의 제출 ZIP 사용. 사용자 다운로드 사본 직접 비교 불가."
+    },
+    "MANNERS_dining06_character_expansion_v3.zip": {
+      "sha256": "7ec0260c74413bc854a9ac204c360861dc834076d697863eaa45fc452eeef46c",
+      "requested_name": "MANNERS_dining06_character_expansion_v3(1).zip",
+      "alias_sha256_verified": false,
+      "alias_note": "직전 대화의 제출 ZIP 사용. 사용자 다운로드 사본 직접 비교 불가."
+    }
+  },
+  "scene_border": "원본 검은 테두리와 둥근 모서리 및 모서리 배경 픽셀 포함. Flutter 중복 테두리/말풍선 금지.",
+  "coordinate_convention": "원본 좌상단 (0,0), x/y/width/height, 끝 좌표 exclusive.",
+  "character_ids": {
+    "dang": "댕댕이",
+    "nyang": "냥냥이",
+    "mong": "몽몽이"
+  },
+  "common_ux": {
+    "interaction": "choice",
+    "initial_selection": null,
+    "submit_enabled_before_selection": false,
+    "submit_required": true,
+    "max_attempts": 4,
+    "max_retries": 3,
+    "hint_count": 2,
+    "wrong_scene": "initial",
+    "lock_selection_after_correct": true,
+    "lock_input_during_correct_transition": true,
+    "incorrect_feedback": "기존 공통 O/X 정책 및 확정 선택지별 피드백 적용"
+  },
+  "characters": {
+    "dang": {
+      "basic": {
+        "character_id": "dang",
+        "problem_type": "choice",
+        "choice_count": 3,
+        "correct_choice_id": "B",
+        "incorrect_choice_ids": [
+          "A",
+          "C"
+        ],
+        "initial_state": "initial",
+        "incorrect_state": "initial",
+        "incorrect_asset_path": "assets/basic/basic_06_dang_initial.png",
+        "correct_sequence": [
+          "correct"
+        ],
+        "correct_auto_transition": false,
+        "transition_duration_ms": null,
+        "next_enabled_after": "correct",
+        "next_requires_animation_complete": true,
+        "next_destination": "basic_detailed_explanation",
+        "correct_feedback": "자신의 의사를 분명하게 전달하면서 상대방에게도 예의를 갖췄어요!",
+        "states": {
+          "initial": {
+            "asset_path": "assets/basic/basic_06_dang_initial.png",
+            "asset_sha256": "91df33f7fc6b054dad26900078f5f46508c06d053e6b617ceef07b67b8b9f010",
+            "source_zip": "MANNERS_dining06_dang_initial_v5.zip",
+            "source_zip_sha256": "b27a6f0e3911b4cc13419765fe591ccdf9d4efc191eadf92b5b24e5de3f106bc",
+            "source_file": "basic_06_dang_initial_v5.png",
+            "source_sha256": "04704e2384e4c42f0e5bfdd8f9489f1a1450dae52eba28df08293323b9d93ce6",
+            "source_size": [
+              941,
+              1672
+            ],
+            "scene_size": [
+              900,
+              490
+            ],
+            "crop": {
+              "x": 20,
+              "y": 435,
+              "width": 900,
+              "height": 490,
+              "normalized_xywh": [
+                0.021253985,
+                0.260167464,
+                0.95642933,
+                0.293062201
+              ]
+            },
+            "crop_pixel_difference": 0,
+            "scene_border_included": true,
+            "rounded_corners_included": true,
+            "speech_bubble_included": true,
+            "next_enabled_after_animation": false,
+            "correct_highlight": null,
+            "show_o": false,
+            "show_correct_feedback": false,
+            "submit_enabled_on_entry": false,
+            "speech_bubble_rendered_by_flutter": false
+          },
+          "correct": {
+            "asset_path": "assets/basic/basic_06_dang_correct.png",
+            "asset_sha256": "216316c12bdfbe0bff00facfbf4b2600beb0a2969848d2ffe5d330cc35cf0f70",
+            "source_zip": "MANNERS_dining06_dang_correct_v3.zip",
+            "source_zip_sha256": "14faa496df17392b5dd4508e0616ec8133c8655421b07c60c4444fedaa84c930",
+            "source_file": "basic_06_dang_correct.png",
+            "source_sha256": "ca855ec2f7a0aa07bf88c1c984d0e5fa6311bd0720a1204f482026d381b8539e",
+            "source_size": [
+              941,
+              1672
+            ],
+            "scene_size": [
+              900,
+              490
+            ],
+            "crop": {
+              "x": 20,
+              "y": 435,
+              "width": 900,
+              "height": 490,
+              "normalized_xywh": [
+                0.021253985,
+                0.260167464,
+                0.95642933,
+                0.293062201
+              ]
+            },
+            "crop_pixel_difference": 0,
+            "scene_border_included": true,
+            "rounded_corners_included": true,
+            "speech_bubble_included": true,
+            "next_enabled_after_animation": true,
+            "correct_highlight": "B",
+            "show_o": true,
+            "show_correct_feedback": true,
+            "submit_enabled_on_entry": false,
+            "speech_bubble_rendered_by_flutter": false
+          }
+        },
+        "alignment_comparison": [
+          {
+            "from": "initial",
+            "to": "correct",
+            "different_pixels": 45317,
+            "total_pixels": 441000,
+            "samples": {
+              "left_wall": {
+                "scene_xyxy": [
+                  32,
+                  90,
+                  72,
+                  142
+                ],
+                "different_pixels": 0,
+                "area_pixels": 2080
+              },
+              "upper_right_window": {
+                "scene_xyxy": [
+                  815,
+                  12,
+                  875,
+                  45
+                ],
+                "different_pixels": 0,
+                "area_pixels": 1980
+              },
+              "right_table_corner": {
+                "scene_xyxy": [
+                  865,
+                  430,
+                  890,
+                  455
+                ],
+                "different_pixels": 0,
+                "area_pixels": 625
+              }
+            },
+            "note": "승인 원본에 존재하는 상태 차이. 표본은 사각형이며 배경/캐릭터 완전 분할 마스크 아님. 보정 없음."
+          }
+        ]
+      },
+      "application": {
+        "character_id": "dang",
+        "problem_type": "choice",
+        "choice_count": 4,
+        "correct_choice_id": "C",
+        "incorrect_choice_ids": [
+          "A",
+          "B",
+          "D"
+        ],
+        "initial_state": "initial",
+        "incorrect_state": "initial",
+        "incorrect_asset_path": "assets/application/application_06_dang_initial.png",
+        "correct_sequence": [
+          "correct_01",
+          "correct_02"
+        ],
+        "correct_auto_transition": true,
+        "transition_duration_ms": null,
+        "next_enabled_after": "correct_02",
+        "next_requires_animation_complete": true,
+        "next_destination": "application_brief_explanation",
+        "correct_feedback": "친구의 선택을 존중하고 함께 즐길 수 있는 분위기를 만들었어요!",
+        "states": {
+          "initial": {
+            "asset_path": "assets/application/application_06_dang_initial.png",
+            "asset_sha256": "8fbfad75cc6f4c0df51238b86e151b083a9574d5a779086e68e1d88f7b122c2c",
+            "source_zip": "MANNERS_dining06_dang_initial_v5.zip",
+            "source_zip_sha256": "b27a6f0e3911b4cc13419765fe591ccdf9d4efc191eadf92b5b24e5de3f106bc",
+            "source_file": "application_06_dang_initial_v5.png",
+            "source_sha256": "79b7867275105a8a84220a11a70b13ae980a11f864622d391c93fec1d43f7d63",
+            "source_size": [
+              941,
+              1672
+            ],
+            "scene_size": [
+              900,
+              477
+            ],
+            "crop": {
+              "x": 20,
+              "y": 435,
+              "width": 900,
+              "height": 477,
+              "normalized_xywh": [
+                0.021253985,
+                0.260167464,
+                0.95642933,
+                0.285287081
+              ]
+            },
+            "crop_pixel_difference": 0,
+            "scene_border_included": true,
+            "rounded_corners_included": true,
+            "speech_bubble_included": true,
+            "next_enabled_after_animation": false,
+            "correct_highlight": null,
+            "show_o": false,
+            "show_correct_feedback": false,
+            "submit_enabled_on_entry": false,
+            "speech_bubble_rendered_by_flutter": false
+          },
+          "correct_01": {
+            "asset_path": "assets/application/application_06_dang_correct_01.png",
+            "asset_sha256": "2254bfc0bd4e0a756e3ea2a9bc22d9d34392ca1f9a4712e8a598f679b1c75f1a",
+            "source_zip": "MANNERS_dining06_dang_correct_v3.zip",
+            "source_zip_sha256": "14faa496df17392b5dd4508e0616ec8133c8655421b07c60c4444fedaa84c930",
+            "source_file": "application_06_dang_correct_01.png",
+            "source_sha256": "74a821f947b66204b22a441f96bbcdd0aa0f1697c84c571b421eb1d7acadc618",
+            "source_size": [
+              941,
+              1672
+            ],
+            "scene_size": [
+              900,
+              477
+            ],
+            "crop": {
+              "x": 20,
+              "y": 435,
+              "width": 900,
+              "height": 477,
+              "normalized_xywh": [
+                0.021253985,
+                0.260167464,
+                0.95642933,
+                0.285287081
+              ]
+            },
+            "crop_pixel_difference": 0,
+            "scene_border_included": true,
+            "rounded_corners_included": true,
+            "speech_bubble_included": true,
+            "next_enabled_after_animation": false,
+            "correct_highlight": "C",
+            "show_o": true,
+            "show_correct_feedback": true,
+            "submit_enabled_on_entry": false,
+            "speech_bubble_rendered_by_flutter": false
+          },
+          "correct_02": {
+            "asset_path": "assets/application/application_06_dang_correct_02.png",
+            "asset_sha256": "a09567b4fd4ed6784b6cb1920c48976a1a46b671b59ea2ff3df239da73cbd2e0",
+            "source_zip": "MANNERS_dining06_dang_correct_v3.zip",
+            "source_zip_sha256": "14faa496df17392b5dd4508e0616ec8133c8655421b07c60c4444fedaa84c930",
+            "source_file": "application_06_dang_correct_02.png",
+            "source_sha256": "797a43554d1d3185759dd0adc1ece2091d3876080fddabdaf8d363eb00eab170",
+            "source_size": [
+              941,
+              1672
+            ],
+            "scene_size": [
+              900,
+              477
+            ],
+            "crop": {
+              "x": 20,
+              "y": 435,
+              "width": 900,
+              "height": 477,
+              "normalized_xywh": [
+                0.021253985,
+                0.260167464,
+                0.95642933,
+                0.285287081
+              ]
+            },
+            "crop_pixel_difference": 0,
+            "scene_border_included": true,
+            "rounded_corners_included": true,
+            "speech_bubble_included": false,
+            "next_enabled_after_animation": true,
+            "correct_highlight": "C",
+            "show_o": true,
+            "show_correct_feedback": true,
+            "submit_enabled_on_entry": false,
+            "speech_bubble_rendered_by_flutter": false
+          }
+        },
+        "alignment_comparison": [
+          {
+            "from": "initial",
+            "to": "correct_01",
+            "different_pixels": 127360,
+            "total_pixels": 429300,
+            "samples": {
+              "left_wall": {
+                "scene_xyxy": [
+                  32,
+                  90,
+                  72,
+                  142
+                ],
+                "different_pixels": 911,
+                "area_pixels": 2080
+              },
+              "upper_right_window": {
+                "scene_xyxy": [
+                  815,
+                  12,
+                  875,
+                  45
+                ],
+                "different_pixels": 799,
+                "area_pixels": 1980
+              },
+              "right_table_corner": {
+                "scene_xyxy": [
+                  865,
+                  430,
+                  890,
+                  455
+                ],
+                "different_pixels": 0,
+                "area_pixels": 625
+              }
+            },
+            "note": "승인 원본에 존재하는 상태 차이. 표본은 사각형이며 배경/캐릭터 완전 분할 마스크 아님. 보정 없음."
+          },
+          {
+            "from": "correct_01",
+            "to": "correct_02",
+            "different_pixels": 46327,
+            "total_pixels": 429300,
+            "samples": {
+              "left_wall": {
+                "scene_xyxy": [
+                  32,
+                  90,
+                  72,
+                  142
+                ],
+                "different_pixels": 0,
+                "area_pixels": 2080
+              },
+              "upper_right_window": {
+                "scene_xyxy": [
+                  815,
+                  12,
+                  875,
+                  45
+                ],
+                "different_pixels": 0,
+                "area_pixels": 1980
+              },
+              "right_table_corner": {
+                "scene_xyxy": [
+                  865,
+                  430,
+                  890,
+                  455
+                ],
+                "different_pixels": 0,
+                "area_pixels": 625
+              },
+              "main_head": {
+                "scene_xyxy": [
+                  360,
+                  158,
+                  550,
+                  310
+                ],
+                "different_pixels": 0,
+                "area_pixels": 28880
+              },
+              "main_suit_and_paws": {
+                "scene_xyxy": [
+                  350,
+                  345,
+                  535,
+                  397
+                ],
+                "different_pixels": 0,
+                "area_pixels": 9620
+              },
+              "main_right_tail_chair": {
+                "scene_xyxy": [
+                  535,
+                  310,
+                  595,
+                  397
+                ],
+                "different_pixels": 0,
+                "area_pixels": 5220
+              },
+              "right_person": {
+                "scene_xyxy": [
+                  645,
+                  180,
+                  790,
+                  395
+                ],
+                "different_pixels": 176,
+                "area_pixels": 31175
+              },
+              "right_tableware": {
+                "scene_xyxy": [
+                  665,
+                  420,
+                  860,
+                  462
+                ],
+                "different_pixels": 0,
+                "area_pixels": 8190
+              }
+            },
+            "note": "승인 원본에 존재하는 상태 차이. 표본은 사각형이며 배경/캐릭터 완전 분할 마스크 아님. 보정 없음."
+          }
+        ]
+      }
+    },
+    "nyang": {
+      "basic": {
+        "character_id": "nyang",
+        "problem_type": "choice",
+        "choice_count": 3,
+        "correct_choice_id": "B",
+        "incorrect_choice_ids": [
+          "A",
+          "C"
+        ],
+        "initial_state": "initial",
+        "incorrect_state": "initial",
+        "incorrect_asset_path": "assets/basic/basic_06_nyang_initial.png",
+        "correct_sequence": [
+          "correct"
+        ],
+        "correct_auto_transition": false,
+        "transition_duration_ms": null,
+        "next_enabled_after": "correct",
+        "next_requires_animation_complete": true,
+        "next_destination": "basic_detailed_explanation",
+        "correct_feedback": "자신의 의사를 분명하게 전달하면서 상대방에게도 예의를 갖췄어요!",
+        "states": {
+          "initial": {
+            "asset_path": "assets/basic/basic_06_nyang_initial.png",
+            "asset_sha256": "c3c714855a5b0232ec1fdb4e5ff2248e0f4d4114d8f6d60d7b2c8cc635a5df90",
+            "source_zip": "MANNERS_dining06_character_expansion_v3.zip",
+            "source_zip_sha256": "7ec0260c74413bc854a9ac204c360861dc834076d697863eaa45fc452eeef46c",
+            "source_file": "nyangnyang/basic_06_nyang_initial.png",
+            "source_sha256": "99c875865e237692761ce745db8c3b45b17b4fed5505732da2258dfd19a7e726",
+            "source_size": [
+              941,
+              1672
+            ],
+            "scene_size": [
+              900,
+              490
+            ],
+            "crop": {
+              "x": 20,
+              "y": 435,
+              "width": 900,
+              "height": 490,
+              "normalized_xywh": [
+                0.021253985,
+                0.260167464,
+                0.95642933,
+                0.293062201
+              ]
+            },
+            "crop_pixel_difference": 0,
+            "scene_border_included": true,
+            "rounded_corners_included": true,
+            "speech_bubble_included": true,
+            "next_enabled_after_animation": false,
+            "correct_highlight": null,
+            "show_o": false,
+            "show_correct_feedback": false,
+            "submit_enabled_on_entry": false,
+            "speech_bubble_rendered_by_flutter": false
+          },
+          "correct": {
+            "asset_path": "assets/basic/basic_06_nyang_correct.png",
+            "asset_sha256": "e53eecefdfefed742830e1925c2dea35882ca038a16c295f6bd42f5544b909c3",
+            "source_zip": "MANNERS_dining06_character_expansion_v3.zip",
+            "source_zip_sha256": "7ec0260c74413bc854a9ac204c360861dc834076d697863eaa45fc452eeef46c",
+            "source_file": "nyangnyang/basic_06_nyang_correct.png",
+            "source_sha256": "dee04fff5876bdc40aac8f63750068e7160c2cc11661762d716a3805167126a6",
+            "source_size": [
+              941,
+              1672
+            ],
+            "scene_size": [
+              900,
+              490
+            ],
+            "crop": {
+              "x": 20,
+              "y": 435,
+              "width": 900,
+              "height": 490,
+              "normalized_xywh": [
+                0.021253985,
+                0.260167464,
+                0.95642933,
+                0.293062201
+              ]
+            },
+            "crop_pixel_difference": 0,
+            "scene_border_included": true,
+            "rounded_corners_included": true,
+            "speech_bubble_included": true,
+            "next_enabled_after_animation": true,
+            "correct_highlight": "B",
+            "show_o": true,
+            "show_correct_feedback": true,
+            "submit_enabled_on_entry": false,
+            "speech_bubble_rendered_by_flutter": false
+          }
+        },
+        "alignment_comparison": [
+          {
+            "from": "initial",
+            "to": "correct",
+            "different_pixels": 38171,
+            "total_pixels": 441000,
+            "samples": {
+              "left_wall": {
+                "scene_xyxy": [
+                  32,
+                  90,
+                  72,
+                  142
+                ],
+                "different_pixels": 0,
+                "area_pixels": 2080
+              },
+              "upper_right_window": {
+                "scene_xyxy": [
+                  815,
+                  12,
+                  875,
+                  45
+                ],
+                "different_pixels": 0,
+                "area_pixels": 1980
+              },
+              "right_table_corner": {
+                "scene_xyxy": [
+                  865,
+                  430,
+                  890,
+                  455
+                ],
+                "different_pixels": 0,
+                "area_pixels": 625
+              }
+            },
+            "note": "승인 원본에 존재하는 상태 차이. 표본은 사각형이며 배경/캐릭터 완전 분할 마스크 아님. 보정 없음."
+          }
+        ]
+      },
+      "application": {
+        "character_id": "nyang",
+        "problem_type": "choice",
+        "choice_count": 4,
+        "correct_choice_id": "C",
+        "incorrect_choice_ids": [
+          "A",
+          "B",
+          "D"
+        ],
+        "initial_state": "initial",
+        "incorrect_state": "initial",
+        "incorrect_asset_path": "assets/application/application_06_nyang_initial.png",
+        "correct_sequence": [
+          "correct_01",
+          "correct_02"
+        ],
+        "correct_auto_transition": true,
+        "transition_duration_ms": null,
+        "next_enabled_after": "correct_02",
+        "next_requires_animation_complete": true,
+        "next_destination": "application_brief_explanation",
+        "correct_feedback": "친구의 선택을 존중하고 함께 즐길 수 있는 분위기를 만들었어요!",
+        "states": {
+          "initial": {
+            "asset_path": "assets/application/application_06_nyang_initial.png",
+            "asset_sha256": "93630db11c17e076298c526a180417c01a62feb40c031626cecb0cd42b7f02d1",
+            "source_zip": "MANNERS_dining06_character_expansion_v3.zip",
+            "source_zip_sha256": "7ec0260c74413bc854a9ac204c360861dc834076d697863eaa45fc452eeef46c",
+            "source_file": "nyangnyang/application_06_nyang_initial.png",
+            "source_sha256": "be39b5b9e196cd159de7540cf4b9658e8d37eea5cb23823078bb775b7c16e602",
+            "source_size": [
+              941,
+              1672
+            ],
+            "scene_size": [
+              900,
+              477
+            ],
+            "crop": {
+              "x": 20,
+              "y": 435,
+              "width": 900,
+              "height": 477,
+              "normalized_xywh": [
+                0.021253985,
+                0.260167464,
+                0.95642933,
+                0.285287081
+              ]
+            },
+            "crop_pixel_difference": 0,
+            "scene_border_included": true,
+            "rounded_corners_included": true,
+            "speech_bubble_included": true,
+            "next_enabled_after_animation": false,
+            "correct_highlight": null,
+            "show_o": false,
+            "show_correct_feedback": false,
+            "submit_enabled_on_entry": false,
+            "speech_bubble_rendered_by_flutter": false
+          },
+          "correct_01": {
+            "asset_path": "assets/application/application_06_nyang_correct_01.png",
+            "asset_sha256": "1d5fddccc0534eb2b3b4a2a3b8c54f9c1210c9b52f667a3c5d3a7ef1cb716645",
+            "source_zip": "MANNERS_dining06_character_expansion_v3.zip",
+            "source_zip_sha256": "7ec0260c74413bc854a9ac204c360861dc834076d697863eaa45fc452eeef46c",
+            "source_file": "nyangnyang/application_06_nyang_correct_01.png",
+            "source_sha256": "44d4b5e028588122ff76986882ef3df370d338ff0c4ae5f2e1bb034197c367cd",
+            "source_size": [
+              941,
+              1672
+            ],
+            "scene_size": [
+              900,
+              477
+            ],
+            "crop": {
+              "x": 20,
+              "y": 435,
+              "width": 900,
+              "height": 477,
+              "normalized_xywh": [
+                0.021253985,
+                0.260167464,
+                0.95642933,
+                0.285287081
+              ]
+            },
+            "crop_pixel_difference": 0,
+            "scene_border_included": true,
+            "rounded_corners_included": true,
+            "speech_bubble_included": true,
+            "next_enabled_after_animation": false,
+            "correct_highlight": "C",
+            "show_o": true,
+            "show_correct_feedback": true,
+            "submit_enabled_on_entry": false,
+            "speech_bubble_rendered_by_flutter": false
+          },
+          "correct_02": {
+            "asset_path": "assets/application/application_06_nyang_correct_02.png",
+            "asset_sha256": "987adc23b7225972d4e96c0ad29987bec5e2cee50e3beb3d62bd774a28d73db9",
+            "source_zip": "MANNERS_dining06_character_expansion_v3.zip",
+            "source_zip_sha256": "7ec0260c74413bc854a9ac204c360861dc834076d697863eaa45fc452eeef46c",
+            "source_file": "nyangnyang/application_06_nyang_correct_02.png",
+            "source_sha256": "22c26faf13c1167d252379bbcc436d93a0542c062a1e52d52e3c931738ca34e5",
+            "source_size": [
+              941,
+              1672
+            ],
+            "scene_size": [
+              900,
+              477
+            ],
+            "crop": {
+              "x": 20,
+              "y": 435,
+              "width": 900,
+              "height": 477,
+              "normalized_xywh": [
+                0.021253985,
+                0.260167464,
+                0.95642933,
+                0.285287081
+              ]
+            },
+            "crop_pixel_difference": 0,
+            "scene_border_included": true,
+            "rounded_corners_included": true,
+            "speech_bubble_included": false,
+            "next_enabled_after_animation": true,
+            "correct_highlight": "C",
+            "show_o": true,
+            "show_correct_feedback": true,
+            "submit_enabled_on_entry": false,
+            "speech_bubble_rendered_by_flutter": false
+          }
+        },
+        "alignment_comparison": [
+          {
+            "from": "initial",
+            "to": "correct_01",
+            "different_pixels": 122251,
+            "total_pixels": 429300,
+            "samples": {
+              "left_wall": {
+                "scene_xyxy": [
+                  32,
+                  90,
+                  72,
+                  142
+                ],
+                "different_pixels": 911,
+                "area_pixels": 2080
+              },
+              "upper_right_window": {
+                "scene_xyxy": [
+                  815,
+                  12,
+                  875,
+                  45
+                ],
+                "different_pixels": 799,
+                "area_pixels": 1980
+              },
+              "right_table_corner": {
+                "scene_xyxy": [
+                  865,
+                  430,
+                  890,
+                  455
+                ],
+                "different_pixels": 0,
+                "area_pixels": 625
+              }
+            },
+            "note": "승인 원본에 존재하는 상태 차이. 표본은 사각형이며 배경/캐릭터 완전 분할 마스크 아님. 보정 없음."
+          },
+          {
+            "from": "correct_01",
+            "to": "correct_02",
+            "different_pixels": 46365,
+            "total_pixels": 429300,
+            "samples": {
+              "left_wall": {
+                "scene_xyxy": [
+                  32,
+                  90,
+                  72,
+                  142
+                ],
+                "different_pixels": 0,
+                "area_pixels": 2080
+              },
+              "upper_right_window": {
+                "scene_xyxy": [
+                  815,
+                  12,
+                  875,
+                  45
+                ],
+                "different_pixels": 0,
+                "area_pixels": 1980
+              },
+              "right_table_corner": {
+                "scene_xyxy": [
+                  865,
+                  430,
+                  890,
+                  455
+                ],
+                "different_pixels": 0,
+                "area_pixels": 625
+              },
+              "main_head": {
+                "scene_xyxy": [
+                  360,
+                  158,
+                  550,
+                  310
+                ],
+                "different_pixels": 0,
+                "area_pixels": 28880
+              },
+              "main_suit_and_paws": {
+                "scene_xyxy": [
+                  350,
+                  345,
+                  535,
+                  397
+                ],
+                "different_pixels": 0,
+                "area_pixels": 9620
+              },
+              "main_right_tail_chair": {
+                "scene_xyxy": [
+                  535,
+                  310,
+                  595,
+                  397
+                ],
+                "different_pixels": 0,
+                "area_pixels": 5220
+              },
+              "right_person": {
+                "scene_xyxy": [
+                  645,
+                  180,
+                  790,
+                  395
+                ],
+                "different_pixels": 176,
+                "area_pixels": 31175
+              },
+              "right_tableware": {
+                "scene_xyxy": [
+                  665,
+                  420,
+                  860,
+                  462
+                ],
+                "different_pixels": 0,
+                "area_pixels": 8190
+              }
+            },
+            "note": "승인 원본에 존재하는 상태 차이. 표본은 사각형이며 배경/캐릭터 완전 분할 마스크 아님. 보정 없음."
+          }
+        ]
+      }
+    },
+    "mong": {
+      "basic": {
+        "character_id": "mong",
+        "problem_type": "choice",
+        "choice_count": 3,
+        "correct_choice_id": "B",
+        "incorrect_choice_ids": [
+          "A",
+          "C"
+        ],
+        "initial_state": "initial",
+        "incorrect_state": "initial",
+        "incorrect_asset_path": "assets/basic/basic_06_mong_initial.png",
+        "correct_sequence": [
+          "correct"
+        ],
+        "correct_auto_transition": false,
+        "transition_duration_ms": null,
+        "next_enabled_after": "correct",
+        "next_requires_animation_complete": true,
+        "next_destination": "basic_detailed_explanation",
+        "correct_feedback": "자신의 의사를 분명하게 전달하면서 상대방에게도 예의를 갖췄어요!",
+        "states": {
+          "initial": {
+            "asset_path": "assets/basic/basic_06_mong_initial.png",
+            "asset_sha256": "82e94ff32528eb1ca9ce182c7f849e683e880a1d5be458d4ece36462441d37e6",
+            "source_zip": "MANNERS_dining06_character_expansion_v3.zip",
+            "source_zip_sha256": "7ec0260c74413bc854a9ac204c360861dc834076d697863eaa45fc452eeef46c",
+            "source_file": "mongmong/basic_06_mong_initial.png",
+            "source_sha256": "2e7b4d177c7dc4a53a88ebe3626b82f17729e47e5dc6b6bf3d7af66fc1bfd83e",
+            "source_size": [
+              941,
+              1672
+            ],
+            "scene_size": [
+              900,
+              490
+            ],
+            "crop": {
+              "x": 20,
+              "y": 435,
+              "width": 900,
+              "height": 490,
+              "normalized_xywh": [
+                0.021253985,
+                0.260167464,
+                0.95642933,
+                0.293062201
+              ]
+            },
+            "crop_pixel_difference": 0,
+            "scene_border_included": true,
+            "rounded_corners_included": true,
+            "speech_bubble_included": true,
+            "next_enabled_after_animation": false,
+            "correct_highlight": null,
+            "show_o": false,
+            "show_correct_feedback": false,
+            "submit_enabled_on_entry": false,
+            "speech_bubble_rendered_by_flutter": false
+          },
+          "correct": {
+            "asset_path": "assets/basic/basic_06_mong_correct.png",
+            "asset_sha256": "d79076bfb0a02a70f4b4cf7c9ef836b137b36dfcfc41f2879b862231c39d5261",
+            "source_zip": "MANNERS_dining06_character_expansion_v3.zip",
+            "source_zip_sha256": "7ec0260c74413bc854a9ac204c360861dc834076d697863eaa45fc452eeef46c",
+            "source_file": "mongmong/basic_06_mong_correct.png",
+            "source_sha256": "cea70602400b43df0e96ec904c0552425a43796216c2c668e1d054869236dfaf",
+            "source_size": [
+              941,
+              1672
+            ],
+            "scene_size": [
+              900,
+              490
+            ],
+            "crop": {
+              "x": 20,
+              "y": 435,
+              "width": 900,
+              "height": 490,
+              "normalized_xywh": [
+                0.021253985,
+                0.260167464,
+                0.95642933,
+                0.293062201
+              ]
+            },
+            "crop_pixel_difference": 0,
+            "scene_border_included": true,
+            "rounded_corners_included": true,
+            "speech_bubble_included": true,
+            "next_enabled_after_animation": true,
+            "correct_highlight": "B",
+            "show_o": true,
+            "show_correct_feedback": true,
+            "submit_enabled_on_entry": false,
+            "speech_bubble_rendered_by_flutter": false
+          }
+        },
+        "alignment_comparison": [
+          {
+            "from": "initial",
+            "to": "correct",
+            "different_pixels": 38958,
+            "total_pixels": 441000,
+            "samples": {
+              "left_wall": {
+                "scene_xyxy": [
+                  32,
+                  90,
+                  72,
+                  142
+                ],
+                "different_pixels": 0,
+                "area_pixels": 2080
+              },
+              "upper_right_window": {
+                "scene_xyxy": [
+                  815,
+                  12,
+                  875,
+                  45
+                ],
+                "different_pixels": 0,
+                "area_pixels": 1980
+              },
+              "right_table_corner": {
+                "scene_xyxy": [
+                  865,
+                  430,
+                  890,
+                  455
+                ],
+                "different_pixels": 0,
+                "area_pixels": 625
+              }
+            },
+            "note": "승인 원본에 존재하는 상태 차이. 표본은 사각형이며 배경/캐릭터 완전 분할 마스크 아님. 보정 없음."
+          }
+        ]
+      },
+      "application": {
+        "character_id": "mong",
+        "problem_type": "choice",
+        "choice_count": 4,
+        "correct_choice_id": "C",
+        "incorrect_choice_ids": [
+          "A",
+          "B",
+          "D"
+        ],
+        "initial_state": "initial",
+        "incorrect_state": "initial",
+        "incorrect_asset_path": "assets/application/application_06_mong_initial.png",
+        "correct_sequence": [
+          "correct_01",
+          "correct_02"
+        ],
+        "correct_auto_transition": true,
+        "transition_duration_ms": null,
+        "next_enabled_after": "correct_02",
+        "next_requires_animation_complete": true,
+        "next_destination": "application_brief_explanation",
+        "correct_feedback": "친구의 선택을 존중하고 함께 즐길 수 있는 분위기를 만들었어요!",
+        "states": {
+          "initial": {
+            "asset_path": "assets/application/application_06_mong_initial.png",
+            "asset_sha256": "436bf726d404ee690814685a0d5008250cf86cc264dec58dd6a4c1cb16876e23",
+            "source_zip": "MANNERS_dining06_character_expansion_v3.zip",
+            "source_zip_sha256": "7ec0260c74413bc854a9ac204c360861dc834076d697863eaa45fc452eeef46c",
+            "source_file": "mongmong/application_06_mong_initial.png",
+            "source_sha256": "6e5a5b719e3f5ed61aa044eeee09ebd8b1be1957c348a47326476c83fa4f940f",
+            "source_size": [
+              941,
+              1672
+            ],
+            "scene_size": [
+              900,
+              477
+            ],
+            "crop": {
+              "x": 20,
+              "y": 435,
+              "width": 900,
+              "height": 477,
+              "normalized_xywh": [
+                0.021253985,
+                0.260167464,
+                0.95642933,
+                0.285287081
+              ]
+            },
+            "crop_pixel_difference": 0,
+            "scene_border_included": true,
+            "rounded_corners_included": true,
+            "speech_bubble_included": true,
+            "next_enabled_after_animation": false,
+            "correct_highlight": null,
+            "show_o": false,
+            "show_correct_feedback": false,
+            "submit_enabled_on_entry": false,
+            "speech_bubble_rendered_by_flutter": false
+          },
+          "correct_01": {
+            "asset_path": "assets/application/application_06_mong_correct_01.png",
+            "asset_sha256": "664d2aa416826feec4763d57e03d97eaaa40b9e33e26e53114eb30726f0e852e",
+            "source_zip": "MANNERS_dining06_character_expansion_v3.zip",
+            "source_zip_sha256": "7ec0260c74413bc854a9ac204c360861dc834076d697863eaa45fc452eeef46c",
+            "source_file": "mongmong/application_06_mong_correct_01.png",
+            "source_sha256": "5e13d47a90fa85df2fd24cee857be5b4e6a34bd643c741d67181c39412aa3c84",
+            "source_size": [
+              941,
+              1672
+            ],
+            "scene_size": [
+              900,
+              477
+            ],
+            "crop": {
+              "x": 20,
+              "y": 435,
+              "width": 900,
+              "height": 477,
+              "normalized_xywh": [
+                0.021253985,
+                0.260167464,
+                0.95642933,
+                0.285287081
+              ]
+            },
+            "crop_pixel_difference": 0,
+            "scene_border_included": true,
+            "rounded_corners_included": true,
+            "speech_bubble_included": true,
+            "next_enabled_after_animation": false,
+            "correct_highlight": "C",
+            "show_o": true,
+            "show_correct_feedback": true,
+            "submit_enabled_on_entry": false,
+            "speech_bubble_rendered_by_flutter": false
+          },
+          "correct_02": {
+            "asset_path": "assets/application/application_06_mong_correct_02.png",
+            "asset_sha256": "07e259310b456ca6eed212e90d884c4b11de9fd77a4743d5ce5a30e1cf0364c0",
+            "source_zip": "MANNERS_dining06_character_expansion_v3.zip",
+            "source_zip_sha256": "7ec0260c74413bc854a9ac204c360861dc834076d697863eaa45fc452eeef46c",
+            "source_file": "mongmong/application_06_mong_correct_02.png",
+            "source_sha256": "890f6127bcc76ebedd013ea7f3be3cc4db953b7e5e6a84f5b3682c30be85b247",
+            "source_size": [
+              941,
+              1672
+            ],
+            "scene_size": [
+              900,
+              477
+            ],
+            "crop": {
+              "x": 20,
+              "y": 435,
+              "width": 900,
+              "height": 477,
+              "normalized_xywh": [
+                0.021253985,
+                0.260167464,
+                0.95642933,
+                0.285287081
+              ]
+            },
+            "crop_pixel_difference": 0,
+            "scene_border_included": true,
+            "rounded_corners_included": true,
+            "speech_bubble_included": false,
+            "next_enabled_after_animation": true,
+            "correct_highlight": "C",
+            "show_o": true,
+            "show_correct_feedback": true,
+            "submit_enabled_on_entry": false,
+            "speech_bubble_rendered_by_flutter": false
+          }
+        },
+        "alignment_comparison": [
+          {
+            "from": "initial",
+            "to": "correct_01",
+            "different_pixels": 122539,
+            "total_pixels": 429300,
+            "samples": {
+              "left_wall": {
+                "scene_xyxy": [
+                  32,
+                  90,
+                  72,
+                  142
+                ],
+                "different_pixels": 911,
+                "area_pixels": 2080
+              },
+              "upper_right_window": {
+                "scene_xyxy": [
+                  815,
+                  12,
+                  875,
+                  45
+                ],
+                "different_pixels": 799,
+                "area_pixels": 1980
+              },
+              "right_table_corner": {
+                "scene_xyxy": [
+                  865,
+                  430,
+                  890,
+                  455
+                ],
+                "different_pixels": 0,
+                "area_pixels": 625
+              }
+            },
+            "note": "승인 원본에 존재하는 상태 차이. 표본은 사각형이며 배경/캐릭터 완전 분할 마스크 아님. 보정 없음."
+          },
+          {
+            "from": "correct_01",
+            "to": "correct_02",
+            "different_pixels": 46383,
+            "total_pixels": 429300,
+            "samples": {
+              "left_wall": {
+                "scene_xyxy": [
+                  32,
+                  90,
+                  72,
+                  142
+                ],
+                "different_pixels": 0,
+                "area_pixels": 2080
+              },
+              "upper_right_window": {
+                "scene_xyxy": [
+                  815,
+                  12,
+                  875,
+                  45
+                ],
+                "different_pixels": 0,
+                "area_pixels": 1980
+              },
+              "right_table_corner": {
+                "scene_xyxy": [
+                  865,
+                  430,
+                  890,
+                  455
+                ],
+                "different_pixels": 0,
+                "area_pixels": 625
+              },
+              "main_head": {
+                "scene_xyxy": [
+                  360,
+                  158,
+                  550,
+                  310
+                ],
+                "different_pixels": 0,
+                "area_pixels": 28880
+              },
+              "main_suit_and_paws": {
+                "scene_xyxy": [
+                  350,
+                  345,
+                  535,
+                  397
+                ],
+                "different_pixels": 0,
+                "area_pixels": 9620
+              },
+              "main_right_tail_chair": {
+                "scene_xyxy": [
+                  535,
+                  310,
+                  595,
+                  397
+                ],
+                "different_pixels": 0,
+                "area_pixels": 5220
+              },
+              "right_person": {
+                "scene_xyxy": [
+                  645,
+                  180,
+                  790,
+                  395
+                ],
+                "different_pixels": 176,
+                "area_pixels": 31175
+              },
+              "right_tableware": {
+                "scene_xyxy": [
+                  665,
+                  420,
+                  860,
+                  462
+                ],
+                "different_pixels": 0,
+                "area_pixels": 8190
+              }
+            },
+            "note": "승인 원본에 존재하는 상태 차이. 표본은 사각형이며 배경/캐릭터 완전 분할 마스크 아님. 보정 없음."
+          }
+        ]
+      }
+    }
+  },
+  "pending_implementation": [
+    "응용 correct_01→correct_02 자동 전환 시간",
+    "기본/응용 정답 연출 완료 판정 시점 및 실제 Flutter 실행 검증",
+    "프로젝트 소스 코드의 구체적 enum 및 pubspec 경로는 접근하지 않아 미검증"
+  ]
+}

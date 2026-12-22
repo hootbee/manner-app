@@ -97,8 +97,8 @@ void main() {
     'wrong order is red with X, keeps arrangement and hides solution',
     (t) async {
       final store = TransportProgress(persist: false);
-      await mount(t, 2, store);
-      final q = digitalQuestions[2];
+      await mount(t, 8, store);
+      final q = digitalQuestions[8];
       final order = List.of(store.session(q.id).order);
       await t.ensureVisible(find.text('정답 확인하기'));
       await t.tap(find.text('정답 확인하기'));
@@ -149,7 +149,8 @@ void main() {
     await shot(t, 'digital_drag_wrong');
     expect(t.takeException(), isNull);
   });
-  for (var i = 0; i < 10; i++) {
+  // Topics 01 through 06 have dedicated widget tests for their replacement flows.
+  for (var i = 6; i < 10; i++) {
     testWidgets('digital topic ${i + 1} opens, input and explanation', (
       t,
     ) async {

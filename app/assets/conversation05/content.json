@@ -1,0 +1,121 @@
+{
+  "basic": {
+    "number": 9,
+    "title": "친구가 자리에 없는 다른 친구의 외모를 부정적으로 평가해요. 어떤 태도를 가지는 것이 좋을까요?",
+    "choices": {
+      "A": "친구와 친한 사이이므로 친구의 의견에 맞장구를 쳐 준다.",
+      "B": "당사자가 듣지 못하는 자리이므로 자유롭게 외모를 평가해도 괜찮다고 생각한다.",
+      "C": "사람마다 외모에 대한 생각은 다르므로 타인의 외모를 함부로 평가하거나 동조하지 않는다.",
+      "D": "친구의 평가가 맞는지 판단하기 위해 그 사람의 외모를 자세히 떠올려 본다."
+    },
+    "correct": "C",
+    "size": [
+      972,
+      450
+    ],
+    "images": {
+      "dang": "assets/basic_dang_scene.png",
+      "nyang": "assets/basic_nyang_scene.png",
+      "mong": "assets/basic_mong_scene.png"
+    },
+    "hints": [
+      "친한 친구의 의견이라고 해서 반드시 동의해야 할까요?",
+      "당사자가 없는 자리에서도 그 사람의 입장과 인격을 존중해 보세요."
+    ],
+    "sceneDescription": "친구가 자리에 없는 사람의 외모를 평가하는 장면",
+    "education": {
+      "problemId": "conversation-5",
+      "core": "**친한 친구의 말이라고 무조건 동조할 필요는 없어요!**\n\n친구와 대화하다 보면 자리에 없는 다른 사람의 외모를 평가하는 이야기가 나오기도 해요.\n\n분위기를 맞추기 위해 가볍게 웃거나 맞장구를 치는 행동도 상대방의 외모를 비하하는 대화에 동의하는 것으로 받아들여질 수 있어요.",
+      "learningCore": "진정한 존중은 상대방이 눈앞에 없을 때도 그 사람을 대하는 태도에서 드러나요.",
+      "practice": "실생활에서는 이렇게 대답해 보세요.\n\n“사람마다 보는 기준이 다르지 않을까?”\n\n“나는 다른 사람 외모를 평가하는 건 별로 좋아하지 않아.”\n\n“그런 이야기보다는 다른 이야기를 하자.”",
+      "reasons": [
+        {
+          "title": "사람마다 외모에 대한 생각과 기준은 다르며, 누군가의 외모가 자신의 취향과 다르다고 해서 그 사람을 낮게 평가해도 되는 것은 아니에요.",
+          "body": "상대방이 없는 자리에서도 그 사람을 존중하고 부정적인 외모 평가에 동조하지 않는 태도를 가져 보세요."
+        }
+      ],
+      "faqs": [],
+      "showFaqHeading": false,
+      "extraSections": [],
+      "sources": [
+        {
+          "agency": "Eating Disorders Victoria",
+          "title": "How to respond to ‘diet talk’",
+          "url": "https://eatingdisorders.org.au/how-to-respond-to-diet-talk/",
+          "kind": "의사소통 참고 자료",
+          "body": "타인의 신체에 관한 부정적인 평가에 동조하지 않는 태도와 대화 주제 전환.",
+          "date": "원문 재확인일 2026년 12월 14일"
+        }
+      ],
+      "disclaimer": "위 자료의 의사소통 원리를 일상 대화에 적용한 MANNERS 교육 콘텐츠입니다."
+    }
+  },
+  "application": {
+    "number": 10,
+    "title": "친구가 다른 친구에게 욕설을 섞어 지나친 농담을 하고 있어요. 어떻게 행동하는 것이 좋을까요?",
+    "choices": {
+      "A": "분위기가 어색해지지 않도록 함께 웃으며 게임을 계속한다.",
+      "B": "야, 장난이어도 말이 좀 세다. 이쯤 하자.",
+      "C": "둘이 원래 친한 사이이므로 괜히 끼어들지 않는다.",
+      "D": "너나 잘해. 네가 더 못하잖아."
+    },
+    "correct": "B",
+    "size": [
+      972,
+      450
+    ],
+    "images": {
+      "dang": "assets/application_dang_scene.png",
+      "nyang": "assets/application_nyang_scene.png",
+      "mong": "assets/application_mong_scene.png"
+    },
+    "hints": [
+      "농담하는 친구는 웃고 있지만 농담을 듣는 친구의 표정은 어떤가요?",
+      "친구를 공격하거나 비난하지 않으면서도 지나친 농담을 멈추게 할 수 있어요."
+    ],
+    "sceneDescription": "친구 세 명이 게임을 하던 중 한 친구가 지나친 농담을 하는 장면",
+    "education": {
+      "problemId": "conversation05_application",
+      "core": "**친한 사이에도 지켜야 할 선이 있어요!**\n\n친한 친구끼리는 가벼운 장난이나 농담을 주고받기도 해요.\n\n하지만 친하다는 이유만으로 모든 말이 허용되는 것은 아니에요. 지나친 욕설이나 인신공격은 농담이더라도 상대방에게 상처를 줄 수 있어요.\n\n주변에서 이러한 상황을 보았다면 함께 웃거나 상대방을 다시 공격하기보다, 차분하게 농담을 멈추도록 이야기해 보세요.",
+      "learningCore": "좋은 친구는 무조건 친구의 말에 동조하는 사람이 아니라, 서로 존중할 수 있도록 도와주는 사람이에요.",
+      "practice": "“아까 그 말 좀 심했던 것 같은데, 너 괜찮아?”",
+      "reasons": [
+        {
+          "title": "실생활에서는 이렇게 말해 보세요.",
+          "body": "**욕설의 수위가 지나칠 때**\n“야, 장난이어도 말이 좀 세다. 이쯤 하자.”\n\n**한 친구만 계속 놀림의 대상이 될 때**\n“이제 그만 놀리자. 다른 이야기 하자.”\n\n**친구가 장난일 뿐이라고 말할 때**\n“장난인 건 아는데, 듣는 사람은 다르게 느낄 수도 있잖아.”"
+        },
+        {
+          "title": "그 자리에서 말하기 어렵다면?",
+          "body": "나중에 친구에게 개인적으로 이야기하거나 농담을 들었던 친구의 마음을 살펴주는 것도 좋은 방법이에요."
+        }
+      ],
+      "faqs": [],
+      "showFaqHeading": false,
+      "extraSections": [
+        {
+          "title": "교육적 해석 주의 사항",
+          "body": "모든 욕설이나 한 번의 농담을 괴롭힘으로 단정하지 않습니다.\n\n이번 문제는 지나친 언행이 반복되고 안전하게 의견을 표현할 수 있는 친구 관계를 전제로 합니다.\n\n상대방의 표정만으로 감정을 확정하지 않으며, 직접 개입하기 어려운 상황에서는 다른 방법으로 당사자를 지지할 수 있다는 점을 유지합니다."
+        }
+      ],
+      "sources": [
+        {
+          "agency": "UNICEF",
+          "title": "Cyberbullying: What is it and how to stop it",
+          "url": "https://www.unicef.org/stories/how-to-stop-cyberbullying",
+          "kind": "의사소통 참고 자료",
+          "body": "농담을 하는 사람의 의도뿐 아니라 농담을 듣는 사람의 감정도 고려하는 태도.",
+          "date": "원문 재확인일 2026년 12월 14일"
+        },
+        {
+          "agency": "StopBullying.gov",
+          "title": "Bystanders to Bullying",
+          "url": "https://www.stopbullying.gov/prevention/bystanders-to-bullying",
+          "kind": "의사소통 참고 자료",
+          "body": "주변 사람이 부적절한 언행에 동조하지 않고 안전하게 중재하거나 당사자를 지지하는 방법.",
+          "date": "최종 검토일 2018년 10월 23일 · 원문 재확인일 2026년 12월 14일"
+        }
+      ],
+      "disclaimer": "위 자료의 의사소통 원리를 일상 대화에 적용한 MANNERS 교육 콘텐츠입니다."
+    }
+  }
+}

@@ -1,0 +1,293 @@
+{
+  "schema_version": "1.0",
+  "project": "MANNERS",
+  "category": "public",
+  "question_number": "04",
+  "runtime_asset_count": 6,
+  "type": "choice",
+  "crop_policy": "direct RGB crop only; original rounded border included; no resampling; no transparency",
+  "source_archive_checks": {
+    "MANNERS_public_04_character_expansion_final_QA.zip": {
+      "sha256": "42a49e750a9a6fd2d2ab593d9241073ea204825d64af3237e6a144664e57f016",
+      "crc_pass": true,
+      "prior_report_image_hash_matches": 19
+    },
+    "MANNERS_public_04_application_v4_QA.zip": {
+      "sha256": "e30dacf4774dc5f23ad479d996b630886a4fbc8c2c335daf8806c13ea3c2db0a",
+      "crc_pass": true,
+      "prior_report_image_hash_matches": 6
+    }
+  },
+  "assets": [
+    {
+      "relative_path": "assets/basic/basic_dang_scene.png",
+      "character_id": "dang",
+      "character": "댕댕이",
+      "question_stage": "basic",
+      "question_type": "choice",
+      "answer": "C",
+      "width": 960,
+      "height": 520,
+      "resolution": [
+        960,
+        520
+      ],
+      "aspect_ratio": "24:13",
+      "aspect_ratio_numeric": 1.8461538461538463,
+      "source_filename": "public_04_basic_dang_initial.png",
+      "source_zip_filename": null,
+      "requested_source_alias": "image(20261212-163519).png",
+      "reference_path": "references/public_04_basic_dang_initial.png",
+      "source_sha256": "7eb6ce162fdfb22b346c2e6d0d21cad71c9c3aa279af20e54f43eb947c61c7b4",
+      "source_rgb_sha256": "f9afa5b2121443c660b47f3c5ea773e7469ee0aa3265747cbdc78fb18137c4bc",
+      "source_rgba_sha256": "42662e08c9c373e3b203044725227c6dd0bc494c7b3582ef7910eb7ef62974aa",
+      "source_prior_report_sha256_match": true,
+      "source_prior_report_rgb_match": true,
+      "source_crop_xyxy": [
+        32,
+        394,
+        992,
+        914
+      ],
+      "coordinate_convention": "top-left origin; x0,y0 inclusive; x1,y1 exclusive; source pixel coordinates",
+      "source_resolution": [
+        1024,
+        1536
+      ],
+      "asset_sha256": "d1d9972263761b8105375ddbd4555e10db08b617bf8f1f440996235d9425a05b",
+      "asset_rgb_sha256": "39b4d25d28c588b74e0e7a84ee27749644231fb8794c3a536bef188a6df9b31a",
+      "asset_rgba_sha256": "3a95328c5b59e9305ae357facf4ff16ed7745e3d05a34cadb2ac79eb4c045554",
+      "rgb_changed_pixels": 0,
+      "rgb_match_pct": 100.0,
+      "runtime": true,
+      "border_included": true,
+      "rounded_corners_baked_in": true,
+      "transparent": false
+    },
+    {
+      "relative_path": "assets/basic/basic_nyang_scene.png",
+      "character_id": "nyang",
+      "character": "냥냥이",
+      "question_stage": "basic",
+      "question_type": "choice",
+      "answer": "C",
+      "width": 960,
+      "height": 520,
+      "resolution": [
+        960,
+        520
+      ],
+      "aspect_ratio": "24:13",
+      "aspect_ratio_numeric": 1.8461538461538463,
+      "source_filename": "public_04_basic_nyang_initial.png",
+      "source_zip_filename": "MANNERS_public_04_character_expansion_final_QA.zip",
+      "requested_source_alias": "MANNERS_public_04_character_expansion_final_QA(1).zip",
+      "reference_path": "references/public_04_basic_nyang_initial.png",
+      "source_sha256": "c6ac2e5231cd7af9ac68662509f057280fe98a791bf06e6b3c3cc1e2f67f8346",
+      "source_rgb_sha256": "5c837ce45de13423bfd9cc06a8b24bf56519e5137cffa0e3e528e338d131c7d4",
+      "source_rgba_sha256": "500b8745ee3dca4c17436e4028d9691f5055ee51e035aca43bb6a2b5541c93bb",
+      "source_prior_report_sha256_match": true,
+      "source_prior_report_rgb_match": true,
+      "source_crop_xyxy": [
+        32,
+        394,
+        992,
+        914
+      ],
+      "coordinate_convention": "top-left origin; x0,y0 inclusive; x1,y1 exclusive; source pixel coordinates",
+      "source_resolution": [
+        1024,
+        1536
+      ],
+      "asset_sha256": "50010a1b952bf9ff3108adec19335390256f850702828c190f207d788e7799d1",
+      "asset_rgb_sha256": "25f1c31e725426899d2d99f8c85781c6f46aead19dc5c1873c0eb53017c00317",
+      "asset_rgba_sha256": "e52b95db81763cd61f04a5f351c1c27a714225a5baf0128e81680e7c039e35b1",
+      "rgb_changed_pixels": 0,
+      "rgb_match_pct": 100.0,
+      "runtime": true,
+      "border_included": true,
+      "rounded_corners_baked_in": true,
+      "transparent": false
+    },
+    {
+      "relative_path": "assets/basic/basic_mong_scene.png",
+      "character_id": "mong",
+      "character": "몽몽이",
+      "question_stage": "basic",
+      "question_type": "choice",
+      "answer": "C",
+      "width": 960,
+      "height": 520,
+      "resolution": [
+        960,
+        520
+      ],
+      "aspect_ratio": "24:13",
+      "aspect_ratio_numeric": 1.8461538461538463,
+      "source_filename": "public_04_basic_mong_initial.png",
+      "source_zip_filename": "MANNERS_public_04_character_expansion_final_QA.zip",
+      "requested_source_alias": "MANNERS_public_04_character_expansion_final_QA(1).zip",
+      "reference_path": "references/public_04_basic_mong_initial.png",
+      "source_sha256": "eb250772b11b7a36613663b1c9b44aa79c253507c0334d6be7afb8e21aea920c",
+      "source_rgb_sha256": "678d28befe9192660e902faa567b57051a6aa5fc9b1ce8c9435a58f32ced6c31",
+      "source_rgba_sha256": "2d0cacbf0b924872b4381228898e7d4bd2b73945c4a8dcca3650f6a18ef8cd8a",
+      "source_prior_report_sha256_match": true,
+      "source_prior_report_rgb_match": true,
+      "source_crop_xyxy": [
+        32,
+        394,
+        992,
+        914
+      ],
+      "coordinate_convention": "top-left origin; x0,y0 inclusive; x1,y1 exclusive; source pixel coordinates",
+      "source_resolution": [
+        1024,
+        1536
+      ],
+      "asset_sha256": "cbb454f972db3387c4998068f50601728334921ccbf2540cb4e2841b6529a8de",
+      "asset_rgb_sha256": "e4c32a7c90d889da5881cae97eefc403ca6c45b431f8c6ff7d263a8eda867d1d",
+      "asset_rgba_sha256": "b25aa39ab498688209a52c078476b0172ab8cbb5dd0cf714ace6079bd2bca9c5",
+      "rgb_changed_pixels": 0,
+      "rgb_match_pct": 100.0,
+      "runtime": true,
+      "border_included": true,
+      "rounded_corners_baked_in": true,
+      "transparent": false
+    },
+    {
+      "relative_path": "assets/application/application_dang_scene.png",
+      "character_id": "dang",
+      "character": "댕댕이",
+      "question_stage": "application",
+      "question_type": "choice",
+      "answer": "B",
+      "width": 960,
+      "height": 520,
+      "resolution": [
+        960,
+        520
+      ],
+      "aspect_ratio": "24:13",
+      "aspect_ratio_numeric": 1.8461538461538463,
+      "source_filename": "public_04_application_dang_initial_v4.png",
+      "source_zip_filename": "MANNERS_public_04_application_v4_QA.zip",
+      "requested_source_alias": "MANNERS_public_04_application_v4_QA(1).zip",
+      "reference_path": "references/public_04_application_dang_initial_v4.png",
+      "source_sha256": "5730ba8852c40c29bdcb7f1671c6c6cea232d25c933f4618c675e71e6b39c689",
+      "source_rgb_sha256": "80fdabeb3d9946c36d419f243302349a2a01718ff0b75ad55df6169fc60fc159",
+      "source_rgba_sha256": "6263011c84ba5452ea9a4299b91d6106c87a97d05aa23edc965e14a3cc1be346",
+      "source_prior_report_sha256_match": true,
+      "source_prior_report_rgb_match": true,
+      "source_crop_xyxy": [
+        32,
+        394,
+        992,
+        914
+      ],
+      "coordinate_convention": "top-left origin; x0,y0 inclusive; x1,y1 exclusive; source pixel coordinates",
+      "source_resolution": [
+        1024,
+        1536
+      ],
+      "asset_sha256": "6ccd3c905b94875cfa0c870abfc64127959960fe1417540b8dccc05b9bddc479",
+      "asset_rgb_sha256": "daa6394fbaab0b0185468d8f01d4dfd1838b7958b9d5b2feb638dd952729cd08",
+      "asset_rgba_sha256": "fd8286994395b6b4b89b1cf0a3fa406325851c6ef37bbe1fcb70a85e60947a66",
+      "rgb_changed_pixels": 0,
+      "rgb_match_pct": 100.0,
+      "runtime": true,
+      "border_included": true,
+      "rounded_corners_baked_in": true,
+      "transparent": false
+    },
+    {
+      "relative_path": "assets/application/application_nyang_scene.png",
+      "character_id": "nyang",
+      "character": "냥냥이",
+      "question_stage": "application",
+      "question_type": "choice",
+      "answer": "B",
+      "width": 960,
+      "height": 520,
+      "resolution": [
+        960,
+        520
+      ],
+      "aspect_ratio": "24:13",
+      "aspect_ratio_numeric": 1.8461538461538463,
+      "source_filename": "public_04_application_nyang_initial.png",
+      "source_zip_filename": "MANNERS_public_04_character_expansion_final_QA.zip",
+      "requested_source_alias": "MANNERS_public_04_character_expansion_final_QA(1).zip",
+      "reference_path": "references/public_04_application_nyang_initial.png",
+      "source_sha256": "ee5407dba09f72fc3ec915714596deb81ff4031e01b43ed531328728409c33ba",
+      "source_rgb_sha256": "fd7c8742c3dc8b92540c575cd9c6ca8e278453f4c8025b35ec54848e0f72beb0",
+      "source_rgba_sha256": "ffcde6a42a4cbd455a17259e05dda1b9e27585dc1842d364846f63e207714f82",
+      "source_prior_report_sha256_match": true,
+      "source_prior_report_rgb_match": true,
+      "source_crop_xyxy": [
+        32,
+        394,
+        992,
+        914
+      ],
+      "coordinate_convention": "top-left origin; x0,y0 inclusive; x1,y1 exclusive; source pixel coordinates",
+      "source_resolution": [
+        1024,
+        1536
+      ],
+      "asset_sha256": "3659b6e14fbab78b6a3f80510962f4a0e3a161d0651e60090f8412bf913d1db3",
+      "asset_rgb_sha256": "b0e01240dfb6854df0c2f1710dde743ffa2bb6b21550e5692b8982f979e5eb41",
+      "asset_rgba_sha256": "2f1e8058ef0d004d05799191ed1e622b9c90f8a64232debbc4c83f41b9ca8c17",
+      "rgb_changed_pixels": 0,
+      "rgb_match_pct": 100.0,
+      "runtime": true,
+      "border_included": true,
+      "rounded_corners_baked_in": true,
+      "transparent": false
+    },
+    {
+      "relative_path": "assets/application/application_mong_scene.png",
+      "character_id": "mong",
+      "character": "몽몽이",
+      "question_stage": "application",
+      "question_type": "choice",
+      "answer": "B",
+      "width": 960,
+      "height": 520,
+      "resolution": [
+        960,
+        520
+      ],
+      "aspect_ratio": "24:13",
+      "aspect_ratio_numeric": 1.8461538461538463,
+      "source_filename": "public_04_application_mong_initial.png",
+      "source_zip_filename": "MANNERS_public_04_character_expansion_final_QA.zip",
+      "requested_source_alias": "MANNERS_public_04_character_expansion_final_QA(1).zip",
+      "reference_path": "references/public_04_application_mong_initial.png",
+      "source_sha256": "933979549a1221046f02ae8c55998baa3e5f26e5053e4e0e57a28b28679dff19",
+      "source_rgb_sha256": "4c18c8eb8e28c8560a1c5a87291aaef42243500bbb86ec8dc6054ee740a6c2ec",
+      "source_rgba_sha256": "9328e0e341aaaf2b50506dd9c65424f52f40570018cfdc6cd1154fd1617ae7f9",
+      "source_prior_report_sha256_match": true,
+      "source_prior_report_rgb_match": true,
+      "source_crop_xyxy": [
+        32,
+        394,
+        992,
+        914
+      ],
+      "coordinate_convention": "top-left origin; x0,y0 inclusive; x1,y1 exclusive; source pixel coordinates",
+      "source_resolution": [
+        1024,
+        1536
+      ],
+      "asset_sha256": "7feb20d679e8e516ea7f27d675f965dcb9a9c75d8f7d4e1ba3f7f91814bf63e3",
+      "asset_rgb_sha256": "4a962a7cb6a2008ed4ba1d44e47b3c8052169edd545f7deef372b9650b7c4f1f",
+      "asset_rgba_sha256": "08ddbd9028b311c344b74ab2ee8a3e3c6205ce88ed0d4a14e9f2fd35ae7613c5",
+      "rgb_changed_pixels": 0,
+      "rgb_match_pct": 100.0,
+      "runtime": true,
+      "border_included": true,
+      "rounded_corners_baked_in": true,
+      "transparent": false
+    }
+  ]
+}

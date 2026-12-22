@@ -1,0 +1,390 @@
+{
+  "schema_version": "1.0",
+  "category": "school_work",
+  "category_ko": "학교·직장 매너",
+  "problem_number": 4,
+  "topic": "수업·회의 중 타인의 집중과 시간 존중하기",
+  "type": "choice_single",
+  "characters": [
+    "dangdang",
+    "nyangnyang",
+    "mongmong"
+  ],
+  "approved_canvas_px": [
+    928,
+    1720
+  ],
+  "path_base": "school_work_04/",
+  "coordinate_system": {
+    "origin": "top_left",
+    "xyxy": "right/bottom exclusive",
+    "normalized": "relative to approved full screen width/height"
+  },
+  "scene_crop": {
+    "basic": {
+      "xyxy_exclusive": [
+        24,
+        380,
+        905,
+        880
+      ],
+      "xywh": [
+        24,
+        380,
+        881,
+        500
+      ],
+      "normalized_xywh": [
+        0.02586206896551724,
+        0.22093023255813954,
+        0.9493534482758621,
+        0.29069767441860467
+      ],
+      "size_px": [
+        881,
+        500
+      ]
+    },
+    "application": {
+      "xyxy_exclusive": [
+        24,
+        380,
+        905,
+        880
+      ],
+      "xywh": [
+        24,
+        380,
+        881,
+        500
+      ],
+      "normalized_xywh": [
+        0.02586206896551724,
+        0.22093023255813954,
+        0.9493534482758621,
+        0.29069767441860467
+      ],
+      "size_px": [
+        881,
+        500
+      ]
+    }
+  },
+  "scene_render": {
+    "native_pixels_preserved": true,
+    "border_and_rounded_corners_baked_in": true,
+    "flutter_border": "do_not_draw_duplicate_border; reconcile with existing common component",
+    "fit": "contain",
+    "preserve_aspect_ratio": true,
+    "no_stretch_or_crop": true,
+    "included": [
+      "주인공, 교수님·친구·주변 학생 또는 회의 진행자",
+      "강의실 및 공책·백팩 또는 회의실·노트북·휴대전화",
+      "생각 말풍선, 상황 정보, 일정 화면, 강조 효과",
+      "원본 외곽 테두리 및 둥근 모서리"
+    ],
+    "excluded": [
+      "헤더",
+      "카테고리",
+      "진행도",
+      "문제 문구",
+      "조작 안내",
+      "선택지",
+      "힌트 버튼",
+      "제출 버튼"
+    ]
+  },
+  "answer_mapping": {
+    "basic": "C",
+    "application": "D"
+  },
+  "attempts": {
+    "initial": 1,
+    "max_retries": 3,
+    "max_total_attempts": 4,
+    "consume_on": "valid submitted answer",
+    "hint_consumes_attempt": false,
+    "initial_selection": null,
+    "initial_submit_enabled": false,
+    "exhausted": "use existing common solution/explanation flow"
+  },
+  "instruction_ko": "가장 적절한 행동을 선택해 주세요.",
+  "flutter_common_components": [
+    "header",
+    "category",
+    "progress",
+    "question",
+    "choice_cards",
+    "selection_state",
+    "instruction_strip",
+    "hint_button",
+    "hint_overlay",
+    "submit_button",
+    "feedback",
+    "retry",
+    "explanation_navigation"
+  ],
+  "reuse_common_character_rewards": true,
+  "forbidden": [
+    "image regeneration",
+    "character redesign",
+    "color/expression/background/prop/speech modification",
+    "resize approved originals",
+    "standalone state images",
+    "unnecessary independent assets",
+    "duplicate scene border",
+    "modify approved composite masks or pixels"
+  ],
+  "runtime_validation": "not performed; no Flutter code or repository edits",
+  "answer_index_zero_based": {
+    "basic": 2,
+    "application": 3
+  },
+  "source_note": "기획자가 이번 요청에서 6장 최종 시각 승인 및 실제 승인 원본 검증을 보고함. 제작 환경에서는 기본 승인 PNG 지정 해시 일치. 응용 타임스탬프 원본 및 (1) ZIP 두 개는 확보하지 못함. 응용 대체 PNG 해시 불일치로 실제 승인 원본과 RGB/RGBA 동일성 독립 검증 미실시. v3 접미사 없는 ZIP 내부 기록 19/19 검증; v3(1) ZIP 바이트 동일성 미검증(비교 대상 및 기대 해시 없음). 개발 이관 후보로 제출.",
+  "runtime_assets": [
+    "assets/school_work_04/basic_dangdang_scene.png",
+    "assets/school_work_04/basic_nyangnyang_scene.png",
+    "assets/school_work_04/basic_mongmong_scene.png",
+    "assets/school_work_04/application_dangdang_scene.png",
+    "assets/school_work_04/application_nyangnyang_scene.png",
+    "assets/school_work_04/application_mongmong_scene.png"
+  ],
+  "qa_only_paths": [
+    "approved_full_screens/",
+    "qa/"
+  ],
+  "source_files": [
+    {
+      "stage": "basic",
+      "character": "dangdang",
+      "source_filename": "school_work_04_basic_dangdang_revised.png",
+      "source_sha256": "12691c7559465c4f575054f2e2225ff0bbf098664ca5418dae6bd9cbbb016704",
+      "expected_sha256": "12691c7559465c4f575054f2e2225ff0bbf098664ca5418dae6bd9cbbb016704",
+      "source_status": "verified_exact_sha256",
+      "source_archive": "MANNERS_school_work_04_basic_revision.zip",
+      "scene": "assets/school_work_04/basic_dangdang_scene.png",
+      "approved_screen_reference": "approved_full_screens/basic_dangdang_approved.png",
+      "scene_sha256": "160171c36a1beadcfb332c3936c3653094210deb5cb39adce2b2a054dd543687",
+      "scene_size_px": [
+        881,
+        500
+      ],
+      "crop_xyxy_exclusive": [
+        24,
+        380,
+        905,
+        880
+      ],
+      "crop_xywh": [
+        24,
+        380,
+        881,
+        500
+      ],
+      "source_size_px": [
+        928,
+        1720
+      ],
+      "source_copy_sha256_match": true,
+      "rgb_changed_pixels": 0,
+      "rgba_changed_pixels": 0
+    },
+    {
+      "stage": "basic",
+      "character": "nyangnyang",
+      "source_filename": "school_work_04_basic_nyangnyang_final.png",
+      "source_sha256": "edbcf95722954a349d7939deb33e9c52654247c98e881acdd477a1a50036d7ef",
+      "expected_sha256": null,
+      "source_status": "v3_delivered_archive_internal_hash_verified_exact_requested_archive_unverified",
+      "source_archive": "MANNERS_school_work_04_character_expansion_final_v3.zip",
+      "scene": "assets/school_work_04/basic_nyangnyang_scene.png",
+      "approved_screen_reference": "approved_full_screens/basic_nyangnyang_approved.png",
+      "scene_sha256": "4741d2b2ebf246463e5d2a98bf66e6e540fb67b4d7ff2d18dfe2a36ad595a26f",
+      "scene_size_px": [
+        881,
+        500
+      ],
+      "crop_xyxy_exclusive": [
+        24,
+        380,
+        905,
+        880
+      ],
+      "crop_xywh": [
+        24,
+        380,
+        881,
+        500
+      ],
+      "source_size_px": [
+        928,
+        1720
+      ],
+      "source_copy_sha256_match": true,
+      "rgb_changed_pixels": 0,
+      "rgba_changed_pixels": 0
+    },
+    {
+      "stage": "basic",
+      "character": "mongmong",
+      "source_filename": "school_work_04_basic_mongmong_final.png",
+      "source_sha256": "d124b30023c9ee4d019979b2ed62e55003d1358aa7b9ffe1fa2264c17821acf4",
+      "expected_sha256": null,
+      "source_status": "v3_delivered_archive_internal_hash_verified_exact_requested_archive_unverified",
+      "source_archive": "MANNERS_school_work_04_character_expansion_final_v3.zip",
+      "scene": "assets/school_work_04/basic_mongmong_scene.png",
+      "approved_screen_reference": "approved_full_screens/basic_mongmong_approved.png",
+      "scene_sha256": "83c5a39479894b7c341b5afb321b9e0480cbd0ac731a6561fe4e1d3b0cc08149",
+      "scene_size_px": [
+        881,
+        500
+      ],
+      "crop_xyxy_exclusive": [
+        24,
+        380,
+        905,
+        880
+      ],
+      "crop_xywh": [
+        24,
+        380,
+        881,
+        500
+      ],
+      "source_size_px": [
+        928,
+        1720
+      ],
+      "source_copy_sha256_match": true,
+      "rgb_changed_pixels": 0,
+      "rgba_changed_pixels": 0
+    },
+    {
+      "stage": "application",
+      "character": "dangdang",
+      "source_filename": "school_work_04_application_dangdang_initial.png",
+      "source_sha256": "fc86b7971e19158c375df48c9be5b2c32bee3bae1337eada1580d02d7dfc2a4c",
+      "expected_sha256": "e005203b41b1d9341386e2151d083b70d5c0f2a8ccacb88e881d97a2de1ae38c",
+      "source_status": "substitute_exact_attachment_unverified",
+      "source_archive": null,
+      "scene": "assets/school_work_04/application_dangdang_scene.png",
+      "approved_screen_reference": "approved_full_screens/application_dangdang_approved.png",
+      "scene_sha256": "839e611625d6f39deab31a33fb54dc63c969686a1e78a2f2e71c0eac11f805e7",
+      "scene_size_px": [
+        881,
+        500
+      ],
+      "crop_xyxy_exclusive": [
+        24,
+        380,
+        905,
+        880
+      ],
+      "crop_xywh": [
+        24,
+        380,
+        881,
+        500
+      ],
+      "source_size_px": [
+        928,
+        1720
+      ],
+      "source_copy_sha256_match": true,
+      "rgb_changed_pixels": 0,
+      "rgba_changed_pixels": 0
+    },
+    {
+      "stage": "application",
+      "character": "nyangnyang",
+      "source_filename": "school_work_04_application_nyangnyang_final.png",
+      "source_sha256": "ff60ca7864b12550ae80f08064038f2d05e39aa37c5cb730386b0af1ada6d6b2",
+      "expected_sha256": null,
+      "source_status": "v3_delivered_archive_internal_hash_verified_exact_requested_archive_unverified",
+      "source_archive": "MANNERS_school_work_04_character_expansion_final_v3.zip",
+      "scene": "assets/school_work_04/application_nyangnyang_scene.png",
+      "approved_screen_reference": "approved_full_screens/application_nyangnyang_approved.png",
+      "scene_sha256": "21893b48caf4c208740b9ec9230be4c9368b5f8ad3cb0df9f14047bf19797f49",
+      "scene_size_px": [
+        881,
+        500
+      ],
+      "crop_xyxy_exclusive": [
+        24,
+        380,
+        905,
+        880
+      ],
+      "crop_xywh": [
+        24,
+        380,
+        881,
+        500
+      ],
+      "source_size_px": [
+        928,
+        1720
+      ],
+      "source_copy_sha256_match": true,
+      "rgb_changed_pixels": 0,
+      "rgba_changed_pixels": 0
+    },
+    {
+      "stage": "application",
+      "character": "mongmong",
+      "source_filename": "school_work_04_application_mongmong_final.png",
+      "source_sha256": "8502e4d016bfa5c18a860f3e718bdc8e9ba791139813ed6cb9305fc008710737",
+      "expected_sha256": null,
+      "source_status": "v3_delivered_archive_internal_hash_verified_exact_requested_archive_unverified",
+      "source_archive": "MANNERS_school_work_04_character_expansion_final_v3.zip",
+      "scene": "assets/school_work_04/application_mongmong_scene.png",
+      "approved_screen_reference": "approved_full_screens/application_mongmong_approved.png",
+      "scene_sha256": "a91ca5ae65a65942f0ec07e00df70cd1fa81eaa73f9a07e520df01485807741c",
+      "scene_size_px": [
+        881,
+        500
+      ],
+      "crop_xyxy_exclusive": [
+        24,
+        380,
+        905,
+        880
+      ],
+      "crop_xywh": [
+        24,
+        380,
+        881,
+        500
+      ],
+      "source_size_px": [
+        928,
+        1720
+      ],
+      "source_copy_sha256_match": true,
+      "rgb_changed_pixels": 0,
+      "rgba_changed_pixels": 0
+    }
+  ],
+  "approval_status": "planning approved per user; exact application and requested v3 archive identity unverified",
+  "source_archives": {
+    "basic": {
+      "requested": "MANNERS_school_work_04_basic_revision(1).zip",
+      "used": "MANNERS_school_work_04_basic_revision.zip",
+      "sha256": "97a8226cfd0d711cc5419442e05d80f8769cd862652e59a0f44e9d3b48d8c875",
+      "requested_archive_identity_verified": false,
+      "crc_ok": true
+    },
+    "v3": {
+      "requested": "MANNERS_school_work_04_character_expansion_final_v3(1).zip",
+      "used": "MANNERS_school_work_04_character_expansion_final_v3.zip",
+      "sha256": "48d20f8d3f5581b1eb1bc84d958433983c6afb14570301846fd61b24cb39d578",
+      "requested_archive_identity_verified": false,
+      "integrity": {
+        "matched": 19,
+        "count": 19,
+        "crc_ok": true
+      }
+    }
+  },
+  "progress_policy": "04 progress fill shorter than 03; formula unverified, do not edit approved source; confirm common Flutter progress component; excluded from crop"
+}

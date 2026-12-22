@@ -1,0 +1,3518 @@
+{
+  "schema_version": "1.1-static-qa-assist-proposal",
+  "status": "STATIC_QA_ASSIST_PROPOSAL_RUNTIME_NOT_TESTED",
+  "canvas_px": [
+    956,
+    838
+  ],
+  "scene_crop_source_px": [
+    34,
+    395,
+    990,
+    1233
+  ],
+  "normalization": "top-left scene; x/W,y/H; polygon vertices may equal 1 as continuous boundary; anchor 0<=x<1 and 0<=y<1; outside or clipped character => invalid; use same contain scale and scene offset for all layers; no stretching",
+  "anchor": "shoe ground center",
+  "characters": {
+    "dang": {
+      "asset": "assets/application/application_dang_character.png",
+      "source_bbox_full_screen_px": [
+        382,
+        764,
+        214,
+        279
+      ],
+      "display_size_px": [
+        214,
+        279
+      ],
+      "display_size_normalized": [
+        0.22384937,
+        0.33293556
+      ],
+      "initial_foot_px": [
+        476,
+        646
+      ],
+      "initial_foot_normalized": [
+        0.49790795,
+        0.77088305
+      ],
+      "correct_foot_px": [
+        147,
+        546
+      ],
+      "correct_foot_normalized": [
+        0.15376569,
+        0.65155131
+      ],
+      "foot_anchor_in_sprite_px": [
+        128,
+        277
+      ],
+      "foot_anchor_in_sprite_normalized": [
+        0.59813084,
+        0.99283154
+      ],
+      "ground_footprint_relative_px": [
+        -42.0,
+        -17,
+        42.0,
+        5
+      ],
+      "ground_footprint_relative_normalized": [
+        -0.04393305,
+        -0.0202864,
+        0.04393305,
+        0.00596659
+      ],
+      "sprite_aabb_relative_normalized": [
+        -0.13389121,
+        -0.33054893,
+        0.08995816,
+        0.00238663
+      ],
+      "message_top_left_relative_initial": [
+        0.04811715,
+        -0.42243437
+      ],
+      "message_top_left_relative_correct": [
+        0.04811715,
+        -0.42243437
+      ],
+      "shadow_top_left_relative_normalized": [
+        -0.06903766,
+        -0.02386635
+      ],
+      "shadow_display_size_normalized": [
+        0.13807531,
+        0.0477327
+      ],
+      "reference_message_top_left_relative_correct": [
+        0.04811715,
+        -0.42243437
+      ],
+      "message_top_left_relative_normalized": [
+        0.04811715,
+        -0.42243437
+      ]
+    },
+    "nyang": {
+      "asset": "assets/application/application_nyang_character.png",
+      "source_bbox_full_screen_px": [
+        403,
+        761,
+        189,
+        271
+      ],
+      "display_size_px": [
+        189,
+        271
+      ],
+      "display_size_normalized": [
+        0.19769874,
+        0.32338902
+      ],
+      "initial_foot_px": [
+        477,
+        635
+      ],
+      "initial_foot_normalized": [
+        0.49895397,
+        0.75775656
+      ],
+      "correct_foot_px": [
+        148,
+        546
+      ],
+      "correct_foot_normalized": [
+        0.15481172,
+        0.65155131
+      ],
+      "foot_anchor_in_sprite_px": [
+        108,
+        269
+      ],
+      "foot_anchor_in_sprite_normalized": [
+        0.57142857,
+        0.99261993
+      ],
+      "ground_footprint_relative_px": [
+        -40.0,
+        -17,
+        40.0,
+        5
+      ],
+      "ground_footprint_relative_normalized": [
+        -0.041841,
+        -0.0202864,
+        0.041841,
+        0.00596659
+      ],
+      "sprite_aabb_relative_normalized": [
+        -0.11297071,
+        -0.32100239,
+        0.08472803,
+        0.00238663
+      ],
+      "message_top_left_relative_initial": [
+        0.04707113,
+        -0.40930788
+      ],
+      "message_top_left_relative_correct": [
+        0.04707113,
+        -0.40930788
+      ],
+      "shadow_top_left_relative_normalized": [
+        -0.06903766,
+        -0.02386635
+      ],
+      "shadow_display_size_normalized": [
+        0.13807531,
+        0.0477327
+      ],
+      "reference_message_top_left_relative_correct": [
+        0.04707113,
+        -0.42243437
+      ],
+      "message_top_left_relative_normalized": [
+        0.04707113,
+        -0.40930788
+      ]
+    },
+    "mong": {
+      "asset": "assets/application/application_mong_character.png",
+      "source_bbox_full_screen_px": [
+        393,
+        750,
+        201,
+        276
+      ],
+      "display_size_px": [
+        201,
+        276
+      ],
+      "display_size_normalized": [
+        0.21025105,
+        0.32935561
+      ],
+      "initial_foot_px": [
+        477,
+        629
+      ],
+      "initial_foot_normalized": [
+        0.49895397,
+        0.75059666
+      ],
+      "correct_foot_px": [
+        148,
+        546
+      ],
+      "correct_foot_normalized": [
+        0.15481172,
+        0.65155131
+      ],
+      "foot_anchor_in_sprite_px": [
+        118,
+        274
+      ],
+      "foot_anchor_in_sprite_normalized": [
+        0.58706468,
+        0.99275362
+      ],
+      "ground_footprint_relative_px": [
+        -40.0,
+        -17,
+        40.0,
+        5
+      ],
+      "ground_footprint_relative_normalized": [
+        -0.041841,
+        -0.0202864,
+        0.041841,
+        0.00596659
+      ],
+      "sprite_aabb_relative_normalized": [
+        -0.12343096,
+        -0.32696897,
+        0.08682008,
+        0.00238663
+      ],
+      "message_top_left_relative_initial": [
+        0.04707113,
+        -0.40214797
+      ],
+      "message_top_left_relative_correct": [
+        0.04707113,
+        -0.40214797
+      ],
+      "shadow_top_left_relative_normalized": [
+        -0.06903766,
+        -0.02386635
+      ],
+      "shadow_display_size_normalized": [
+        0.13807531,
+        0.0477327
+      ],
+      "reference_message_top_left_relative_correct": [
+        0.04707113,
+        -0.42243437
+      ],
+      "message_top_left_relative_normalized": [
+        0.04707113,
+        -0.40214797
+      ]
+    }
+  },
+  "message_asset": "assets/application/application_message_effect.png",
+  "message_size_px": [
+    85,
+    127
+  ],
+  "message_size_normalized": [
+    0.08891213,
+    0.15155131
+  ],
+  "shadow_asset": "assets/application/application_character_shadow.png",
+  "zones": [
+    {
+      "id": "safe_wall_pocket",
+      "classification": "correct",
+      "vertices_px": [
+        [
+          63,
+          512
+        ],
+        [
+          187,
+          512
+        ],
+        [
+          200,
+          561
+        ],
+        [
+          58,
+          561
+        ]
+      ],
+      "vertices_normalized": [
+        [
+          0.06589958,
+          0.61097852
+        ],
+        [
+          0.19560669,
+          0.61097852
+        ],
+        [
+          0.20920502,
+          0.66945107
+        ],
+        [
+          0.06066946,
+          0.66945107
+        ]
+      ]
+    },
+    {
+      "id": "store_entrance",
+      "classification": "incorrect",
+      "vertices_px": [
+        [
+          270,
+          343
+        ],
+        [
+          387,
+          248
+        ],
+        [
+          526,
+          179
+        ],
+        [
+          576,
+          257
+        ],
+        [
+          416,
+          384
+        ],
+        [
+          345,
+          440
+        ]
+      ],
+      "vertices_normalized": [
+        [
+          0.28242678,
+          0.40930788
+        ],
+        [
+          0.40481172,
+          0.29594272
+        ],
+        [
+          0.55020921,
+          0.21360382
+        ],
+        [
+          0.60251046,
+          0.30668258
+        ],
+        [
+          0.43514644,
+          0.45823389
+        ],
+        [
+          0.36087866,
+          0.52505967
+        ]
+      ]
+    },
+    {
+      "id": "tactile_paving",
+      "classification": "incorrect",
+      "vertices_px": [
+        [
+          956,
+          144
+        ],
+        [
+          956,
+          210
+        ],
+        [
+          666,
+          838
+        ],
+        [
+          570,
+          838
+        ]
+      ],
+      "vertices_normalized": [
+        [
+          1.0,
+          0.17183771
+        ],
+        [
+          1.0,
+          0.25059666
+        ],
+        [
+          0.69665272,
+          1.0
+        ],
+        [
+          0.59623431,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "road",
+      "classification": "incorrect",
+      "vertices_px": [
+        [
+          956,
+          291
+        ],
+        [
+          956,
+          838
+        ],
+        [
+          744,
+          838
+        ]
+      ],
+      "vertices_normalized": [
+        [
+          1.0,
+          0.34725537
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.77824268,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "pedestrian_route",
+      "classification": "incorrect",
+      "vertices_px": [
+        [
+          204,
+          528
+        ],
+        [
+          302,
+          397
+        ],
+        [
+          498,
+          260
+        ],
+        [
+          726,
+          140
+        ],
+        [
+          854,
+          150
+        ],
+        [
+          570,
+          834
+        ],
+        [
+          280,
+          834
+        ]
+      ],
+      "vertices_normalized": [
+        [
+          0.21338912,
+          0.6300716
+        ],
+        [
+          0.31589958,
+          0.47374702
+        ],
+        [
+          0.5209205,
+          0.31026253
+        ],
+        [
+          0.75941423,
+          0.16706444
+        ],
+        [
+          0.89330544,
+          0.17899761
+        ],
+        [
+          0.59623431,
+          0.99522673
+        ],
+        [
+          0.29288703,
+          0.99522673
+        ]
+      ]
+    },
+    {
+      "id": "planter_left",
+      "classification": "incorrect",
+      "vertices_px": [
+        [
+          0,
+          535
+        ],
+        [
+          81,
+          553
+        ],
+        [
+          95,
+          682
+        ],
+        [
+          0,
+          785
+        ]
+      ],
+      "vertices_normalized": [
+        [
+          0.0,
+          0.63842482
+        ],
+        [
+          0.08472803,
+          0.65990453
+        ],
+        [
+          0.09937238,
+          0.81384248
+        ],
+        [
+          0.0,
+          0.93675418
+        ]
+      ]
+    },
+    {
+      "id": "planter_upper",
+      "classification": "incorrect",
+      "vertices_px": [
+        [
+          545,
+          115
+        ],
+        [
+          644,
+          112
+        ],
+        [
+          646,
+          237
+        ],
+        [
+          557,
+          246
+        ]
+      ],
+      "vertices_normalized": [
+        [
+          0.57008368,
+          0.1372315
+        ],
+        [
+          0.67364017,
+          0.13365155
+        ],
+        [
+          0.67573222,
+          0.28281623
+        ],
+        [
+          0.58263598,
+          0.29355609
+        ]
+      ]
+    },
+    {
+      "id": "signboard",
+      "classification": "incorrect",
+      "vertices_px": [
+        [
+          273,
+          272
+        ],
+        [
+          361,
+          236
+        ],
+        [
+          401,
+          360
+        ],
+        [
+          331,
+          394
+        ]
+      ],
+      "vertices_normalized": [
+        [
+          0.28556485,
+          0.32458234
+        ],
+        [
+          0.37761506,
+          0.28162291
+        ],
+        [
+          0.41945607,
+          0.42959427
+        ],
+        [
+          0.34623431,
+          0.47016706
+        ]
+      ]
+    },
+    {
+      "id": "pedestrian_left",
+      "classification": "incorrect",
+      "vertices_px": [
+        [
+          214,
+          354
+        ],
+        [
+          326,
+          354
+        ],
+        [
+          355,
+          525
+        ],
+        [
+          333,
+          609
+        ],
+        [
+          240,
+          609
+        ],
+        [
+          213,
+          547
+        ]
+      ],
+      "vertices_normalized": [
+        [
+          0.22384937,
+          0.42243437
+        ],
+        [
+          0.34100418,
+          0.42243437
+        ],
+        [
+          0.37133891,
+          0.62649165
+        ],
+        [
+          0.34832636,
+          0.72673031
+        ],
+        [
+          0.25104603,
+          0.72673031
+        ],
+        [
+          0.22280335,
+          0.65274463
+        ]
+      ]
+    },
+    {
+      "id": "pedestrian_lower",
+      "classification": "incorrect",
+      "vertices_px": [
+        [
+          106,
+          566
+        ],
+        [
+          272,
+          566
+        ],
+        [
+          283,
+          838
+        ],
+        [
+          109,
+          838
+        ]
+      ],
+      "vertices_normalized": [
+        [
+          0.11087866,
+          0.67541766
+        ],
+        [
+          0.28451883,
+          0.67541766
+        ],
+        [
+          0.2960251,
+          1.0
+        ],
+        [
+          0.11401674,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "pedestrian_middle",
+      "classification": "incorrect",
+      "vertices_px": [
+        [
+          614,
+          170
+        ],
+        [
+          713,
+          170
+        ],
+        [
+          717,
+          397
+        ],
+        [
+          618,
+          409
+        ]
+      ],
+      "vertices_normalized": [
+        [
+          0.64225941,
+          0.20286396
+        ],
+        [
+          0.7458159,
+          0.20286396
+        ],
+        [
+          0.75,
+          0.47374702
+        ],
+        [
+          0.64644351,
+          0.48806683
+        ]
+      ]
+    },
+    {
+      "id": "pedestrian_upper",
+      "classification": "incorrect",
+      "vertices_px": [
+        [
+          741,
+          89
+        ],
+        [
+          828,
+          89
+        ],
+        [
+          836,
+          272
+        ],
+        [
+          745,
+          286
+        ]
+      ],
+      "vertices_normalized": [
+        [
+          0.7751046,
+          0.10620525
+        ],
+        [
+          0.86610879,
+          0.10620525
+        ],
+        [
+          0.87447699,
+          0.32458234
+        ],
+        [
+          0.7792887,
+          0.34128878
+        ]
+      ]
+    },
+    {
+      "id": "pedestrian_right",
+      "classification": "incorrect",
+      "vertices_px": [
+        [
+          662,
+          385
+        ],
+        [
+          782,
+          385
+        ],
+        [
+          796,
+          656
+        ],
+        [
+          666,
+          663
+        ]
+      ],
+      "vertices_normalized": [
+        [
+          0.69246862,
+          0.45942721
+        ],
+        [
+          0.81799163,
+          0.45942721
+        ],
+        [
+          0.83263598,
+          0.78281623
+        ],
+        [
+          0.69665272,
+          0.79116945
+        ]
+      ]
+    },
+    {
+      "id": "tree_bollard",
+      "classification": "incorrect",
+      "vertices_px": [
+        [
+          742,
+          0
+        ],
+        [
+          954,
+          0
+        ],
+        [
+          954,
+          163
+        ],
+        [
+          821,
+          173
+        ]
+      ],
+      "vertices_normalized": [
+        [
+          0.77615063,
+          0.0
+        ],
+        [
+          0.99790795,
+          0.0
+        ],
+        [
+          0.99790795,
+          0.19451074
+        ],
+        [
+          0.85878661,
+          0.20644391
+        ]
+      ]
+    },
+    {
+      "id": "building",
+      "classification": "invalid",
+      "vertices_px": [
+        [
+          0,
+          0
+        ],
+        [
+          956,
+          0
+        ],
+        [
+          956,
+          23
+        ],
+        [
+          541,
+          252
+        ],
+        [
+          400,
+          353
+        ],
+        [
+          0,
+          538
+        ]
+      ],
+      "vertices_normalized": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0274463
+        ],
+        [
+          0.56589958,
+          0.30071599
+        ],
+        [
+          0.41841004,
+          0.42124105
+        ],
+        [
+          0.0,
+          0.64200477
+        ]
+      ]
+    }
+  ],
+  "priority": [
+    "cancel / no movement / anchor outside half-open scene => invalid, no attempt",
+    "anchor inside explicit unsafe zone other than general pedestrian route => incorrect (obstacle/door priority over building projection)",
+    "anchor or ground footprint in building, or character body clipped => invalid, no attempt",
+    "ground footprint overlaps unsafe zones or opaque sprite overlaps obstacle/person body proxy => incorrect",
+    "entire foot footprint inside safe zone and no collision => correct",
+    "remaining walkable ground => incorrect; unknown/nonstandable => invalid"
+  ],
+  "collision_note": "Ground footprint: rectangle measured from feet, must fully fit safe polygon; unsafe ground overlap => incorrect. Body collision uses opaque alpha>=128 against image-measured silhouette proxy polygons (exclude building visual overlap, message and shadow). These are static conservative approximations, not Flutter runtime validated. Do not treat effects as hitbox.",
+  "correct_zone_checks": [
+    {
+      "character": "dang",
+      "approved_foot_inside_candidate": true,
+      "ground_footprint_inside_candidate": true,
+      "footprint_corners_full_px": [
+        [
+          139.0,
+          924.0
+        ],
+        [
+          223.0,
+          924.0
+        ],
+        [
+          223.0,
+          946.0
+        ],
+        [
+          139.0,
+          946.0
+        ]
+      ]
+    },
+    {
+      "character": "nyang",
+      "approved_foot_inside_candidate": true,
+      "ground_footprint_inside_candidate": true,
+      "footprint_corners_full_px": [
+        [
+          142.0,
+          924.0
+        ],
+        [
+          222.0,
+          924.0
+        ],
+        [
+          222.0,
+          946.0
+        ],
+        [
+          142.0,
+          946.0
+        ]
+      ]
+    },
+    {
+      "character": "mong",
+      "approved_foot_inside_candidate": true,
+      "ground_footprint_inside_candidate": true,
+      "footprint_corners_full_px": [
+        [
+          142.0,
+          924.0
+        ],
+        [
+          222.0,
+          924.0
+        ],
+        [
+          222.0,
+          946.0
+        ],
+        [
+          142.0,
+          946.0
+        ]
+      ]
+    }
+  ],
+  "max_attempts": 4,
+  "invalid_consumes_attempt": false,
+  "drop_jitter_threshold": "No-movement (zero displacement) invalid; nonzero jitter tolerance pending Flutter touch-slop testing. Retain press offset.",
+  "touch_offset": "retain original press-to-anchor vector",
+  "message_relative_policy": "Use message_top_left_relative_normalized for initial, drag and accepted drop, unchanged. reference_message_top_left_relative_correct is documentation only; never snap.",
+  "fallback": "Unclassified walkable ground is incorrect; outside/unknown invalid.",
+  "body_collision_proxies": [
+    {
+      "id": "pedestrian_left",
+      "vertices_px": [
+        [
+          266,
+          354
+        ],
+        [
+          294,
+          358
+        ],
+        [
+          315,
+          377
+        ],
+        [
+          322,
+          401
+        ],
+        [
+          319,
+          427
+        ],
+        [
+          330,
+          447
+        ],
+        [
+          345,
+          480
+        ],
+        [
+          352,
+          508
+        ],
+        [
+          347,
+          529
+        ],
+        [
+          330,
+          537
+        ],
+        [
+          327,
+          568
+        ],
+        [
+          312,
+          590
+        ],
+        [
+          286,
+          609
+        ],
+        [
+          257,
+          605
+        ],
+        [
+          244,
+          591
+        ],
+        [
+          252,
+          566
+        ],
+        [
+          239,
+          535
+        ],
+        [
+          229,
+          519
+        ],
+        [
+          228,
+          482
+        ],
+        [
+          220,
+          469
+        ],
+        [
+          220,
+          448
+        ],
+        [
+          221,
+          440
+        ],
+        [
+          225,
+          432
+        ],
+        [
+          230,
+          425
+        ],
+        [
+          233,
+          417
+        ],
+        [
+          233,
+          410
+        ],
+        [
+          234,
+          401
+        ],
+        [
+          235,
+          395
+        ],
+        [
+          240,
+          372
+        ]
+      ],
+      "vertices_normalized": [
+        [
+          0.27824268,
+          0.42243437
+        ],
+        [
+          0.30753138,
+          0.42720764
+        ],
+        [
+          0.32949791,
+          0.44988067
+        ],
+        [
+          0.33682008,
+          0.47852029
+        ],
+        [
+          0.33368201,
+          0.50954654
+        ],
+        [
+          0.34518828,
+          0.53341289
+        ],
+        [
+          0.36087866,
+          0.57279236
+        ],
+        [
+          0.36820084,
+          0.60620525
+        ],
+        [
+          0.36297071,
+          0.63126492
+        ],
+        [
+          0.34518828,
+          0.64081146
+        ],
+        [
+          0.34205021,
+          0.6778043
+        ],
+        [
+          0.32635983,
+          0.70405728
+        ],
+        [
+          0.29916318,
+          0.72673031
+        ],
+        [
+          0.26882845,
+          0.72195704
+        ],
+        [
+          0.25523013,
+          0.7052506
+        ],
+        [
+          0.26359833,
+          0.67541766
+        ],
+        [
+          0.25,
+          0.63842482
+        ],
+        [
+          0.23953975,
+          0.61933174
+        ],
+        [
+          0.23849372,
+          0.575179
+        ],
+        [
+          0.23012552,
+          0.55966587
+        ],
+        [
+          0.23012552,
+          0.53460621
+        ],
+        [
+          0.23117155,
+          0.52505967
+        ],
+        [
+          0.23535565,
+          0.51551313
+        ],
+        [
+          0.24058577,
+          0.5071599
+        ],
+        [
+          0.24372385,
+          0.49761337
+        ],
+        [
+          0.24372385,
+          0.48926014
+        ],
+        [
+          0.24476987,
+          0.47852029
+        ],
+        [
+          0.2458159,
+          0.47136038
+        ],
+        [
+          0.25104603,
+          0.44391408
+        ]
+      ]
+    },
+    {
+      "id": "pedestrian_lower",
+      "vertices_px": [
+        [
+          136,
+          581
+        ],
+        [
+          155,
+          570
+        ],
+        [
+          188,
+          566
+        ],
+        [
+          214,
+          574
+        ],
+        [
+          234,
+          597
+        ],
+        [
+          241,
+          622
+        ],
+        [
+          230,
+          651
+        ],
+        [
+          214,
+          674
+        ],
+        [
+          240,
+          683
+        ],
+        [
+          261,
+          704
+        ],
+        [
+          274,
+          740
+        ],
+        [
+          281,
+          779
+        ],
+        [
+          278,
+          838
+        ],
+        [
+          108,
+          838
+        ],
+        [
+          108,
+          808
+        ],
+        [
+          122,
+          783
+        ],
+        [
+          133,
+          739
+        ],
+        [
+          140,
+          701
+        ],
+        [
+          145,
+          681
+        ],
+        [
+          129,
+          660
+        ],
+        [
+          124,
+          628
+        ],
+        [
+          125,
+          604
+        ]
+      ],
+      "vertices_normalized": [
+        [
+          0.14225941,
+          0.69331742
+        ],
+        [
+          0.16213389,
+          0.68019093
+        ],
+        [
+          0.19665272,
+          0.67541766
+        ],
+        [
+          0.22384937,
+          0.6849642
+        ],
+        [
+          0.24476987,
+          0.7124105
+        ],
+        [
+          0.25209205,
+          0.74224344
+        ],
+        [
+          0.24058577,
+          0.77684964
+        ],
+        [
+          0.22384937,
+          0.80429594
+        ],
+        [
+          0.25104603,
+          0.8150358
+        ],
+        [
+          0.27301255,
+          0.84009547
+        ],
+        [
+          0.28661088,
+          0.88305489
+        ],
+        [
+          0.29393305,
+          0.92959427
+        ],
+        [
+          0.29079498,
+          1.0
+        ],
+        [
+          0.11297071,
+          1.0
+        ],
+        [
+          0.11297071,
+          0.96420048
+        ],
+        [
+          0.12761506,
+          0.93436754
+        ],
+        [
+          0.13912134,
+          0.88186158
+        ],
+        [
+          0.14644351,
+          0.83651551
+        ],
+        [
+          0.15167364,
+          0.81264916
+        ],
+        [
+          0.13493724,
+          0.7875895
+        ],
+        [
+          0.12970711,
+          0.74940334
+        ],
+        [
+          0.13075314,
+          0.72076372
+        ]
+      ]
+    },
+    {
+      "id": "pedestrian_middle",
+      "vertices_px": [
+        [
+          614,
+          170
+        ],
+        [
+          713,
+          170
+        ],
+        [
+          717,
+          397
+        ],
+        [
+          618,
+          409
+        ]
+      ],
+      "vertices_normalized": [
+        [
+          0.64225941,
+          0.20286396
+        ],
+        [
+          0.7458159,
+          0.20286396
+        ],
+        [
+          0.75,
+          0.47374702
+        ],
+        [
+          0.64644351,
+          0.48806683
+        ]
+      ]
+    },
+    {
+      "id": "pedestrian_upper",
+      "vertices_px": [
+        [
+          741,
+          89
+        ],
+        [
+          828,
+          89
+        ],
+        [
+          836,
+          272
+        ],
+        [
+          745,
+          286
+        ]
+      ],
+      "vertices_normalized": [
+        [
+          0.7751046,
+          0.10620525
+        ],
+        [
+          0.86610879,
+          0.10620525
+        ],
+        [
+          0.87447699,
+          0.32458234
+        ],
+        [
+          0.7792887,
+          0.34128878
+        ]
+      ]
+    },
+    {
+      "id": "pedestrian_right",
+      "vertices_px": [
+        [
+          662,
+          385
+        ],
+        [
+          782,
+          385
+        ],
+        [
+          796,
+          656
+        ],
+        [
+          666,
+          663
+        ]
+      ],
+      "vertices_normalized": [
+        [
+          0.69246862,
+          0.45942721
+        ],
+        [
+          0.81799163,
+          0.45942721
+        ],
+        [
+          0.83263598,
+          0.78281623
+        ],
+        [
+          0.69665272,
+          0.79116945
+        ]
+      ]
+    },
+    {
+      "id": "planter_left",
+      "vertices_px": [
+        [
+          0,
+          534
+        ],
+        [
+          24,
+          545
+        ],
+        [
+          47,
+          570
+        ],
+        [
+          66,
+          584
+        ],
+        [
+          80,
+          611
+        ],
+        [
+          86,
+          645
+        ],
+        [
+          92,
+          661
+        ],
+        [
+          92,
+          727
+        ],
+        [
+          60,
+          762
+        ],
+        [
+          0,
+          785
+        ]
+      ],
+      "vertices_normalized": [
+        [
+          0.0,
+          0.6372315
+        ],
+        [
+          0.0251046,
+          0.650358
+        ],
+        [
+          0.04916318,
+          0.68019093
+        ],
+        [
+          0.06903766,
+          0.69689737
+        ],
+        [
+          0.08368201,
+          0.72911695
+        ],
+        [
+          0.08995816,
+          0.76968974
+        ],
+        [
+          0.09623431,
+          0.78878282
+        ],
+        [
+          0.09623431,
+          0.86754177
+        ],
+        [
+          0.06276151,
+          0.90930788
+        ],
+        [
+          0.0,
+          0.93675418
+        ]
+      ]
+    },
+    {
+      "id": "planter_upper",
+      "vertices_px": [
+        [
+          545,
+          115
+        ],
+        [
+          644,
+          112
+        ],
+        [
+          646,
+          237
+        ],
+        [
+          557,
+          246
+        ]
+      ],
+      "vertices_normalized": [
+        [
+          0.57008368,
+          0.1372315
+        ],
+        [
+          0.67364017,
+          0.13365155
+        ],
+        [
+          0.67573222,
+          0.28281623
+        ],
+        [
+          0.58263598,
+          0.29355609
+        ]
+      ]
+    },
+    {
+      "id": "signboard",
+      "vertices_px": [
+        [
+          273,
+          272
+        ],
+        [
+          361,
+          236
+        ],
+        [
+          401,
+          360
+        ],
+        [
+          331,
+          394
+        ]
+      ],
+      "vertices_normalized": [
+        [
+          0.28556485,
+          0.32458234
+        ],
+        [
+          0.37761506,
+          0.28162291
+        ],
+        [
+          0.41945607,
+          0.42959427
+        ],
+        [
+          0.34623431,
+          0.47016706
+        ]
+      ]
+    },
+    {
+      "id": "tree_bollard",
+      "vertices_px": [
+        [
+          742,
+          0
+        ],
+        [
+          954,
+          0
+        ],
+        [
+          954,
+          163
+        ],
+        [
+          821,
+          173
+        ]
+      ],
+      "vertices_normalized": [
+        [
+          0.77615063,
+          0.0
+        ],
+        [
+          0.99790795,
+          0.0
+        ],
+        [
+          0.99790795,
+          0.19451074
+        ],
+        [
+          0.85878661,
+          0.20644391
+        ]
+      ]
+    }
+  ],
+  "static_validation": {
+    "dang": {
+      "approved": {
+        "anchor_px": [
+          147,
+          546
+        ],
+        "result": "correct",
+        "reason": "safe_full_footprint"
+      },
+      "integer_valid_centers_count": 585,
+      "valid_center_bounds_px": [
+        128,
+        529,
+        151,
+        556
+      ],
+      "tests": {
+        "entrance": {
+          "anchor_px": [
+            390,
+            370
+          ],
+          "result": "incorrect",
+          "reason": "store_entrance"
+        },
+        "route": {
+          "anchor_px": [
+            470,
+            640
+          ],
+          "result": "incorrect",
+          "reason": "pedestrian_route"
+        },
+        "tactile": {
+          "anchor_px": [
+            735,
+            625
+          ],
+          "result": "incorrect",
+          "reason": "tactile_paving"
+        },
+        "road": {
+          "anchor_px": [
+            860,
+            740
+          ],
+          "result": "incorrect",
+          "reason": "road"
+        },
+        "planter": {
+          "anchor_px": [
+            49,
+            665
+          ],
+          "result": "incorrect",
+          "reason": "planter_left"
+        },
+        "signboard": {
+          "anchor_px": [
+            342,
+            365
+          ],
+          "result": "incorrect",
+          "reason": "store_entrance"
+        },
+        "pedestrian": {
+          "anchor_px": [
+            275,
+            580
+          ],
+          "result": "incorrect",
+          "reason": "pedestrian_left"
+        },
+        "building": {
+          "anchor_px": [
+            100,
+            380
+          ],
+          "result": "invalid",
+          "reason": "body_clipped"
+        },
+        "outside": {
+          "anchor_px": [
+            -1,
+            500
+          ],
+          "result": "invalid",
+          "reason": "outside"
+        },
+        "boundary_left": {
+          "anchor_px": [
+            105,
+            546
+          ],
+          "result": "invalid",
+          "reason": "body_clipped"
+        },
+        "boundary_right": {
+          "anchor_px": [
+            156,
+            546
+          ],
+          "result": "incorrect",
+          "reason": "body_proxy_overlap:23"
+        },
+        "boundary_bottom": {
+          "anchor_px": [
+            147,
+            557
+          ],
+          "result": "incorrect",
+          "reason": "remaining_ground"
+        },
+        "boundary_top": {
+          "anchor_px": [
+            147,
+            520
+          ],
+          "result": "incorrect",
+          "reason": "remaining_ground"
+        },
+        "approved": {
+          "anchor_px": [
+            147,
+            546
+          ],
+          "result": "correct",
+          "reason": "safe_full_footprint"
+        },
+        "no_movement": {
+          "result": "invalid",
+          "reason": "no_movement"
+        }
+      }
+    },
+    "nyang": {
+      "approved": {
+        "anchor_px": [
+          148,
+          546
+        ],
+        "result": "correct",
+        "reason": "safe_full_footprint"
+      },
+      "integer_valid_centers_count": 1054,
+      "valid_center_bounds_px": [
+        108,
+        529,
+        152,
+        556
+      ],
+      "tests": {
+        "entrance": {
+          "anchor_px": [
+            390,
+            370
+          ],
+          "result": "incorrect",
+          "reason": "store_entrance"
+        },
+        "route": {
+          "anchor_px": [
+            470,
+            640
+          ],
+          "result": "incorrect",
+          "reason": "pedestrian_route"
+        },
+        "tactile": {
+          "anchor_px": [
+            735,
+            625
+          ],
+          "result": "incorrect",
+          "reason": "tactile_paving"
+        },
+        "road": {
+          "anchor_px": [
+            860,
+            740
+          ],
+          "result": "incorrect",
+          "reason": "road"
+        },
+        "planter": {
+          "anchor_px": [
+            49,
+            665
+          ],
+          "result": "incorrect",
+          "reason": "planter_left"
+        },
+        "signboard": {
+          "anchor_px": [
+            342,
+            365
+          ],
+          "result": "incorrect",
+          "reason": "store_entrance"
+        },
+        "pedestrian": {
+          "anchor_px": [
+            275,
+            580
+          ],
+          "result": "incorrect",
+          "reason": "pedestrian_left"
+        },
+        "building": {
+          "anchor_px": [
+            100,
+            380
+          ],
+          "result": "invalid",
+          "reason": "body_clipped"
+        },
+        "outside": {
+          "anchor_px": [
+            -1,
+            500
+          ],
+          "result": "invalid",
+          "reason": "outside"
+        },
+        "boundary_left": {
+          "anchor_px": [
+            105,
+            546
+          ],
+          "result": "invalid",
+          "reason": "body_clipped"
+        },
+        "boundary_right": {
+          "anchor_px": [
+            156,
+            546
+          ],
+          "result": "incorrect",
+          "reason": "remaining_ground"
+        },
+        "boundary_bottom": {
+          "anchor_px": [
+            147,
+            557
+          ],
+          "result": "incorrect",
+          "reason": "remaining_ground"
+        },
+        "boundary_top": {
+          "anchor_px": [
+            147,
+            520
+          ],
+          "result": "incorrect",
+          "reason": "remaining_ground"
+        },
+        "approved": {
+          "anchor_px": [
+            148,
+            546
+          ],
+          "result": "correct",
+          "reason": "safe_full_footprint"
+        },
+        "no_movement": {
+          "result": "invalid",
+          "reason": "no_movement"
+        }
+      }
+    },
+    "mong": {
+      "approved": {
+        "anchor_px": [
+          148,
+          546
+        ],
+        "result": "correct",
+        "reason": "safe_full_footprint"
+      },
+      "integer_valid_centers_count": 870,
+      "valid_center_bounds_px": [
+        118,
+        529,
+        152,
+        556
+      ],
+      "tests": {
+        "entrance": {
+          "anchor_px": [
+            390,
+            370
+          ],
+          "result": "incorrect",
+          "reason": "store_entrance"
+        },
+        "route": {
+          "anchor_px": [
+            470,
+            640
+          ],
+          "result": "incorrect",
+          "reason": "pedestrian_route"
+        },
+        "tactile": {
+          "anchor_px": [
+            735,
+            625
+          ],
+          "result": "incorrect",
+          "reason": "tactile_paving"
+        },
+        "road": {
+          "anchor_px": [
+            860,
+            740
+          ],
+          "result": "incorrect",
+          "reason": "road"
+        },
+        "planter": {
+          "anchor_px": [
+            49,
+            665
+          ],
+          "result": "incorrect",
+          "reason": "planter_left"
+        },
+        "signboard": {
+          "anchor_px": [
+            342,
+            365
+          ],
+          "result": "incorrect",
+          "reason": "store_entrance"
+        },
+        "pedestrian": {
+          "anchor_px": [
+            275,
+            580
+          ],
+          "result": "incorrect",
+          "reason": "pedestrian_left"
+        },
+        "building": {
+          "anchor_px": [
+            100,
+            380
+          ],
+          "result": "invalid",
+          "reason": "body_clipped"
+        },
+        "outside": {
+          "anchor_px": [
+            -1,
+            500
+          ],
+          "result": "invalid",
+          "reason": "outside"
+        },
+        "boundary_left": {
+          "anchor_px": [
+            105,
+            546
+          ],
+          "result": "invalid",
+          "reason": "body_clipped"
+        },
+        "boundary_right": {
+          "anchor_px": [
+            156,
+            546
+          ],
+          "result": "incorrect",
+          "reason": "body_proxy_overlap:21"
+        },
+        "boundary_bottom": {
+          "anchor_px": [
+            147,
+            557
+          ],
+          "result": "incorrect",
+          "reason": "remaining_ground"
+        },
+        "boundary_top": {
+          "anchor_px": [
+            147,
+            520
+          ],
+          "result": "incorrect",
+          "reason": "remaining_ground"
+        },
+        "approved": {
+          "anchor_px": [
+            148,
+            546
+          ],
+          "result": "correct",
+          "reason": "safe_full_footprint"
+        },
+        "no_movement": {
+          "result": "invalid",
+          "reason": "no_movement"
+        }
+      }
+    }
+  },
+  "runtime_verified": false,
+  "safe_range_policy": "Original safe polygon preserved; exact integer-center scan is diagnostic only. Continuous geometry/alpha collision rules apply at other display sizes; do not use discrete scan as runtime snap grid.",
+  "coordinate_roundtrip_tests": [
+    {
+      "display_width_px": 320,
+      "character": "dang",
+      "roundtrip_max_error_scene_px": 0.0
+    },
+    {
+      "display_width_px": 320,
+      "character": "nyang",
+      "roundtrip_max_error_scene_px": 0.0
+    },
+    {
+      "display_width_px": 320,
+      "character": "mong",
+      "roundtrip_max_error_scene_px": 0.0
+    },
+    {
+      "display_width_px": 360,
+      "character": "dang",
+      "roundtrip_max_error_scene_px": 0.0
+    },
+    {
+      "display_width_px": 360,
+      "character": "nyang",
+      "roundtrip_max_error_scene_px": 0.0
+    },
+    {
+      "display_width_px": 360,
+      "character": "mong",
+      "roundtrip_max_error_scene_px": 0.0
+    },
+    {
+      "display_width_px": 390,
+      "character": "dang",
+      "roundtrip_max_error_scene_px": 0.0
+    },
+    {
+      "display_width_px": 390,
+      "character": "nyang",
+      "roundtrip_max_error_scene_px": 0.0
+    },
+    {
+      "display_width_px": 390,
+      "character": "mong",
+      "roundtrip_max_error_scene_px": 0.0
+    },
+    {
+      "display_width_px": 430,
+      "character": "dang",
+      "roundtrip_max_error_scene_px": 2.842170943040401e-14
+    },
+    {
+      "display_width_px": 430,
+      "character": "nyang",
+      "roundtrip_max_error_scene_px": 0.0
+    },
+    {
+      "display_width_px": 430,
+      "character": "mong",
+      "roundtrip_max_error_scene_px": 0.0
+    },
+    {
+      "display_width_px": 768,
+      "character": "dang",
+      "roundtrip_max_error_scene_px": 0.0
+    },
+    {
+      "display_width_px": 768,
+      "character": "nyang",
+      "roundtrip_max_error_scene_px": 0.0
+    },
+    {
+      "display_width_px": 768,
+      "character": "mong",
+      "roundtrip_max_error_scene_px": 0.0
+    }
+  ],
+  "cancel_is_invalid": true,
+  "zero_displacement_is_invalid": true,
+  "static_validation_note": "All approved anchors pass; safe ranges remain narrow. Integer scan reports bounds, not a rectangular acceptance area. At 360px scene width, dang bounding width only about 9px; test touch UX before release. No new safe area fabricated.",
+  "placement_assist": {
+    "status": "PROPOSED_STATIC_VALIDATED_RUNTIME_NOT_TESTED",
+    "enabled_by_default": false,
+    "safe_zone_id": "safe_wall_pocket",
+    "max_correction_scene_px": 32,
+    "max_correction_normalized_metric": "Euclidean in scene px: sqrt((dx*956)^2+(dy*838)^2), not isotropic normalized distance",
+    "max_correction_at_360dp": 12.05020920502092,
+    "raw_body_proxy_overlap_max_fraction": 0.01,
+    "final_body_proxy_overlap_max_pixels": 0,
+    "raw_eligibility": "Original raw anchor inside existing safe polygon; character not clipped; no ground footprint intersection (including touching) with any incorrect zone or building. For common assist, all three character geometries must meet these tests and raw opaque-alpha proxy overlap <=1% for each. A raw center outside safe polygon, on a hazard, or invalid action never gets snapped.",
+    "direct_eligibility": "Keep existing direct correct rule, using closed polygon collision checks; no correction if direct valid.",
+    "target_selection": "Nearest certified integer anchor for active character within 32 scene px. Tie: smaller y then x. Validate final full footprint inside original safe polygon, no hazard/building overlap, no opaque alpha collision, no clipping. Revalidate all geometry in Flutter before enabling. If none, existing verdict unchanged.",
+    "runtime_order": [
+      "cancel/no movement/outside => invalid",
+      "raw explicit hazard or actual foot overlap with hazard => original verdict, no assist",
+      "direct valid => accept unchanged",
+      "otherwise evaluate common assist eligibility and validated endpoint",
+      "if accepted, translate whole character+message+shadow smoothly to endpoint before result; do not change effect relative offsets",
+      "if assist fails, apply original verdict and attempt policy"
+    ],
+    "continuous_input": "Integer row runs are QA diagnostics and certified snap target grid, not raw input hitboxes. Use unrounded raw point to test polygon, footprint and body overlap; do not round a hazardous raw drop into an allowed one. For noninteger raw, re-evaluate same common eligibility and nearest valid target for all characters, max distance 32; exact continuous behavior pending Flutter.",
+    "shared_candidate_integer_rows_y_xmin_xmax": [
+      [
+        512,
+        135,
+        170
+      ],
+      [
+        513,
+        133,
+        169
+      ],
+      [
+        514,
+        131,
+        168
+      ],
+      [
+        515,
+        129,
+        167
+      ],
+      [
+        516,
+        128,
+        167
+      ],
+      [
+        517,
+        128,
+        166
+      ],
+      [
+        518,
+        128,
+        165
+      ],
+      [
+        519,
+        128,
+        164
+      ],
+      [
+        520,
+        128,
+        164
+      ],
+      [
+        521,
+        128,
+        163
+      ],
+      [
+        522,
+        128,
+        162
+      ],
+      [
+        523,
+        128,
+        161
+      ],
+      [
+        524,
+        128,
+        161
+      ],
+      [
+        525,
+        128,
+        161
+      ],
+      [
+        526,
+        128,
+        161
+      ],
+      [
+        527,
+        128,
+        161
+      ],
+      [
+        528,
+        128,
+        161
+      ],
+      [
+        529,
+        128,
+        161
+      ],
+      [
+        530,
+        128,
+        161
+      ],
+      [
+        531,
+        128,
+        161
+      ],
+      [
+        532,
+        128,
+        161
+      ],
+      [
+        533,
+        128,
+        161
+      ],
+      [
+        534,
+        128,
+        161
+      ],
+      [
+        535,
+        128,
+        161
+      ],
+      [
+        536,
+        128,
+        161
+      ],
+      [
+        537,
+        128,
+        161
+      ],
+      [
+        538,
+        128,
+        161
+      ],
+      [
+        539,
+        128,
+        161
+      ],
+      [
+        540,
+        128,
+        161
+      ],
+      [
+        541,
+        128,
+        161
+      ],
+      [
+        542,
+        128,
+        161
+      ],
+      [
+        543,
+        128,
+        161
+      ],
+      [
+        544,
+        128,
+        161
+      ],
+      [
+        545,
+        128,
+        161
+      ],
+      [
+        546,
+        128,
+        161
+      ],
+      [
+        547,
+        128,
+        161
+      ],
+      [
+        548,
+        128,
+        161
+      ],
+      [
+        549,
+        128,
+        161
+      ],
+      [
+        550,
+        128,
+        160
+      ],
+      [
+        551,
+        128,
+        160
+      ],
+      [
+        552,
+        128,
+        160
+      ],
+      [
+        553,
+        128,
+        160
+      ],
+      [
+        554,
+        128,
+        159
+      ],
+      [
+        555,
+        128,
+        159
+      ],
+      [
+        556,
+        128,
+        159
+      ],
+      [
+        557,
+        128,
+        159
+      ],
+      [
+        558,
+        128,
+        158
+      ],
+      [
+        559,
+        128,
+        158
+      ],
+      [
+        560,
+        128,
+        158
+      ]
+    ],
+    "certified_direct_target_rows_y_xmin_xmax": {
+      "dang": [
+        [
+          529,
+          128,
+          145
+        ],
+        [
+          530,
+          128,
+          145
+        ],
+        [
+          531,
+          128,
+          145
+        ],
+        [
+          532,
+          128,
+          145
+        ],
+        [
+          533,
+          128,
+          146
+        ],
+        [
+          534,
+          128,
+          146
+        ],
+        [
+          535,
+          128,
+          146
+        ],
+        [
+          536,
+          128,
+          146
+        ],
+        [
+          537,
+          128,
+          147
+        ],
+        [
+          538,
+          128,
+          147
+        ],
+        [
+          539,
+          128,
+          147
+        ],
+        [
+          540,
+          128,
+          147
+        ],
+        [
+          541,
+          128,
+          148
+        ],
+        [
+          542,
+          128,
+          148
+        ],
+        [
+          543,
+          128,
+          148
+        ],
+        [
+          544,
+          128,
+          148
+        ],
+        [
+          545,
+          128,
+          149
+        ],
+        [
+          546,
+          128,
+          149
+        ],
+        [
+          547,
+          128,
+          149
+        ],
+        [
+          548,
+          128,
+          150
+        ],
+        [
+          549,
+          128,
+          150
+        ],
+        [
+          550,
+          128,
+          150
+        ],
+        [
+          551,
+          128,
+          150
+        ],
+        [
+          552,
+          128,
+          151
+        ],
+        [
+          553,
+          128,
+          150
+        ],
+        [
+          554,
+          128,
+          150
+        ],
+        [
+          555,
+          128,
+          150
+        ],
+        [
+          556,
+          128,
+          149
+        ]
+      ],
+      "nyang": [
+        [
+          529,
+          108,
+          147
+        ],
+        [
+          530,
+          108,
+          147
+        ],
+        [
+          531,
+          108,
+          147
+        ],
+        [
+          532,
+          108,
+          147
+        ],
+        [
+          533,
+          108,
+          148
+        ],
+        [
+          534,
+          108,
+          148
+        ],
+        [
+          535,
+          108,
+          148
+        ],
+        [
+          536,
+          108,
+          148
+        ],
+        [
+          537,
+          108,
+          149
+        ],
+        [
+          538,
+          108,
+          149
+        ],
+        [
+          539,
+          108,
+          149
+        ],
+        [
+          540,
+          108,
+          149
+        ],
+        [
+          541,
+          108,
+          150
+        ],
+        [
+          542,
+          108,
+          150
+        ],
+        [
+          543,
+          108,
+          150
+        ],
+        [
+          544,
+          108,
+          150
+        ],
+        [
+          545,
+          108,
+          151
+        ],
+        [
+          546,
+          113,
+          151
+        ],
+        [
+          547,
+          117,
+          151
+        ],
+        [
+          548,
+          122,
+          152
+        ],
+        [
+          549,
+          122,
+          152
+        ],
+        [
+          550,
+          122,
+          152
+        ],
+        [
+          551,
+          122,
+          152
+        ],
+        [
+          552,
+          122,
+          151
+        ],
+        [
+          553,
+          122,
+          151
+        ],
+        [
+          554,
+          122,
+          150
+        ],
+        [
+          555,
+          122,
+          150
+        ],
+        [
+          556,
+          122,
+          149
+        ]
+      ],
+      "mong": [
+        [
+          529,
+          118,
+          147
+        ],
+        [
+          530,
+          118,
+          147
+        ],
+        [
+          531,
+          118,
+          147
+        ],
+        [
+          532,
+          118,
+          147
+        ],
+        [
+          533,
+          118,
+          148
+        ],
+        [
+          534,
+          118,
+          148
+        ],
+        [
+          535,
+          118,
+          148
+        ],
+        [
+          536,
+          118,
+          148
+        ],
+        [
+          537,
+          118,
+          149
+        ],
+        [
+          538,
+          118,
+          149
+        ],
+        [
+          539,
+          118,
+          149
+        ],
+        [
+          540,
+          118,
+          149
+        ],
+        [
+          541,
+          118,
+          150
+        ],
+        [
+          542,
+          118,
+          150
+        ],
+        [
+          543,
+          118,
+          150
+        ],
+        [
+          544,
+          118,
+          150
+        ],
+        [
+          545,
+          118,
+          151
+        ],
+        [
+          546,
+          118,
+          151
+        ],
+        [
+          547,
+          118,
+          151
+        ],
+        [
+          548,
+          122,
+          152
+        ],
+        [
+          549,
+          122,
+          152
+        ],
+        [
+          550,
+          122,
+          151
+        ],
+        [
+          551,
+          122,
+          151
+        ],
+        [
+          552,
+          122,
+          150
+        ],
+        [
+          553,
+          122,
+          150
+        ],
+        [
+          554,
+          122,
+          149
+        ],
+        [
+          555,
+          122,
+          149
+        ],
+        [
+          556,
+          122,
+          148
+        ]
+      ]
+    },
+    "qa_stats": {
+      "dang": {
+        "direct": 585,
+        "direct_bounds": [
+          128,
+          529,
+          151,
+          556
+        ],
+        "candidate": 1708,
+        "candidate_bounds": [
+          128,
+          512,
+          170,
+          560
+        ],
+        "approved": true,
+        "max_snap": 30.23243291566195,
+        "opaque": 39657,
+        "shared_or_direct_count": 1683,
+        "max_common_snap_px": 30.2324,
+        "shared_or_direct_bounds_px": [
+          128,
+          512,
+          170,
+          560
+        ],
+        "direct_count_prior": 585,
+        "direct_count_difference_reason": "Recomputed using closed polygon intersections (touching unsafe/building boundary rejected) and rasterized alpha>=128 proxies; small boundary convention differences; existing historical report preserved."
+      },
+      "nyang": {
+        "direct": 1052,
+        "direct_bounds": [
+          108,
+          529,
+          152,
+          556
+        ],
+        "candidate": 2392,
+        "candidate_bounds": [
+          108,
+          512,
+          172,
+          560
+        ],
+        "approved": true,
+        "max_snap": 30.23243291566195,
+        "opaque": 31425,
+        "shared_or_direct_count": 2103,
+        "max_common_snap_px": 28.6007,
+        "shared_or_direct_bounds_px": [
+          108,
+          512,
+          170,
+          560
+        ],
+        "direct_count_prior": 1054,
+        "direct_count_difference_reason": "Recomputed using closed polygon intersections (touching unsafe/building boundary rejected) and rasterized alpha>=128 proxies; small boundary convention differences; existing historical report preserved."
+      },
+      "mong": {
+        "direct": 869,
+        "direct_bounds": [
+          118,
+          529,
+          152,
+          556
+        ],
+        "candidate": 2136,
+        "candidate_bounds": [
+          118,
+          512,
+          172,
+          560
+        ],
+        "approved": true,
+        "max_snap": 30.23243291566195,
+        "opaque": 35196,
+        "shared_or_direct_count": 1927,
+        "max_common_snap_px": 28.6007,
+        "shared_or_direct_bounds_px": [
+          118,
+          512,
+          170,
+          560
+        ],
+        "direct_count_prior": 870,
+        "direct_count_difference_reason": "Recomputed using closed polygon intersections (touching unsafe/building boundary rejected) and rasterized alpha>=128 proxies; small boundary convention differences; existing historical report preserved."
+      }
+    },
+    "qa_sample_cases": [
+      {
+        "raw_anchor_px": [
+          147,
+          546
+        ],
+        "results": {
+          "dang": {
+            "decision": "direct",
+            "endpoint_px": [
+              147,
+              546
+            ]
+          },
+          "nyang": {
+            "decision": "direct",
+            "endpoint_px": [
+              147,
+              546
+            ]
+          },
+          "mong": {
+            "decision": "direct",
+            "endpoint_px": [
+              147,
+              546
+            ]
+          }
+        }
+      },
+      {
+        "raw_anchor_px": [
+          148,
+          546
+        ],
+        "results": {
+          "dang": {
+            "decision": "direct",
+            "endpoint_px": [
+              148,
+              546
+            ]
+          },
+          "nyang": {
+            "decision": "direct",
+            "endpoint_px": [
+              148,
+              546
+            ]
+          },
+          "mong": {
+            "decision": "direct",
+            "endpoint_px": [
+              148,
+              546
+            ]
+          }
+        }
+      },
+      {
+        "raw_anchor_px": [
+          147,
+          520
+        ],
+        "results": {
+          "dang": {
+            "decision": "snap_candidate",
+            "endpoint_px": [
+              145,
+              529
+            ],
+            "distance_px": 9.22
+          },
+          "nyang": {
+            "decision": "snap_candidate",
+            "endpoint_px": [
+              147,
+              529
+            ],
+            "distance_px": 9.0
+          },
+          "mong": {
+            "decision": "snap_candidate",
+            "endpoint_px": [
+              147,
+              529
+            ],
+            "distance_px": 9.0
+          }
+        }
+      },
+      {
+        "raw_anchor_px": [
+          147,
+          557
+        ],
+        "results": {
+          "dang": {
+            "decision": "snap_candidate",
+            "endpoint_px": [
+              147,
+              556
+            ],
+            "distance_px": 1.0
+          },
+          "nyang": {
+            "decision": "snap_candidate",
+            "endpoint_px": [
+              147,
+              556
+            ],
+            "distance_px": 1.0
+          },
+          "mong": {
+            "decision": "snap_candidate",
+            "endpoint_px": [
+              147,
+              556
+            ],
+            "distance_px": 1.0
+          }
+        }
+      },
+      {
+        "raw_anchor_px": [
+          156,
+          546
+        ],
+        "results": {
+          "dang": {
+            "decision": "snap_candidate",
+            "endpoint_px": [
+              150,
+              548
+            ],
+            "distance_px": 6.325
+          },
+          "nyang": {
+            "decision": "snap_candidate",
+            "endpoint_px": [
+              152,
+              548
+            ],
+            "distance_px": 4.472
+          },
+          "mong": {
+            "decision": "snap_candidate",
+            "endpoint_px": [
+              152,
+              548
+            ],
+            "distance_px": 4.472
+          }
+        }
+      },
+      {
+        "raw_anchor_px": [
+          160,
+          540
+        ],
+        "results": {
+          "dang": {
+            "decision": "snap_candidate",
+            "endpoint_px": [
+              148,
+              541
+            ],
+            "distance_px": 12.042
+          },
+          "nyang": {
+            "decision": "snap_candidate",
+            "endpoint_px": [
+              150,
+              541
+            ],
+            "distance_px": 10.05
+          },
+          "mong": {
+            "decision": "snap_candidate",
+            "endpoint_px": [
+              150,
+              541
+            ],
+            "distance_px": 10.05
+          }
+        }
+      },
+      {
+        "raw_anchor_px": [
+          168,
+          545
+        ],
+        "results": {
+          "dang": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          },
+          "nyang": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          },
+          "mong": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          }
+        }
+      },
+      {
+        "raw_anchor_px": [
+          105,
+          546
+        ],
+        "results": {
+          "dang": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          },
+          "nyang": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          },
+          "mong": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          }
+        }
+      },
+      {
+        "raw_anchor_px": [
+          180,
+          546
+        ],
+        "results": {
+          "dang": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          },
+          "nyang": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          },
+          "mong": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          }
+        }
+      },
+      {
+        "raw_anchor_px": [
+          200,
+          545
+        ],
+        "results": {
+          "dang": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          },
+          "nyang": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          },
+          "mong": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          }
+        }
+      },
+      {
+        "raw_anchor_px": [
+          147,
+          561
+        ],
+        "results": {
+          "dang": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          },
+          "nyang": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          },
+          "mong": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          }
+        }
+      },
+      {
+        "raw_anchor_px": [
+          390,
+          370
+        ],
+        "results": {
+          "dang": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          },
+          "nyang": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          },
+          "mong": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          }
+        }
+      },
+      {
+        "raw_anchor_px": [
+          470,
+          640
+        ],
+        "results": {
+          "dang": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          },
+          "nyang": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          },
+          "mong": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          }
+        }
+      },
+      {
+        "raw_anchor_px": [
+          735,
+          625
+        ],
+        "results": {
+          "dang": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          },
+          "nyang": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          },
+          "mong": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          }
+        }
+      },
+      {
+        "raw_anchor_px": [
+          860,
+          740
+        ],
+        "results": {
+          "dang": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          },
+          "nyang": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          },
+          "mong": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          }
+        }
+      },
+      {
+        "raw_anchor_px": [
+          49,
+          665
+        ],
+        "results": {
+          "dang": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          },
+          "nyang": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          },
+          "mong": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          }
+        }
+      },
+      {
+        "raw_anchor_px": [
+          342,
+          365
+        ],
+        "results": {
+          "dang": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          },
+          "nyang": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          },
+          "mong": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          }
+        }
+      },
+      {
+        "raw_anchor_px": [
+          275,
+          580
+        ],
+        "results": {
+          "dang": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          },
+          "nyang": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          },
+          "mong": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          }
+        }
+      },
+      {
+        "raw_anchor_px": [
+          100,
+          380
+        ],
+        "results": {
+          "dang": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          },
+          "nyang": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          },
+          "mong": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          }
+        }
+      },
+      {
+        "raw_anchor_px": [
+          -1,
+          500
+        ],
+        "results": {
+          "dang": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          },
+          "nyang": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          },
+          "mong": {
+            "decision": "not_accepted_by_assist",
+            "endpoint_px": null
+          }
+        }
+      }
+    ],
+    "runtime_verified": false
+  }
+}

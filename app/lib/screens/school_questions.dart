@@ -21,7 +21,7 @@ const schoolQuestions = <TransportQuestion>[
   TransportQuestion(
     2,
     QuestionKind.choice,
-    '학교·직장에서 인사하기',
+    '타인의 개인 공간과 물건 존중하기',
     '학교 복도에서 평소 알고 지내는 교수님을 마주쳤습니다.',
     '어떤 행동이 가장 적절할까요?',
     [
@@ -36,7 +36,7 @@ const schoolQuestions = <TransportQuestion>[
   TransportQuestion(
     3,
     QuestionKind.touch,
-    '회의 발언 순서 지키기',
+    '상황에 맞는 인사 예절',
     '팀 프로젝트 회의 중 다른 팀원이 발표하고 있습니다.',
     '발표를 존중하며 의견을 표현하려면 무엇을 눌러야 할까요?',
     [],
@@ -51,7 +51,7 @@ const schoolQuestions = <TransportQuestion>[
   TransportQuestion(
     4,
     QuestionKind.choice,
-    '공동 자료와 정보 보호하기',
+    '수업·회의 중 타인의 집중과 시간 존중하기',
     '팀 과제 폴더에 팀원의 연락처와 개인정보가 포함되어 있는데 외부 사람이 폴더 전체 공유를 요청했습니다.',
     '어떻게 행동하는 것이 적절할까요?',
     [
@@ -66,7 +66,7 @@ const schoolQuestions = <TransportQuestion>[
   TransportQuestion(
     5,
     QuestionKind.drag,
-    '공용 책상과 공간 정리하기',
+    '상황에 맞는 상석 및 자리 안내 예절',
     '공용 스터디룸을 사용한 뒤 자리를 떠나려 합니다.',
     '개인 물건은 내 가방에, 빈 컵은 정리함에 옮겨 주세요.',
     [],
@@ -77,7 +77,7 @@ const schoolQuestions = <TransportQuestion>[
   TransportQuestion(
     6,
     QuestionKind.sequence,
-    '팀 일정 조율하기',
+    '일정과 마감 준수',
     '팀 프로젝트의 다음 회의 일정을 정해야 하는데 가능한 시간이 서로 다릅니다.',
     '서로의 일정을 배려하며 회의 시간을 정해 보세요.',
     [

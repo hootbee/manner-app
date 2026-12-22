@@ -93,6 +93,8 @@ void main() {
     },
   );
   for (var i = 0; i < 10; i++) {
+    // These topics use their own action/choice flows and dedicated tests.
+    if (i >= 3 && i <= 5) continue;
     testWidgets('dining topic ${i + 1} opens, input and explanation', (
       t,
     ) async {

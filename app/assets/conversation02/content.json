@@ -1,0 +1,121 @@
+{
+  "basic": {
+    "number": 3,
+    "title": "친구와 동시에 말을 시작했어요.\n둘 다 이야기하려면 어떻게 해야 할까요?",
+    "choices": {
+      "A": "내 이야기가 짧으니 먼저 끝내고 친구의 이야기를 듣는다.",
+      "B": "친구에게 먼저 말하라고 하고, 내가 하려던 이야기는 포기한다.",
+      "C": "잠시 말을 멈추고 친구의 이야기가 끝난 뒤 내 이야기를 한다.",
+      "D": "누가 먼저 말을 시작했는지 따져서 발언 순서를 정한다."
+    },
+    "correct": "C",
+    "size": [
+      972,
+      508
+    ],
+    "images": {
+      "dang": "assets/basic_dang_scene.png",
+      "nyang": "assets/basic_nyang_scene.png",
+      "mong": "assets/basic_mong_scene.png"
+    },
+    "hints": [
+      "두 사람이 계속 동시에 이야기하면 서로의 말을 제대로 들을 수 있을까요?",
+      "한 사람이 먼저 이야기하고, 이야기가 끝나면 다른 사람이 말할 수 있도록 해 보세요."
+    ],
+    "education": {
+      "problemId": "conversation-2",
+      "core": "서로에게 말할 기회를 주세요!",
+      "learningCore": "친구와 동시에 말을 시작했다면 잠시 멈추고 친구에게 먼저 이야기할 기회를 주세요. 두 사람이 계속 동시에 말하면 서로의 이야기를 제대로 듣기 어려워요. 친구의 이야기를 끝까지 들은 뒤 내 이야기를 이어가면 서로의 생각을 존중하면서 자연스럽게 대화할 수 있어요.",
+      "practice": "“아, 너 먼저 말해! 다 듣고 나도 이야기할게.”",
+      "reasons": [
+        {
+          "title": "배려한다고 해서 내가 하려던 이야기까지 포기할 필요는 없어요.",
+          "body": "누가 먼저 말했는지 따지기보다는 서로 말할 순서를 자연스럽게 조율하는 것이 중요해요."
+        }
+      ],
+      "extraSections": [
+        {
+          "title": "선택지별 해설",
+          "body": "A: 내 이야기가 짧다는 이유만으로 먼저 말을 이어가면 상대의 발언 기회를 침해할 수 있어요. 서로 순서를 조율하는 것이 좋아요.\n\nB: 친구에게 먼저 말할 기회를 주는 것은 좋지만, 내 이야기를 포기할 필요는 없어요.\n\nC: 친구의 발언 기회를 존중하고 자신의 이야기도 이어갈 수 있는 적절한 방법이에요.\n\nD: 누가 먼저 시작했는지 따지기보다 자연스럽게 순서를 정하는 것이 좋아요."
+        }
+      ],
+      "showFaqHeading": false,
+      "faqs": [],
+      "disclaimer": "",
+      "sources": [
+        {
+          "title": "Universals and cultural variation in turn-taking in conversation",
+          "agency": "Stivers, T., et al. · PNAS 106(26), 10587–10592 · DOI 10.1073/pnas.0903616106",
+          "date": "2009",
+          "kind": "학술 논문",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2705608/",
+          "body": "10개 언어의 자연스러운 대화에서 발화 겹침과 발화 사이의 공백을 줄이는 공통적인 경향을 확인했다. 문화별 차이도 존재한다. 논문은 특정 사람이 반드시 먼저 양보해야 한다는 예절 규칙을 직접 제시하지 않으며, 이 문항은 발언 순서 조율이라는 원리를 일상 매너에 적용한 것이다."
+        },
+        {
+          "title": "7.4: Barriers to Listening — Interrupting",
+          "agency": "Pamela J. Gerber & Heidi Murphy · LibreTexts",
+          "date": "2021",
+          "kind": "교재",
+          "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Interpersonal_Communication/I.C.A.T_Interpersonal_Communication_Abridged_Textbook_%28Gerber_and_Murphy%29/07%253A_Listening/7.04%253A_Barriers_to_Listening",
+          "body": "대화는 언어적·비언어적 신호를 통해 발언 순서를 조율하며, 모든 발화 겹침이나 끼어들기가 부적절한 것은 아니다."
+        }
+      ]
+    }
+  },
+  "application": {
+    "number": 4,
+    "title": "막차를 타려면 지금 출발해야 해요. 친구에게 어떻게 말할까요?",
+    "choices": {
+      "A": "친구의 이야기가 모두 끝날 때까지 기다린다.",
+      "B": "친구가 잠시 말을 멈췄을 때 양해를 구하고 먼저 가야 한다고 말한다.",
+      "C": "친구가 이야기하는 도중 목소리를 높여 먼저 가야 한다고 말한다.",
+      "D": "계속 시간을 확인하며 친구가 먼저 알아차리기를 기다린다."
+    },
+    "correct": "B",
+    "size": [
+      972,
+      507
+    ],
+    "images": {
+      "dang": "assets/application_dang_scene.png",
+      "nyang": "assets/application_nyang_scene.png",
+      "mong": "assets/application_mong_scene.png"
+    },
+    "hints": [
+      "친구는 댕댕이가 지금 출발해야 한다는 사실을 알고 있을까요?",
+      "친구의 말이 잠시 멈추는 순간을 이용해 자신의 상황을 정중하게 전달해 보세요."
+    ],
+    "education": {
+      "problemId": "conversation02_application",
+      "core": "필요한 상황은 정중하게 전달해요!",
+      "learningCore": "상대를 배려하면서 내 상황도 솔직하게 알리는 것이 좋은 대화 매너예요.",
+      "practice": "“잠깐만, 나 지금 나가야 막차를 탈 수 있어. 나머지 이야기는 다음에 이어서 듣자!”",
+      "reasons": [
+        {
+          "title": "해설",
+          "body": "친구의 말을 존중하는 것도 중요하지만, 막차처럼 시간 제약이 있다면 무조건 기다릴 필요는 없어요. 친구가 잠시 말을 멈췄을 때 양해를 구하고 지금 가야 하는 이유를 차분하게 전달해 보세요."
+        }
+      ],
+      "faqs": [],
+      "disclaimer": "",
+      "sources": [
+        {
+          "title": "7.4: Barriers to Listening — Interrupting",
+          "agency": "Pamela J. Gerber & Heidi Murphy · LibreTexts",
+          "date": "2021",
+          "kind": "교재",
+          "url": "https://socialsci.libretexts.org/Bookshelves/Communication/Interpersonal_Communication/I.C.A.T_Interpersonal_Communication_Abridged_Textbook_%28Gerber_and_Murphy%29/07%253A_Listening/7.04%253A_Barriers_to_Listening",
+          "body": "필요한 상황에서의 끼어들기는 일반적으로 나쁜 경청으로 간주되지 않을 수 있다."
+        },
+        {
+          "title": "Being assertive: Reduce stress, communicate better",
+          "agency": "Mayo Clinic Staff",
+          "date": "",
+          "kind": "보완 자료",
+          "url": "https://www.mayoclinic.org/healthy-lifestyle/stress-management/in-depth/assertive/art-20044644",
+          "body": "자기표현은 타인에 대한 존중과 함께 자신의 필요를 직접적이고 명확하게 전달하는 방식이다. 막차 상황에 대한 특정 예절 규정이 아닌 보완 근거로 추가했다."
+        }
+      ]
+    }
+  }
+}

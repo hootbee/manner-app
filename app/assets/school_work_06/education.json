@@ -1,0 +1,87 @@
+{
+  "basic": {
+    "problemId": "school-work-6",
+    "core": "**시간 약속은 미리 준비하는 것부터 시작해요!**\n\n다른 사람과 약속한 시간을 지키기 위해서는 미리 준비하고 계획하는 자세가 필요해요.\n\n평소 이동 시간뿐만 아니라 교통 상황, 준비 시간, 예상하지 못한 지연까지 고려하여 여유 있게 도착할 수 있도록 계획해요.",
+    "learningCore": "시간 약속을 지키는 매너는 약속 장소에 도착하는 순간이 아니라, 약속을 준비하는 순간부터 시작해요.",
+    "practice": "",
+    "reasons": [
+      {
+        "title": "약속한 시간을 지키는 이유",
+        "body": "나에게는 짧은 지각일 수 있지만, 상대방에게는 소중한 시간을 낭비하게 만드는 행동일 수 있어요.\n\n특히 여러 사람이 함께하는 일정에서는 한 사람의 지각이 여러 사람의 계획에 영향을 줄 수 있어요."
+      }
+    ],
+    "extraSections": [
+      {
+        "title": "시간 약속을 지키는 계획 방법",
+        "body": "**공통 조건**\n팀 프로젝트 회의: 14:00\n평소 이동 시간: 40분\n실제 교통 지연: 10분\n\n**상황 ① 여유 시간 없이 출발하는 경우**\n13:20 출발 → 평소 이동 40분 → 추가 지연 10분 → 14:10 도착\n**10분 지각**\n\n**상황 ② 15분의 여유 시간을 고려하는 경우**\n13:05 출발 → 평소 이동 40분 → 추가 지연 10분 → 13:55 도착\n**5분 일찍 도착**\n\n여유 시간이 얼마나 필요한지는 이동 거리와 교통수단, 상황에 따라 달라질 수 있어요. 무조건 몇 분 일찍 도착해야 한다는 규칙보다는 상황에 맞는 계획을 세우는 것이 중요해요."
+      },
+      {
+        "title": "시간 약속을 지키는 다섯 가지 습관",
+        "body": "**1. 약속 시간과 장소 확인하기**\n\n일정이 언제 시작되고 어디에서 만나는지 정확하게 확인해요.\n\n**2. 필요한 준비 시간 계산하기**\n\n씻는 시간, 옷을 입는 시간, 필요한 물건을 챙기는 시간도 고려해요.\n\n**3. 이동 시간에 여유 두기**\n\n대중교통 대기, 교통 정체, 길을 찾는 시간 등을 고려해요.\n\n**4. 출발 시간 기준으로 알람 설정하기**\n\n약속 시간뿐 아니라 준비를 시작할 시간과 출발할 시간도 미리 정해요.\n\n**5. 불가피하게 늦는다면 즉시 알리기**\n\n늦을 가능성을 알게 된 시점에 상대방에게 상황과 예상 도착 시간을 전달해요."
+      },
+      {
+        "title": "주의사항",
+        "body": "다른 사람이 자주 늦는다고 해서 나도 약속 시간을 지키지 않아도 되는 것은 아니에요.\n\n또한 충분히 준비했더라도 예상하지 못한 사고나 교통 지연은 발생할 수 있어요.\n\n이때는 무리하게 이동하지 말고 안전을 우선하며 상대방에게 상황을 알려요."
+      }
+    ],
+    "faqs": [],
+    "showFaqHeading": false,
+    "sources": [
+      {
+        "agency": "뉴캐슬대학교 Careers Service",
+        "title": "Workplace etiquette",
+        "url": "https://www.ncl.ac.uk/careers/workplace-etiquette/",
+        "kind": "대학 진로 안내",
+        "body": "시간 준수는 상대방의 시간을 존중하는 행동이며 지각이 예상되는 경우 가능한 한 신속하게 관계자에게 알리도록 권장합니다.",
+        "date": "게시 연도 미표기 · 확인일 2026년 12월 14일"
+      },
+      {
+        "agency": "버밍엄대학교 Careers Support",
+        "title": "Professional Etiquette",
+        "url": "https://www.intranet.birmingham.ac.uk/student/careers/internships-and-work-experience/business-etiquette.aspx",
+        "kind": "대학 진로 안내",
+        "body": "일정 시작 전에 도착하도록 준비하고, 불가피하게 늦을 경우 상황 및 예상 도착 시간을 전달하도록 안내합니다.",
+        "date": "게시 연도 미표기 · 확인일 2026년 12월 14일"
+      }
+    ],
+    "disclaimer": "위 자료를 바탕으로 구성한 시간 계획 비교는 MANNERS의 자체 교육 예시입니다.\n\n15분의 여유 시간을 모든 상황에 적용해야 하는 절대적인 매너 규칙으로 설명하지 않습니다."
+  },
+  "application": {
+    "problemId": "school_work_06_application",
+    "core": "**마감이 어려워졌다면 미리 알리고 함께 해결해요!**\n\n약속한 마감을 지키는 것이 중요하지만 예상하지 못한 상황으로 마감을 지키기 어려워질 수도 있어요.\n\n이러한 사실을 알게 되었다면 마감 시간이 될 때까지 기다리지 말고 가능한 한 일찍 상대방에게 알려요.",
+    "learningCore": "책임감 있는 사람은 약속을 지키려고 노력하고, 약속을 지키기 어려워졌을 때도 그 상황을 책임 있게 전달해요.",
+    "practice": "",
+    "reasons": [
+      {
+        "title": "마감 지연을 전달하는 네 단계",
+        "body": "**1. 지연 가능성 알리기**\n마감 시간을 맞추기 어려울 것 같습니다.\n\n**2. 구체적인 이유 전달하기**\n자료 검증에 예상보다 시간이 필요합니다.\n\n**3. 예상 완료 시간 제시하기**\n오후 6시쯤 완료될 것으로 예상됩니다.\n\n**4. 대안 제시 및 일정 협의하기**\n확인된 자료를 먼저 전달할 수 있는데, 회의에 필요한 부분을 우선 정리할까요?"
+      },
+      {
+        "title": "주의사항",
+        "body": "새로운 마감 시간을 합의했다면 그 시간을 지키도록 노력하고, 추가적인 변동이 예상되면 다시 알려요.\n\n마감을 맞추기 위해 확인하지 않은 정보를 전달하거나 완성하지 않은 작업을 완료했다고 이야기하지 않아요."
+      }
+    ],
+    "extraSections": [],
+    "faqs": [],
+    "showFaqHeading": false,
+    "sources": [
+      {
+        "agency": "하버드대학교 로스쿨",
+        "title": "Professionalism Guide",
+        "url": "https://hls.harvard.edu/bernard-koteen-office-of-public-interest-advising/opia-job-search-toolkit/professionalism-guide/",
+        "kind": "On the Job — Time Management",
+        "body": "업무 마감을 준수하고 추가 시간이나 도움이 필요할 경우 마감보다 충분히 앞서 요청하도록 권장합니다.",
+        "date": "게시 연도 미표기 · 확인일 2026년 12월 14일"
+      },
+      {
+        "agency": "퀸즐랜드대학교",
+        "title": "Student Responsibilities and Professional Standards",
+        "url": "https://www.eait.uq.edu.au/prepare-for-your-placement/student-responsibilities-and-professional-standards",
+        "kind": "Professional conduct and integrity",
+        "body": "합의한 마감 시간을 지키고 추가 시간이 필요할 경우 사전에 소통하도록 권장합니다.",
+        "date": "게시 연도 미표기 · 확인일 2026년 12월 14일"
+      }
+    ],
+    "disclaimer": "마감 지연 전달 네 단계와 구체적인 업무 대화는 위 교육 원칙을 응용한 MANNERS의 자체 교육 콘텐츠입니다."
+  }
+}

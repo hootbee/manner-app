@@ -1,0 +1,108 @@
+{
+  "basic": {
+    "number": 7,
+    "title": "처음 만난 동아리 회원과 친해지고 싶어요. 어떤 질문으로 대화를 시작하는 것이 좋을까요?",
+    "choices": {
+      "A": "혹시 지금 연애하고 계세요?",
+      "B": "부모님은 어떤 일을 하세요?",
+      "C": "평소에 어떤 취미를 즐기세요?",
+      "D": "한 달 생활비는 얼마나 쓰세요?"
+    },
+    "correct": "C",
+    "size": [
+      972,
+      508
+    ],
+    "images": {
+      "dang": "assets/basic_dang_scene.png",
+      "nyang": "assets/basic_nyang_scene.png",
+      "mong": "assets/basic_mong_scene.png"
+    },
+    "hints": [
+      "나에게는 가벼운 질문이지만 상대방에게는 부담스러운 질문일 수 있어요.",
+      "개인적인 사정보다는 서로 편하게 이야기할 수 있는 관심사부터 물어보세요."
+    ],
+    "sceneDescription": "동아리실에서 처음 만난 회원에게 어떤 이야기를 할지 고민하는 장면",
+    "education": {
+      "problemId": "conversation-4",
+      "core": "**친해지고 싶다면 부담 없는 질문부터!**\n\n상대방에게 관심을 표현하고 질문하는 것은 친해지는 좋은 방법이에요.\n\n하지만 처음 만난 사람에게 연애, 가족관계, 경제적 상황처럼 개인적인 질문을 하면 상대방은 대답하기 곤란하거나 부담을 느낄 수 있어요.",
+      "learningCore": "친밀감은 상대방의 사생활을 많이 아는 것보다 서로 편하게 이야기할 수 있을 때 자연스럽게 형성돼요.",
+      "practice": "이렇게 대화를 시작해 보세요.\n\n“평소에 어떤 취미를 즐기세요?”\n\n“쉬는 날에는 주로 뭐 하세요?”\n\n“어떤 계기로 이 동아리에 들어오셨어요?”",
+      "reasons": [
+        {
+          "title": "취미나 관심사, 좋아하는 음식처럼 비교적 편하게 이야기할 수 있는 주제부터 시작해 보세요.",
+          "body": "친해진 이후에도 상대방이 개인적인 이야기를 하기 어려워한다면 더 이상 캐묻지 않는 것이 좋은 대화 매너예요."
+        }
+      ],
+      "faqs": [],
+      "showFaqHeading": false,
+      "extraSections": [],
+      "sources": [
+        {
+          "title": "Emily Post Institute — Etiquette Today: Small Talk",
+          "url": "https://emilypost.substack.com/p/etiquette-today-small-talk",
+          "agency": "The Emily Post Institute",
+          "date": "2026년 8월 6일 · 재확인일 2026년 12월 14일",
+          "kind": "의사소통 참고 자료",
+          "body": "가벼운 대화에서 상대방이 편하게 참여할 수 있는 주제를 권장합니다."
+        }
+      ],
+      "disclaimer": ""
+    }
+  },
+  "application": {
+    "number": 8,
+    "title": "취업을 준비하던 중 먼저 취업한 친구의 연봉이 궁금해졌어요. 어떻게 질문하는 것이 좋을까요?",
+    "choices": {
+      "A": "나도 그 직무에 관심 있는데, 보통 신입 연봉은 어느 정도인지 알아?",
+      "B": "나도 취업 준비 중인데 참고하게 네 연봉 좀 알려 줄래?",
+      "C": "정확한 금액은 괜찮고, 대략 어느 정도 받는지만 알려 줄래?",
+      "D": "지금은 사람이 많으니 나중에 단둘이 있을 때 친구의 연봉을 물어본다."
+    },
+    "correct": "A",
+    "size": [
+      972,
+      450
+    ],
+    "images": {
+      "dang": "assets/application_dang_scene.png",
+      "nyang": "assets/application_nyang_scene.png",
+      "mong": "assets/application_mong_scene.png"
+    },
+    "hints": [
+      "취업 준비에 필요한 정보가 반드시 친구 개인의 연봉이어야 할까요?",
+      "친구의 개인적인 정보보다 해당 직무의 일반적인 연봉 수준을 질문해 보세요."
+    ],
+    "sceneDescription": "먼저 취업한 친구와 식사하며 그 직무의 연봉 수준을 궁금해하는 장면",
+    "education": {
+      "problemId": "conversation04_application",
+      "core": "**궁금한 마음보다 배려가 먼저예요!**\n\n친한 친구 사이에서도 공개하고 싶지 않은 개인적인 정보가 있을 수 있어요.\n\n궁금한 것이 있다면 질문하기 전에 꼭 상대방의 개인적인 정보를 알아야 하는지 생각해 보세요.\n\n질문의 대상을 개인에서 일반적인 정보로 바꾸면 상대방의 부담을 줄이면서도 필요한 정보를 얻을 수 있어요.",
+      "learningCore": "좋은 질문은 나의 궁금증뿐만 아니라 상대방이 느낄 부담까지 고려하는 질문이에요.",
+      "practice": "이번 상황에서는 개인 정보를 직접 묻지 않고도 필요한 정보를 얻을 수 있다는 점을 학습합니다.",
+      "reasons": [
+        {
+          "title": "실생활에서는 이렇게 질문해 보세요.",
+          "body": "**직접적인 질문**\n너 연봉 얼마야?\n**배려하는 질문**\n그 직무는 보통 연봉이 어느 정도야?\n\n**직접적인 질문**\n너 월세 얼마 내?\n**배려하는 질문**\n그 동네는 보통 월세가 어느 정도야?\n\n**직접적인 질문**\n너는 생활비 얼마나 써?\n**배려하는 질문**\n이 지역에서 생활하려면 보통 얼마 정도 필요해?"
+        },
+        {
+          "title": "교육적 해석 주의 사항",
+          "body": "연봉이나 경제 정보의 자발적인 공유 자체가 잘못됐다는 의미는 아닙니다."
+        }
+      ],
+      "faqs": [],
+      "showFaqHeading": false,
+      "extraSections": [],
+      "sources": [
+        {
+          "title": "도호쿠대학교 — Intercultural Collaborative Learning FAQ",
+          "url": "https://www.insc.tohoku.ac.jp/english/globalcampus/icl/concern/",
+          "agency": "Tohoku University, Global Learning Center",
+          "date": "재확인일 2026년 12월 14일",
+          "kind": "의사소통 참고 자료",
+          "body": "개인적인 답변 대신 일반적인 정보로 대화할 수 있음을 안내합니다."
+        }
+      ],
+      "disclaimer": ""
+    }
+  }
+}
