@@ -17,6 +17,25 @@ class PartnerGrowthScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: const Color(0xFFF8F8F8),
+    bottomNavigationBar: SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+        child: WelcomeButton(
+          label: '이 파트너 선택하기',
+          primary: true,
+          onPressed: () {
+            // ADR 0014 §1. MannerPartner.name은 표시 이름('댕댕이')이라 enum 이름('dog')을 따로 꺼낸다.
+            backend.choosePartner(EnumName(partner).name);
+            Navigator.of(context).pushAndRemoveUntil(
+              MaterialPageRoute<void>(
+                builder: (_) => HomeScreen(partner: partner, preview: preview),
+              ),
+              (_) => false,
+            );
+          },
+        ),
+      ),
+    ),
     body: SafeArea(
       child: SingleChildScrollView(
         child: Padding(
@@ -105,24 +124,6 @@ class PartnerGrowthScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-              SizedBox(
-                width: double.infinity,
-                child: WelcomeButton(
-                  label: '이 파트너 선택하기',
-                  primary: true,
-                  onPressed: () {
-                    // ADR 0014 §1. MannerPartner.name은 표시 이름('댕댕이')이라 enum 이름('dog')을 따로 꺼낸다.
-                    backend.choosePartner(EnumName(partner).name);
-                    Navigator.of(context).pushAndRemoveUntil(
-                      MaterialPageRoute<void>(
-                        builder: (_) =>
-                            HomeScreen(partner: partner, preview: preview),
-                      ),
-                      (_) => false,
-                    );
-                  },
-                ),
-              ),
             ],
           ),
         ),
