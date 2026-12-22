@@ -1,0 +1,1125 @@
+{
+  "category_id": "digital",
+  "problem_id": "02",
+  "coordinate_system": "scene local top-left xywh; right/bottom exclusive",
+  "rotation_order": "CCW rotate; star only trim nonzero alpha bbox; BICUBIC resize to placement_xywh. Other 20 transforms unchanged. Flutter renderer must be verified.",
+  "combinations": [
+    {
+      "sticker_id": "rounded_rectangle",
+      "zone_id": "header_name",
+      "status": "pass",
+      "visual_approval": "not_required_for_shape_change",
+      "asset_path": "assets/stickers/sticker_rounded_rectangle.webp",
+      "placement_xywh": [
+        529,
+        78,
+        123,
+        46
+      ],
+      "normalized_xywh": [
+        0.5420081967213115,
+        0.10249671484888305,
+        0.1260245901639344,
+        0.06044678055190539
+      ],
+      "center_px": [
+        590.5,
+        101.0
+      ],
+      "center_normalized": [
+        0.6050204918032787,
+        0.13272010512483573
+      ],
+      "rotation_deg_counterclockwise": 0,
+      "nonuniform_resize": true,
+      "form_adjustment": null,
+      "required_cover_pixels": 2806,
+      "uncovered_pixels": 0,
+      "other_privacy_pixels_covered": 0,
+      "protected_pixels_covered": 0,
+      "outside_safe_pixels": 0,
+      "drop_wrong_box_overlap_pixels": 0,
+      "full_screen_xywh": [
+        553,
+        531,
+        123,
+        46
+      ],
+      "render_alpha_sha256": "693ad36eae11348ae543d458f9d89c6b3a18ab4bdb9fa26f54b5b6b908cc870e",
+      "runtime_ready": true
+    },
+    {
+      "sticker_id": "rounded_rectangle",
+      "zone_id": "first_profile",
+      "status": "pass",
+      "visual_approval": "not_required_for_shape_change",
+      "asset_path": "assets/stickers/sticker_rounded_rectangle.webp",
+      "placement_xywh": [
+        337,
+        180,
+        95,
+        94
+      ],
+      "normalized_xywh": [
+        0.3452868852459016,
+        0.23653088042049936,
+        0.09733606557377049,
+        0.12352168199737187
+      ],
+      "center_px": [
+        384.5,
+        227.0
+      ],
+      "center_normalized": [
+        0.39395491803278687,
+        0.2982917214191853
+      ],
+      "rotation_deg_counterclockwise": 0,
+      "nonuniform_resize": true,
+      "form_adjustment": null,
+      "required_cover_pixels": 6213,
+      "uncovered_pixels": 0,
+      "other_privacy_pixels_covered": 0,
+      "protected_pixels_covered": 0,
+      "outside_safe_pixels": 0,
+      "drop_wrong_box_overlap_pixels": 0,
+      "full_screen_xywh": [
+        361,
+        633,
+        95,
+        94
+      ],
+      "render_alpha_sha256": "584c4b4077d86463c64e21c5dc81b304dac3bc414c9e84f0a5c7659e9a6d60fa",
+      "runtime_ready": true
+    },
+    {
+      "sticker_id": "rounded_rectangle",
+      "zone_id": "first_name",
+      "status": "pass",
+      "visual_approval": "not_required_for_shape_change",
+      "asset_path": "assets/stickers/sticker_rounded_rectangle.webp",
+      "placement_xywh": [
+        433,
+        178,
+        88,
+        31
+      ],
+      "normalized_xywh": [
+        0.44364754098360654,
+        0.23390275952693823,
+        0.09016393442622951,
+        0.040735873850197106
+      ],
+      "center_px": [
+        477.0,
+        193.5
+      ],
+      "center_normalized": [
+        0.4887295081967213,
+        0.2542706964520368
+      ],
+      "rotation_deg_counterclockwise": 0,
+      "nonuniform_resize": true,
+      "form_adjustment": null,
+      "required_cover_pixels": 1594,
+      "uncovered_pixels": 0,
+      "other_privacy_pixels_covered": 0,
+      "protected_pixels_covered": 0,
+      "outside_safe_pixels": 0,
+      "drop_wrong_box_overlap_pixels": 0,
+      "full_screen_xywh": [
+        457,
+        631,
+        88,
+        31
+      ],
+      "render_alpha_sha256": "634e07203180f3e1b0c5bea6dc575275fff561d3be46d4f4d4df7a4f8d430055",
+      "runtime_ready": true
+    },
+    {
+      "sticker_id": "rounded_rectangle",
+      "zone_id": "last_profile",
+      "status": "pass",
+      "visual_approval": "not_required_for_shape_change",
+      "asset_path": "assets/stickers/sticker_rounded_rectangle.webp",
+      "placement_xywh": [
+        337,
+        578,
+        95,
+        92
+      ],
+      "normalized_xywh": [
+        0.3452868852459016,
+        0.759526938239159,
+        0.09733606557377049,
+        0.12089356110381078
+      ],
+      "center_px": [
+        384.5,
+        624.0
+      ],
+      "center_normalized": [
+        0.39395491803278687,
+        0.8199737187910644
+      ],
+      "rotation_deg_counterclockwise": 0,
+      "nonuniform_resize": true,
+      "form_adjustment": null,
+      "required_cover_pixels": 6067,
+      "uncovered_pixels": 0,
+      "other_privacy_pixels_covered": 0,
+      "protected_pixels_covered": 0,
+      "outside_safe_pixels": 0,
+      "drop_wrong_box_overlap_pixels": 0,
+      "full_screen_xywh": [
+        361,
+        1031,
+        95,
+        92
+      ],
+      "render_alpha_sha256": "b4e147200bab88fb4ac84aa1fad29935be330dce388d58605bb36d402470fe4e",
+      "runtime_ready": true
+    },
+    {
+      "sticker_id": "rounded_rectangle",
+      "zone_id": "last_name",
+      "status": "pass",
+      "visual_approval": "not_required_for_shape_change",
+      "asset_path": "assets/stickers/sticker_rounded_rectangle.webp",
+      "placement_xywh": [
+        435,
+        573,
+        82,
+        35
+      ],
+      "normalized_xywh": [
+        0.4456967213114754,
+        0.7529566360052562,
+        0.08401639344262295,
+        0.045992115637319315
+      ],
+      "center_px": [
+        476.0,
+        590.5
+      ],
+      "center_normalized": [
+        0.48770491803278687,
+        0.7759526938239159
+      ],
+      "rotation_deg_counterclockwise": 0,
+      "nonuniform_resize": true,
+      "form_adjustment": null,
+      "required_cover_pixels": 1575,
+      "uncovered_pixels": 0,
+      "other_privacy_pixels_covered": 0,
+      "protected_pixels_covered": 0,
+      "outside_safe_pixels": 0,
+      "drop_wrong_box_overlap_pixels": 0,
+      "full_screen_xywh": [
+        459,
+        1026,
+        82,
+        35
+      ],
+      "render_alpha_sha256": "d9609bcf4516f69c566dcf47876fe8e1d1bfd4c131288d469bbf32a2ebb507b4",
+      "runtime_ready": true
+    },
+    {
+      "sticker_id": "circle",
+      "zone_id": "header_name",
+      "status": "pass",
+      "visual_approval": "not_required_for_shape_change",
+      "asset_path": "assets/stickers/sticker_circle.webp",
+      "placement_xywh": [
+        521,
+        70,
+        141,
+        61
+      ],
+      "normalized_xywh": [
+        0.5338114754098361,
+        0.09198423127463863,
+        0.1444672131147541,
+        0.08015768725361366
+      ],
+      "center_px": [
+        591.5,
+        100.5
+      ],
+      "center_normalized": [
+        0.6060450819672131,
+        0.13206307490144548
+      ],
+      "rotation_deg_counterclockwise": 0,
+      "nonuniform_resize": true,
+      "form_adjustment": null,
+      "required_cover_pixels": 2806,
+      "uncovered_pixels": 0,
+      "other_privacy_pixels_covered": 0,
+      "protected_pixels_covered": 0,
+      "outside_safe_pixels": 0,
+      "drop_wrong_box_overlap_pixels": 0,
+      "full_screen_xywh": [
+        545,
+        523,
+        141,
+        61
+      ],
+      "render_alpha_sha256": "ef35716eebccfa8cd54ad94a32e83e4c3366540f3e8205c3eca8508e76f50181",
+      "runtime_ready": true
+    },
+    {
+      "sticker_id": "circle",
+      "zone_id": "first_profile",
+      "status": "pass",
+      "visual_approval": "not_required_for_shape_change",
+      "asset_path": "assets/stickers/sticker_circle.webp",
+      "placement_xywh": [
+        337,
+        180,
+        95,
+        94
+      ],
+      "normalized_xywh": [
+        0.3452868852459016,
+        0.23653088042049936,
+        0.09733606557377049,
+        0.12352168199737187
+      ],
+      "center_px": [
+        384.5,
+        227.0
+      ],
+      "center_normalized": [
+        0.39395491803278687,
+        0.2982917214191853
+      ],
+      "rotation_deg_counterclockwise": 0,
+      "nonuniform_resize": true,
+      "form_adjustment": null,
+      "required_cover_pixels": 6213,
+      "uncovered_pixels": 0,
+      "other_privacy_pixels_covered": 0,
+      "protected_pixels_covered": 0,
+      "outside_safe_pixels": 0,
+      "drop_wrong_box_overlap_pixels": 0,
+      "full_screen_xywh": [
+        361,
+        633,
+        95,
+        94
+      ],
+      "render_alpha_sha256": "7bd917e4bf6e5d74c063da0bb1bc282474c998e6764eeceb7828f74cf6d607cb",
+      "runtime_ready": true
+    },
+    {
+      "sticker_id": "circle",
+      "zone_id": "first_name",
+      "status": "pass",
+      "visual_approval": "not_required_for_shape_change",
+      "asset_path": "assets/stickers/sticker_circle.webp",
+      "placement_xywh": [
+        432,
+        170,
+        94,
+        46
+      ],
+      "normalized_xywh": [
+        0.4426229508196721,
+        0.2233902759526938,
+        0.09631147540983606,
+        0.06044678055190539
+      ],
+      "center_px": [
+        479.0,
+        193.0
+      ],
+      "center_normalized": [
+        0.49077868852459017,
+        0.2536136662286465
+      ],
+      "rotation_deg_counterclockwise": 0,
+      "nonuniform_resize": true,
+      "form_adjustment": null,
+      "required_cover_pixels": 1594,
+      "uncovered_pixels": 0,
+      "other_privacy_pixels_covered": 0,
+      "protected_pixels_covered": 0,
+      "outside_safe_pixels": 0,
+      "drop_wrong_box_overlap_pixels": 67,
+      "full_screen_xywh": [
+        456,
+        623,
+        94,
+        46
+      ],
+      "render_alpha_sha256": "9cabb736a873f5957a9c86e3de8bedfa8fa8cbcbd3cf5be08bfe5e217197330e",
+      "runtime_ready": true
+    },
+    {
+      "sticker_id": "circle",
+      "zone_id": "last_profile",
+      "status": "pass",
+      "visual_approval": "not_required_for_shape_change",
+      "asset_path": "assets/stickers/sticker_circle.webp",
+      "placement_xywh": [
+        337,
+        578,
+        95,
+        92
+      ],
+      "normalized_xywh": [
+        0.3452868852459016,
+        0.759526938239159,
+        0.09733606557377049,
+        0.12089356110381078
+      ],
+      "center_px": [
+        384.5,
+        624.0
+      ],
+      "center_normalized": [
+        0.39395491803278687,
+        0.8199737187910644
+      ],
+      "rotation_deg_counterclockwise": 0,
+      "nonuniform_resize": true,
+      "form_adjustment": null,
+      "required_cover_pixels": 6067,
+      "uncovered_pixels": 0,
+      "other_privacy_pixels_covered": 0,
+      "protected_pixels_covered": 0,
+      "outside_safe_pixels": 0,
+      "drop_wrong_box_overlap_pixels": 0,
+      "full_screen_xywh": [
+        361,
+        1031,
+        95,
+        92
+      ],
+      "render_alpha_sha256": "984abb1fb148e53b17fcee3ca988a7b63c21dc3cc39d0278a69630bbc85b5e36",
+      "runtime_ready": true
+    },
+    {
+      "sticker_id": "circle",
+      "zone_id": "last_name",
+      "status": "pass",
+      "visual_approval": "not_required_for_shape_change",
+      "asset_path": "assets/stickers/sticker_circle.webp",
+      "placement_xywh": [
+        432,
+        564,
+        94,
+        50
+      ],
+      "normalized_xywh": [
+        0.4426229508196721,
+        0.7411300919842313,
+        0.09631147540983606,
+        0.0657030223390276
+      ],
+      "center_px": [
+        479.0,
+        589.0
+      ],
+      "center_normalized": [
+        0.49077868852459017,
+        0.7739816031537451
+      ],
+      "rotation_deg_counterclockwise": 0,
+      "nonuniform_resize": true,
+      "form_adjustment": null,
+      "required_cover_pixels": 1575,
+      "uncovered_pixels": 0,
+      "other_privacy_pixels_covered": 0,
+      "protected_pixels_covered": 0,
+      "outside_safe_pixels": 0,
+      "drop_wrong_box_overlap_pixels": 64,
+      "full_screen_xywh": [
+        456,
+        1017,
+        94,
+        50
+      ],
+      "render_alpha_sha256": "28ca819d160b72275c8a0c4d2e3413ebddb0005ea575b1d35acc5bc0ef72b90b",
+      "runtime_ready": true
+    },
+    {
+      "sticker_id": "cloud",
+      "zone_id": "header_name",
+      "status": "pass",
+      "visual_approval": "not_required_for_shape_change",
+      "asset_path": "assets/stickers/sticker_cloud.webp",
+      "placement_xywh": [
+        525,
+        68,
+        141,
+        61
+      ],
+      "normalized_xywh": [
+        0.5379098360655737,
+        0.08935611038107753,
+        0.1444672131147541,
+        0.08015768725361366
+      ],
+      "center_px": [
+        595.5,
+        98.5
+      ],
+      "center_normalized": [
+        0.6101434426229508,
+        0.12943495400788435
+      ],
+      "rotation_deg_counterclockwise": 0,
+      "nonuniform_resize": true,
+      "form_adjustment": null,
+      "required_cover_pixels": 2806,
+      "uncovered_pixels": 0,
+      "other_privacy_pixels_covered": 0,
+      "protected_pixels_covered": 0,
+      "outside_safe_pixels": 0,
+      "drop_wrong_box_overlap_pixels": 0,
+      "full_screen_xywh": [
+        549,
+        521,
+        141,
+        61
+      ],
+      "render_alpha_sha256": "7ccb72cac45f8a11827a45d3eb8dee21ff428fc2926cad7f8c88d2cb0676c128",
+      "runtime_ready": true
+    },
+    {
+      "sticker_id": "cloud",
+      "zone_id": "first_profile",
+      "status": "pass",
+      "visual_approval": "not_required_for_shape_change",
+      "asset_path": "assets/stickers/sticker_cloud.webp",
+      "placement_xywh": [
+        329,
+        171,
+        107,
+        109
+      ],
+      "normalized_xywh": [
+        0.33709016393442626,
+        0.22470433639947437,
+        0.1096311475409836,
+        0.14323258869908015
+      ],
+      "center_px": [
+        382.5,
+        225.5
+      ],
+      "center_normalized": [
+        0.39190573770491804,
+        0.29632063074901444
+      ],
+      "rotation_deg_counterclockwise": 90,
+      "nonuniform_resize": true,
+      "form_adjustment": null,
+      "required_cover_pixels": 6213,
+      "uncovered_pixels": 0,
+      "other_privacy_pixels_covered": 0,
+      "protected_pixels_covered": 0,
+      "outside_safe_pixels": 0,
+      "drop_wrong_box_overlap_pixels": 82,
+      "full_screen_xywh": [
+        353,
+        624,
+        107,
+        109
+      ],
+      "render_alpha_sha256": "539aa03fc06dea7a6889fc5294057e37dd0cb23d766e14047f6fb4cc8bdb0582",
+      "runtime_ready": true
+    },
+    {
+      "sticker_id": "cloud",
+      "zone_id": "first_name",
+      "status": "pass",
+      "visual_approval": "not_required_for_shape_change",
+      "asset_path": "assets/stickers/sticker_cloud.webp",
+      "placement_xywh": [
+        432,
+        168,
+        100,
+        46
+      ],
+      "normalized_xywh": [
+        0.4426229508196721,
+        0.22076215505913271,
+        0.10245901639344263,
+        0.06044678055190539
+      ],
+      "center_px": [
+        482.0,
+        191.0
+      ],
+      "center_normalized": [
+        0.49385245901639346,
+        0.25098554533508544
+      ],
+      "rotation_deg_counterclockwise": 0,
+      "nonuniform_resize": true,
+      "form_adjustment": null,
+      "required_cover_pixels": 1594,
+      "uncovered_pixels": 0,
+      "other_privacy_pixels_covered": 0,
+      "protected_pixels_covered": 0,
+      "outside_safe_pixels": 0,
+      "drop_wrong_box_overlap_pixels": 0,
+      "full_screen_xywh": [
+        456,
+        621,
+        100,
+        46
+      ],
+      "render_alpha_sha256": "2a6af374fc20c8a8b9385a506ca1dfe9229511769ef95ca21e92c8c4dc433d4f",
+      "runtime_ready": true
+    },
+    {
+      "sticker_id": "cloud",
+      "zone_id": "last_profile",
+      "status": "pass",
+      "visual_approval": "not_required_for_shape_change",
+      "asset_path": "assets/stickers/sticker_cloud.webp",
+      "placement_xywh": [
+        329,
+        569,
+        107,
+        107
+      ],
+      "normalized_xywh": [
+        0.33709016393442626,
+        0.7477003942181341,
+        0.1096311475409836,
+        0.14060446780551905
+      ],
+      "center_px": [
+        382.5,
+        622.5
+      ],
+      "center_normalized": [
+        0.39190573770491804,
+        0.8180026281208935
+      ],
+      "rotation_deg_counterclockwise": 90,
+      "nonuniform_resize": true,
+      "form_adjustment": null,
+      "required_cover_pixels": 6067,
+      "uncovered_pixels": 0,
+      "other_privacy_pixels_covered": 0,
+      "protected_pixels_covered": 0,
+      "outside_safe_pixels": 0,
+      "drop_wrong_box_overlap_pixels": 81,
+      "full_screen_xywh": [
+        353,
+        1022,
+        107,
+        107
+      ],
+      "render_alpha_sha256": "a5bfe74638d3507f7b6425e4c0fb527124a0a37b0373183d234ce04aa27699b1",
+      "runtime_ready": true
+    },
+    {
+      "sticker_id": "cloud",
+      "zone_id": "last_name",
+      "status": "pass",
+      "visual_approval": "not_required_for_shape_change",
+      "asset_path": "assets/stickers/sticker_cloud.webp",
+      "placement_xywh": [
+        432,
+        566,
+        100,
+        45
+      ],
+      "normalized_xywh": [
+        0.4426229508196721,
+        0.7437582128777924,
+        0.10245901639344263,
+        0.05913272010512484
+      ],
+      "center_px": [
+        482.0,
+        588.5
+      ],
+      "center_normalized": [
+        0.49385245901639346,
+        0.7733245729303548
+      ],
+      "rotation_deg_counterclockwise": 0,
+      "nonuniform_resize": true,
+      "form_adjustment": null,
+      "required_cover_pixels": 1575,
+      "uncovered_pixels": 0,
+      "other_privacy_pixels_covered": 0,
+      "protected_pixels_covered": 0,
+      "outside_safe_pixels": 0,
+      "drop_wrong_box_overlap_pixels": 0,
+      "full_screen_xywh": [
+        456,
+        1019,
+        100,
+        45
+      ],
+      "render_alpha_sha256": "a55d07c2fd10e32486ed5e461e8dc793a557c6e4411d85d267621e254c6d6a84",
+      "runtime_ready": true
+    },
+    {
+      "sticker_id": "star",
+      "zone_id": "header_name",
+      "status": "pass",
+      "visual_approval": "approved",
+      "asset_path": "assets/stickers/sticker_star.webp",
+      "placement_xywh": [
+        527,
+        70,
+        135,
+        63
+      ],
+      "normalized_xywh": [
+        0.5399590163934426,
+        0.09198423127463863,
+        0.13831967213114754,
+        0.08278580814717477
+      ],
+      "center_px": [
+        594.5,
+        101.5
+      ],
+      "center_normalized": [
+        0.6091188524590164,
+        0.133377135348226
+      ],
+      "rotation_deg_counterclockwise": 90,
+      "nonuniform_resize": true,
+      "form_adjustment": null,
+      "required_cover_pixels": 2806,
+      "uncovered_pixels": 0,
+      "other_privacy_pixels_covered": 0,
+      "protected_pixels_covered": 0,
+      "outside_safe_pixels": 0,
+      "drop_wrong_box_overlap_pixels": 0,
+      "full_screen_xywh": [
+        551,
+        523,
+        135,
+        63
+      ],
+      "render_alpha_sha256": "27ce06e8b8634a1d93dc4dedca88eec2652370b9e9a03a98ae82ddb2ad316fa4",
+      "runtime_ready": true,
+      "rotation_order_override": "rotate CCW, trim alpha bbox, BICUBIC resize; no further shape adjustment",
+      "design_adjustment_baked_into_png": 0.7
+    },
+    {
+      "sticker_id": "star",
+      "zone_id": "first_profile",
+      "status": "pass",
+      "visual_approval": "approved",
+      "asset_path": "assets/stickers/sticker_star.webp",
+      "placement_xywh": [
+        331,
+        175,
+        107,
+        101
+      ],
+      "normalized_xywh": [
+        0.3391393442622951,
+        0.22996057818659657,
+        0.1096311475409836,
+        0.13272010512483573
+      ],
+      "center_px": [
+        384.5,
+        225.5
+      ],
+      "center_normalized": [
+        0.39395491803278687,
+        0.29632063074901444
+      ],
+      "rotation_deg_counterclockwise": 90,
+      "nonuniform_resize": true,
+      "form_adjustment": null,
+      "required_cover_pixels": 6213,
+      "uncovered_pixels": 0,
+      "other_privacy_pixels_covered": 0,
+      "protected_pixels_covered": 0,
+      "outside_safe_pixels": 0,
+      "drop_wrong_box_overlap_pixels": 61,
+      "full_screen_xywh": [
+        355,
+        628,
+        107,
+        101
+      ],
+      "render_alpha_sha256": "1e7ad6552fa420eaf38a3287b25db6ecd4cd8a0a3666af94c971f7a5529e5dea",
+      "runtime_ready": true,
+      "rotation_order_override": "rotate CCW, trim alpha bbox, BICUBIC resize; no further shape adjustment",
+      "design_adjustment_baked_into_png": 0.7
+    },
+    {
+      "sticker_id": "star",
+      "zone_id": "first_name",
+      "status": "pass",
+      "visual_approval": "approved",
+      "asset_path": "assets/stickers/sticker_star.webp",
+      "placement_xywh": [
+        432,
+        170,
+        93,
+        47
+      ],
+      "normalized_xywh": [
+        0.4426229508196721,
+        0.2233902759526938,
+        0.09528688524590163,
+        0.06176084099868594
+      ],
+      "center_px": [
+        478.5,
+        193.5
+      ],
+      "center_normalized": [
+        0.49026639344262296,
+        0.2542706964520368
+      ],
+      "rotation_deg_counterclockwise": 90,
+      "nonuniform_resize": true,
+      "form_adjustment": null,
+      "required_cover_pixels": 1594,
+      "uncovered_pixels": 0,
+      "other_privacy_pixels_covered": 0,
+      "protected_pixels_covered": 0,
+      "outside_safe_pixels": 0,
+      "drop_wrong_box_overlap_pixels": 97,
+      "full_screen_xywh": [
+        456,
+        623,
+        93,
+        47
+      ],
+      "render_alpha_sha256": "96e76b038095516493b9a9c66ee6c81a7f965cee2590a8b772dd01f5521f8617",
+      "runtime_ready": true,
+      "rotation_order_override": "rotate CCW, trim alpha bbox, BICUBIC resize; no further shape adjustment",
+      "design_adjustment_baked_into_png": 0.7
+    },
+    {
+      "sticker_id": "star",
+      "zone_id": "last_profile",
+      "status": "pass",
+      "visual_approval": "approved",
+      "asset_path": "assets/stickers/sticker_star.webp",
+      "placement_xywh": [
+        331,
+        573,
+        107,
+        99
+      ],
+      "normalized_xywh": [
+        0.3391393442622951,
+        0.7529566360052562,
+        0.1096311475409836,
+        0.13009198423127463
+      ],
+      "center_px": [
+        384.5,
+        622.5
+      ],
+      "center_normalized": [
+        0.39395491803278687,
+        0.8180026281208935
+      ],
+      "rotation_deg_counterclockwise": 90,
+      "nonuniform_resize": true,
+      "form_adjustment": null,
+      "required_cover_pixels": 6067,
+      "uncovered_pixels": 0,
+      "other_privacy_pixels_covered": 0,
+      "protected_pixels_covered": 0,
+      "outside_safe_pixels": 0,
+      "drop_wrong_box_overlap_pixels": 60,
+      "full_screen_xywh": [
+        355,
+        1026,
+        107,
+        99
+      ],
+      "render_alpha_sha256": "2d99db3eb3663eaf5366775324e87c6062b1df1469da3a2b3477cb821473a4ca",
+      "runtime_ready": true,
+      "rotation_order_override": "rotate CCW, trim alpha bbox, BICUBIC resize; no further shape adjustment",
+      "design_adjustment_baked_into_png": 0.7
+    },
+    {
+      "sticker_id": "star",
+      "zone_id": "last_name",
+      "status": "pass",
+      "visual_approval": "approved",
+      "asset_path": "assets/stickers/sticker_star.webp",
+      "placement_xywh": [
+        432,
+        567,
+        93,
+        47
+      ],
+      "normalized_xywh": [
+        0.4426229508196721,
+        0.7450722733245729,
+        0.09528688524590163,
+        0.06176084099868594
+      ],
+      "center_px": [
+        478.5,
+        590.5
+      ],
+      "center_normalized": [
+        0.49026639344262296,
+        0.7759526938239159
+      ],
+      "rotation_deg_counterclockwise": 90,
+      "nonuniform_resize": true,
+      "form_adjustment": null,
+      "required_cover_pixels": 1575,
+      "uncovered_pixels": 0,
+      "other_privacy_pixels_covered": 0,
+      "protected_pixels_covered": 0,
+      "outside_safe_pixels": 0,
+      "drop_wrong_box_overlap_pixels": 58,
+      "full_screen_xywh": [
+        456,
+        1020,
+        93,
+        47
+      ],
+      "render_alpha_sha256": "96e76b038095516493b9a9c66ee6c81a7f965cee2590a8b772dd01f5521f8617",
+      "runtime_ready": true,
+      "rotation_order_override": "rotate CCW, trim alpha bbox, BICUBIC resize; no further shape adjustment",
+      "design_adjustment_baked_into_png": 0.7
+    },
+    {
+      "sticker_id": "speech_bubble",
+      "zone_id": "header_name",
+      "status": "pass",
+      "visual_approval": "not_required_for_shape_change",
+      "asset_path": "assets/stickers/sticker_speech_bubble.webp",
+      "placement_xywh": [
+        528,
+        79,
+        129,
+        51
+      ],
+      "normalized_xywh": [
+        0.5409836065573771,
+        0.1038107752956636,
+        0.13217213114754098,
+        0.06701708278580815
+      ],
+      "center_px": [
+        592.5,
+        104.5
+      ],
+      "center_normalized": [
+        0.6070696721311475,
+        0.13731931668856767
+      ],
+      "rotation_deg_counterclockwise": 0,
+      "nonuniform_resize": true,
+      "form_adjustment": null,
+      "required_cover_pixels": 2806,
+      "uncovered_pixels": 0,
+      "other_privacy_pixels_covered": 0,
+      "protected_pixels_covered": 0,
+      "outside_safe_pixels": 0,
+      "drop_wrong_box_overlap_pixels": 0,
+      "full_screen_xywh": [
+        552,
+        532,
+        129,
+        51
+      ],
+      "render_alpha_sha256": "ecfa2f83d20ea3dcead80183aa4c10abd1fd7ff48cde6b00e35b9594c9ba5692",
+      "runtime_ready": true
+    },
+    {
+      "sticker_id": "speech_bubble",
+      "zone_id": "first_profile",
+      "status": "pass",
+      "visual_approval": "not_required_for_shape_change",
+      "asset_path": "assets/stickers/sticker_speech_bubble.webp",
+      "placement_xywh": [
+        337,
+        177,
+        95,
+        114
+      ],
+      "normalized_xywh": [
+        0.3452868852459016,
+        0.2325886990801577,
+        0.09733606557377049,
+        0.1498028909329829
+      ],
+      "center_px": [
+        384.5,
+        234.0
+      ],
+      "center_normalized": [
+        0.39395491803278687,
+        0.30749014454664914
+      ],
+      "rotation_deg_counterclockwise": 0,
+      "nonuniform_resize": true,
+      "form_adjustment": null,
+      "required_cover_pixels": 6213,
+      "uncovered_pixels": 0,
+      "other_privacy_pixels_covered": 0,
+      "protected_pixels_covered": 0,
+      "outside_safe_pixels": 0,
+      "drop_wrong_box_overlap_pixels": 0,
+      "full_screen_xywh": [
+        361,
+        630,
+        95,
+        114
+      ],
+      "render_alpha_sha256": "93eadac3319da8b2114fb3020d559dc6a552189190390ebf33a62ba123a1457d",
+      "runtime_ready": true
+    },
+    {
+      "sticker_id": "speech_bubble",
+      "zone_id": "first_name",
+      "status": "pass",
+      "visual_approval": "not_required_for_shape_change",
+      "asset_path": "assets/stickers/sticker_speech_bubble.webp",
+      "placement_xywh": [
+        437,
+        175,
+        82,
+        41
+      ],
+      "normalized_xywh": [
+        0.44774590163934425,
+        0.22996057818659657,
+        0.08401639344262295,
+        0.05387647831800263
+      ],
+      "center_px": [
+        478.0,
+        195.5
+      ],
+      "center_normalized": [
+        0.48975409836065575,
+        0.2568988173455979
+      ],
+      "rotation_deg_counterclockwise": 0,
+      "nonuniform_resize": true,
+      "form_adjustment": null,
+      "required_cover_pixels": 1594,
+      "uncovered_pixels": 0,
+      "other_privacy_pixels_covered": 0,
+      "protected_pixels_covered": 0,
+      "outside_safe_pixels": 0,
+      "drop_wrong_box_overlap_pixels": 12,
+      "full_screen_xywh": [
+        461,
+        628,
+        82,
+        41
+      ],
+      "render_alpha_sha256": "a4033d3d9bd9f58ad14cc27c8741fbff708128bc933f374dbe82ab714bd14366",
+      "runtime_ready": true
+    },
+    {
+      "sticker_id": "speech_bubble",
+      "zone_id": "last_profile",
+      "status": "pass",
+      "visual_approval": "not_required_for_shape_change",
+      "asset_path": "assets/stickers/sticker_speech_bubble.webp",
+      "placement_xywh": [
+        337,
+        575,
+        95,
+        112
+      ],
+      "normalized_xywh": [
+        0.3452868852459016,
+        0.7555847568988173,
+        0.09733606557377049,
+        0.1471747700394218
+      ],
+      "center_px": [
+        384.5,
+        631.0
+      ],
+      "center_normalized": [
+        0.39395491803278687,
+        0.8291721419185283
+      ],
+      "rotation_deg_counterclockwise": 0,
+      "nonuniform_resize": true,
+      "form_adjustment": null,
+      "required_cover_pixels": 6067,
+      "uncovered_pixels": 0,
+      "other_privacy_pixels_covered": 0,
+      "protected_pixels_covered": 0,
+      "outside_safe_pixels": 0,
+      "drop_wrong_box_overlap_pixels": 0,
+      "full_screen_xywh": [
+        361,
+        1028,
+        95,
+        112
+      ],
+      "render_alpha_sha256": "dc4a8997f1ae9245d49353d3e7815f14ffd606a189cb154a9a2b962af7a445e2",
+      "runtime_ready": true
+    },
+    {
+      "sticker_id": "speech_bubble",
+      "zone_id": "last_name",
+      "status": "pass",
+      "visual_approval": "not_required_for_shape_change",
+      "asset_path": "assets/stickers/sticker_speech_bubble.webp",
+      "placement_xywh": [
+        437,
+        573,
+        82,
+        40
+      ],
+      "normalized_xywh": [
+        0.44774590163934425,
+        0.7529566360052562,
+        0.08401639344262295,
+        0.052562417871222074
+      ],
+      "center_px": [
+        478.0,
+        593.0
+      ],
+      "center_normalized": [
+        0.48975409836065575,
+        0.7792378449408672
+      ],
+      "rotation_deg_counterclockwise": 0,
+      "nonuniform_resize": true,
+      "form_adjustment": null,
+      "required_cover_pixels": 1575,
+      "uncovered_pixels": 0,
+      "other_privacy_pixels_covered": 0,
+      "protected_pixels_covered": 0,
+      "outside_safe_pixels": 0,
+      "drop_wrong_box_overlap_pixels": 5,
+      "full_screen_xywh": [
+        461,
+        1026,
+        82,
+        40
+      ],
+      "render_alpha_sha256": "96362ef563c1fd94cc33ca051f9e349e57b758b5b5a771d9d62b908059e5c9eb",
+      "runtime_ready": true
+    }
+  ],
+  "variants": [],
+  "passed_alpha": 25,
+  "required": 25,
+  "visual_approval_pending": 0,
+  "runtime_ready_combinations": 25,
+  "overall_status": "approved",
+  "note": "25 approved mappings; star approved geometry baked into PNG; no runtime shape adjustment. Other 20 entries unchanged. Reference CPU alpha check; some blank bubble margins may be covered, text protected."
+}

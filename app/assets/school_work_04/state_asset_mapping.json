@@ -1,0 +1,278 @@
+{
+  "schema_version": "1.0",
+  "state_asset_policy": {
+    "initial": {
+      "scene": "same stage/character scene",
+      "ui": "Flutter common component"
+    },
+    "selected": {
+      "scene": "same stage/character scene",
+      "ui": "Flutter common component"
+    },
+    "hint_1": {
+      "scene": "same stage/character scene",
+      "ui": "Flutter common component"
+    },
+    "hint_2": {
+      "scene": "same stage/character scene",
+      "ui": "Flutter common component"
+    },
+    "correct": {
+      "scene": "same stage/character scene",
+      "ui": "Flutter common component"
+    },
+    "wrong": {
+      "scene": "same stage/character scene",
+      "ui": "Flutter common component"
+    },
+    "retry": {
+      "scene": "same stage/character scene",
+      "ui": "Flutter common component"
+    },
+    "solution_revealed": {
+      "scene": "same stage/character scene",
+      "ui": "Flutter common component"
+    }
+  },
+  "initial": {
+    "selected_choice": null,
+    "submit_enabled": false,
+    "hint_visible": false,
+    "feedback_visible": false
+  },
+  "flow": [
+    "basic_initial",
+    "basic_judgment",
+    "basic_explanation",
+    "application_initial",
+    "application_judgment",
+    "application_explanation",
+    "completion_reward"
+  ],
+  "reward": "reuse existing common reward for selected character; actual asset path not supplied",
+  "explanation": "existing approved planning content/common UI; no newly authored explanation asset",
+  "attempt_limit": 4,
+  "category": "school_work",
+  "category_ko": "학교·직장 매너",
+  "problem_number": 4,
+  "topic": "수업·회의 중 타인의 집중과 시간 존중하기",
+  "path_base": "school_work_04/",
+  "type": "choice_single",
+  "content_source": "상세 학습 콘텐츠는 별도 최종 통합 개발 구현 요청서에서 제공. 이 패키지는 에셋 및 상태 매핑만 제공.",
+  "questions": {
+    "basic": {
+      "step": 1,
+      "progress_label": "기본 04/20 · 1/2",
+      "choice_order": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct": "C",
+      "correct_index_zero_based": 2,
+      "type": "choice_single",
+      "hint_count": 2,
+      "explanation_type": "detailed",
+      "assets": {
+        "dangdang": {
+          "scene": "basic_dangdang_scene.webp",
+          "approved_screen_reference": "approved_full_screens/basic_dangdang_approved.png",
+          "scene_size_px": [
+            881,
+            500
+          ],
+          "crop_xyxy_exclusive": [
+            24,
+            380,
+            905,
+            880
+          ],
+          "source_filename": "school_work_04_basic_dangdang_revised.png",
+          "source_sha256": "12691c7559465c4f575054f2e2225ff0bbf098664ca5418dae6bd9cbbb016704",
+          "source_status": "verified_exact_sha256",
+          "runtime_webp": {
+            "lossless": false,
+            "size_bytes": 140362,
+            "sha256": "2d20b554e7e4fb2e2090a535c694aa24d43300498c1eec33a9e2278d28b0eee0",
+            "approved_png_sha256": "160171c36a1beadcfb332c3936c3653094210deb5cb39adce2b2a054dd543687",
+            "changed_pixels_from_approved_png": 387934
+          }
+        },
+        "nyangnyang": {
+          "scene": "basic_nyangnyang_scene.webp",
+          "approved_screen_reference": "approved_full_screens/basic_nyangnyang_approved.png",
+          "scene_size_px": [
+            881,
+            500
+          ],
+          "crop_xyxy_exclusive": [
+            24,
+            380,
+            905,
+            880
+          ],
+          "source_filename": "school_work_04_basic_nyangnyang_final.png",
+          "source_sha256": "edbcf95722954a349d7939deb33e9c52654247c98e881acdd477a1a50036d7ef",
+          "source_status": "v3_delivered_archive_internal_hash_verified_exact_requested_archive_unverified",
+          "runtime_webp": {
+            "lossless": false,
+            "size_bytes": 140506,
+            "sha256": "5652811e6ed6e7e0d72d19fc31ec33777095d9253d3e08a9aa53ad4e1711cba6",
+            "approved_png_sha256": "4741d2b2ebf246463e5d2a98bf66e6e540fb67b4d7ff2d18dfe2a36ad595a26f",
+            "changed_pixels_from_approved_png": 387280
+          }
+        },
+        "mongmong": {
+          "scene": "basic_mongmong_scene.webp",
+          "approved_screen_reference": "approved_full_screens/basic_mongmong_approved.png",
+          "scene_size_px": [
+            881,
+            500
+          ],
+          "crop_xyxy_exclusive": [
+            24,
+            380,
+            905,
+            880
+          ],
+          "source_filename": "school_work_04_basic_mongmong_final.png",
+          "source_sha256": "d124b30023c9ee4d019979b2ed62e55003d1358aa7b9ffe1fa2264c17821acf4",
+          "source_status": "v3_delivered_archive_internal_hash_verified_exact_requested_archive_unverified",
+          "runtime_webp": {
+            "lossless": false,
+            "size_bytes": 142534,
+            "sha256": "0558642d21624e2a5a0823782f4145367fd618809510ab118cb05dc98104897f",
+            "approved_png_sha256": "83c5a39479894b7c341b5afb321b9e0480cbd0ac731a6561fe4e1d3b0cc08149",
+            "changed_pixels_from_approved_png": 389452
+          }
+        }
+      },
+      "question": "수업에 늦어 앞서 설명한 내용을 놓쳤을 때 어떻게 행동하는 것이 가장 적절할까요?",
+      "choices": {
+        "A": "다른 학생들에게 들리지 않도록 옆자리 친구에게 작은 목소리로 놓친 내용을 설명해 달라고 부탁한다.",
+        "B": "말을 걸면 방해될 수 있으므로 친구에게 메시지를 보내 놓친 내용을 지금 알려 달라고 부탁한다.",
+        "C": "현재 진행 중인 강의에 집중하고, 놓친 내용은 쉬는 시간이나 수업이 끝난 뒤 확인한다.",
+        "D": "교수님께 손을 들어 지각해서 놓친 앞부분을 지금 다시 설명해 달라고 요청한다."
+      },
+      "hints": [
+        "작은 목소리로 물어보더라도 친구가 현재 수업에 집중할 수 있을까요?",
+        "놓친 내용을 지금 확인하는 것과 쉬는 시간에 확인하는 것 중 어떤 방법이 다른 사람을 더 배려하는 행동일까요?"
+      ],
+      "feedback": {
+        "A": "작은 목소리라도 설명하는 친구는 현재 강의에 집중하기 어려워요.",
+        "B": "소리를 내지 않더라도 즉시 답변을 요구하면 친구의 집중을 방해할 수 있어요.",
+        "C": "다른 사람의 학습 시간을 존중하면서 놓친 내용도 적절한 시점에 보충해요.",
+        "D": "개인적으로 놓친 내용을 다시 설명하도록 요청하면 전체 강의 흐름에 영향을 줄 수 있어요."
+      }
+    },
+    "application": {
+      "step": 2,
+      "progress_label": "응용 04/20 · 2/2",
+      "choice_order": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct": "D",
+      "correct_index_zero_based": 3,
+      "type": "choice_single",
+      "hint_count": 2,
+      "explanation_type": "brief",
+      "assets": {
+        "dangdang": {
+          "scene": "application_dangdang_scene.webp",
+          "approved_screen_reference": "approved_full_screens/application_dangdang_approved.png",
+          "scene_size_px": [
+            881,
+            500
+          ],
+          "crop_xyxy_exclusive": [
+            24,
+            380,
+            905,
+            880
+          ],
+          "source_filename": "school_work_04_application_dangdang_initial.png",
+          "source_sha256": "fc86b7971e19158c375df48c9be5b2c32bee3bae1337eada1580d02d7dfc2a4c",
+          "source_status": "substitute_exact_attachment_unverified",
+          "runtime_webp": {
+            "lossless": true,
+            "size_bytes": 296364,
+            "sha256": "8b557f4b3d5cc5447302696371beb7161777f1c5c67d62f84368acf94eea29ee",
+            "approved_png_sha256": "839e611625d6f39deab31a33fb54dc63c969686a1e78a2f2e71c0eac11f805e7",
+            "changed_pixels_from_approved_png": 0
+          }
+        },
+        "nyangnyang": {
+          "scene": "application_nyangnyang_scene.webp",
+          "approved_screen_reference": "approved_full_screens/application_nyangnyang_approved.png",
+          "scene_size_px": [
+            881,
+            500
+          ],
+          "crop_xyxy_exclusive": [
+            24,
+            380,
+            905,
+            880
+          ],
+          "source_filename": "school_work_04_application_nyangnyang_final.png",
+          "source_sha256": "ff60ca7864b12550ae80f08064038f2d05e39aa37c5cb730386b0af1ada6d6b2",
+          "source_status": "v3_delivered_archive_internal_hash_verified_exact_requested_archive_unverified",
+          "runtime_webp": {
+            "lossless": true,
+            "size_bytes": 299870,
+            "sha256": "cdaeb72214ad97c723078576994f287995537ca63b73af1ee6254de6a0d1ed37",
+            "approved_png_sha256": "21893b48caf4c208740b9ec9230be4c9368b5f8ad3cb0df9f14047bf19797f49",
+            "changed_pixels_from_approved_png": 0
+          }
+        },
+        "mongmong": {
+          "scene": "application_mongmong_scene.webp",
+          "approved_screen_reference": "approved_full_screens/application_mongmong_approved.png",
+          "scene_size_px": [
+            881,
+            500
+          ],
+          "crop_xyxy_exclusive": [
+            24,
+            380,
+            905,
+            880
+          ],
+          "source_filename": "school_work_04_application_mongmong_final.png",
+          "source_sha256": "8502e4d016bfa5c18a860f3e718bdc8e9ba791139813ed6cb9305fc008710737",
+          "source_status": "v3_delivered_archive_internal_hash_verified_exact_requested_archive_unverified",
+          "runtime_webp": {
+            "lossless": true,
+            "size_bytes": 302412,
+            "sha256": "5d346a51f69434eb8dc00aa07e735befdce319d2bf7cf13f64b4143b35c91981",
+            "approved_png_sha256": "a91ca5ae65a65942f0ec07e00df70cd1fa81eaa73f9a07e520df01485807741c",
+            "changed_pixels_from_approved_png": 0
+          }
+        }
+      },
+      "question": "회의 도중 불가피하게 먼저 나가야 한다는 사실을 알고 있을 때 어떻게 행동하는 것이 가장 적절할까요?",
+      "choices": {
+        "A": "다른 사람에게 방해되지 않도록 별다른 이야기 없이 필요한 시간에 조용히 나간다.",
+        "B": "회의 중 나가야 할 시간이 되면 진행자의 말을 끊고 사정을 설명한 뒤 나간다.",
+        "C": "중간에 나가는 것은 예의에 어긋나므로 병원 예약 시간을 놓치더라도 회의가 끝날 때까지 참석한다.",
+        "D": "회의가 시작되기 전에 진행자에게 미리 양해를 구하고, 필요한 시간이 되면 조용히 자리를 비운다."
+      },
+      "hints": [
+        "회의가 시작되기 전에 자신의 상황을 알릴 수 있지 않을까요?",
+        "진행자에게 미리 양해를 구하면 회의 흐름을 방해하지 않고 자리를 비울 수 있어요."
+      ],
+      "feedback": {
+        "A": "미리 알릴 수 있는데 알리지 않으면 진행자가 갑작스러운 부재에 당황할 수 있어요.",
+        "B": "미리 전달할 수 있는 상황이므로 회의 흐름을 끊을 필요가 없어요.",
+        "C": "매너를 지키기 위해 자신의 건강이나 필요한 개인 일정을 희생할 필요는 없어요.",
+        "D": "자신의 사정과 다른 사람의 회의 시간을 함께 존중하는 행동이에요."
+      }
+    }
+  },
+  "hint_consumes_attempt": false,
+  "max_retries": 3
+}

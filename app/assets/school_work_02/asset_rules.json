@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0",
+  "category": "school_work",
+  "category_ko": "학교·직장 매너",
+  "problem_number": 2,
+  "topic": "타인의 개인 공간과 물건 존중하기",
+  "type": "choice_single",
+  "characters": [
+    "dangdang",
+    "nyangnyang",
+    "mongmong"
+  ],
+  "approved_canvas_px": [
+    928,
+    1720
+  ],
+  "path_base": "school_work_02/",
+  "coordinate_system": {
+    "origin": "top_left",
+    "xyxy": "right/bottom exclusive",
+    "normalized": "relative to approved full screen width/height"
+  },
+  "scene_crop": {
+    "basic": {
+      "xyxy_exclusive": [
+        24,
+        380,
+        905,
+        878
+      ],
+      "xywh": [
+        24,
+        380,
+        881,
+        498
+      ],
+      "normalized_xywh": [
+        0.02586206896551724,
+        0.22093023255813954,
+        0.9493534482758621,
+        0.2895348837209302
+      ],
+      "size_px": [
+        881,
+        498
+      ]
+    },
+    "application": {
+      "xyxy_exclusive": [
+        22,
+        393,
+        907,
+        864
+      ],
+      "xywh": [
+        22,
+        393,
+        885,
+        471
+      ],
+      "normalized_xywh": [
+        0.023706896551724137,
+        0.22848837209302325,
+        0.9536637931034483,
+        0.2738372093023256
+      ],
+      "size_px": [
+        885,
+        471
+      ]
+    }
+  },
+  "scene_render": {
+    "native_pixels_preserved": true,
+    "border_and_rounded_corners_baked_in": true,
+    "flutter_border": "do_not_draw_duplicate_border; reconcile with existing common component",
+    "fit": "contain",
+    "preserve_aspect_ratio": true,
+    "no_stretch_or_crop": true,
+    "included": [
+      "주인공",
+      "조연(응용)",
+      "배경 및 소품",
+      "말풍선",
+      "강조 효과",
+      "기본 배터리 5% 표시",
+      "응용 회의·부재중 정보",
+      "원본 상황 외곽 테두리 및 모서리"
+    ],
+    "excluded": [
+      "헤더",
+      "카테고리",
+      "진행도",
+      "제목",
+      "조작 안내",
+      "선택지",
+      "힌트 버튼",
+      "제출 버튼"
+    ]
+  },
+  "answer_mapping": {
+    "basic": "C",
+    "application": "B"
+  },
+  "attempts": {
+    "initial": 1,
+    "max_retries": 3,
+    "max_total_attempts": 4,
+    "consume_on": "valid submitted answer",
+    "hint_consumes_attempt": false,
+    "initial_selection": null,
+    "initial_submit_enabled": false,
+    "exhausted": "use existing common solution/explanation flow"
+  },
+  "instruction_ko": "가장 적절한 행동을 선택해 주세요.",
+  "flutter_common_components": [
+    "header",
+    "category",
+    "progress",
+    "question",
+    "choice_cards",
+    "selection_state",
+    "instruction_strip",
+    "hint_button",
+    "hint_overlay",
+    "submit_button",
+    "feedback",
+    "retry",
+    "explanation_navigation"
+  ],
+  "reuse_common_character_rewards": true,
+  "forbidden": [
+    "image regeneration",
+    "character redesign",
+    "color/expression/background/prop/speech modification",
+    "resize approved originals",
+    "standalone state images",
+    "unnecessary independent assets",
+    "duplicate scene border",
+    "modify approved composite masks or pixels"
+  ],
+  "runtime_validation": "not performed; no Flutter code or repository edits",
+  "answer_index_zero_based": {
+    "basic": 2,
+    "application": 1
+  },
+  "source_note": "요청서의 (1) 접미사가 붙은 ZIP은 현재 첨부 경로에 없으며, 같은 대화에서 제출한 MANNERS_school_work_02_character_expansion_final.zip을 사용함. 내부 SHA256SUMS와 검수 JSON의 4개 출력 해시 및 댕댕이 원본 해시를 모두 대조하여 일치 확인. 별도 (1) 파일과의 바이트 비교는 미실시."
+}

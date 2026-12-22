@@ -7,6 +7,8 @@ import 'transit06_screen.dart';
 import 'digital_questions.dart';
 import 'digital_action_scene.dart';
 import 'school_questions.dart';
+import 'school_work_lesson_screen.dart';
+import 'school_work05_screen.dart';
 import 'school_action_scene.dart';
 import 'conversation_questions.dart';
 import 'conversation_action_scene.dart';
@@ -14,9 +16,20 @@ import 'dining_questions.dart';
 import 'dining_action_scene.dart';
 import 'public_questions.dart';
 import 'public01_screen.dart';
+import 'public02_application_screen.dart' show public02Id;
+import 'public02_screen.dart';
+import 'public03_screen.dart';
+import 'public_choice_lesson_screen.dart';
 import 'digital01_screen.dart';
+import 'digital02_screen.dart';
+import 'digital_choice_lesson_screen.dart';
 import 'dining04_screen.dart';
+import 'dining05_screen.dart';
+import 'dining06_screen.dart';
 import 'conversation01_screen.dart';
+import 'conversation02_screen.dart';
+import 'conversation04_screen.dart';
+import 'conversation05_screen.dart';
 import 'public_action_scene.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
@@ -86,10 +99,17 @@ class _TransportLessonScreenState extends State<TransportLessonScreen> {
   }
 
   void _prepare() {
-    if (widget.categoryId == 'conversation' && index == 0) return;
-    if (widget.categoryId == 'dining' && index == 3) return;
-    if (widget.categoryId == 'digital' && index == 0) return;
-    if (widget.categoryId == 'public' && index == 0) return;
+    if (isSchool && index <= SchoolWorkLesson.six.number - 1) return;
+    if (widget.categoryId == 'conversation' &&
+        (index < 2 || (index >= 3 && index <= 5))) {
+      return;
+    }
+    if (widget.categoryId == 'dining' && index >= 3 && index <= 5) return;
+    if (widget.categoryId == 'digital' &&
+        index < 2 + DigitalChoiceLesson.values.length) {
+      return;
+    }
+    if (isPublic && index < 3 + PublicChoiceLesson.values.length) return;
     if (widget.categoryId == 'transport' && index < 6) return;
     if (s.phase == 'complete') store.restart(q.id);
     _wrong = s.lastCorrect == false;
@@ -165,9 +185,63 @@ class _TransportLessonScreenState extends State<TransportLessonScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (isSchool && index == 4) {
+      return SchoolWork05Screen(
+        key: const ValueKey(schoolWork05Id),
+        partner: widget.partner,
+      );
+    }
+    final schoolLesson = isSchool
+        ? SchoolWorkLesson.values
+              .where((lesson) => lesson.number == index + 1)
+              .firstOrNull
+        : null;
+    if (schoolLesson case final lesson?) {
+      return SchoolWorkLessonScreen(
+        key: ValueKey(lesson.id),
+        partner: widget.partner,
+        lesson: lesson,
+      );
+    }
+    if (widget.categoryId == 'conversation' && index == 5) {
+      return Conversation05Screen.six(
+        key: const ValueKey(conversation06Id),
+        partner: widget.partner,
+      );
+    }
+    if (widget.categoryId == 'conversation' && index == 4) {
+      return Conversation05Screen(
+        key: const ValueKey(conversation05Id),
+        partner: widget.partner,
+      );
+    }
+    if (widget.categoryId == 'conversation' && index == 3) {
+      return Conversation04Screen(
+        key: const ValueKey(conversation04Id),
+        partner: widget.partner,
+      );
+    }
+    if (widget.categoryId == 'conversation' && index == 1) {
+      return Conversation02Screen(
+        key: const ValueKey(conversation02Id),
+        partner: widget.partner,
+      );
+    }
     if (widget.categoryId == 'conversation' && index == 0) {
       return Conversation01Screen(
         key: const ValueKey('conversation-1'),
+        partner: widget.partner,
+      );
+    }
+    if (widget.categoryId == 'dining' && index == 5) {
+      return Dining06Screen(
+        key: const ValueKey('dining-6'),
+        partner: widget.partner,
+      );
+    }
+    if (widget.categoryId == 'dining' && index == 4) {
+      return Dining05Screen(
+        key: const ValueKey('dining-5'),
         partner: widget.partner,
       );
     }
@@ -177,9 +251,47 @@ class _TransportLessonScreenState extends State<TransportLessonScreen> {
         partner: widget.partner,
       );
     }
+    if (widget.categoryId == 'digital' &&
+        index >= 2 &&
+        index < 2 + DigitalChoiceLesson.values.length) {
+      final lesson = DigitalChoiceLesson.values[index - 2];
+      return DigitalChoiceLessonScreen(
+        key: ValueKey(lesson.id),
+        partner: widget.partner,
+        lesson: lesson,
+      );
+    }
+    if (widget.categoryId == 'digital' && index == 1) {
+      return Digital02Screen(
+        key: const ValueKey('digital-2'),
+        partner: widget.partner,
+      );
+    }
     if (widget.categoryId == 'digital' && index == 0) {
       return Digital01Screen(
         key: const ValueKey('digital-1'),
+        partner: widget.partner,
+      );
+    }
+    if (isPublic &&
+        index >= 3 &&
+        index < 3 + PublicChoiceLesson.values.length) {
+      final lesson = PublicChoiceLesson.values[index - 3];
+      return PublicChoiceLessonScreen(
+        key: ValueKey(lesson.id),
+        partner: widget.partner,
+        lesson: lesson,
+      );
+    }
+    if (isPublic && index == 2) {
+      return Public03Screen(
+        key: const ValueKey(public03Id),
+        partner: widget.partner,
+      );
+    }
+    if (isPublic && index == 1) {
+      return Public02Screen(
+        key: const ValueKey(public02Id),
         partner: widget.partner,
       );
     }

@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "category": "school_work",
+  "category_ko": "학교·직장 매너",
+  "problem_number": 1,
+  "topic": "호칭 예절",
+  "type": "choice_single",
+  "characters": [
+    "dangdang",
+    "nyangnyang",
+    "mongmong"
+  ],
+  "approved_canvas_px": [
+    928,
+    1720
+  ],
+  "path_base": "school_work_01/",
+  "coordinate_system": {
+    "origin": "top_left",
+    "xyxy": "right/bottom exclusive",
+    "normalized": "relative to approved full screen width/height"
+  },
+  "scene_crop": {
+    "basic": {
+      "xyxy_exclusive": [
+        24,
+        381,
+        905,
+        871
+      ],
+      "xywh": [
+        24,
+        381,
+        881,
+        490
+      ],
+      "normalized_xywh": [
+        0.02586206896551724,
+        0.22151162790697673,
+        0.9493534482758621,
+        0.28488372093023256
+      ],
+      "size_px": [
+        881,
+        490
+      ]
+    },
+    "application": {
+      "xyxy_exclusive": [
+        25,
+        377,
+        907,
+        871
+      ],
+      "xywh": [
+        25,
+        377,
+        882,
+        494
+      ],
+      "normalized_xywh": [
+        0.02693965517241379,
+        0.2191860465116279,
+        0.9504310344827587,
+        0.2872093023255814
+      ],
+      "size_px": [
+        882,
+        494
+      ]
+    }
+  },
+  "scene_render": {
+    "native_pixels_preserved": true,
+    "border_and_rounded_corners_baked_in": true,
+    "flutter_border": "do_not_draw_duplicate_border; reconcile with existing common component",
+    "fit": "contain",
+    "preserve_aspect_ratio": true,
+    "no_stretch_or_crop": true,
+    "included": [
+      "주인공",
+      "조연",
+      "배경 및 소품",
+      "말풍선",
+      "강조 효과",
+      "기본 나이·학년 정보",
+      "원본 상황 외곽 테두리 및 모서리"
+    ],
+    "excluded": [
+      "헤더",
+      "카테고리",
+      "진행도",
+      "제목",
+      "조작 안내",
+      "선택지",
+      "힌트 버튼",
+      "제출 버튼"
+    ]
+  },
+  "answer_mapping": {
+    "basic": "B",
+    "application": "C"
+  },
+  "attempts": {
+    "initial": 1,
+    "max_retries": 3,
+    "max_total_attempts": 4,
+    "consume_on": "valid submitted answer",
+    "hint_consumes_attempt": false,
+    "initial_selection": null,
+    "initial_submit_enabled": false,
+    "exhausted": "use existing common solution/explanation flow"
+  },
+  "instruction_ko": "가장 적절한 행동을 선택해 주세요.",
+  "flutter_common_components": [
+    "header",
+    "category",
+    "progress",
+    "question",
+    "choice_cards",
+    "selection_state",
+    "instruction_strip",
+    "hint_button",
+    "hint_overlay",
+    "submit_button",
+    "feedback",
+    "retry",
+    "explanation_navigation"
+  ],
+  "reuse_common_character_rewards": true,
+  "forbidden": [
+    "image regeneration",
+    "character redesign",
+    "color/expression/background/prop/speech modification",
+    "resize approved originals",
+    "standalone state images",
+    "unnecessary independent assets",
+    "duplicate scene border"
+  ],
+  "runtime_validation": "not performed; no Flutter code or repository edits"
+}

@@ -5,6 +5,7 @@ import 'subway02_content.dart';
 class LessonExplanationContent {
   LessonExplanationContent.fromJson(Map<String, dynamic> json)
     : problemId = json['problemId'] as String,
+      showFaqHeading = json['showFaqHeading'] as bool? ?? true,
       faqsInitiallyExpanded = json['faqsInitiallyExpanded'] as bool? ?? true,
       core = json['core'] as String,
       learningCore = json['learningCore'] as String,
@@ -13,7 +14,11 @@ class LessonExplanationContent {
       sourceIntro = json['sourceIntro'] as String? ?? '',
       extraSections = List.unmodifiable(
         (json['extraSections'] as List? ?? const []).map(
-          (j) => ExplanationReason(j['title'] as String, j['body'] as String),
+          (j) => ExplanationReason(
+            j['title'] as String,
+            j['body'] as String,
+            icon: j['icon'] as String?,
+          ),
         ),
       ),
       reasons = List.unmodifiable(
@@ -40,7 +45,7 @@ class LessonExplanationContent {
       );
   final String problemId, core, learningCore, practice, disclaimer, sourceIntro;
   final List<ExplanationReason> reasons;
-  final bool faqsInitiallyExpanded;
+  final bool faqsInitiallyExpanded, showFaqHeading;
   final List<ExplanationReason> extraSections;
   final List<ExplanationFaq> faqs;
   final List<ExplanationSource> sources;
@@ -65,8 +70,9 @@ class LessonExplanationContent {
 }
 
 class ExplanationReason {
-  const ExplanationReason(this.title, this.body);
+  const ExplanationReason(this.title, this.body, {this.icon});
   final String title, body;
+  final String? icon;
 }
 
 class ExplanationFaq {

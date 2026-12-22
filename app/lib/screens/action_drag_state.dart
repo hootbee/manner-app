@@ -11,9 +11,31 @@ enum ActionPhase {
   finalFailure,
 }
 
+typedef ActionDrop = ({ActionPhase phase, String reason, Offset anchor});
+
 /// Disposable interaction state: never awards XP or writes learning records.
 class ActionDragState extends ChangeNotifier {
-  ActionDragState(this.rules);
+  ActionDragState(this.rules)
+    : _initial = null,
+      _anchor = null,
+      _drop = null,
+      maxAttempts = 4;
+
+  ActionDragState.withPlacement({
+    required Rect initial,
+    required Offset anchor,
+    required ActionDrop Function(Offset pointer, Offset foot) drop,
+    required this.maxAttempts,
+  }) : rules = const {},
+       _initial = initial,
+       _anchor = anchor,
+       _drop = drop;
+
+  final Rect? _initial;
+  final Offset? _anchor;
+  final ActionDrop Function(Offset pointer, Offset foot)? _drop;
+  final int maxAttempts;
+  String? dropReason;
   final Map<String, dynamic> rules;
   ActionPhase phase = ActionPhase.initial;
   int wrongAttempts = 0, hint = 0;
@@ -24,12 +46,14 @@ class ActionDragState extends ChangeNotifier {
   Offset delta = Offset.zero;
   bool get _feetAnchor => rules['draggable'] != null;
   Offset get anchor {
+    if (_anchor case final value?) return value;
     if (!_feetAnchor) return initial.center;
     final p = rules['draggable']['sprite_foot_anchor_px'] as List;
     return Offset((p[0] as num).toDouble(), (p[1] as num).toDouble());
   }
 
   Rect get initial {
+    if (_initial case final value?) return value;
     if (_feetAnchor) {
       final d = rules['draggable'];
       return Rect.fromLTWH(
@@ -130,6 +154,24 @@ class ActionDragState extends ChangeNotifier {
     if (pointer != id) return;
     delta = position - _down!;
     final center = anchor + delta;
+    if (_drop case final classify?) {
+      if (delta == Offset.zero) {
+        cancel(id);
+        return;
+      }
+      final result = classify(position, center);
+      if (result.phase == ActionPhase.initial) {
+        cancel(id);
+        return;
+      }
+      pointer = null;
+      delta = result.anchor - anchor;
+      phase = result.phase;
+      dropReason = result.reason;
+      if (!success) wrongAttempts++;
+      notifyListeners();
+      return;
+    }
     final outside = _feetAnchor
         ? !contains('drag_bounds', position)
         : !(const Rect.fromLTWH(0, 0, 1536, 1024)).contains(position);
@@ -160,7 +202,7 @@ class ActionDragState extends ChangeNotifier {
       phase = ActionPhase.correctComplete;
     }
     if (phase == ActionPhase.wrongJustJudged) {
-      phase = wrongAttempts >= 4
+      phase = wrongAttempts >= maxAttempts
           ? ActionPhase.finalFailure
           : ActionPhase.wrongComplete;
     }
@@ -195,6 +237,7 @@ class ActionDragState extends ChangeNotifier {
   /// Starts a fresh local attempt. This state owns no persisted completion/XP.
   void resetAttempt() {
     correctZoneId = null;
+    dropReason = null;
     phase = ActionPhase.initial;
     wrongAttempts = 0;
     hint = 0;

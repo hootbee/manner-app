@@ -41,6 +41,7 @@ class ChoiceLessonScreen extends StatefulWidget {
     this.applicationBuilder,
     this.shortDetails,
     this.inlineExplanation = false,
+    this.explanationIllustration,
     this.fitLongestHint = false,
     this.revealExplanation,
     this.onLearningComplete,
@@ -62,6 +63,7 @@ class ChoiceLessonScreen extends StatefulWidget {
   final VoidCallback? onNextProblem;
   final List<ExplanationReason>? shortDetails;
   final bool inlineExplanation, fitLongestHint;
+  final Widget? explanationIllustration;
   final String? revealExplanation;
   final Future<void> Function(bool answerRevealed)? onLearningComplete;
   final ExplanationSourceOpener? openSource;
@@ -109,8 +111,17 @@ class _ChoiceLessonScreenState extends State<ChoiceLessonScreen>
       if (index == steps.length - 1) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (!mounted) return;
-          _sceneAnimating = false;
-          if (_feedbackFinished) _finishJudgment(s);
+          void finish() {
+            _sceneAnimating = false;
+            if (_feedbackFinished) _finishJudgment(s);
+          }
+
+          final holdMs = steps[index]['holdBeforeCompletionMs'] as int? ?? 0;
+          if (holdMs > 0) {
+            _sceneTimer = Timer(Duration(milliseconds: holdMs), finish);
+          } else {
+            finish();
+          }
         });
       } else {
         _sceneTimer = Timer(
@@ -630,6 +641,7 @@ class _ChoiceLessonScreenState extends State<ChoiceLessonScreen>
           profileAsset: _art!.profile(widget.partner),
           shortDetails: widget.shortDetails,
           inlineDetails: widget.inlineExplanation,
+          illustration: widget.explanationIllustration,
           openSource: widget.openSource,
           answerRevealed: _state!.solutionRevealed,
           hasNextProblem:
