@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'keep_words.dart';
 import 'lesson_feedback_sound.dart';
 import 'partner_selection_screen.dart';
 
@@ -152,6 +153,11 @@ class _CommonResultPopupState extends State<CommonResultPopup>
       MannerPartner.cat => 'nyangnyang',
       MannerPartner.monkey => 'mongmong',
     };
+    final message = widget.correct
+        ? '좋아요! 배려 있는 행동이었어요.'
+        : widget.finalFailure
+        ? '정답을 함께 확인해 볼까요?'
+        : '다시 생각해 볼까요?';
     final color = widget.correct
         ? const Color(0xFF6F9B83)
         : const Color(0xFFC65D60);
@@ -235,11 +241,8 @@ class _CommonResultPopupState extends State<CommonResultPopup>
               ),
               const SizedBox(height: 8),
               Text(
-                widget.correct
-                    ? '좋아요! 배려 있는 행동이었어요.'
-                    : widget.finalFailure
-                    ? '정답을 함께 확인해 볼까요?'
-                    : '다시 생각해 볼까요?',
+                keepWords(message),
+                semanticsLabel: message,
                 key: const Key('popup-message'),
                 textAlign: TextAlign.center,
                 style: const TextStyle(
