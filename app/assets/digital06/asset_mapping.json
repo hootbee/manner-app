@@ -32,7 +32,7 @@
       "stage": "basic",
       "question_type": "choice",
       "character_id": "dangdang",
-      "asset_path": "assets/basic/basic_06_dangdang_scene.png",
+      "asset_path": "assets/basic/basic_06_dangdang_scene.webp",
       "width": 976,
       "height": 542,
       "aspect_ratio": 1.8007380073800738,
@@ -52,9 +52,16 @@
         1000,
         975
       ],
-      "asset_sha256": "e02fb2028c1860a06ab28b1e8909fcacc976f7f27c6f6fd9cfc5dc2b4a4d71c3",
+      "asset_sha256": "574281c210e559eb747de2c7e8bc5172feafceb0cca5bc9a712926453fa87848",
       "source_version": "approved_original",
-      "keyboard_version": null
+      "keyboard_version": null,
+      "runtime_webp": {
+        "lossless": true,
+        "size_bytes": 138012,
+        "sha256": "574281c210e559eb747de2c7e8bc5172feafceb0cca5bc9a712926453fa87848",
+        "approved_png_sha256": "e02fb2028c1860a06ab28b1e8909fcacc976f7f27c6f6fd9cfc5dc2b4a4d71c3",
+        "changed_pixels_from_approved_png": 0
+      }
     },
     {
       "category_id": "digital",
@@ -62,7 +69,7 @@
       "stage": "basic",
       "question_type": "choice",
       "character_id": "nyangnyang",
-      "asset_path": "assets/basic/basic_06_nyangnyang_scene.png",
+      "asset_path": "assets/basic/basic_06_nyangnyang_scene.webp",
       "width": 976,
       "height": 542,
       "aspect_ratio": 1.8007380073800738,
@@ -82,9 +89,16 @@
         1000,
         975
       ],
-      "asset_sha256": "ac156be98623a4a807c18cacae685d1779c3e0aebdb43dffc003f15dc8ca49de",
+      "asset_sha256": "ffcffd11e1504631b9fc6e8f5103871a992d8529c35b8429c67da26f3b9593f3",
       "source_version": "character_v2",
-      "keyboard_version": null
+      "keyboard_version": null,
+      "runtime_webp": {
+        "lossless": true,
+        "size_bytes": 143076,
+        "sha256": "ffcffd11e1504631b9fc6e8f5103871a992d8529c35b8429c67da26f3b9593f3",
+        "approved_png_sha256": "ac156be98623a4a807c18cacae685d1779c3e0aebdb43dffc003f15dc8ca49de",
+        "changed_pixels_from_approved_png": 0
+      }
     },
     {
       "category_id": "digital",
@@ -92,7 +106,7 @@
       "stage": "basic",
       "question_type": "choice",
       "character_id": "mongmong",
-      "asset_path": "assets/basic/basic_06_mongmong_scene.png",
+      "asset_path": "assets/basic/basic_06_mongmong_scene.webp",
       "width": 976,
       "height": 542,
       "aspect_ratio": 1.8007380073800738,
@@ -112,9 +126,16 @@
         1000,
         975
       ],
-      "asset_sha256": "4a6c0dee6b638e2a61fb483dec364b93f83c5b50c7528242c8140559fad26228",
+      "asset_sha256": "347520efbc8698d198b631fe4186de57f2881e2c37e207210d4b924be18cacb8",
       "source_version": "character_v3",
-      "keyboard_version": null
+      "keyboard_version": null,
+      "runtime_webp": {
+        "lossless": true,
+        "size_bytes": 148088,
+        "sha256": "347520efbc8698d198b631fe4186de57f2881e2c37e207210d4b924be18cacb8",
+        "approved_png_sha256": "4a6c0dee6b638e2a61fb483dec364b93f83c5b50c7528242c8140559fad26228",
+        "changed_pixels_from_approved_png": 0
+      }
     },
     {
       "category_id": "digital",
@@ -122,7 +143,7 @@
       "stage": "application",
       "question_type": "choice",
       "character_id": "dangdang",
-      "asset_path": "assets/application/application_06_dangdang_scene.png",
+      "asset_path": "assets/application/application_06_dangdang_scene.webp",
       "width": 976,
       "height": 542,
       "aspect_ratio": 1.8007380073800738,
@@ -142,9 +163,16 @@
         1000,
         975
       ],
-      "asset_sha256": "0faa1f2076cf571a8edf7fb297f810eaadd9ffcc8049d5c513fa93a113b6a005",
+      "asset_sha256": "5a8aeb175154e35cad13619f029c20984581799a87dd74a4bbce75f6c5c6dab8",
       "source_version": "application_v2",
-      "keyboard_version": "V2"
+      "keyboard_version": "V2",
+      "runtime_webp": {
+        "lossless": true,
+        "size_bytes": 136430,
+        "sha256": "5a8aeb175154e35cad13619f029c20984581799a87dd74a4bbce75f6c5c6dab8",
+        "approved_png_sha256": "0faa1f2076cf571a8edf7fb297f810eaadd9ffcc8049d5c513fa93a113b6a005",
+        "changed_pixels_from_approved_png": 0
+      }
     },
     {
       "category_id": "digital",
@@ -152,7 +180,7 @@
       "stage": "application",
       "question_type": "choice",
       "character_id": "nyangnyang",
-      "asset_path": "assets/application/application_06_nyangnyang_scene.png",
+      "asset_path": "assets/application/application_06_nyangnyang_scene.webp",
       "width": 976,
       "height": 542,
       "aspect_ratio": 1.8007380073800738,
@@ -172,9 +200,16 @@
         1000,
         975
       ],
-      "asset_sha256": "3a9d3901732e14a5709c84259b8bb6e9dab498f860a8df143b0703e49df26c52",
+      "asset_sha256": "6502a8e17843a1648fc0843ad022a90cc51d13e7c89ab4c7eef5be93a0293a07",
       "source_version": "character_v2_application_v2_keyboard",
-      "keyboard_version": "V2"
+      "keyboard_version": "V2",
+      "runtime_webp": {
+        "lossless": true,
+        "size_bytes": 144074,
+        "sha256": "6502a8e17843a1648fc0843ad022a90cc51d13e7c89ab4c7eef5be93a0293a07",
+        "approved_png_sha256": "3a9d3901732e14a5709c84259b8bb6e9dab498f860a8df143b0703e49df26c52",
+        "changed_pixels_from_approved_png": 0
+      }
     },
     {
       "category_id": "digital",
@@ -182,7 +217,7 @@
       "stage": "application",
       "question_type": "choice",
       "character_id": "mongmong",
-      "asset_path": "assets/application/application_06_mongmong_scene.png",
+      "asset_path": "assets/application/application_06_mongmong_scene.webp",
       "width": 976,
       "height": 542,
       "aspect_ratio": 1.8007380073800738,
@@ -202,9 +237,16 @@
         1000,
         975
       ],
-      "asset_sha256": "3e69a88064f0ca84d5b58c1c7cb33841005a8c1495577fda719353b01883d267",
+      "asset_sha256": "466e5e02476dc66d00065fc4185205ce03970dfe244a3ba9bda3dcfd84c95e29",
       "source_version": "character_v2_application_v2_keyboard",
-      "keyboard_version": "V2"
+      "keyboard_version": "V2",
+      "runtime_webp": {
+        "lossless": true,
+        "size_bytes": 145112,
+        "sha256": "466e5e02476dc66d00065fc4185205ce03970dfe244a3ba9bda3dcfd84c95e29",
+        "approved_png_sha256": "3e69a88064f0ca84d5b58c1c7cb33841005a8c1495577fda719353b01883d267",
+        "changed_pixels_from_approved_png": 0
+      }
     }
   ]
 }

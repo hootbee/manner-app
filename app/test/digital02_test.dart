@@ -277,6 +277,7 @@ void main() {
             builder: (_, child) =>
                 RepaintBoundary(key: const Key('capture'), child: child!),
             home: LearningLessonScreen(
+              preview: true,
               category: learningCategories.firstWhere((c) => c.id == 'digital'),
               partner: partner,
             ),
@@ -293,7 +294,7 @@ void main() {
       );
       expect(
         (baseImage.image as AssetImage).assetName,
-        contains('basic_02_${id}_scene.png'),
+        contains('basic_02_${id}_scene.webp'),
       );
       if (!fail) await capture(tester, 'basic_$id');
       final popup = find.byKey(const Key('common-result-popup'));

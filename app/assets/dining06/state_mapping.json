@@ -56,7 +56,7 @@
         ],
         "initial_state": "initial",
         "incorrect_state": "initial",
-        "incorrect_asset_path": "assets/basic/basic_06_dang_initial.png",
+        "incorrect_asset_path": "assets/basic/basic_06_dang_initial.webp",
         "correct_sequence": [
           "correct"
         ],
@@ -68,8 +68,8 @@
         "correct_feedback": "자신의 의사를 분명하게 전달하면서 상대방에게도 예의를 갖췄어요!",
         "states": {
           "initial": {
-            "asset_path": "assets/basic/basic_06_dang_initial.png",
-            "asset_sha256": "91df33f7fc6b054dad26900078f5f46508c06d053e6b617ceef07b67b8b9f010",
+            "asset_path": "assets/basic/basic_06_dang_initial.webp",
+            "asset_sha256": "4659e1b6441b63b9e12d89f46dee73d832dcc3090df97e1b63e133ef987c3b08",
             "source_zip": "MANNERS_dining06_dang_initial_v5.zip",
             "source_zip_sha256": "b27a6f0e3911b4cc13419765fe591ccdf9d4efc191eadf92b5b24e5de3f106bc",
             "source_file": "basic_06_dang_initial_v5.png",
@@ -103,11 +103,18 @@
             "show_o": false,
             "show_correct_feedback": false,
             "submit_enabled_on_entry": false,
-            "speech_bubble_rendered_by_flutter": false
+            "speech_bubble_rendered_by_flutter": false,
+            "runtime_webp": {
+              "lossless": true,
+              "size_bytes": 240608,
+              "sha256": "4659e1b6441b63b9e12d89f46dee73d832dcc3090df97e1b63e133ef987c3b08",
+              "approved_png_sha256": "91df33f7fc6b054dad26900078f5f46508c06d053e6b617ceef07b67b8b9f010",
+              "changed_pixels_from_approved_png": 0
+            }
           },
           "correct": {
-            "asset_path": "assets/basic/basic_06_dang_correct.png",
-            "asset_sha256": "216316c12bdfbe0bff00facfbf4b2600beb0a2969848d2ffe5d330cc35cf0f70",
+            "asset_path": "assets/basic/basic_06_dang_correct.webp",
+            "asset_sha256": "77a9943b86115cba9e0dd1c44d49183d7ca268d2f899edf605eb8f2ec7e1a5c5",
             "source_zip": "MANNERS_dining06_dang_correct_v3.zip",
             "source_zip_sha256": "14faa496df17392b5dd4508e0616ec8133c8655421b07c60c4444fedaa84c930",
             "source_file": "basic_06_dang_correct.png",
@@ -141,7 +148,14 @@
             "show_o": true,
             "show_correct_feedback": true,
             "submit_enabled_on_entry": false,
-            "speech_bubble_rendered_by_flutter": false
+            "speech_bubble_rendered_by_flutter": false,
+            "runtime_webp": {
+              "lossless": true,
+              "size_bytes": 235108,
+              "sha256": "77a9943b86115cba9e0dd1c44d49183d7ca268d2f899edf605eb8f2ec7e1a5c5",
+              "approved_png_sha256": "216316c12bdfbe0bff00facfbf4b2600beb0a2969848d2ffe5d330cc35cf0f70",
+              "changed_pixels_from_approved_png": 0
+            }
           }
         },
         "alignment_comparison": [
@@ -198,7 +212,7 @@
         ],
         "initial_state": "initial",
         "incorrect_state": "initial",
-        "incorrect_asset_path": "assets/application/application_06_dang_initial.png",
+        "incorrect_asset_path": "assets/application/application_06_dang_initial.webp",
         "correct_sequence": [
           "correct_01",
           "correct_02"
@@ -211,8 +225,8 @@
         "correct_feedback": "친구의 선택을 존중하고 함께 즐길 수 있는 분위기를 만들었어요!",
         "states": {
           "initial": {
-            "asset_path": "assets/application/application_06_dang_initial.png",
-            "asset_sha256": "8fbfad75cc6f4c0df51238b86e151b083a9574d5a779086e68e1d88f7b122c2c",
+            "asset_path": "assets/application/application_06_dang_initial.webp",
+            "asset_sha256": "2caeaef7ad06161071a3c53c7fc23a9a829adb55ae21c215f86fcbc1e2384037",
             "source_zip": "MANNERS_dining06_dang_initial_v5.zip",
             "source_zip_sha256": "b27a6f0e3911b4cc13419765fe591ccdf9d4efc191eadf92b5b24e5de3f106bc",
             "source_file": "application_06_dang_initial_v5.png",
@@ -246,11 +260,18 @@
             "show_o": false,
             "show_correct_feedback": false,
             "submit_enabled_on_entry": false,
-            "speech_bubble_rendered_by_flutter": false
+            "speech_bubble_rendered_by_flutter": false,
+            "runtime_webp": {
+              "lossless": true,
+              "size_bytes": 237360,
+              "sha256": "2caeaef7ad06161071a3c53c7fc23a9a829adb55ae21c215f86fcbc1e2384037",
+              "approved_png_sha256": "8fbfad75cc6f4c0df51238b86e151b083a9574d5a779086e68e1d88f7b122c2c",
+              "changed_pixels_from_approved_png": 0
+            }
           },
           "correct_01": {
-            "asset_path": "assets/application/application_06_dang_correct_01.png",
-            "asset_sha256": "2254bfc0bd4e0a756e3ea2a9bc22d9d34392ca1f9a4712e8a598f679b1c75f1a",
+            "asset_path": "assets/application/application_06_dang_correct_01.webp",
+            "asset_sha256": "624f3629d0195ffdb7c3c5e8be1b158ef2fd6a7232540fe1d4f8b2355ea506b3",
             "source_zip": "MANNERS_dining06_dang_correct_v3.zip",
             "source_zip_sha256": "14faa496df17392b5dd4508e0616ec8133c8655421b07c60c4444fedaa84c930",
             "source_file": "application_06_dang_correct_01.png",
@@ -284,11 +305,18 @@
             "show_o": true,
             "show_correct_feedback": true,
             "submit_enabled_on_entry": false,
-            "speech_bubble_rendered_by_flutter": false
+            "speech_bubble_rendered_by_flutter": false,
+            "runtime_webp": {
+              "lossless": true,
+              "size_bytes": 221048,
+              "sha256": "624f3629d0195ffdb7c3c5e8be1b158ef2fd6a7232540fe1d4f8b2355ea506b3",
+              "approved_png_sha256": "2254bfc0bd4e0a756e3ea2a9bc22d9d34392ca1f9a4712e8a598f679b1c75f1a",
+              "changed_pixels_from_approved_png": 0
+            }
           },
           "correct_02": {
-            "asset_path": "assets/application/application_06_dang_correct_02.png",
-            "asset_sha256": "a09567b4fd4ed6784b6cb1920c48976a1a46b671b59ea2ff3df239da73cbd2e0",
+            "asset_path": "assets/application/application_06_dang_correct_02.webp",
+            "asset_sha256": "586c2e280b2103c0b48c2b8887b475f08442adceb5d170cb58d7e72ffead2721",
             "source_zip": "MANNERS_dining06_dang_correct_v3.zip",
             "source_zip_sha256": "14faa496df17392b5dd4508e0616ec8133c8655421b07c60c4444fedaa84c930",
             "source_file": "application_06_dang_correct_02.png",
@@ -322,7 +350,14 @@
             "show_o": true,
             "show_correct_feedback": true,
             "submit_enabled_on_entry": false,
-            "speech_bubble_rendered_by_flutter": false
+            "speech_bubble_rendered_by_flutter": false,
+            "runtime_webp": {
+              "lossless": true,
+              "size_bytes": 219754,
+              "sha256": "586c2e280b2103c0b48c2b8887b475f08442adceb5d170cb58d7e72ffead2721",
+              "approved_png_sha256": "a09567b4fd4ed6784b6cb1920c48976a1a46b671b59ea2ff3df239da73cbd2e0",
+              "changed_pixels_from_approved_png": 0
+            }
           }
         },
         "alignment_comparison": [
@@ -469,7 +504,7 @@
         ],
         "initial_state": "initial",
         "incorrect_state": "initial",
-        "incorrect_asset_path": "assets/basic/basic_06_nyang_initial.png",
+        "incorrect_asset_path": "assets/basic/basic_06_nyang_initial.webp",
         "correct_sequence": [
           "correct"
         ],
@@ -481,8 +516,8 @@
         "correct_feedback": "자신의 의사를 분명하게 전달하면서 상대방에게도 예의를 갖췄어요!",
         "states": {
           "initial": {
-            "asset_path": "assets/basic/basic_06_nyang_initial.png",
-            "asset_sha256": "c3c714855a5b0232ec1fdb4e5ff2248e0f4d4114d8f6d60d7b2c8cc635a5df90",
+            "asset_path": "assets/basic/basic_06_nyang_initial.webp",
+            "asset_sha256": "b8ff7a2bf0245a14ac9f7b49b053c0fc1a54254dc1a5118816cc1ebccd4cd049",
             "source_zip": "MANNERS_dining06_character_expansion_v3.zip",
             "source_zip_sha256": "7ec0260c74413bc854a9ac204c360861dc834076d697863eaa45fc452eeef46c",
             "source_file": "nyangnyang/basic_06_nyang_initial.png",
@@ -516,11 +551,18 @@
             "show_o": false,
             "show_correct_feedback": false,
             "submit_enabled_on_entry": false,
-            "speech_bubble_rendered_by_flutter": false
+            "speech_bubble_rendered_by_flutter": false,
+            "runtime_webp": {
+              "lossless": true,
+              "size_bytes": 242980,
+              "sha256": "b8ff7a2bf0245a14ac9f7b49b053c0fc1a54254dc1a5118816cc1ebccd4cd049",
+              "approved_png_sha256": "c3c714855a5b0232ec1fdb4e5ff2248e0f4d4114d8f6d60d7b2c8cc635a5df90",
+              "changed_pixels_from_approved_png": 0
+            }
           },
           "correct": {
-            "asset_path": "assets/basic/basic_06_nyang_correct.png",
-            "asset_sha256": "e53eecefdfefed742830e1925c2dea35882ca038a16c295f6bd42f5544b909c3",
+            "asset_path": "assets/basic/basic_06_nyang_correct.webp",
+            "asset_sha256": "dcab795b623933080c414d14266eeca6714c72dfbe4ae527ce6ee6b3f0af4108",
             "source_zip": "MANNERS_dining06_character_expansion_v3.zip",
             "source_zip_sha256": "7ec0260c74413bc854a9ac204c360861dc834076d697863eaa45fc452eeef46c",
             "source_file": "nyangnyang/basic_06_nyang_correct.png",
@@ -554,7 +596,14 @@
             "show_o": true,
             "show_correct_feedback": true,
             "submit_enabled_on_entry": false,
-            "speech_bubble_rendered_by_flutter": false
+            "speech_bubble_rendered_by_flutter": false,
+            "runtime_webp": {
+              "lossless": true,
+              "size_bytes": 235354,
+              "sha256": "dcab795b623933080c414d14266eeca6714c72dfbe4ae527ce6ee6b3f0af4108",
+              "approved_png_sha256": "e53eecefdfefed742830e1925c2dea35882ca038a16c295f6bd42f5544b909c3",
+              "changed_pixels_from_approved_png": 0
+            }
           }
         },
         "alignment_comparison": [
@@ -611,7 +660,7 @@
         ],
         "initial_state": "initial",
         "incorrect_state": "initial",
-        "incorrect_asset_path": "assets/application/application_06_nyang_initial.png",
+        "incorrect_asset_path": "assets/application/application_06_nyang_initial.webp",
         "correct_sequence": [
           "correct_01",
           "correct_02"
@@ -624,8 +673,8 @@
         "correct_feedback": "친구의 선택을 존중하고 함께 즐길 수 있는 분위기를 만들었어요!",
         "states": {
           "initial": {
-            "asset_path": "assets/application/application_06_nyang_initial.png",
-            "asset_sha256": "93630db11c17e076298c526a180417c01a62feb40c031626cecb0cd42b7f02d1",
+            "asset_path": "assets/application/application_06_nyang_initial.webp",
+            "asset_sha256": "0cd122a89559acc2fb279bd2adfa8b61776e8c58b5d31fa30be397131d4e0ee0",
             "source_zip": "MANNERS_dining06_character_expansion_v3.zip",
             "source_zip_sha256": "7ec0260c74413bc854a9ac204c360861dc834076d697863eaa45fc452eeef46c",
             "source_file": "nyangnyang/application_06_nyang_initial.png",
@@ -659,11 +708,18 @@
             "show_o": false,
             "show_correct_feedback": false,
             "submit_enabled_on_entry": false,
-            "speech_bubble_rendered_by_flutter": false
+            "speech_bubble_rendered_by_flutter": false,
+            "runtime_webp": {
+              "lossless": true,
+              "size_bytes": 238804,
+              "sha256": "0cd122a89559acc2fb279bd2adfa8b61776e8c58b5d31fa30be397131d4e0ee0",
+              "approved_png_sha256": "93630db11c17e076298c526a180417c01a62feb40c031626cecb0cd42b7f02d1",
+              "changed_pixels_from_approved_png": 0
+            }
           },
           "correct_01": {
-            "asset_path": "assets/application/application_06_nyang_correct_01.png",
-            "asset_sha256": "1d5fddccc0534eb2b3b4a2a3b8c54f9c1210c9b52f667a3c5d3a7ef1cb716645",
+            "asset_path": "assets/application/application_06_nyang_correct_01.webp",
+            "asset_sha256": "a1f866367b2c2b9ebc45ca2a2e725ddd844d784002e4d7e43c3adaf68277b3bb",
             "source_zip": "MANNERS_dining06_character_expansion_v3.zip",
             "source_zip_sha256": "7ec0260c74413bc854a9ac204c360861dc834076d697863eaa45fc452eeef46c",
             "source_file": "nyangnyang/application_06_nyang_correct_01.png",
@@ -697,11 +753,18 @@
             "show_o": true,
             "show_correct_feedback": true,
             "submit_enabled_on_entry": false,
-            "speech_bubble_rendered_by_flutter": false
+            "speech_bubble_rendered_by_flutter": false,
+            "runtime_webp": {
+              "lossless": true,
+              "size_bytes": 223740,
+              "sha256": "a1f866367b2c2b9ebc45ca2a2e725ddd844d784002e4d7e43c3adaf68277b3bb",
+              "approved_png_sha256": "1d5fddccc0534eb2b3b4a2a3b8c54f9c1210c9b52f667a3c5d3a7ef1cb716645",
+              "changed_pixels_from_approved_png": 0
+            }
           },
           "correct_02": {
-            "asset_path": "assets/application/application_06_nyang_correct_02.png",
-            "asset_sha256": "987adc23b7225972d4e96c0ad29987bec5e2cee50e3beb3d62bd774a28d73db9",
+            "asset_path": "assets/application/application_06_nyang_correct_02.webp",
+            "asset_sha256": "e20b50308dd67081725ca02ed5963a3c31cb717d774c2455b1f84e117dae3daf",
             "source_zip": "MANNERS_dining06_character_expansion_v3.zip",
             "source_zip_sha256": "7ec0260c74413bc854a9ac204c360861dc834076d697863eaa45fc452eeef46c",
             "source_file": "nyangnyang/application_06_nyang_correct_02.png",
@@ -735,7 +798,14 @@
             "show_o": true,
             "show_correct_feedback": true,
             "submit_enabled_on_entry": false,
-            "speech_bubble_rendered_by_flutter": false
+            "speech_bubble_rendered_by_flutter": false,
+            "runtime_webp": {
+              "lossless": true,
+              "size_bytes": 222416,
+              "sha256": "e20b50308dd67081725ca02ed5963a3c31cb717d774c2455b1f84e117dae3daf",
+              "approved_png_sha256": "987adc23b7225972d4e96c0ad29987bec5e2cee50e3beb3d62bd774a28d73db9",
+              "changed_pixels_from_approved_png": 0
+            }
           }
         },
         "alignment_comparison": [
@@ -882,7 +952,7 @@
         ],
         "initial_state": "initial",
         "incorrect_state": "initial",
-        "incorrect_asset_path": "assets/basic/basic_06_mong_initial.png",
+        "incorrect_asset_path": "assets/basic/basic_06_mong_initial.webp",
         "correct_sequence": [
           "correct"
         ],
@@ -894,8 +964,8 @@
         "correct_feedback": "자신의 의사를 분명하게 전달하면서 상대방에게도 예의를 갖췄어요!",
         "states": {
           "initial": {
-            "asset_path": "assets/basic/basic_06_mong_initial.png",
-            "asset_sha256": "82e94ff32528eb1ca9ce182c7f849e683e880a1d5be458d4ece36462441d37e6",
+            "asset_path": "assets/basic/basic_06_mong_initial.webp",
+            "asset_sha256": "dbd1cb3242d0c4dea5ebc510c90bc619a7b01fda91991e20ac701ae697350be3",
             "source_zip": "MANNERS_dining06_character_expansion_v3.zip",
             "source_zip_sha256": "7ec0260c74413bc854a9ac204c360861dc834076d697863eaa45fc452eeef46c",
             "source_file": "mongmong/basic_06_mong_initial.png",
@@ -929,11 +999,18 @@
             "show_o": false,
             "show_correct_feedback": false,
             "submit_enabled_on_entry": false,
-            "speech_bubble_rendered_by_flutter": false
+            "speech_bubble_rendered_by_flutter": false,
+            "runtime_webp": {
+              "lossless": true,
+              "size_bytes": 250602,
+              "sha256": "dbd1cb3242d0c4dea5ebc510c90bc619a7b01fda91991e20ac701ae697350be3",
+              "approved_png_sha256": "82e94ff32528eb1ca9ce182c7f849e683e880a1d5be458d4ece36462441d37e6",
+              "changed_pixels_from_approved_png": 0
+            }
           },
           "correct": {
-            "asset_path": "assets/basic/basic_06_mong_correct.png",
-            "asset_sha256": "d79076bfb0a02a70f4b4cf7c9ef836b137b36dfcfc41f2879b862231c39d5261",
+            "asset_path": "assets/basic/basic_06_mong_correct.webp",
+            "asset_sha256": "deedc9a4b5124171c8a5537c00e549419a263d62aa1cd1a0d1472ea208346abb",
             "source_zip": "MANNERS_dining06_character_expansion_v3.zip",
             "source_zip_sha256": "7ec0260c74413bc854a9ac204c360861dc834076d697863eaa45fc452eeef46c",
             "source_file": "mongmong/basic_06_mong_correct.png",
@@ -967,7 +1044,14 @@
             "show_o": true,
             "show_correct_feedback": true,
             "submit_enabled_on_entry": false,
-            "speech_bubble_rendered_by_flutter": false
+            "speech_bubble_rendered_by_flutter": false,
+            "runtime_webp": {
+              "lossless": true,
+              "size_bytes": 244490,
+              "sha256": "deedc9a4b5124171c8a5537c00e549419a263d62aa1cd1a0d1472ea208346abb",
+              "approved_png_sha256": "d79076bfb0a02a70f4b4cf7c9ef836b137b36dfcfc41f2879b862231c39d5261",
+              "changed_pixels_from_approved_png": 0
+            }
           }
         },
         "alignment_comparison": [
@@ -1024,7 +1108,7 @@
         ],
         "initial_state": "initial",
         "incorrect_state": "initial",
-        "incorrect_asset_path": "assets/application/application_06_mong_initial.png",
+        "incorrect_asset_path": "assets/application/application_06_mong_initial.webp",
         "correct_sequence": [
           "correct_01",
           "correct_02"
@@ -1037,8 +1121,8 @@
         "correct_feedback": "친구의 선택을 존중하고 함께 즐길 수 있는 분위기를 만들었어요!",
         "states": {
           "initial": {
-            "asset_path": "assets/application/application_06_mong_initial.png",
-            "asset_sha256": "436bf726d404ee690814685a0d5008250cf86cc264dec58dd6a4c1cb16876e23",
+            "asset_path": "assets/application/application_06_mong_initial.webp",
+            "asset_sha256": "5124dc5fe2436a44e6c12b986e95c846a30c85737a057e0582a603df48a3cdb7",
             "source_zip": "MANNERS_dining06_character_expansion_v3.zip",
             "source_zip_sha256": "7ec0260c74413bc854a9ac204c360861dc834076d697863eaa45fc452eeef46c",
             "source_file": "mongmong/application_06_mong_initial.png",
@@ -1072,11 +1156,18 @@
             "show_o": false,
             "show_correct_feedback": false,
             "submit_enabled_on_entry": false,
-            "speech_bubble_rendered_by_flutter": false
+            "speech_bubble_rendered_by_flutter": false,
+            "runtime_webp": {
+              "lossless": true,
+              "size_bytes": 246458,
+              "sha256": "5124dc5fe2436a44e6c12b986e95c846a30c85737a057e0582a603df48a3cdb7",
+              "approved_png_sha256": "436bf726d404ee690814685a0d5008250cf86cc264dec58dd6a4c1cb16876e23",
+              "changed_pixels_from_approved_png": 0
+            }
           },
           "correct_01": {
-            "asset_path": "assets/application/application_06_mong_correct_01.png",
-            "asset_sha256": "664d2aa416826feec4763d57e03d97eaaa40b9e33e26e53114eb30726f0e852e",
+            "asset_path": "assets/application/application_06_mong_correct_01.webp",
+            "asset_sha256": "926082ee0784fc5d1c46264259281584171d30f099b1a0ff5adc9239326f37e5",
             "source_zip": "MANNERS_dining06_character_expansion_v3.zip",
             "source_zip_sha256": "7ec0260c74413bc854a9ac204c360861dc834076d697863eaa45fc452eeef46c",
             "source_file": "mongmong/application_06_mong_correct_01.png",
@@ -1110,11 +1201,18 @@
             "show_o": true,
             "show_correct_feedback": true,
             "submit_enabled_on_entry": false,
-            "speech_bubble_rendered_by_flutter": false
+            "speech_bubble_rendered_by_flutter": false,
+            "runtime_webp": {
+              "lossless": true,
+              "size_bytes": 231936,
+              "sha256": "926082ee0784fc5d1c46264259281584171d30f099b1a0ff5adc9239326f37e5",
+              "approved_png_sha256": "664d2aa416826feec4763d57e03d97eaaa40b9e33e26e53114eb30726f0e852e",
+              "changed_pixels_from_approved_png": 0
+            }
           },
           "correct_02": {
-            "asset_path": "assets/application/application_06_mong_correct_02.png",
-            "asset_sha256": "07e259310b456ca6eed212e90d884c4b11de9fd77a4743d5ce5a30e1cf0364c0",
+            "asset_path": "assets/application/application_06_mong_correct_02.webp",
+            "asset_sha256": "5d52a79b949b7af5056206f69f8b783a41b1d25f687f002d24c0dc63f5e130e3",
             "source_zip": "MANNERS_dining06_character_expansion_v3.zip",
             "source_zip_sha256": "7ec0260c74413bc854a9ac204c360861dc834076d697863eaa45fc452eeef46c",
             "source_file": "mongmong/application_06_mong_correct_02.png",
@@ -1148,7 +1246,14 @@
             "show_o": true,
             "show_correct_feedback": true,
             "submit_enabled_on_entry": false,
-            "speech_bubble_rendered_by_flutter": false
+            "speech_bubble_rendered_by_flutter": false,
+            "runtime_webp": {
+              "lossless": true,
+              "size_bytes": 230682,
+              "sha256": "5d52a79b949b7af5056206f69f8b783a41b1d25f687f002d24c0dc63f5e130e3",
+              "approved_png_sha256": "07e259310b456ca6eed212e90d884c4b11de9fd77a4743d5ce5a30e1cf0364c0",
+              "changed_pixels_from_approved_png": 0
+            }
           }
         },
         "alignment_comparison": [

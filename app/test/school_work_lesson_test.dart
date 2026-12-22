@@ -139,6 +139,7 @@ void main() {
                         basicOutcome: LearningEnd.directCorrect,
                       )
                     : LearningLessonScreen(
+                        preview: true,
                         category: category,
                         partner: partner,
                       ),
@@ -192,7 +193,7 @@ void main() {
           };
           expect(
             (tester.widget<Image>(scene).image as AssetImage).assetName,
-            '${lesson.root}${stage}_${character}_scene.png',
+            '${lesson.root}${stage}_${character}_scene.webp',
           );
           expect(tester.widget<Image>(scene).fit, BoxFit.contain);
           for (final width in [320.0, 360.0, 390.0]) {
@@ -481,7 +482,7 @@ void main() {
             if (detailedFeedback) {
               expect(
                 (tester.widget<Image>(scene).image as AssetImage).assetName,
-                '${lesson.root}application_${character}_scene.png',
+                '${lesson.root}application_${character}_scene.webp',
               );
               expect(
                 tester

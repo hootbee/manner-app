@@ -59,14 +59,8 @@ class PartnerSelectionScreen extends StatefulWidget {
 
 class _PartnerSelectionScreenState extends State<PartnerSelectionScreen>
     with TickerProviderStateMixin {
-  late final _turn = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 480),
-  );
-  late final _ambient = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 4200),
-  );
+  late final AnimationController _turn;
+  late final AnimationController _ambient;
   ui.Image? _image;
   int _selected = 1;
   double _from = 1, _to = 1;
@@ -75,11 +69,19 @@ class _PartnerSelectionScreenState extends State<PartnerSelectionScreen>
   @override
   void initState() {
     super.initState();
+    _turn = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 480),
+    );
+    _ambient = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 4200),
+    );
     _loadImage();
   }
 
   Future<void> _loadImage() async {
-    final data = await rootBundle.load('assets/welcome/partner_design_v2.png');
+    final data = await rootBundle.load('assets/welcome/partner_design_v2.webp');
     final codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
     final frame = await codec.getNextFrame();
     codec.dispose();

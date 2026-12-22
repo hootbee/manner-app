@@ -229,7 +229,7 @@ void main() {
               MannerPartner.dog => 'dog',
               MannerPartner.cat => 'cat',
               MannerPartner.monkey => 'monkey',
-            }}_thinking.png',
+            }}_thinking.webp',
           ),
         );
         final rect = t.getRect(find.byKey(const Key('explanation-learning')));

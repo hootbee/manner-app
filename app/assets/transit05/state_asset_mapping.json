@@ -1,8 +1,8 @@
 {
   "problemId": "transit_05_basic",
   "renderedLayers": [
-    "assets/background/scene_background.png",
-    "assets/characters/character_{selectedCharacter}.png"
+    "assets/background/scene_background.webp",
+    "assets/characters/character_{selectedCharacter}.webp"
   ],
   "selectedCharacter": "mongmong|dangdang|nyangnyang",
   "states": {
@@ -12,7 +12,7 @@
       "primaryButton": "제출하기",
       "primaryButtonEnabled": false,
       "hintAvailable": true,
-      "mockup": "mockups/initial.png"
+      "mockup": "mockups/initial.webp"
     },
     "selected": {
       "selectedOption": "A|B|C",
@@ -20,7 +20,7 @@
       "primaryButton": "제출하기",
       "primaryButtonEnabled": true,
       "hintAvailable": true,
-      "mockup": "mockups/selected_b.png"
+      "mockup": "mockups/selected_b.webp"
     },
     "hint_1": {
       "selectedOption": "retain_previous",
@@ -28,7 +28,7 @@
       "hintStage": 1,
       "hintButton": "다음 힌트 보기",
       "primaryButton": "제출하기",
-      "mockup": "mockups/hint_1.png"
+      "mockup": "mockups/hint_1.webp"
     },
     "hint_2": {
       "selectedOption": "retain_previous",
@@ -36,7 +36,7 @@
       "hintStage": 2,
       "hintButton": null,
       "primaryButton": "제출하기",
-      "mockup": "mockups/hint_2.png"
+      "mockup": "mockups/hint_2.webp"
     },
     "correct_b": {
       "selectedOption": "B",
@@ -44,7 +44,7 @@
       "isSuccess": true,
       "primaryButton": "해설 보기",
       "hintAvailable": false,
-      "mockup": "mockups/correct_b.png"
+      "mockup": "mockups/correct_b.webp"
     },
     "wrong_a": {
       "selectedOption": "A",
@@ -52,7 +52,7 @@
       "isSuccess": false,
       "primaryButton": "다시 시도하기",
       "hintAvailable": true,
-      "mockup": "mockups/wrong_a.png"
+      "mockup": "mockups/wrong_a.webp"
     },
     "wrong_c": {
       "selectedOption": "C",
@@ -60,7 +60,7 @@
       "isSuccess": false,
       "primaryButton": "다시 시도하기",
       "hintAvailable": true,
-      "mockup": "mockups/wrong_c.png"
+      "mockup": "mockups/wrong_c.webp"
     },
     "retry_reset": {
       "selectedOption": null,
@@ -69,7 +69,7 @@
       "preserveTotalAttempts": true,
       "primaryButton": "제출하기",
       "primaryButtonEnabled": false,
-      "mockup": "mockups/initial.png"
+      "mockup": "mockups/initial.webp"
     },
     "final_failure_before_reveal": {
       "isSuccess": false,
@@ -77,7 +77,7 @@
       "primaryButton": "정답 확인",
       "hintAvailable": false,
       "autoRevealAnswer": false,
-      "mockup": "mockups/final_failure_before_reveal.png"
+      "mockup": "mockups/final_failure_before_reveal.webp"
     },
     "solution_revealed": {
       "selectedOption": "B",
@@ -85,7 +85,7 @@
       "primaryButton": "해설 보기",
       "awardXp": false,
       "awardCompletionAsSuccess": false,
-      "mockup": "mockups/solution_revealed.png"
+      "mockup": "mockups/solution_revealed.webp"
     },
     "explanation_basic": {
       "contentPath": "education_content_transit05.md",
@@ -107,19 +107,19 @@
   "note": "Any image under mockups is a visual guide. UI text, options, buttons, hint bubbles and feedback must be Flutter widgets.",
   "initialByCharacter": {
     "mongmong": {
-      "mockup": "mockups/initial.png",
+      "mockup": "mockups/initial.webp",
       "situationKey": "mongmong",
-      "characterAsset": "assets/characters/character_mongmong.png"
+      "characterAsset": "assets/characters/character_mongmong.webp"
     },
     "dangdang": {
-      "mockup": "mockups/initial_dangdang.png",
+      "mockup": "mockups/initial_dangdang.webp",
       "situationKey": "dangdang",
-      "characterAsset": "assets/characters/character_dangdang.png"
+      "characterAsset": "assets/characters/character_dangdang.webp"
     },
     "nyangnyang": {
-      "mockup": "mockups/initial_nyangnyang.png",
+      "mockup": "mockups/initial_nyangnyang.webp",
       "situationKey": "nyangnyang",
-      "characterAsset": "assets/characters/character_nyangnyang.png"
+      "characterAsset": "assets/characters/character_nyangnyang.webp"
     }
   },
   "situationContentPath": "problem_choice_transit05.json#/situationByCharacter",

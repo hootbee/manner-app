@@ -14,9 +14,9 @@
       508
     ],
     "images": {
-      "dang": "assets/basic_dang_scene.png",
-      "nyang": "assets/basic_nyang_scene.png",
-      "mong": "assets/basic_mong_scene.png"
+      "dang": "assets/basic_dang_scene.webp",
+      "nyang": "assets/basic_nyang_scene.webp",
+      "mong": "assets/basic_mong_scene.webp"
     },
     "hints": [
       "나에게는 가벼운 질문이지만 상대방에게는 부담스러운 질문일 수 있어요.",
@@ -65,9 +65,9 @@
       450
     ],
     "images": {
-      "dang": "assets/application_dang_scene.png",
-      "nyang": "assets/application_nyang_scene.png",
-      "mong": "assets/application_mong_scene.png"
+      "dang": "assets/application_dang_scene.webp",
+      "nyang": "assets/application_nyang_scene.webp",
+      "mong": "assets/application_mong_scene.webp"
     },
     "hints": [
       "취업 준비에 필요한 정보가 반드시 친구 개인의 연봉이어야 할까요?",

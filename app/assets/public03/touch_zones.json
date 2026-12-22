@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "status": "static_geometry_verified_flutter_pending",
-  "coordinate_reference": "assets/basic/basic_dang_initial_scene.png",
+  "coordinate_reference": "assets/basic/basic_dang_initial_scene.webp",
   "canvas": {
     "width": 960,
     "height": 769,

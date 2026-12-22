@@ -192,7 +192,7 @@ Future<void> openExplanation(WidgetTester t) async {
   };
   expect(
     ((profile.image as ResizeImage).imageProvider as AssetImage).assetName,
-    'assets/subway01/${partnerKey}_thinking.png',
+    'assets/subway01/${partnerKey}_thinking.webp',
   );
   expect(profile.width, 48);
   await fixture.capture(

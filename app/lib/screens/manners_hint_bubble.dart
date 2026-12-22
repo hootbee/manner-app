@@ -69,7 +69,7 @@ class MannersHintBubble extends StatelessWidget {
                       ? 'dog'
                       : partner.name == '냥냥이'
                       ? 'cat'
-                      : 'monkey'}_thinking.png',
+                      : 'monkey'}_thinking.webp',
               key: const Key('hint-profile'),
               width: 56,
               height: 56,

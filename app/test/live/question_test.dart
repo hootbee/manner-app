@@ -53,10 +53,10 @@ final c = parseContent(jsonEncode({
       'area': '연애',
       'prompt': '고른다',
       'options': [
-        {'text': '최선', 'grade': 'best'},
-        {'text': '괜찮음', 'grade': 'ok', 'note': '메모'},
-        {'text': '피함', 'grade': 'avoid'},
-        {'text': '또 피함', 'grade': 'avoid'},
+        {'key': 'go', 'text': '최선', 'grade': 'best'},
+        {'key': 'wait', 'text': '괜찮음', 'grade': 'ok', 'note': '메모'},
+        {'key': 'run', 'text': '피함', 'grade': 'avoid'},
+        {'key': 'hide', 'text': '또 피함', 'grade': 'avoid'},
       ],
       'feedback': _feedback,
       'evidence': {'summary': '출처 없음', 'sources': <Object>[]},
@@ -98,6 +98,7 @@ void main() {
     expect([q.area, q.prompt, q.template, q.me, q.other, q.vars['mirror'], q.vars['side']],
         ['연애', '연인과 걷는다', 'sidewalk', '나', '연인', true, '왼쪽']);
     expect(q.motto, '모토');
+    expect(q.scenario, 'P'); // 펼친 문제가 아니라 기본 시나리오 id (ADR 0011 §3)
     expect(q.spots.map((p) => p.id), ['inner', 'outer']);
     expect(s.grade(const PickSpot('outer')), Grade.best);
     expect(s.grade(const PickSpot('inner')), Grade.avoid);
@@ -105,15 +106,16 @@ void main() {
     expect([e.title, e.why, e.correct, e.options, e.evidence?.sources.length], ['제목', '이유', ['outer'], isEmpty, 2]);
   });
 
-  test('choice: 보기 id는 배열 순번이고 섞여 나온다. 채점은 고른 보기의 grade이고 해설에 보기별 grade와 note가 있다', () {
+  test('choice: 보기 id는 콘텐츠의 key이고 섞여 나온다. 채점은 고른 보기의 grade이고 해설에 보기별 grade와 note가 있다', () {
     final s = Shown(c, 'C', rng);
     final q = s.q as ChoiceQuestion;
-    expect({for (final o in q.options) o.id: o.text}, {'0': '최선', '1': '괜찮음', '2': '피함', '3': '또 피함'});
-    expect([s.grade(const PickOption('0')), s.grade(const PickOption('1')), s.grade(const PickOption('2'))],
+    expect(q.scenario, 'C');
+    expect({for (final o in q.options) o.id: o.text}, {'go': '최선', 'wait': '괜찮음', 'run': '피함', 'hide': '또 피함'});
+    expect([s.grade(const PickOption('go')), s.grade(const PickOption('wait')), s.grade(const PickOption('run'))],
         [Grade.best, Grade.ok, Grade.avoid]);
     final e = s.explain(Grade.ok, 5, 0);
-    expect(e.correct, ['0']);
-    expect(e.options['1'], (grade: Grade.ok, note: '메모'));
+    expect(e.correct, ['go']);
+    expect(e.options['wait'], (grade: Grade.ok, note: '메모'));
     expect(e.evidence, isNull); // sources가 비었다
   });
 
@@ -132,6 +134,7 @@ void main() {
   test('order: 카드 id는 맞는 순서의 순번이다. 모두 맞으면 best, 하나라도 틀리면 avoid', () {
     final s = Shown(c, 'O', rng);
     final q = s.q as OrderQuestion;
+    expect(q.scenario, 'O');
     expect({for (final o in q.cards) o.id: o.text}, {'0': '첫째', '1': '둘째', '2': '셋째'});
     expect(s.grade(const PlaceOrder(['0', '1', '2'])), Grade.best);
     expect(s.grade(const PlaceOrder(['1', '0', '2'])), Grade.avoid);

@@ -27,28 +27,49 @@
       "type": "choice_single",
       "assets": {
         "dangdang": {
-          "scene": "basic_dangdang_scene.png",
+          "scene": "basic_dangdang_scene.webp",
           "approved_screen_reference": "approved_full_screens/basic_dangdang_approved.png",
           "scene_size_px": [
             881,
             490
-          ]
+          ],
+          "runtime_webp": {
+            "lossless": false,
+            "size_bytes": 114330,
+            "sha256": "1cb1161c3975c1a3287b1a753f54054abef23789ecf755e0023c47277bbeff4b",
+            "approved_png_sha256": "76736575dcafb031f6328ef12a862889fc2553307f9a6756cd4c047246e38e23",
+            "changed_pixels_from_approved_png": 291150
+          }
         },
         "nyangnyang": {
-          "scene": "basic_nyangnyang_scene.png",
+          "scene": "basic_nyangnyang_scene.webp",
           "approved_screen_reference": "approved_full_screens/basic_nyangnyang_approved.png",
           "scene_size_px": [
             881,
             490
-          ]
+          ],
+          "runtime_webp": {
+            "lossless": false,
+            "size_bytes": 118600,
+            "sha256": "e6e1945491ae7b093b95a8e7644d7c7b9c1cd71c32daa0779aab2081c42991be",
+            "approved_png_sha256": "9e4679df13b07769aa11261d471d145c31337c4ddd6a01db0757ccbd0e6c4f3a",
+            "changed_pixels_from_approved_png": 303756
+          }
         },
         "mongmong": {
-          "scene": "basic_mongmong_scene.png",
+          "scene": "basic_mongmong_scene.webp",
           "approved_screen_reference": "approved_full_screens/basic_mongmong_approved.png",
           "scene_size_px": [
             881,
             490
-          ]
+          ],
+          "runtime_webp": {
+            "lossless": false,
+            "size_bytes": 119220,
+            "sha256": "9a74a208962377bb4be759cde12a6eeda90a622ef2148327635e442e7202dde5",
+            "approved_png_sha256": "09db6e0e580e9b9cba631f20c53451fb21743a11c2468781895497705258acd7",
+            "changed_pixels_from_approved_png": 303679
+          }
         }
       }
     },
@@ -77,28 +98,49 @@
       "type": "choice_single",
       "assets": {
         "dangdang": {
-          "scene": "application_dangdang_scene.png",
+          "scene": "application_dangdang_scene.webp",
           "approved_screen_reference": "approved_full_screens/application_dangdang_approved.png",
           "scene_size_px": [
             882,
             494
-          ]
+          ],
+          "runtime_webp": {
+            "lossless": false,
+            "size_bytes": 103054,
+            "sha256": "43ff5ea495e4c7f44b0f9e31aa7e7f9966aa18b3bc068e767ac160159669bc39",
+            "approved_png_sha256": "9114bb7f18fc957ad356228db0032ed8e786826e61efca806c0a1cdbd739a1ae",
+            "changed_pixels_from_approved_png": 290606
+          }
         },
         "nyangnyang": {
-          "scene": "application_nyangnyang_scene.png",
+          "scene": "application_nyangnyang_scene.webp",
           "approved_screen_reference": "approved_full_screens/application_nyangnyang_approved.png",
           "scene_size_px": [
             882,
             494
-          ]
+          ],
+          "runtime_webp": {
+            "lossless": false,
+            "size_bytes": 106818,
+            "sha256": "756b0c4a81010bbe78641777ba827bb8c0c1e7073f2536f7750cf8d188bf3a24",
+            "approved_png_sha256": "7b83d1e12b7233a64916086f382efc65fe0f1edf7951bca01390ce84835dc657",
+            "changed_pixels_from_approved_png": 302446
+          }
         },
         "mongmong": {
-          "scene": "application_mongmong_scene.png",
+          "scene": "application_mongmong_scene.webp",
           "approved_screen_reference": "approved_full_screens/application_mongmong_approved.png",
           "scene_size_px": [
             882,
             494
-          ]
+          ],
+          "runtime_webp": {
+            "lossless": false,
+            "size_bytes": 108670,
+            "sha256": "3db314178f224194ae61b3ea6285968d56ba027cad51c5047415e627babe1535",
+            "approved_png_sha256": "6a61072f3ea1b347fdf167b3a65f8e2ab13ff5d563ace9d777d68d08d1cae32d",
+            "changed_pixels_from_approved_png": 303464
+          }
         }
       }
     }

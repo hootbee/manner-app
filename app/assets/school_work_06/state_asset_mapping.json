@@ -17,7 +17,7 @@
       "explanation_type": "detailed",
       "assets": {
         "dangdang": {
-          "scene": "basic_dangdang_scene.png",
+          "scene": "basic_dangdang_scene.webp",
           "approved_screen_reference": "approved_full_screens/basic_dangdang_approved.png",
           "scene_size_px": [
             881,
@@ -31,10 +31,17 @@
           ],
           "source_filename": "school_work_06_basic_dangdang_initial.png",
           "source_sha256": "4cd0f7f290fce7dadd3dfc6bb00b19c6d00fc5cab46890cb3eb107290c347019",
-          "source_status": "verified_exact_sha256"
+          "source_status": "verified_exact_sha256",
+          "runtime_webp": {
+            "lossless": false,
+            "size_bytes": 134642,
+            "sha256": "727f4da557bb5d8349bf0ed0b0403769cb9372a9e4f130357ea0e80a6e2de022",
+            "approved_png_sha256": "f0689b899105a625d054497bef07196be2bc8693e2998343ac8d03c46a383196",
+            "changed_pixels_from_approved_png": 368464
+          }
         },
         "nyangnyang": {
-          "scene": "basic_nyangnyang_scene.png",
+          "scene": "basic_nyangnyang_scene.webp",
           "approved_screen_reference": "approved_full_screens/basic_nyangnyang_approved.png",
           "scene_size_px": [
             881,
@@ -48,10 +55,17 @@
           ],
           "source_filename": "school_work_06_basic_nyangnyang_final.png",
           "source_sha256": "0fd19e97e0a5685554988fff75a35523fa3afd3bec70ecc9a55397aeacfee9c7",
-          "source_status": "verified_exact_sha256"
+          "source_status": "verified_exact_sha256",
+          "runtime_webp": {
+            "lossless": false,
+            "size_bytes": 136670,
+            "sha256": "d674dd5243295f360a22fec110b799ac6f253d53e0d2ae8bc83623a432786993",
+            "approved_png_sha256": "924d9c0009ebaf5cc159d4e3676093d7acfb02074b2d8d4f423f0045e9e2367b",
+            "changed_pixels_from_approved_png": 366735
+          }
         },
         "mongmong": {
-          "scene": "basic_mongmong_scene.png",
+          "scene": "basic_mongmong_scene.webp",
           "approved_screen_reference": "approved_full_screens/basic_mongmong_approved.png",
           "scene_size_px": [
             881,
@@ -65,7 +79,14 @@
           ],
           "source_filename": "school_work_06_basic_mongmong_final.png",
           "source_sha256": "cc57679750bfd772f0b9a25e3aea3c05dfc4ccf5ef05633c72d4d944f7d270fd",
-          "source_status": "verified_exact_sha256"
+          "source_status": "verified_exact_sha256",
+          "runtime_webp": {
+            "lossless": false,
+            "size_bytes": 139570,
+            "sha256": "aaf13a27554594539d7096c91b4a804693aca7a1f1e59706aa4a458c0890c4e1",
+            "approved_png_sha256": "062375e04c562746241310a1289620ec8d7f939c6de2b73388d02172152d0fca",
+            "changed_pixels_from_approved_png": 368010
+          }
         }
       },
       "question": "팀원들과 약속한 시간에 늦지 않기 위해 어떻게 계획하는 것이 가장 적절할까요?",
@@ -103,7 +124,7 @@
       "explanation_type": "brief",
       "assets": {
         "dangdang": {
-          "scene": "application_dangdang_scene.png",
+          "scene": "application_dangdang_scene.webp",
           "approved_screen_reference": "approved_full_screens/application_dangdang_approved.png",
           "scene_size_px": [
             881,
@@ -117,10 +138,17 @@
           ],
           "source_filename": "school_work_06_application_dangdang_initial.png",
           "source_sha256": "3374a1dbf603b46434d5622f5a6c4b63c6604be5efc10939e38b02ac13770d10",
-          "source_status": "verified_exact_sha256"
+          "source_status": "verified_exact_sha256",
+          "runtime_webp": {
+            "lossless": true,
+            "size_bytes": 172562,
+            "sha256": "886866c35af2b8b64264a0f421a5387580922aacac3fbefa208c40863b477e6e",
+            "approved_png_sha256": "514c90d35c7fad83854cc49447b3011338556527c613b7d3034fffc770f4525b",
+            "changed_pixels_from_approved_png": 0
+          }
         },
         "nyangnyang": {
-          "scene": "application_nyangnyang_scene.png",
+          "scene": "application_nyangnyang_scene.webp",
           "approved_screen_reference": "approved_full_screens/application_nyangnyang_approved.png",
           "scene_size_px": [
             881,
@@ -134,10 +162,17 @@
           ],
           "source_filename": "school_work_06_application_nyangnyang_final.png",
           "source_sha256": "4fe8971012964b2a23aadacbab7b6c0b594ae4e0ca7d35a2326509e6c8567707",
-          "source_status": "verified_exact_sha256"
+          "source_status": "verified_exact_sha256",
+          "runtime_webp": {
+            "lossless": true,
+            "size_bytes": 173204,
+            "sha256": "e5c116a2bd980cf4f18b3bb5451830aa5624bda0c77721aeee762ff123757d70",
+            "approved_png_sha256": "88fb8420585c4084ddc1a04721bad8534f1a5a2d721df2f60ab3760105870d70",
+            "changed_pixels_from_approved_png": 0
+          }
         },
         "mongmong": {
-          "scene": "application_mongmong_scene.png",
+          "scene": "application_mongmong_scene.webp",
           "approved_screen_reference": "approved_full_screens/application_mongmong_approved.png",
           "scene_size_px": [
             881,
@@ -151,7 +186,14 @@
           ],
           "source_filename": "school_work_06_application_mongmong_final.png",
           "source_sha256": "a2b7a22f5b629fc3ac77ad8571d7b9f403723bc2935b76f2e9f78319bee3f369",
-          "source_status": "verified_exact_sha256"
+          "source_status": "verified_exact_sha256",
+          "runtime_webp": {
+            "lossless": true,
+            "size_bytes": 174410,
+            "sha256": "4307cfa75aa7d8a1994b65c396907e49146bef6575bbe868f4322ecf3d7da620",
+            "approved_png_sha256": "e1c8ef967ed26ac61b90b9f8ea05375cf5821e37ccc0b62493cf197e8a885b77",
+            "changed_pixels_from_approved_png": 0
+          }
         }
       },
       "question": "약속한 업무 마감 시간을 지키기 어렵다는 사실을 미리 알게 되었다면 어떻게 전달하는 것이 가장 적절할까요?",

@@ -154,7 +154,7 @@ void main() {
         };
         expect(
           imagePath,
-          endsWith('${app ? 'application' : 'basic'}_05_${id}_scene.png'),
+          endsWith('${app ? 'application' : 'basic'}_05_${id}_scene.webp'),
         );
         final stage = app ? 'application' : 'basic';
         t.view.physicalSize = const Size(390, 1120);
@@ -240,7 +240,7 @@ void main() {
           final image = t.widget<Image>(diagram);
           expect(
             (image.image as AssetImage).assetName,
-            'assets/digital05/assets/explanation/application_05_context_diagram.png',
+            'assets/digital05/assets/explanation/application_05_context_diagram.webp',
           );
           expect(image.fit, BoxFit.contain);
           final ordered = [

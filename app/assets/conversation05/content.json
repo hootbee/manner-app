@@ -14,9 +14,9 @@
       450
     ],
     "images": {
-      "dang": "assets/basic_dang_scene.png",
-      "nyang": "assets/basic_nyang_scene.png",
-      "mong": "assets/basic_mong_scene.png"
+      "dang": "assets/basic_dang_scene.webp",
+      "nyang": "assets/basic_nyang_scene.webp",
+      "mong": "assets/basic_mong_scene.webp"
     },
     "hints": [
       "친한 친구의 의견이라고 해서 반드시 동의해야 할까요?",
@@ -65,9 +65,9 @@
       450
     ],
     "images": {
-      "dang": "assets/application_dang_scene.png",
-      "nyang": "assets/application_nyang_scene.png",
-      "mong": "assets/application_mong_scene.png"
+      "dang": "assets/application_dang_scene.webp",
+      "nyang": "assets/application_nyang_scene.webp",
+      "mong": "assets/application_mong_scene.webp"
     },
     "hints": [
       "농담하는 친구는 웃고 있지만 농담을 듣는 친구의 표정은 어떤가요?",

@@ -12,9 +12,9 @@
     ]
   },
   "sprite": {
-    "source_file": "runtime/luggage/suitcase_approved_cutout_185x277.png",
+    "source_file": "runtime/luggage/suitcase_approved_cutout_185x277.webp",
     "render_scale": 1.479768786,
-    "canvas_alpha_sprite": "runtime/luggage/suitcase_drag_sprite_274x410.png",
+    "canvas_alpha_sprite": "runtime/luggage/suitcase_drag_sprite_274x410.webp",
     "anchor": "visual_alpha_bbox_center",
     "initial_visual_bbox": [
       567,
@@ -77,7 +77,7 @@
     },
     "render_scale_from_source": 1.479768786,
     "render_scale_pre_scaled_sprite": 1.0,
-    "preferred_flutter_asset": "runtime/luggage/suitcase_drag_sprite_274x410.png",
+    "preferred_flutter_asset": "runtime/luggage/suitcase_drag_sprite_274x410.webp",
     "render_in_canvas": {
       "scene_canvas_px": [
         1536,

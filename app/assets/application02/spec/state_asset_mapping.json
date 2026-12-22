@@ -5,47 +5,47 @@
     1024
   ],
   "layers_back_to_front": [
-    "runtime/background/scene_background.png",
+    "runtime/background/scene_background.webp",
     "runtime/passengers/remain/* (fixed 5 individual sprite layers)",
     "runtime/passengers/exit/* (only until exiting ends)",
-    "runtime/characters/<selection>.png",
+    "runtime/characters/<selection>.webp",
     "Flutter native feedback/popup"
   ],
   "assets": {
-    "background": "runtime/background/scene_background.png",
+    "background": "runtime/background/scene_background.webp",
     "characters": {
-      "dangdang": "runtime/characters/character_dangdang.png",
-      "nyangnyang": "runtime/characters/character_nyangnyang.png",
-      "mongmong": "runtime/characters/character_mongmong.png"
+      "dangdang": "runtime/characters/character_dangdang.webp",
+      "nyangnyang": "runtime/characters/character_nyangnyang.webp",
+      "mongmong": "runtime/characters/character_mongmong.webp"
     },
     "exit_passengers": {
-      "exit_office": "runtime/passengers/exit/exit_office.png",
-      "exit_tote": "runtime/passengers/exit/exit_tote.png",
-      "exit_backpack": "runtime/passengers/exit/exit_backpack.png",
-      "exit_woman": "runtime/passengers/exit/exit_woman.png",
-      "exit_man": "runtime/passengers/exit/exit_man.png"
+      "exit_office": "runtime/passengers/exit/exit_office.webp",
+      "exit_tote": "runtime/passengers/exit/exit_tote.webp",
+      "exit_backpack": "runtime/passengers/exit/exit_backpack.webp",
+      "exit_woman": "runtime/passengers/exit/exit_woman.webp",
+      "exit_man": "runtime/passengers/exit/exit_man.webp"
     },
     "remaining_passengers": {
-      "remain_hoodie": "runtime/passengers/remain/remain_hoodie.png",
-      "remain_phone": "runtime/passengers/remain/remain_phone.png",
-      "remain_glasses": "runtime/passengers/remain/remain_glasses.png",
-      "remain_man_glasses": "runtime/passengers/remain/remain_man_glasses.png",
-      "remain_man_shirt": "runtime/passengers/remain/remain_man_shirt.png"
+      "remain_hoodie": "runtime/passengers/remain/remain_hoodie.webp",
+      "remain_phone": "runtime/passengers/remain/remain_phone.webp",
+      "remain_glasses": "runtime/passengers/remain/remain_glasses.webp",
+      "remain_man_glasses": "runtime/passengers/remain/remain_man_glasses.webp",
+      "remain_man_shirt": "runtime/passengers/remain/remain_man_shirt.webp"
     },
     "exit_walking_variants": {
-      "exit_office": "runtime/passengers/exit/exit_office_walk_b.png",
-      "exit_tote": "runtime/passengers/exit/exit_tote_walk_b.png",
-      "exit_backpack": "runtime/passengers/exit/exit_backpack_walk_b.png",
-      "exit_woman": "runtime/passengers/exit/exit_woman_walk_b.png",
-      "exit_man": "runtime/passengers/exit/exit_man_walk_b.png"
+      "exit_office": "runtime/passengers/exit/exit_office_walk_b.webp",
+      "exit_tote": "runtime/passengers/exit/exit_tote_walk_b.webp",
+      "exit_backpack": "runtime/passengers/exit/exit_backpack_walk_b.webp",
+      "exit_woman": "runtime/passengers/exit/exit_woman_walk_b.webp",
+      "exit_man": "runtime/passengers/exit/exit_man_walk_b.webp"
     },
     "passenger_animation_spec": "spec/passenger_animation.json",
     "preview_qa_only": [
-      "preview/01_initial.png",
-      "preview/02_step1_success.png",
-      "preview/03_passengers_exiting.png",
-      "preview/04_step2_ready.png",
-      "preview/05_final_success.png"
+      "preview/01_initial.webp",
+      "preview/02_step1_success.webp",
+      "preview/03_passengers_exiting.webp",
+      "preview/04_step2_ready.webp",
+      "preview/05_final_success.webp"
     ]
   },
   "stages": {
@@ -400,18 +400,18 @@
   "art_revision": {
     "initial_exit_pose": "waiting/standing; no movement until passengers_exiting",
     "waiting_assets": [
-      "runtime/passengers/exit/exit_office_waiting.png",
-      "runtime/passengers/exit/exit_tote_waiting.png",
-      "runtime/passengers/exit/exit_backpack_waiting.png",
-      "runtime/passengers/exit/exit_woman.png",
-      "runtime/passengers/exit/exit_man.png"
+      "runtime/passengers/exit/exit_office_waiting.webp",
+      "runtime/passengers/exit/exit_tote_waiting.webp",
+      "runtime/passengers/exit/exit_backpack_waiting.webp",
+      "runtime/passengers/exit/exit_woman.webp",
+      "runtime/passengers/exit/exit_man.webp"
     ],
     "retained_riders": "same sprites and anchors in initial, step1_success, exiting, step2_ready, final_success",
     "reboarding_pocket": [
       475,
       835
     ],
-    "rendering": "scene composed dynamically; preview/*.png are QA references, not runtime layers",
+    "rendering": "scene composed dynamically; preview/*.webp are QA references, not runtime layers",
     "reboarding_pocket_scale": 0.58
   },
   "gesture_and_snap_v6": "spec/drag_zones.json -> drop_acceptance_v6; on accepted correct drop animate snap, then change state. Wrong/invalid retain previous common behavior.",

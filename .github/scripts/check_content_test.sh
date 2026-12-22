@@ -44,6 +44,18 @@ run "스키마 위반 (모르는 속성)" "$root" "$work/extra.json"
 [ "$status" -ne 0 ]; check "실패" $?
 grep -q 'must NOT have additional properties' "$work/out"; check "ajv가 알림" $?
 
+# choice 보기 key는 필수이고(ajv), 이전 파일에 있던 key는 지울 수 없다(validate_content, ADR 0011 §3).
+jq '(.scenarios[] | select(.id == "A-umbrella-01") | .options[0]) |= del(.key)' "$root/$real" > "$work/no-key.json"
+run "choice 보기에 key 없음" "$root" "$work/no-key.json"
+[ "$status" -ne 0 ]; check "실패" $?
+grep -q "must have required property 'key'" "$work/out"; check "ajv가 알림" $?
+
+jq '.version += 1 | (.scenarios[] | select(.id == "A-umbrella-01") | .options[0].key) = "renamed"' "$root/$real" > "$work/renamed-key.json"
+first_key=$(jq -r '.scenarios[] | select(.id == "A-umbrella-01") | .options[0].key' "$root/$real")
+run "choice 보기 key를 바꿈" "$root" "$work/renamed-key.json" "$real"
+[ "$status" -eq 1 ]; check "종료 코드 1" $?
+grep -q "사라진 key: A-umbrella-01 보기 $first_key" "$work/out"; check "출력에 사라진 key가 있음" $?
+
 # 출처는 늘 pipeline/sources/sources.json과 대조한다(ADR 0009 §6, 작업 A4).
 jq '(.scenarios[] | select(.id == "A-stairs") | .evidence.sources[0].url) = "https://example.test/other"' \
   "$root/$real" > "$work/other-url.json"

@@ -75,7 +75,7 @@ void main() {
               MannerPartner.cat => 'nyangnyang',
               MannerPartner.dog => 'dangdang',
               MannerPartner.monkey => 'mongmong',
-            }}.png',
+            }}.webp',
           );
           final size = t.getSize(scene);
           expect(size.width / size.height, closeTo(976 / 397, .00001));

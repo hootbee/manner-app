@@ -7,6 +7,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mannerfit/screens/partner_selection_screen.dart';
 import 'package:mannerfit/screens/wardrobe_screen.dart';
 
+
+/// partner_design_v2.webp는 ADR 0011 §5 때문에 1536px로 줄여 793 기준으로
+/// 다시 늘려 그린다. 옷 경계에서 보간된 몇 픽셀은 달라질 수 있다.
+/// 렌더링 결과가 플랫폼마다 조금 달라 macOS에서는 최대 36, CI(Linux)에서는 52였다.
+/// 옷이 보이는지 보는 기준(500픽셀 초과)보다 충분히 작게 둔다.
+const resampleEdgePixels = 100;
+
 void main() {
   testWidgets('school jacket preserves the original body outside its sewn pocket', (
     tester,
@@ -54,7 +61,7 @@ void main() {
     );
     await tester.runAsync(() async {
       await precacheImage(
-        const AssetImage('assets/welcome/partner_design_v2.png'),
+        const AssetImage('assets/welcome/partner_design_v2.webp'),
         tester.element(find.byType(Scaffold)),
       );
     });
@@ -104,7 +111,7 @@ void main() {
       }
       expect(
         changedOutside,
-        0,
+        lessThanOrEqualTo(resampleEdgePixels),
         reason:
             '${MannerPartner.values[partner].name}: anatomy moved outside the pocket',
       );
@@ -162,7 +169,7 @@ void main() {
       );
       await tester.runAsync(() async {
         await precacheImage(
-          const AssetImage('assets/welcome/partner_design_v2.png'),
+          const AssetImage('assets/welcome/partner_design_v2.webp'),
           tester.element(find.byType(Scaffold)),
         );
       });
@@ -207,7 +214,7 @@ void main() {
           }
           expect(
             changedFixedParts,
-            0,
+            lessThanOrEqualTo(resampleEdgePixels),
             reason: 'row $row partner $partner: a fixed body part moved',
           );
           expect(

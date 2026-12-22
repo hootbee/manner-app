@@ -13,9 +13,9 @@
   ],
   "correct_grip": {
     "hand_sprites": {
-      "dangdang": "runtime/characters/dangdang/correct_grasp_hand_FRONT_1536x1024.png",
-      "nyangnyang": "runtime/characters/nyangnyang/correct_grasp_hand_FRONT_1536x1024.png",
-      "mongmong": "runtime/characters/mongmong/correct_grasp_hand_FRONT_1536x1024.png"
+      "dangdang": "runtime/characters/dangdang/correct_grasp_hand_FRONT_1536x1024.webp",
+      "nyangnyang": "runtime/characters/nyangnyang/correct_grasp_hand_FRONT_1536x1024.webp",
+      "mongmong": "runtime/characters/mongmong/correct_grasp_hand_FRONT_1536x1024.webp"
     },
     "wrist_to_palm_anchor_scene_px": {
       "dangdang": [

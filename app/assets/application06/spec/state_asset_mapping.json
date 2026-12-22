@@ -3,9 +3,9 @@
   "problem_id": "MANNERS_TRANSIT_06_APPLICATION",
   "scene_mode": "character_specific_completed_scene_png",
   "selected_character_scene_map": {
-    "mongmong": "assets/scenes/scene_mongmong.png",
-    "nyangnyang": "assets/scenes/scene_nyangnyang.png",
-    "dangdang": "assets/scenes/scene_dangdang.png"
+    "mongmong": "assets/scenes/scene_mongmong.webp",
+    "nyangnyang": "assets/scenes/scene_nyangnyang.webp",
+    "dangdang": "assets/scenes/scene_dangdang.webp"
   },
   "selected_character_name_map": {
     "mongmong": "몽몽이",

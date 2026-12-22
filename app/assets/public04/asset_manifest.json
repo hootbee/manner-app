@@ -20,7 +20,7 @@
   },
   "assets": [
     {
-      "relative_path": "assets/basic/basic_dang_scene.png",
+      "relative_path": "assets/basic/basic_dang_scene.webp",
       "character_id": "dang",
       "character": "댕댕이",
       "question_stage": "basic",
@@ -54,18 +54,25 @@
         1024,
         1536
       ],
-      "asset_sha256": "d1d9972263761b8105375ddbd4555e10db08b617bf8f1f440996235d9425a05b",
-      "asset_rgb_sha256": "39b4d25d28c588b74e0e7a84ee27749644231fb8794c3a536bef188a6df9b31a",
-      "asset_rgba_sha256": "3a95328c5b59e9305ae357facf4ff16ed7745e3d05a34cadb2ac79eb4c045554",
+      "asset_sha256": "a5581de0b4b9db7013ec9258ea084fcc8e4b037a1ba1c5d51861d5d3ed4fa28e",
+      "asset_rgb_sha256": "dfcd26c72e0c994ce772e446a155e0da3907d63f45ece703676a65fc64a46d5b",
+      "asset_rgba_sha256": "9c28bb10f29bdcddce2547cd7b7239ec0d29df54fa3de1ddcc4819399d414aee",
       "rgb_changed_pixels": 0,
       "rgb_match_pct": 100.0,
       "runtime": true,
       "border_included": true,
       "rounded_corners_baked_in": true,
-      "transparent": false
+      "transparent": false,
+      "runtime_webp": {
+        "lossless": false,
+        "size_bytes": 144496,
+        "sha256": "a5581de0b4b9db7013ec9258ea084fcc8e4b037a1ba1c5d51861d5d3ed4fa28e",
+        "approved_png_sha256": "d1d9972263761b8105375ddbd4555e10db08b617bf8f1f440996235d9425a05b",
+        "changed_pixels_from_approved_png": 395794
+      }
     },
     {
-      "relative_path": "assets/basic/basic_nyang_scene.png",
+      "relative_path": "assets/basic/basic_nyang_scene.webp",
       "character_id": "nyang",
       "character": "냥냥이",
       "question_stage": "basic",
@@ -99,18 +106,25 @@
         1024,
         1536
       ],
-      "asset_sha256": "50010a1b952bf9ff3108adec19335390256f850702828c190f207d788e7799d1",
-      "asset_rgb_sha256": "25f1c31e725426899d2d99f8c85781c6f46aead19dc5c1873c0eb53017c00317",
-      "asset_rgba_sha256": "e52b95db81763cd61f04a5f351c1c27a714225a5baf0128e81680e7c039e35b1",
+      "asset_sha256": "64d3c92301b5bd286082c13893730c9175c36f8aefbaddbe9795e3a0af9e3dc9",
+      "asset_rgb_sha256": "0b923f2eedc3874dbdcbf6e294f8c7136ca7f0aabe7d4d7c9b2d43099c10e6ee",
+      "asset_rgba_sha256": "b2e014f136c115cbc8cce15dd289b0f4f6aa40f39086023df2e016b761158372",
       "rgb_changed_pixels": 0,
       "rgb_match_pct": 100.0,
       "runtime": true,
       "border_included": true,
       "rounded_corners_baked_in": true,
-      "transparent": false
+      "transparent": false,
+      "runtime_webp": {
+        "lossless": false,
+        "size_bytes": 151426,
+        "sha256": "64d3c92301b5bd286082c13893730c9175c36f8aefbaddbe9795e3a0af9e3dc9",
+        "approved_png_sha256": "50010a1b952bf9ff3108adec19335390256f850702828c190f207d788e7799d1",
+        "changed_pixels_from_approved_png": 395056
+      }
     },
     {
-      "relative_path": "assets/basic/basic_mong_scene.png",
+      "relative_path": "assets/basic/basic_mong_scene.webp",
       "character_id": "mong",
       "character": "몽몽이",
       "question_stage": "basic",
@@ -144,18 +158,25 @@
         1024,
         1536
       ],
-      "asset_sha256": "cbb454f972db3387c4998068f50601728334921ccbf2540cb4e2841b6529a8de",
-      "asset_rgb_sha256": "e4c32a7c90d889da5881cae97eefc403ca6c45b431f8c6ff7d263a8eda867d1d",
-      "asset_rgba_sha256": "b25aa39ab498688209a52c078476b0172ab8cbb5dd0cf714ace6079bd2bca9c5",
+      "asset_sha256": "79b36d0a0d8f0f134a323d8fe35a517b4820b18653fad571720e2d15e2e6ee97",
+      "asset_rgb_sha256": "67fcb770ef296eca0c726b656ded52e8df4ac96145c1952ffec8977deae7eaec",
+      "asset_rgba_sha256": "8bcf9757c36e1d07763e916b6f28aee6f7f00dc8d59574782f6d0ca92eae5e9a",
       "rgb_changed_pixels": 0,
       "rgb_match_pct": 100.0,
       "runtime": true,
       "border_included": true,
       "rounded_corners_baked_in": true,
-      "transparent": false
+      "transparent": false,
+      "runtime_webp": {
+        "lossless": false,
+        "size_bytes": 154624,
+        "sha256": "79b36d0a0d8f0f134a323d8fe35a517b4820b18653fad571720e2d15e2e6ee97",
+        "approved_png_sha256": "cbb454f972db3387c4998068f50601728334921ccbf2540cb4e2841b6529a8de",
+        "changed_pixels_from_approved_png": 395421
+      }
     },
     {
-      "relative_path": "assets/application/application_dang_scene.png",
+      "relative_path": "assets/application/application_dang_scene.webp",
       "character_id": "dang",
       "character": "댕댕이",
       "question_stage": "application",
@@ -189,7 +210,7 @@
         1024,
         1536
       ],
-      "asset_sha256": "6ccd3c905b94875cfa0c870abfc64127959960fe1417540b8dccc05b9bddc479",
+      "asset_sha256": "ea843860c5f8dd995ae560cdb2f5d771ff88b4195bb685b97b3bdda4b274ad0e",
       "asset_rgb_sha256": "daa6394fbaab0b0185468d8f01d4dfd1838b7958b9d5b2feb638dd952729cd08",
       "asset_rgba_sha256": "fd8286994395b6b4b89b1cf0a3fa406325851c6ef37bbe1fcb70a85e60947a66",
       "rgb_changed_pixels": 0,
@@ -197,10 +218,17 @@
       "runtime": true,
       "border_included": true,
       "rounded_corners_baked_in": true,
-      "transparent": false
+      "transparent": false,
+      "runtime_webp": {
+        "lossless": true,
+        "size_bytes": 201638,
+        "sha256": "ea843860c5f8dd995ae560cdb2f5d771ff88b4195bb685b97b3bdda4b274ad0e",
+        "approved_png_sha256": "6ccd3c905b94875cfa0c870abfc64127959960fe1417540b8dccc05b9bddc479",
+        "changed_pixels_from_approved_png": 0
+      }
     },
     {
-      "relative_path": "assets/application/application_nyang_scene.png",
+      "relative_path": "assets/application/application_nyang_scene.webp",
       "character_id": "nyang",
       "character": "냥냥이",
       "question_stage": "application",
@@ -234,7 +262,7 @@
         1024,
         1536
       ],
-      "asset_sha256": "3659b6e14fbab78b6a3f80510962f4a0e3a161d0651e60090f8412bf913d1db3",
+      "asset_sha256": "d8a9a9e0d858d679bef189c22edcb287a380c8bb77202354ab8203a42825bbd2",
       "asset_rgb_sha256": "b0e01240dfb6854df0c2f1710dde743ffa2bb6b21550e5692b8982f979e5eb41",
       "asset_rgba_sha256": "2f1e8058ef0d004d05799191ed1e622b9c90f8a64232debbc4c83f41b9ca8c17",
       "rgb_changed_pixels": 0,
@@ -242,10 +270,17 @@
       "runtime": true,
       "border_included": true,
       "rounded_corners_baked_in": true,
-      "transparent": false
+      "transparent": false,
+      "runtime_webp": {
+        "lossless": true,
+        "size_bytes": 209360,
+        "sha256": "d8a9a9e0d858d679bef189c22edcb287a380c8bb77202354ab8203a42825bbd2",
+        "approved_png_sha256": "3659b6e14fbab78b6a3f80510962f4a0e3a161d0651e60090f8412bf913d1db3",
+        "changed_pixels_from_approved_png": 0
+      }
     },
     {
-      "relative_path": "assets/application/application_mong_scene.png",
+      "relative_path": "assets/application/application_mong_scene.webp",
       "character_id": "mong",
       "character": "몽몽이",
       "question_stage": "application",
@@ -279,7 +314,7 @@
         1024,
         1536
       ],
-      "asset_sha256": "7feb20d679e8e516ea7f27d675f965dcb9a9c75d8f7d4e1ba3f7f91814bf63e3",
+      "asset_sha256": "8881809c6df277cb2eb5aed12ac2aa36358d276b67ff5c4d3c157bcb6548c383",
       "asset_rgb_sha256": "4a962a7cb6a2008ed4ba1d44e47b3c8052169edd545f7deef372b9650b7c4f1f",
       "asset_rgba_sha256": "08ddbd9028b311c344b74ab2ee8a3e3c6205ce88ed0d4a14e9f2fd35ae7613c5",
       "rgb_changed_pixels": 0,
@@ -287,7 +322,14 @@
       "runtime": true,
       "border_included": true,
       "rounded_corners_baked_in": true,
-      "transparent": false
+      "transparent": false,
+      "runtime_webp": {
+        "lossless": true,
+        "size_bytes": 212538,
+        "sha256": "8881809c6df277cb2eb5aed12ac2aa36358d276b67ff5c4d3c157bcb6548c383",
+        "approved_png_sha256": "7feb20d679e8e516ea7f27d675f965dcb9a9c75d8f7d4e1ba3f7f91814bf63e3",
+        "changed_pixels_from_approved_png": 0
+      }
     }
   ]
 }

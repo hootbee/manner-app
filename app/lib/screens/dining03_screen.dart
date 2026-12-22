@@ -315,7 +315,7 @@ class _Dining03ScreenState extends State<Dining03Screen> {
         },
         'profiles': {
           for (final id in ['dog', 'cat', 'monkey'])
-            id: 'assets/subway01/${id}_thinking.png',
+            id: 'assets/subway01/${id}_thinking.webp',
         },
       },
     );
@@ -505,7 +505,7 @@ class _Dining03ScreenState extends State<Dining03Screen> {
                     stage: hint,
                     hintMessages: basicHints,
                     fitLongestMessage: true,
-                    profileAsset: 'assets/subway01/${species}_thinking.png',
+                    profileAsset: 'assets/subway01/${species}_thinking.webp',
                   ),
                   if (hint == 1)
                     TextButton(

@@ -4,13 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mannerfit/backend.dart';
+import 'package:mannerfit/fake/fake_backend.dart';
 import 'package:mannerfit/screens/home_screen.dart';
-import 'package:mannerfit/screens/transport_lesson_screen.dart';
+import 'package:mannerfit/screens/session_screen.dart';
 import 'package:mannerfit/screens/partner_selection_screen.dart';
 import 'package:mannerfit/screens/partner_growth_screen.dart';
-import 'package:mannerfit/screens/daily_mission_progress.dart';
 
 void main() {
+  setUp(() => backend = FakeBackend());
   const output = String.fromEnvironment('CAPTURE_DIR');
   final capture = GlobalKey();
   Future<void> mount(
@@ -63,47 +65,6 @@ void main() {
     });
   }
 
-  test('mission states and remaining counts', () {
-    expect(const DailyMissionProgress().action, '시작하기');
-    expect(
-      const DailyMissionProgress(completed: 4).encouragement,
-      contains('6문제'),
-    );
-    expect(const DailyMissionProgress(completed: 10).isComplete, isTrue);
-    expect(const DailyMissionProgress(completed: 10).timeAt(9), '오전 09:09');
-  });
-  for (final count in [0, 4, 10]) {
-    testWidgets('main $count/10 defaults folded, expands records and folds', (
-      tester,
-    ) async {
-      final p = DailyMissionProgress(completed: count);
-      await mount(tester, HomeScreen(partner: MannerPartner.dog, progress: p));
-      expect(find.text('학습 기록 펼치기'), findsOneWidget);
-      expect(find.text(p.action), findsOneWidget);
-      expect(find.text(p.encouragement), findsOneWidget);
-      expect(find.text('$count / 10'), findsOneWidget);
-      await shot(tester, 'home_${count}_collapsed');
-      await tester.ensureVisible(find.text('학습 기록 펼치기'));
-      await tester.tap(find.text('학습 기록 펼치기'));
-      await tester.pumpAndSettle();
-      if (count == 0) {
-        expect(find.textContaining('아직 학습 기록이 없어요.'), findsOneWidget);
-      } else {
-        expect(find.text(p.titleAt(0)), findsOneWidget);
-        await tester.ensureVisible(find.text(p.titleAt(0)));
-        await tester.tap(find.text(p.titleAt(0)));
-        await tester.pumpAndSettle();
-        expect(find.text('1번 문제 완료 · 오전 08:24'), findsOneWidget);
-      }
-      await shot(tester, 'home_${count}_expanded');
-      await tester.ensureVisible(find.text('학습 기록 접기'));
-      await tester.tap(find.text('학습 기록 접기'));
-      await tester.pumpAndSettle();
-      expect(find.text('학습 기록 펼치기'), findsOneWidget);
-      expect(tester.takeException(), isNull);
-      await tester.pumpWidget(const SizedBox());
-    });
-  }
   for (final partner in MannerPartner.values) {
     testWidgets('${partner.name} growth and selection lead home', (
       tester,
@@ -157,20 +118,8 @@ void main() {
     );
     await tester.ensureVisible(find.text('시작하기'));
     await tester.tap(find.text('시작하기'));
-    // The dedicated lesson loads JSON and decodes assets outside the fake clock.
-    for (
-      var i = 0;
-      i < 400 && find.byKey(const Key('subway01-ready')).evaluate().isEmpty;
-      i++
-    ) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 25)),
-      );
-      await tester.pump(const Duration(milliseconds: 10));
-    }
-    expect(find.byKey(const Key('subway01-ready')), findsOneWidget);
     await tester.pumpAndSettle();
-    expect(find.byType(TransportLessonScreen), findsOneWidget);
+    expect(find.byType(SessionScreen), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
   });

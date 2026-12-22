@@ -7,6 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../tool/check_assets.dart' show webpSize;
 import 'package:mannerfit/screens/choice_lesson_state.dart';
 import 'package:mannerfit/screens/action_drag_state.dart';
 import 'package:mannerfit/screens/lesson_explanation_content.dart';
@@ -133,10 +135,10 @@ void main() {
         for (final pose in Subway03Pose.values) {
           final path = art.asset(partner, pose);
           expect(path, isNot(contains('REVIEW_REQUIRED')));
-          final png = ByteData.sublistView(File(path).readAsBytesSync());
-          expect(png.getUint32(16), 1254);
-          expect(png.getUint32(20), 1254);
-          expect(png.getUint8(25), 6);
+          // 에셋은 webp다(ADR 0011 §5). 1254×1254이고 알파가 있어야 한다.
+          final bytes = File(path).readAsBytesSync();
+          expect(webpSize(bytes), (w: 1254, h: 1254));
+          expect(webpHasAlpha(bytes), isTrue);
           final m = art.sprite(partner, pose),
               r = art.rect(partner, pose),
               k = art.scale(partner, pose);
@@ -155,7 +157,7 @@ void main() {
           expect(b.bottom, lessThanOrEqualTo(1024));
         }
       }
-      expect(backgrounds, {'assets/subway03/background.png'});
+      expect(backgrounds, {'assets/subway03/background.webp'});
     },
   );
 
@@ -519,3 +521,10 @@ void main() {
     });
   }
 }
+
+/// VP8X는 알파 깃발(0x10), VP8L은 알파 힌트 비트, 손실 VP8만이면 알파가 없다.
+bool webpHasAlpha(Uint8List b) => switch (String.fromCharCodes(b, 12, 16)) {
+  'VP8X' => b[20] & 0x10 != 0,
+  'VP8L' => (b[24] >> 4) & 1 == 1,
+  _ => false,
+};

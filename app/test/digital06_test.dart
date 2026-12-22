@@ -161,7 +161,7 @@ void main() {
         };
         expect(
           imagePath,
-          endsWith('${app ? 'application' : 'basic'}_06_${id}_scene.png'),
+          endsWith('${app ? 'application' : 'basic'}_06_${id}_scene.webp'),
         );
         final stage = app ? 'application' : 'basic';
         t.view.physicalSize = const Size(390, 1120);

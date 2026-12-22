@@ -117,10 +117,16 @@ class CommonResultPopup extends StatefulWidget {
 
 class _CommonResultPopupState extends State<CommonResultPopup>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _confetti = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 950),
-  );
+  late final AnimationController _confetti;
+  @override
+  void initState() {
+    super.initState();
+    _confetti = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 950),
+    );
+  }
+
   bool _started = false;
   @override
   void didChangeDependencies() {
@@ -214,7 +220,7 @@ class _CommonResultPopupState extends State<CommonResultPopup>
                               width: 1024,
                               height: 1024,
                               child: Image.asset(
-                                'assets/result_popup/characters/${who}_${widget.correct ? 'correct' : 'wrong'}.png',
+                                'assets/result_popup/characters/${who}_${widget.correct ? 'correct' : 'wrong'}.webp',
                                 key: const Key('popup-character'),
                                 excludeFromSemantics: true,
                                 fit: BoxFit.contain,

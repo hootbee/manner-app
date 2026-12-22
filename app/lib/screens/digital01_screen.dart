@@ -62,7 +62,7 @@ ChoiceLessonData digital01Choice(Map<String, dynamic> data, bool app) {
       },
       'profiles': {
         for (final id in ['dog', 'cat', 'monkey'])
-          id: 'assets/subway01/${id}_thinking.png',
+          id: 'assets/subway01/${id}_thinking.webp',
       },
     },
   );

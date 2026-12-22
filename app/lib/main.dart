@@ -1,15 +1,29 @@
-import 'screens/lesson_result_audio.dart';
-import 'screens/common_result_popup.dart';
+import 'dart:async';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'backend.dart';
 import 'fake/fake_backend.dart';
+import 'fake/preview_topic_completion.dart';
+import 'fake/topic_reward_storage.dart';
 import 'firebase_options.dart';
 import 'live/live_backend.dart';
 import 'logged_backend.dart';
+import 'screens/activity_preview.dart';
+import 'screens/activity_screen.dart';
+import 'screens/common_result_popup.dart';
+import 'screens/home_screen.dart';
+import 'screens/lesson_result_audio.dart';
+import 'screens/partner_selection_screen.dart';
+import 'screens/topic_completion.dart';
+import 'screens/transport_progress.dart';
+import 'screens/wardrobe_preview.dart';
+import 'screens/wardrobe_screen.dart';
+import 'screens/welcome_route.dart';
 
 // ADR 0002 §3. FAKE를 주면 가짜(묶음 이름은 FakeBackend.preset), 아니면 실제. 릴리스는 항상 실제다.
 const fake = String.fromEnvironment('FAKE');
@@ -38,8 +52,12 @@ Future<void> main() async {
     inner,
     log: crashlytics.log,
   ); // ADR 0007 §4: 가짜도 언제나 감싼다
+  await prepareApp();
   runApp(
-    ResultPopupAudioScope(play: playBundledResultSound, child: const MyApp()),
+    ResultPopupAudioScope(
+      play: playBundledResultSound,
+      child: const MannersPrototype(preview: false),
+    ),
   );
 }
 
@@ -53,120 +71,119 @@ StackTrace trimStack(StackTrace? stack) {
   return StackTrace.fromString(lines.take(50).join('\n'));
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+// 앱 화면 뿌리. main_prototype.dart(가짜 데이터)도 같이 쓴다.
+/// 화면을 띄우기 전 준비. 상태 표시줄 색과 대중교통 진행 기록을 읽는다.
+Future<void> prepareApp() async {
+  SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: Brightness.dark,
+      statusBarBrightness: Brightness.light,
+      systemNavigationBarColor: Color(0xFFF8F8F8),
+      systemNavigationBarIconBrightness: Brightness.dark,
+    ),
+  );
+  await TransportProgress.instance.load();
+}
 
-  // This widget is the root of your application.
+class MannersPrototype extends StatefulWidget {
+  const MannersPrototype({super.key, this.preview = true});
+
+  /// true면 화면에 미리보기 표시를 한다. 실제 앱(main.dart)은 false.
+  final bool preview;
+  @override
+  State<MannersPrototype> createState() => _MannersPrototypeState();
+}
+
+class _MannersPrototypeState extends State<MannersPrototype> {
+  final _wardrobe = WardrobePreview();
+  final _activity = ActivityPreview();
+  PreviewTopicCompletion? _topicRewards;
+
+  // ADR 0014 §3. 시작할 때 한 번만 읽는다. MaterialApp은 다시 그릴 때 home을 다시 읽어
+  // 맨 아래 경로를 바꾸므로(테스트로 확인) build에서 읽지 않는다.
+  late final _partner = MannerPartner.values.asNameMap()[backend.partner.value];
+  @override
+  void initState() {
+    super.initState();
+    // ADR 0011 §4: 주제 완료 보상은 실제 앱에 들이지 않는다. 체험 앱(main_prototype.dart)에서만 쓴다.
+    if (!widget.preview) return;
+    final b = backend;
+    final rewards = _topicRewards = PreviewTopicCompletion(
+      userId: 'prototype:${b.account.value?.email ?? 'guest'}',
+      read: readTopicRewards,
+      write: writeTopicRewards,
+      applyTotal: b is FakeBackend ? b.setPreviewTopicXp : (_) {},
+      profile: () {
+        final h = b.home.value;
+        // FakeBackend's existing 100-XP level policy. Live supplies its own snapshots.
+        return CompletionProfile(
+          totalXp: h.xp,
+          level: h.level,
+          levelXp: (h.levelProgress * 100).round(),
+          levelMax: 100,
+        );
+      },
+    );
+    unawaited(
+      rewards.restore().catchError((Object error) {
+        debugPrint('Prototype reward restore failed: $error');
+      }),
+    );
+  }
+
+  @override
+  void dispose() {
+    _wardrobe.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo',
+    final app = MaterialApp(
+      title: '매너스',
+      debugShowCheckedModeBanner: false,
+      builder: (context, child) {
+        // Desktop browsers preview the same 360 x 780 mobile canvas.
+        final page = kIsWeb
+            ? Center(child: SizedBox(width: 360, height: 780, child: child))
+            : child!;
+        // ponytail: 활동·옷장은 아직 미리보기 값뿐이라 실제 앱에서는 빼 둔다(화면은 binding이 없으면 숨기거나 준비 중으로 보인다). Backend에 연결할 때 여기서 넣는다.
+        if (!widget.preview) return page;
+        return ActivityBinding(
+          days: _activity.days,
+          today: _activity.today,
+          attendanceStreak: 4,
+          learningStreak: 7,
+          totalLearningDays: 12,
+          totalProblems: 48,
+          rewardDay: 4,
+          rewardCoins: 30,
+          claimAutomaticPopup: _activity.claimAutomaticPopup,
+          child: WardrobeBinding(
+            state: _wardrobe.state,
+            catalog: WardrobePreview.catalog,
+            purchase: _wardrobe.purchase,
+            equip: _wardrobe.equip,
+            child: page,
+          ),
+        );
+      },
       theme: ThemeData(
+        brightness: Brightness.light,
+        scaffoldBackgroundColor: const Color(0xFFF8F8F8),
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF191D1A)),
         fontFamily: 'Pretendard',
-        // This is the theme of your application.
-        //
-        // TRY THIS: Try running your application with "flutter run". You'll see
-        // the application has a purple toolbar. Then, without quitting the app,
-        // try changing the seedColor in the colorScheme below to Colors.green
-        // and then invoke "hot reload" (save your changes or press the "hot
-        // reload" button in a Flutter-supported IDE, or press "r" if you used
-        // the command line to start the app).
-        //
-        // Notice that the counter didn't reset back to zero; the application
-        // state is not lost during the reload. To reset the state, use hot
-        // restart instead.
-        //
-        // This works for code too, not just values: Most code changes can be
-        // tested with just a hot reload.
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+        splashFactory: InkRipple.splashFactory,
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      home: switch (_partner) {
+        final p? => HomeScreen(partner: p, preview: widget.preview),
+        null => WelcomeRoute(preview: widget.preview),
+      },
     );
-  }
-}
-
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-
-  // This widget is the home page of your application. It is stateful, meaning
-  // that it has a State object (defined below) that contains fields that affect
-  // how it looks.
-
-  // This class is the configuration for the state. It holds the values (in this
-  // case the title) provided by the parent (in this case the App widget) and
-  // used by the build method of the State. Fields in a Widget subclass are
-  // always marked "final".
-
-  final String title;
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
-      _counter++;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    // This method is rerun every time setState is called, for instance as done
-    // by the _incrementCounter method above.
-    //
-    // The Flutter framework has been optimized to make rerunning build methods
-    // fast, so that you can just rebuild anything that needs updating rather
-    // than having to individually change instances of widgets.
-    return Scaffold(
-      appBar: AppBar(
-        // TRY THIS: Try changing the color here to a specific color (to
-        // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
-        // change color while the other colors stay the same.
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        // Here we take the value from the MyHomePage object that was created by
-        // the App.build method, and use it to set our appbar title.
-        title: Text(widget.title),
-      ),
-      body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
-        child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
-          //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
-          mainAxisAlignment: .center,
-          children: [
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-          ],
-        ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ),
-    );
+    final rewards = _topicRewards;
+    return rewards == null
+        ? app
+        : TopicCompletionBinding(gateway: rewards, child: app);
   }
 }

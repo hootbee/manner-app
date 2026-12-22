@@ -60,7 +60,7 @@ void main() {
     );
     await tester.runAsync(() async {
       await precacheImage(
-        const AssetImage('assets/welcome/partner_design_v2.png'),
+        const AssetImage('assets/welcome/partner_design_v2.webp'),
         tester.element(find.byType(Scaffold)),
       );
     });
@@ -167,7 +167,7 @@ void main() {
       );
       await tester.runAsync(() async {
         await precacheImage(
-          const AssetImage('assets/welcome/partner_design_v2.png'),
+          const AssetImage('assets/welcome/partner_design_v2.webp'),
           tester.element(find.byType(Scaffold)),
         );
       });

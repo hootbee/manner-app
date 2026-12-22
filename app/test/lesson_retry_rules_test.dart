@@ -180,7 +180,10 @@ void main() {
             data: MediaQuery.of(c).copyWith(disableAnimations: true),
             child: child!,
           ),
-          home: LearningLessonScreen(category: learningCategories.first),
+          home: LearningLessonScreen(
+            category: learningCategories.first,
+            preview: true,
+          ),
         ),
       );
       await t.pumpAndSettle();
@@ -205,7 +208,10 @@ void main() {
             data: MediaQuery.of(c).copyWith(disableAnimations: true),
             child: child!,
           ),
-          home: LearningLessonScreen(category: learningCategories.first),
+          home: LearningLessonScreen(
+            category: learningCategories.first,
+            preview: true,
+          ),
         ),
       );
       await t.pumpAndSettle();

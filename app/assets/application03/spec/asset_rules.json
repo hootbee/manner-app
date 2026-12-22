@@ -21,19 +21,19 @@
   },
   "ui_implementation": "Flutter Widgets reuse existing layout; no UI text in runtime PNG",
   "runtime_assets": {
-    "background": "assets/background/scene_background.png",
+    "background": "assets/background/scene_background.webp",
     "hero": {
-      "dangdang": "assets/characters/character_dangdang.png",
-      "nyangnyang": "assets/characters/character_nyangnyang.png",
-      "mongmong": "assets/characters/character_mongmong.png"
+      "dangdang": "assets/characters/character_dangdang.webp",
+      "nyangnyang": "assets/characters/character_nyangnyang.webp",
+      "mongmong": "assets/characters/character_mongmong.webp"
     },
     "passengers": {
-      "seated": "assets/passengers/passenger_seated.png",
-      "bystander": "assets/passengers/passenger_bystander.png"
+      "seated": "assets/passengers/passenger_seated.webp",
+      "bystander": "assets/passengers/passenger_bystander.webp"
     },
     "effects": {
-      "hero_reaction": "assets/effects/emotion_hero.png",
-      "bystander_reaction": "assets/effects/emotion_bystander.png"
+      "hero_reaction": "assets/effects/emotion_hero.webp",
+      "bystander_reaction": "assets/effects/emotion_bystander.webp"
     }
   },
   "layer_order_back_to_front": [
@@ -88,7 +88,7 @@
     ],
     "anchor_to_bystander": "above_head_right",
     "geometry": "white oval balloon, black 5px border at 1620px canvas, tail oriented down-right toward the bystander",
-    "reference": "approved/scene_crop_APPROVED_REFERENCE_ONLY.png",
+    "reference": "approved/scene_crop_APPROVED_REFERENCE_ONLY.webp",
     "text_sp": "reuse existing MANNERS choice scene bubble style",
     "render_only_in_flutter": true,
     "do_not_bake_into_bystander_png": true,
@@ -200,7 +200,7 @@
     "previous_restoration_status": "restoration_v4 details retained as history, not active art status",
     "emotion_overlays": {
       "hero_reaction": {
-        "file": "assets/effects/emotion_hero.png",
+        "file": "assets/effects/emotion_hero.webp",
         "source": "three black marks extracted from approved illustration",
         "source_bounds_scene_px": [
           419,
@@ -213,7 +213,7 @@
         "do_not_bake_into_hero": true
       },
       "bystander_reaction": {
-        "file": "assets/effects/emotion_bystander.png",
+        "file": "assets/effects/emotion_bystander.webp",
         "source": "three black marks extracted from approved illustration",
         "source_bounds_scene_px": [
           1417,
@@ -243,12 +243,12 @@
       938
     ],
     "base_assets_preserved": [
-      "assets/characters/character_nyangnyang.png",
-      "assets/characters/character_mongmong.png",
-      "assets/passengers/passenger_seated.png",
-      "assets/passengers/passenger_bystander.png",
-      "assets/effects/emotion_hero.png",
-      "assets/effects/emotion_bystander.png"
+      "assets/characters/character_nyangnyang.webp",
+      "assets/characters/character_mongmong.webp",
+      "assets/passengers/passenger_seated.webp",
+      "assets/passengers/passenger_bystander.webp",
+      "assets/effects/emotion_hero.webp",
+      "assets/effects/emotion_bystander.webp"
     ],
     "bubble_geometry_changed": false,
     "new_window_geometry": "right-side window reconstructed with a single rounded dark frame and matching adjacent glass reflection; original occluded geometry not known",
@@ -273,12 +273,12 @@
       "dangdang_hand": "filled isolated alpha hole with original approved hand color"
     },
     "unchanged_pngs": [
-      "assets/characters/character_nyangnyang.png",
-      "assets/characters/character_mongmong.png",
-      "assets/passengers/passenger_seated.png",
-      "assets/passengers/passenger_bystander.png",
-      "assets/effects/emotion_hero.png",
-      "assets/effects/emotion_bystander.png"
+      "assets/characters/character_nyangnyang.webp",
+      "assets/characters/character_mongmong.webp",
+      "assets/passengers/passenger_seated.webp",
+      "assets/passengers/passenger_bystander.webp",
+      "assets/effects/emotion_hero.webp",
+      "assets/effects/emotion_bystander.webp"
     ],
     "preserved": [
       "original pink seat and pictogram",
@@ -318,20 +318,20 @@
       ]
     },
     "modified_runtime_pngs": [
-      "assets/background/scene_background.png"
+      "assets/background/scene_background.webp"
     ],
     "all_people_and_emotion_pngs_preserved_byte_for_byte": true,
     "seat_pictogram_and_floor_preserved_byte_for_byte_at_y_at_least_550": true,
     "active_qa_files": [
-      "qa/background_inspection.png",
-      "qa/third_handle_v7_v8_200pct.png",
-      "qa/right_window_v7_v8_200pct.png",
-      "qa/background_v7_v8_change_map.png",
-      "qa/approved_vs_runtime.png",
-      "qa/three_characters_preview.png",
-      "qa/layer_separation_check.png",
-      "qa/states_preview.png",
-      "qa/flutter_bubble_layout_guide.png"
+      "qa/background_inspection.webp",
+      "qa/third_handle_v7_v8_200pct.webp",
+      "qa/right_window_v7_v8_200pct.webp",
+      "qa/background_v7_v8_change_map.webp",
+      "qa/approved_vs_runtime.webp",
+      "qa/three_characters_preview.webp",
+      "qa/layer_separation_check.webp",
+      "qa/states_preview.webp",
+      "qa/flutter_bubble_layout_guide.webp"
     ],
     "source_occlusion_note": "Original approved flatten hides the right window and wall behind people and bubble; this is a visually inferred repair, not a reconstruction of unavailable pixels.",
     "flutter_test": "NOT_PERFORMED",

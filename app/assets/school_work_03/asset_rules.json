@@ -145,12 +145,12 @@
   },
   "source_note": "요청한 v3(1).zip 및 image(5).png, image(6).png 자체는 확보하지 못했다. 직전 대화에서 제출한 접미사 없는 v3 ZIP과 03번 댕댕이 최종 PNG를 사용했다. 댕댕이 파일의 실제 SHA-256은 지정 해시와 불일치한다. 기획 검수의 최종 승인 및 실제 원본 대비 0픽셀 변경은 사용자 제공 결과이며, 정확한 승인 파일과의 독립 검증은 미실시. 이관 후보이며 해당 원본 동일성 확인 전 최종 무결성 승인 보류.",
   "runtime_assets": [
-    "basic_dangdang_scene.png",
-    "basic_nyangnyang_scene.png",
-    "basic_mongmong_scene.png",
-    "application_dangdang_scene.png",
-    "application_nyangnyang_scene.png",
-    "application_mongmong_scene.png"
+    "basic_dangdang_scene.webp",
+    "basic_nyangnyang_scene.webp",
+    "basic_mongmong_scene.webp",
+    "application_dangdang_scene.webp",
+    "application_nyangnyang_scene.webp",
+    "application_mongmong_scene.webp"
   ],
   "qa_only_paths": [
     "approved_full_screens/",
@@ -174,8 +174,8 @@
         928,
         1720
       ],
-      "scene": "basic_dangdang_scene.png",
-      "scene_sha256": "48da1fb5e7600a9a0c8a5b6680b07daa39eb5f54a31739fe9c7f17e6439af581",
+      "scene": "basic_dangdang_scene.webp",
+      "scene_sha256": "44b5118a6618bba1a6d7b653ff7ec120be547113e64f9c484adcd92a4f803718",
       "crop_xyxy_exclusive": [
         24,
         380,
@@ -192,7 +192,14 @@
         881,
         500
       ],
-      "crop_rgb_mismatch_pixels": 0
+      "crop_rgb_mismatch_pixels": 0,
+      "runtime_webp": {
+        "lossless": false,
+        "size_bytes": 101400,
+        "sha256": "44b5118a6618bba1a6d7b653ff7ec120be547113e64f9c484adcd92a4f803718",
+        "approved_png_sha256": "48da1fb5e7600a9a0c8a5b6680b07daa39eb5f54a31739fe9c7f17e6439af581",
+        "changed_pixels_from_approved_png": 298923
+      }
     },
     {
       "stage": "basic",
@@ -211,8 +218,8 @@
         928,
         1720
       ],
-      "scene": "basic_nyangnyang_scene.png",
-      "scene_sha256": "ed010a4fe0308bebac05320eca2456851c717529b8a3b34cfd87d1a17b215926",
+      "scene": "basic_nyangnyang_scene.webp",
+      "scene_sha256": "16247f99235c242a30ada6505de7bf96013da4a27e3b9f22dad51ca7f8fd22d6",
       "crop_xyxy_exclusive": [
         24,
         380,
@@ -229,7 +236,14 @@
         881,
         500
       ],
-      "crop_rgb_mismatch_pixels": 0
+      "crop_rgb_mismatch_pixels": 0,
+      "runtime_webp": {
+        "lossless": false,
+        "size_bytes": 105428,
+        "sha256": "16247f99235c242a30ada6505de7bf96013da4a27e3b9f22dad51ca7f8fd22d6",
+        "approved_png_sha256": "ed010a4fe0308bebac05320eca2456851c717529b8a3b34cfd87d1a17b215926",
+        "changed_pixels_from_approved_png": 312521
+      }
     },
     {
       "stage": "basic",
@@ -248,8 +262,8 @@
         928,
         1720
       ],
-      "scene": "basic_mongmong_scene.png",
-      "scene_sha256": "16aa4c2cbf4810f00136b08a47bbe3bd958740cb6fbd4bc8147bc6dfd47d1bfe",
+      "scene": "basic_mongmong_scene.webp",
+      "scene_sha256": "b2eb7fb1c722fc48f6c25e1b6f34ec7cfa3eed6fd00200b967ba12f267b2559e",
       "crop_xyxy_exclusive": [
         24,
         380,
@@ -266,7 +280,14 @@
         881,
         500
       ],
-      "crop_rgb_mismatch_pixels": 0
+      "crop_rgb_mismatch_pixels": 0,
+      "runtime_webp": {
+        "lossless": false,
+        "size_bytes": 106616,
+        "sha256": "b2eb7fb1c722fc48f6c25e1b6f34ec7cfa3eed6fd00200b967ba12f267b2559e",
+        "approved_png_sha256": "16aa4c2cbf4810f00136b08a47bbe3bd958740cb6fbd4bc8147bc6dfd47d1bfe",
+        "changed_pixels_from_approved_png": 311755
+      }
     },
     {
       "stage": "application",
@@ -285,8 +306,8 @@
         928,
         1720
       ],
-      "scene": "application_dangdang_scene.png",
-      "scene_sha256": "a143386b6479044ff62034dcd7178f07942c5ca083270161779f1793c28559bc",
+      "scene": "application_dangdang_scene.webp",
+      "scene_sha256": "4dd60553429f0c2a1d4da403d08d874817307acea775dc2f21c13f48c14c2c83",
       "crop_xyxy_exclusive": [
         24,
         380,
@@ -303,7 +324,14 @@
         881,
         500
       ],
-      "crop_rgb_mismatch_pixels": 0
+      "crop_rgb_mismatch_pixels": 0,
+      "runtime_webp": {
+        "lossless": false,
+        "size_bytes": 114408,
+        "sha256": "4dd60553429f0c2a1d4da403d08d874817307acea775dc2f21c13f48c14c2c83",
+        "approved_png_sha256": "a143386b6479044ff62034dcd7178f07942c5ca083270161779f1793c28559bc",
+        "changed_pixels_from_approved_png": 314910
+      }
     },
     {
       "stage": "application",
@@ -322,8 +350,8 @@
         928,
         1720
       ],
-      "scene": "application_nyangnyang_scene.png",
-      "scene_sha256": "cedfffffbcb488d54fc52914dfc1438d6b95800e763eeb3e47cec14700f2effc",
+      "scene": "application_nyangnyang_scene.webp",
+      "scene_sha256": "4151a230253c8f3f8b62260ace0257fdd30f29cfb11a6d5ae85c06fa205f70d2",
       "crop_xyxy_exclusive": [
         24,
         380,
@@ -340,7 +368,14 @@
         881,
         500
       ],
-      "crop_rgb_mismatch_pixels": 0
+      "crop_rgb_mismatch_pixels": 0,
+      "runtime_webp": {
+        "lossless": false,
+        "size_bytes": 117150,
+        "sha256": "4151a230253c8f3f8b62260ace0257fdd30f29cfb11a6d5ae85c06fa205f70d2",
+        "approved_png_sha256": "cedfffffbcb488d54fc52914dfc1438d6b95800e763eeb3e47cec14700f2effc",
+        "changed_pixels_from_approved_png": 322596
+      }
     },
     {
       "stage": "application",
@@ -359,8 +394,8 @@
         928,
         1720
       ],
-      "scene": "application_mongmong_scene.png",
-      "scene_sha256": "96d85a12920093ed78e54638a8101676c8bd1d68d3d18807f7098f7898bb9687",
+      "scene": "application_mongmong_scene.webp",
+      "scene_sha256": "452eeaf9f49bb14d57ea4f369b8b35541a3b388b04a3d2ccb8b28b571b0ea62b",
       "crop_xyxy_exclusive": [
         24,
         380,
@@ -377,7 +412,14 @@
         881,
         500
       ],
-      "crop_rgb_mismatch_pixels": 0
+      "crop_rgb_mismatch_pixels": 0,
+      "runtime_webp": {
+        "lossless": false,
+        "size_bytes": 117916,
+        "sha256": "452eeaf9f49bb14d57ea4f369b8b35541a3b388b04a3d2ccb8b28b571b0ea62b",
+        "approved_png_sha256": "96d85a12920093ed78e54638a8101676c8bd1d68d3d18807f7098f7898bb9687",
+        "changed_pixels_from_approved_png": 321180
+      }
     }
   ],
   "approval_status": "planning approved by user; exact requested source identity unverified"

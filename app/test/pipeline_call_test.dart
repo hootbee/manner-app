@@ -41,7 +41,7 @@ void main() {
   }) => callClaude(c, apiKey: _key, system: '시스템', user: user);
 
   test(
-    '요청: URL, 헤더, 본문(model, max_tokens, 최상위 cache_control, system, messages)',
+    '요청: URL, 헤더, 본문(model, max_tokens, 시스템 블록 끝의 cache_control, messages)',
     () async {
       await call(
         mock(
@@ -59,8 +59,11 @@ void main() {
       final body = jsonDecode(sent.body) as Map<String, Object?>;
       expect(body['model'], 'claude-opus-5-5');
       expect(body['max_tokens'], 16000);
-      expect(body['cache_control'], {'type': 'ephemeral'});
-      expect(body['system'], '시스템');
+      // 캐시 지점은 세 호출이 같은 시스템 블록 끝이다. 최상위(자동)는 호출마다 다른 사용자 메시지 뒤에 지점을 둬서 읽히지 않는다 (§8).
+      expect(body.containsKey('cache_control'), isFalse);
+      expect(body['system'], [
+        {'type': 'text', 'text': '시스템', 'cache_control': {'type': 'ephemeral'}},
+      ]);
       expect(body['messages'], [
         {'role': 'user', 'content': '문제를 만들어라'},
       ]);
@@ -163,8 +166,9 @@ void main() {
         jsonEncode({
           'model': claudeModel,
           'max_tokens': 16000,
-          'cache_control': {'type': 'ephemeral'},
-          'system': '시스템',
+          'system': [
+            {'type': 'text', 'text': '시스템', 'cache_control': {'type': 'ephemeral'}},
+          ],
           'messages': [
             {'role': 'user', 'content': user},
           ],

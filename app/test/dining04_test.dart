@@ -113,7 +113,7 @@ void main() {
                       .image
                   as AssetImage)
               .assetName;
-      expect(asset, endsWith('_initial.png'));
+      expect(asset, endsWith('_initial.webp'));
       await t.ensureVisible(card);
       await t.pumpAndSettle();
       await t.tap(card);
@@ -349,32 +349,32 @@ void main() {
             expect(t.widget<FilledButton>(primary).onPressed, isNull);
             expect(
               activeAsset(),
-              endsWith(app ? '_correct_01.png' : '_correct.png'),
+              endsWith(app ? '_correct_01.webp' : '_correct.webp'),
             );
             if (app) {
               await capture(t, '${partner.name}_correct_01');
               await t.pump(const Duration(milliseconds: 1199));
-              expect(activeAsset(), endsWith('_correct_01.png'));
+              expect(activeAsset(), endsWith('_correct_01.webp'));
               expect(t.widget<FilledButton>(primary).onPressed, isNull);
               await t.pump(const Duration(milliseconds: 1));
               await t.pump();
-              expect(activeAsset(), endsWith('_correct_02.png'));
+              expect(activeAsset(), endsWith('_correct_02.webp'));
               expect(t.getSize(scene), bounds);
               expect(t.widget<FilledButton>(primary).onPressed, isNull);
               await capture(t, '${partner.name}_correct_02');
               await t.pump(const Duration(milliseconds: 1199));
-              expect(activeAsset(), endsWith('_correct_02.png'));
+              expect(activeAsset(), endsWith('_correct_02.webp'));
               expect(t.widget<FilledButton>(primary).onPressed, isNull);
               await t.pump(const Duration(milliseconds: 1));
               await t.pump();
-              expect(activeAsset(), endsWith('_correct_03.png'));
+              expect(activeAsset(), endsWith('_correct_03.webp'));
               expect(t.getSize(scene), bounds);
             } else {
               await t.pump(const Duration(milliseconds: 1800));
               await t.pump();
             }
           } else {
-            expect(activeAsset(), endsWith('_initial.png'));
+            expect(activeAsset(), endsWith('_initial.webp'));
             await t.pump(const Duration(milliseconds: 1800));
             await t.pump();
           }

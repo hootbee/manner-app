@@ -62,19 +62,20 @@ class _Subway01ScreenState extends State<Subway01Screen>
           ? 'dog'
           : widget.partner.name == '냥냥이'
           ? 'cat'
-          : 'monkey'}_thinking_avatar_256.png';
+          : 'monkey'}_thinking_avatar_256.webp';
   bool _showPopup = false;
   String? _error;
   Timer? _timer;
   final _resultPopup = LessonResultPresenter();
   Timer? _popupTimer;
-  late final _effect = AnimationController(
-    vsync: this,
-    duration: const Duration(seconds: 1),
-  );
+  late final AnimationController _effect;
   @override
   void initState() {
     super.initState();
+    _effect = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 1),
+    );
     _load();
   }
 
@@ -85,7 +86,7 @@ class _Subway01ScreenState extends State<Subway01Screen>
               as Map<String, dynamic>;
       if (!_maskCache.containsKey(widget.lesson)) {
         final data = await rootBundle.load(
-          '$_assets${_isExit ? rules['draggable']['hit_mask'] : 'backpack_start_hit_mask.png'}',
+          '$_assets${_isExit ? rules['draggable']['hit_mask'] : 'backpack_start_hit_mask.webp'}',
         );
         final codec = await ui.instantiateImageCodec(
           data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
@@ -109,9 +110,9 @@ class _Subway01ScreenState extends State<Subway01Screen>
       if (!mounted) return;
       final names = <String>{
         if (!_isExit) ...[
-          'backpack_drag.png',
-          'effect_correct.png',
-          'effect_wrong.png',
+          'backpack_drag.webp',
+          'effect_correct.webp',
+          'effect_wrong.webp',
         ],
       };
       final entries = _isExit
@@ -703,7 +704,7 @@ class _Subway01ScreenState extends State<Subway01Screen>
           if (s.canDrag && s.hint > 0)
             Positioned.fill(
               child: IgnorePointer(
-                child: image('assets/effects/hint_${s.hint}_overlay.png'),
+                child: image('assets/effects/hint_${s.hint}_overlay.webp'),
               ),
             ),
           if (_showPopup && !s.revealed)
@@ -721,7 +722,7 @@ class _Subway01ScreenState extends State<Subway01Screen>
                   child: image(
                     correct
                         ? snap['effect_asset'] as String
-                        : 'assets/effects/effect_wrong.png',
+                        : 'assets/effects/effect_wrong.webp',
                   ),
                 ),
               ),
@@ -809,7 +810,7 @@ class _Subway01ScreenState extends State<Subway01Screen>
           : 'initial'],
     );
     final dragging = s.phase == ActionPhase.dragging;
-    if (dragging) names.remove('strap_front_overlay.png');
+    if (dragging) names.remove('strap_front_overlay.webp');
     final raised = dragging && s.delta.distance > 20;
     final dropCenter = s.initial.center + s.delta;
     final oldWrong = Path()
@@ -825,7 +826,7 @@ class _Subway01ScreenState extends State<Subway01Screen>
       width: s.initial.width,
       height: s.initial.height,
       child: Image.asset(
-        '${_assets}backpack_drag.png',
+        '${_assets}backpack_drag.webp',
         excludeFromSemantics: true,
       ),
     );
@@ -838,18 +839,18 @@ class _Subway01ScreenState extends State<Subway01Screen>
       child: Stack(
         children: [
           for (final name in names)
-            if (floorDrop && name == 'backpack_wrong_layer.png')
+            if (floorDrop && name == 'backpack_wrong_layer.webp')
               Positioned(
                 left: dropCenter.dx - (wrongPlacement['w'] as num) / 2,
                 top: dropCenter.dy - (wrongPlacement['h'] as num) / 2,
                 width: (wrongPlacement['w'] as num).toDouble(),
                 height: (wrongPlacement['h'] as num).toDouble(),
                 child: Image.asset(
-                  '${_assets}backpack_drag.png',
+                  '${_assets}backpack_drag.webp',
                   excludeFromSemantics: true,
                 ),
               )
-            else if (dragging && name == 'backpack_initial_layer.png') ...[
+            else if (dragging && name == 'backpack_initial_layer.webp') ...[
               if (!raised) bag(),
             ] else
               layer(name),
@@ -895,7 +896,7 @@ class _Subway01ScreenState extends State<Subway01Screen>
                   child: child,
                 ),
                 child: Image.asset(
-                  '$_assets${correct ? 'effect_correct.png' : 'effect_wrong.png'}',
+                  '$_assets${correct ? 'effect_correct.webp' : 'effect_wrong.webp'}',
                 ),
               ),
             ),

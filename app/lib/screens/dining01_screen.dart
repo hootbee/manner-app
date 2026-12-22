@@ -33,10 +33,7 @@ class Dining01Screen extends StatefulWidget {
 
 class _Dining01ScreenState extends State<Dining01Screen>
     with WidgetsBindingObserver, SingleTickerProviderStateMixin {
-  late final shake = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 380),
-  );
+  late final AnimationController shake;
   Widget shaken(Widget child) => AnimatedBuilder(
     animation: shake,
     builder: (_, child) => Transform.translate(
@@ -53,6 +50,10 @@ class _Dining01ScreenState extends State<Dining01Screen>
   @override
   void initState() {
     super.initState();
+    shake = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 380),
+    );
     WidgetsBinding.instance.addObserver(this);
   }
 
@@ -311,7 +312,7 @@ class _Dining01ScreenState extends State<Dining01Screen>
           hasNextProblem: true,
           answerRevealed: state.revealed,
           nextLabel: application ? '학습 완료' : '응용 문제로 이동',
-          profileAsset: 'assets/subway01/${species}_thinking.png',
+          profileAsset: 'assets/subway01/${species}_thinking.webp',
           inlineDetails: application,
           shortDetails: application
               ? [...content.reasons, ...content.extraSections]
@@ -579,7 +580,7 @@ class _Dining01ScreenState extends State<Dining01Screen>
                     stage: hint,
                     hintMessages: application ? appHints : basicHints,
                     fitLongestMessage: true,
-                    profileAsset: 'assets/subway01/${species}_thinking.png',
+                    profileAsset: 'assets/subway01/${species}_thinking.webp',
                   ),
                   if (hint == 1)
                     TextButton(

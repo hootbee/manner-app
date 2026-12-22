@@ -28,15 +28,15 @@
   ],
   "scene_images": {
     "mongmong": {
-      "path": "assets/scenes/scene_mongmong.png",
+      "path": "assets/scenes/scene_mongmong.webp",
       "character_name": "몽몽이"
     },
     "dangdang": {
-      "path": "assets/scenes/scene_dangdang.png",
+      "path": "assets/scenes/scene_dangdang.webp",
       "character_name": "댕댕이"
     },
     "nyangnyang": {
-      "path": "assets/scenes/scene_nyangnyang.png",
+      "path": "assets/scenes/scene_nyangnyang.webp",
       "character_name": "냥냥이"
     }
   },

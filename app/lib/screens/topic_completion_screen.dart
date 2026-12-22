@@ -25,10 +25,7 @@ class TopicCompletionScreen extends StatefulWidget {
 class _TopicCompletionScreenState extends State<TopicCompletionScreen>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   static const root = 'assets/application01/';
-  late final animation = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 3200),
-  );
+  late final AnimationController animation;
   TopicCompletionReceipt? receipt;
   String? error;
   bool loading = false, resume = false;
@@ -42,6 +39,10 @@ class _TopicCompletionScreenState extends State<TopicCompletionScreen>
   @override
   void initState() {
     super.initState();
+    animation = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 3200),
+    );
     WidgetsBinding.instance.addObserver(this);
     load();
   }
@@ -144,7 +145,7 @@ class _TopicCompletionScreenState extends State<TopicCompletionScreen>
               i * .4 +
               (i.isEven ? 1 : -1) * settle * math.pi * (1 + i % 3 * .3),
           child: Image.asset(
-            '${root}runtime/completion/decor/${['confetti_gold', 'confetti_gray', 'sparkle_gold', 'ribbon_gold', 'ribbon_gray', 'burst_gold'][i % 6]}.png',
+            '${root}runtime/completion/decor/${['confetti_gold', 'confetti_gray', 'sparkle_gold', 'ribbon_gold', 'ribbon_gray', 'burst_gold'][i % 6]}.webp',
             key: ValueKey('completion-confetti-piece-$i'),
             width: 18,
             height: 24,
@@ -344,7 +345,7 @@ class _TopicCompletionScreenState extends State<TopicCompletionScreen>
                                               child: Opacity(
                                                 opacity: reduced ? 1 : enter,
                                                 child: Image.asset(
-                                                  '${root}runtime/completion/characters/${who}_celebrate_rgba.png',
+                                                  '${root}runtime/completion/characters/${who}_celebrate_rgba.webp',
                                                   key: const Key(
                                                     'completion-character',
                                                   ),
@@ -365,7 +366,7 @@ class _TopicCompletionScreenState extends State<TopicCompletionScreen>
                                   Row(
                                     children: [
                                       Image.asset(
-                                        '${root}runtime/explanation/profiles/${who}_profile_rgba_256.png',
+                                        '${root}runtime/explanation/profiles/${who}_profile_rgba_256.webp',
                                         width: 52,
                                         height: 52,
                                       ),
@@ -388,7 +389,7 @@ class _TopicCompletionScreenState extends State<TopicCompletionScreen>
                                   Row(
                                     children: [
                                       Image.asset(
-                                        '${root}runtime/completion/xp_reward_medal_rgba.png',
+                                        '${root}runtime/completion/xp_reward_medal_rgba.webp',
                                         height: 64,
                                         width: 64,
                                       ),

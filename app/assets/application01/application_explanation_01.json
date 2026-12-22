@@ -62,9 +62,9 @@
       "title_template": "{characterName}의 한마디",
       "text": "내 짐은 가까이, 다른 사람의 길은 넓게!",
       "profiles": {
-        "dangdang": "runtime/explanation/profiles/dangdang_profile_rgba_256.png",
-        "nyangnyang": "runtime/explanation/profiles/nyangnyang_profile_rgba_256.png",
-        "mongmong": "runtime/explanation/profiles/mongmong_profile_rgba_256.png"
+        "dangdang": "runtime/explanation/profiles/dangdang_profile_rgba_256.webp",
+        "nyangnyang": "runtime/explanation/profiles/nyangnyang_profile_rgba_256.webp",
+        "mongmong": "runtime/explanation/profiles/mongmong_profile_rgba_256.webp"
       }
     }
   },

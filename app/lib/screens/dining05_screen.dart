@@ -30,7 +30,7 @@ Widget _progress(bool application) => MannersLessonProgress(
 );
 
 String _profile(MannerPartner partner) =>
-    'assets/subway01/${dining05Characters[partner]!.$1}_thinking.png';
+    'assets/subway01/${dining05Characters[partner]!.$1}_thinking.webp';
 
 class Dining05Screen extends StatefulWidget {
   const Dining05Screen({super.key, required this.partner});

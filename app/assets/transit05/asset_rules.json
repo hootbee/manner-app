@@ -17,12 +17,12 @@
     {
       "z": 0,
       "id": "background",
-      "path": "assets/background/scene_background.png"
+      "path": "assets/background/scene_background.webp"
     },
     {
       "z": 10,
       "id": "selected_character",
-      "pathTemplate": "assets/characters/character_{characterId}.png"
+      "pathTemplate": "assets/characters/character_{characterId}.webp"
     },
     {
       "z": 20,
@@ -129,11 +129,11 @@
   },
   "props": {
     "coffee": {
-      "path": "assets/props/prop_iced_coffee.png",
+      "path": "assets/props/prop_iced_coffee.webp",
       "referenceOnly": true
     },
     "water": {
-      "path": "assets/props/prop_water_bottle.png",
+      "path": "assets/props/prop_water_bottle.webp",
       "referenceOnly": true
     },
     "note": "The props are already integrated in each character illustration; never overlay the standalone props by default."
@@ -159,9 +159,9 @@
   },
   "gradeAction": "submit_button_only",
   "artLimitations": {
-    "approvedImage": "reference/approved_initial_full_screen.png",
+    "approvedImage": "reference/approved_initial_full_screen.webp",
     "finalCharacter": "Mongmong tail direction adapted to 04 adult. Head/body proportions still require approval; original editable layers not available.",
-    "sceneBackground": "The approved screenshot has no editable unobstructed background. We retain the consistent reconstructed asset; see verification/background_comparison.png for highlighted mismatches.",
+    "sceneBackground": "The approved screenshot has no editable unobstructed background. We retain the consistent reconstructed asset; see verification/background_comparison.webp for highlighted mismatches.",
     "bodyPose": "newly drawn holding cups; no editable original layers",
     "widgetMockups": "reference-only; never merge as assets"
   },

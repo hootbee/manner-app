@@ -3,6 +3,12 @@ import 'dart:convert';
 
 typedef Json = Map<String, Object?>;
 
+/// 카테고리 id (ADR 0010 §3). 기본 시나리오의 `tags`에 하나씩 붙인다. 이 순서가 화면 순서다.
+const categories = ['transport', 'public', 'dining', 'conversation', 'school-work', 'digital'];
+
+/// 문제(또는 기본 시나리오)의 카테고리: tags 중 첫 카테고리 id. 없으면 null.
+String? category(Json? q) => (q?['tags'] as List?)?.whereType<String>().where(categories.contains).firstOrNull;
+
 class Content {
   Content(this.schema, this.version, this.principles, this.manners, this.scenarios, this.days);
   final int schema, version;

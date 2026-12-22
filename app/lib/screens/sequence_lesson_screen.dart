@@ -88,13 +88,14 @@ class _SequenceLessonScreenState extends State<SequenceLessonScreen>
   final _resultBounds = ValueNotifier<Rect?>(null);
   bool _boundsQueued = false;
   late final _scroll = ScrollController()..addListener(_scheduleOverlayBounds);
-  late final _effect = AnimationController(
-    vsync: this,
-    duration: ResultFeedbackOverlay.duration,
-  );
+  late final AnimationController _effect;
   @override
   void initState() {
     super.initState();
+    _effect = AnimationController(
+      vsync: this,
+      duration: ResultFeedbackOverlay.duration,
+    );
     _load();
   }
 

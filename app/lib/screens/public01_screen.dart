@@ -55,13 +55,13 @@ ChoiceLessonData public01Choice(Map<String, dynamic> data, bool app) {
       'sceneFrame': true,
       'sceneDescription': app ? '대기 중 화장실 이용을 고민하는 장면' : '친구가 먼저 줄을 서 있는 장면',
       'completedScenes': {
-        'dog': 'assets/${stage}_dang_scene.png',
-        'cat': 'assets/${stage}_nyang_scene.png',
-        'monkey': 'assets/${stage}_mong_scene.png',
+        'dog': 'assets/${stage}_dang_scene.webp',
+        'cat': 'assets/${stage}_nyang_scene.webp',
+        'monkey': 'assets/${stage}_mong_scene.webp',
       },
       'profiles': {
         for (final id in ['dog', 'cat', 'monkey'])
-          id: 'assets/subway01/${id}_thinking.png',
+          id: 'assets/subway01/${id}_thinking.webp',
       },
     },
   );

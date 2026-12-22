@@ -27,6 +27,20 @@ class DayCompletion {
   final DateTime completedOn;
 }
 
+/// 꾸미기 구매 기록 (`purchases`, ADR 0012 §3). price는 산 때의 가격.
+class Purchase {
+  const Purchase({required this.id, required this.itemId, required this.price});
+  final String id, itemId;
+  final int price;
+}
+
+/// 꾸미기 장착 기록 (`equips`, ADR 0012 §3). equippedAt은 기기 시각이고 마지막 장착을 고르는 데만 쓴다.
+class Equip {
+  const Equip({required this.id, required this.slot, required this.itemId, required this.equippedAt});
+  final String id, slot, itemId;
+  final DateTime equippedAt;
+}
+
 /// 연월일만 남긴 날짜. 엔진은 모든 날짜를 이것으로 비교한다.
 DateTime day(DateTime t) => DateTime.utc(t.year, t.month, t.day);
 

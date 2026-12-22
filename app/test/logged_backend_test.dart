@@ -33,6 +33,16 @@ void main() {
     expect(lines.where((l) => RegExp(r'^answer Answered \d+ms$').hasMatch(l)), hasLength(2));
   });
 
+  test('startPractice는 phase 클래스 이름과 카테고리·매너 id만 남긴다', () {
+    final lines = <String>[];
+    final b = LoggedBackend(FakeBackend(), log: lines.add);
+    final t = b.topics.value.first;
+
+    b.startPractice(t);
+    expect(lines.single, matches(RegExp('^startPractice Asking \\d+ms ${t.category} ${t.manner}\$')));
+    expect(lines.single, isNot(contains(t.title)));
+  });
+
   test('안쪽이 던지면 타입 이름 한 줄을 남기고 같은 예외를 다시 던진다', () async {
     final lines = <String>[];
 
@@ -86,5 +96,24 @@ void main() {
       expect(l, isNot(contains('홍길동')));
       expect(l, isNot(contains('@')));
     }
+  });
+
+  test('challenges는 안쪽 값을 그대로 넘기고 기록하지 않는다', () {
+    final lines = <String>[];
+    final inner = FakeBackend();
+    final b = LoggedBackend(inner, log: lines.add);
+    expect(b.challenges, same(inner.challenges));
+    expect(lines, isEmpty);
+  });
+
+  test('choosePartner는 고른 이름을 남기고 안쪽에 넘긴다. partner 읽기는 기록하지 않는다 (ADR 0014)', () {
+    final lines = <String>[];
+    final inner = FakeBackend();
+    final b = LoggedBackend(inner, log: lines.add);
+
+    b.choosePartner('dog');
+    expect(inner.partner.value, 'dog');
+    expect(b.partner, same(inner.partner));
+    expect(lines, [matches(RegExp(r'^choosePartner dog \d+ms$'))]);
   });
 }

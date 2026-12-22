@@ -1,5 +1,5 @@
 // 펼친 문제(ADR 0003 §3)를 화면 문제와 해설(ADR 0002 §2)로 옮기고 답을 채점한다.
-// 채점: choice는 고른 보기의 grade, 나머지는 correct와 같으면 best 아니면 avoid(순서는 하나라도 틀리면 avoid).
+// 채점: choice는 고른 보기(key)의 grade, 나머지는 correct와 같으면 best 아니면 avoid(순서는 하나라도 틀리면 avoid).
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
@@ -7,12 +7,13 @@ import 'package:flutter/foundation.dart';
 import '../backend.dart';
 import '../content/content.dart';
 
-/// 세트에 낸 문제 하나. choice 보기와 order 카드는 배열 순번을 id로 붙이고 만들 때 한 번 섞는다(다시 풀기도 같은 순서).
+/// 세트에 낸 문제 하나. choice 보기 id는 콘텐츠의 key, order 카드 id는 맞는 순서의 순번이다(ADR 0011 §3). 만들 때 한 번 섞는다(다시 풀기도 같은 순서).
 class Shown {
   Shown(Content c, this.id, Random rng) {
     final j = c.questions[id]!;
     final manner = c.lookup(id)!.manner;
     final base = (
+      scenario: id.split('~').first,
       area: j['area'] as String,
       prompt: j['prompt'] as String,
       motto: c.principles.firstWhere((p) => p['id'] == manner['principle'])['motto'] as String,
@@ -40,6 +41,7 @@ class Shown {
         final vars = Map<String, Object>.from((j['vars'] as Map?) ?? const {});
         correct = [j['answer'] as String];
         q = PositionQuestion(
+          scenario: base.scenario,
           area: base.area,
           prompt: base.prompt,
           motto: base.motto,
@@ -52,23 +54,25 @@ class Shown {
       case 'choice':
         final opts = (j['options'] as List).cast<Json>();
         options = {
-          for (final (i, o) in opts.indexed)
-            '$i': (grade: Grade.values.byName(o['grade'] as String), note: o['note'] as String?),
+          for (final o in opts)
+            o['key'] as String: (grade: Grade.values.byName(o['grade'] as String), note: o['note'] as String?),
         };
         correct = [for (final e in options.entries) if (e.value.grade == Grade.best) e.key];
         q = ChoiceQuestion(
+          scenario: base.scenario,
           area: base.area,
           prompt: base.prompt,
           motto: base.motto,
-          options: [for (final (i, o) in opts.indexed) Option('$i', o['text'] as String)]..shuffle(rng),
+          options: [for (final o in opts) Option(o['key'] as String, o['text'] as String)]..shuffle(rng),
         );
       case 'ox':
         correct = [j['answer'] == true ? 'o' : 'x'];
-        q = OxQuestion(area: base.area, prompt: base.prompt, motto: base.motto);
+        q = OxQuestion(scenario: base.scenario, area: base.area, prompt: base.prompt, motto: base.motto);
       case 'order':
         final cards = (j['cards'] as List).cast<String>();
         correct = [for (var i = 0; i < cards.length; i++) '$i'];
         q = OrderQuestion(
+          scenario: base.scenario,
           area: base.area,
           prompt: base.prompt,
           motto: base.motto,

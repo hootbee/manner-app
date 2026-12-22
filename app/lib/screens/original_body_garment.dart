@@ -33,7 +33,7 @@ class _OriginalBodyGarmentState extends State<OriginalBodyGarment> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     final stream = const AssetImage(
-      'assets/welcome/partner_design_v2.png',
+      'assets/welcome/partner_design_v2.webp',
     ).resolve(createLocalImageConfiguration(context));
     if (_stream?.key == stream.key) return;
     _stream?.removeListener(_listener);
@@ -143,9 +143,11 @@ class _OriginalGarmentPainter extends CustomPainter {
     stroke(c, path, width: width);
   }
 
+  // Source rect is in the 793x1983 sheet space; scale to the actual asset.
+  double get _k => image!.width / 793;
   void source(Canvas c, Paint paint) => c.drawImageRect(
     image!,
-    Rect.fromLTWH(partner.index * 793 / 3, 1205, 264, 295),
+    Rect.fromLTWH(partner.index * 793 / 3 * _k, 1205 * _k, 264 * _k, 295 * _k),
     const Rect.fromLTWH(0, 0, 264, 295),
     paint..filterQuality = FilterQuality.high,
   );

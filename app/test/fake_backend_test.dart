@@ -103,7 +103,7 @@ void main() {
     }
     final umbrella = askNext(s);
     expect(umbrella.q, isA<ChoiceQuestion>());
-    s.answer(const PickOption('b')); // 가운데에 똑바로: ok
+    s.answer(const PickOption('hold-center')); // 가운데에 똑바로: ok (보기 id는 key, ADR 0011 §3)
     final e = (s.phase.value as Answered).e;
     expect((e.grade, e.xp), (Grade.ok, 5));
     expect(backend.home.value.xp, 45);
@@ -140,12 +140,136 @@ void main() {
       expect(await fake.signOut(discardUnsynced: true), isA<SignedOut>());
       expect(fake.account.value, isNull);
       expect((fake.home.value.xp, fake.home.value.streak, fake.home.value.today!.doneToday), (0, 0, false));
+      final c = fake.challenges.value;
+      expect(c.daily.map((m) => m.value), [0, 0, 0]);
+      expect((c.todayXp, c.weekXp), (0, weekXp));
     });
 
     test('deleteAccount', () async {
       expect(await fake.deleteAccount(), DeleteResult.ok);
       expect(fake.account.value, isNull);
       expect((fake.home.value.xp, fake.home.value.streak, fake.home.value.today!.doneToday), (0, 0, false));
+      final c = fake.challenges.value;
+      expect(c.daily.map((m) => m.value), [0, 0, 0]);
+      expect((c.todayXp, c.weekXp), (0, weekXp));
+    });
+  });
+
+  group('도전과제 (ADR 0010 §8)', () {
+    test('첫 문제에 답하면 daily[0].value가 1이고, 세트를 끝까지 풀면 일일 셋이 모두 달성이다', () {
+      final fake = FakeBackend(delay: Duration.zero);
+      expect(fake.challenges.value.daily.map((m) => m.value), [0, 0, 0]);
+      final s = fake.startDaily();
+      s.answer(right(askNext(s).q));
+      expect(fake.challenges.value.daily[0].value, 1);
+      expect(fake.challenges.value.todayXp, 10);
+      Answered a;
+      do {
+        s.answer(right(askNext(s).q));
+        a = s.phase.value as Answered;
+      } while (!a.last);
+      expect(fake.challenges.value.daily[2].value, 0); // 마지막 next 전
+      s.next();
+      expect(fake.challenges.value.daily.every((m) => m.value == m.goal), isTrue);
+      expect(fake.challenges.value.todayXp, 60);
+    });
+    test('doneToday 프리셋은 일일 셋이 모두 달성인 값으로 시작하고, 오늘 XP가 누적 XP와 같다', () {
+      final fake = FakeBackend.preset('doneToday');
+      final c = fake.challenges.value;
+      expect(c.daily.every((m) => m.value == m.goal), isTrue);
+      expect(fake.home.value.xp, c.todayXp);
+    });
+    test('목록은 ADR 0010 §5 순서이고 주간과 업적은 고정 목록이다', () {
+      final c = FakeBackend().challenges.value;
+      expect([...c.daily, ...c.weekly].map((m) => m.id), MissionId.values.take(7));
+      final ids = [for (final m in c.achievements) m.id];
+      expect({...ids}.toList(), MissionId.values.skip(7)); // 카테고리 마스터 6개를 하나로 접은 순서
+      expect(c.achievements, hasLength(14));
+      expect(c.achievements.where((m) => m.id == MissionId.categoryMaster).map((m) => m.category),
+          ['transport', 'public', 'dining', 'conversation', 'school-work', 'digital']);
+      expect([...c.weekly, ...c.achievements].every((m) => m.value <= m.goal), isTrue);
+    });
+  });
+
+  group('카테고리 연습 (ADR 0013 작업 5)', () {
+    test('주제는 두세 개이고 처음에는 모두 solved 0이다', () {
+      final t = FakeBackend().topics.value;
+      expect(t.length, inInclusiveRange(2, 3));
+      expect(t.every((x) => x.solved == 0 && x.total > 0), isTrue);
+    });
+    test('첫 phase는 Asking이고, 끝까지 best로 풀면 streak null, 연속 학습일·doneToday는 그대로, XP와 solved가 는다', () {
+      final fake = FakeBackend(delay: Duration.zero);
+      final topic = fake.topics.value.first;
+      final before = fake.home.value;
+      final s = fake.startPractice(topic);
+      expect(s.phase.value, isA<Asking>());
+
+      while (s.phase.value is Asking) {
+        s.answer(right((s.phase.value as Asking).q));
+        expect((s.phase.value as Answered).nextScene, isNull);
+        s.next(); // Intro 없이 Asking 또는 Finished
+      }
+      final f = s.phase.value as Finished;
+      expect((f.streak, f.total, f.firstTry), (null, topic.total, topic.total));
+      expect(fake.home.value.streak, before.streak);
+      expect(fake.home.value.today!.doneToday, before.today!.doneToday);
+      expect(fake.home.value.xp, before.xp + 10 * topic.total);
+      expect(fake.topics.value.first.solved, topic.total);
+    });
+    test('데일리의 best는 solved에 들어가고 avoid는 안 들어간다. 로그아웃하면 모두 0, doneToday는 모두 푼 상태다', () async {
+      final fake = FakeBackend(delay: Duration.zero);
+      List<int> solved() => [for (final t in fake.topics.value) t.solved];
+      final s = fake.startDaily();
+      askNext(s);
+      s.answer(const PickSpot('inner')); // public/1의 A-sidewalk를 틀린다
+      expect(solved(), [0, 0, 0]);
+      while (true) {
+        s.answer(right(askNext(s).q));
+        if ((s.phase.value as Answered).last) break;
+      }
+      s.next();
+      expect(solved(), [for (final t in fake.topics.value) t.total]); // 다시 풀기에서 best로 맞혀 모두 센다
+
+      await fake.signOut();
+      expect(solved(), [0, 0, 0]);
+
+      expect(FakeBackend(doneToday: true).topics.value.every((t) => t.solved == t.total), isTrue);
+    });
+  });
+
+  group('고른 파트너 (ADR 0014 작업 2)', () {
+    test('처음에는 null이고 생성자 값으로 시작하며 프리셋은 null이다', () {
+      expect(FakeBackend().partner.value, isNull);
+      expect(FakeBackend(partner: 'cat').partner.value, 'cat');
+      expect(FakeBackend.preset('guest').partner.value, isNull);
+      expect(FakeBackend.preset('signedIn').partner.value, isNull);
+    });
+    test('choosePartner는 덮어쓴다. 같은 요청 두 번도 같다', () {
+      final fake = FakeBackend(partner: 'cat');
+      fake.choosePartner('dog');
+      expect(fake.partner.value, 'dog');
+      fake.choosePartner('dog');
+      expect(fake.partner.value, 'dog');
+    });
+    test('signOut이 SignedOut이면 null, WouldLose면 그대로다', () async {
+      final fake = FakeBackend(partner: 'cat', unsynced: 1, delay: Duration.zero);
+      expect(await fake.signOut(), isA<WouldLose>());
+      expect(fake.partner.value, 'cat');
+      expect(await fake.signOut(discardUnsynced: true), isA<SignedOut>());
+      expect(fake.partner.value, isNull);
+    });
+    test('deleteAccount가 ok면 null, failed면 그대로다', () async {
+      final ok = FakeBackend(account: const Account(name: 'a', email: 'b'), partner: 'cat', delay: Duration.zero);
+      expect(await ok.deleteAccount(), DeleteResult.ok);
+      expect(ok.partner.value, isNull);
+
+      final failed = FakeBackend(
+          account: const Account(name: 'a', email: 'b'),
+          partner: 'cat',
+          delete: DeleteResult.failed,
+          delay: Duration.zero);
+      expect(await failed.deleteAccount(), DeleteResult.failed);
+      expect(failed.partner.value, 'cat');
     });
   });
 }

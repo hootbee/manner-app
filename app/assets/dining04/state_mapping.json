@@ -49,12 +49,12 @@
           ],
           "initial_state": "initial",
           "incorrect_state": "initial",
-          "incorrect_asset_path": "assets/basic/basic_dang_initial.png",
+          "incorrect_asset_path": "assets/basic/basic_dang_initial.webp",
           "state_assets": {
             "initial": {
-              "source_file": "댕댕이의_식사_매너_퀴즈.png",
+              "source_file": "댕댕이의_식사_매너_퀴즈.webp",
               "source_archive": null,
-              "requested_approval_filename": "image(20261203-174024).png",
+              "requested_approval_filename": "image(20261203-174024).webp",
               "source_identification": "conversation attachment alias, visually matched; timestamp filename not independently verified",
               "source_sha256": "afb8cd9502e386ea0bd0a09e548824303e8270ba3b6817b3d1284bfac9af1e67",
               "source_size_px": {
@@ -73,7 +73,7 @@
                 "width": 0.9596174282678002,
                 "height": 0.30801435406698563
               },
-              "asset_path": "assets/basic/basic_dang_initial.png",
+              "asset_path": "assets/basic/basic_dang_initial.webp",
               "scene_size_px": {
                 "width": 903,
                 "height": 515
@@ -91,9 +91,9 @@
               "asset_sha256": "9b9d97f7e645c7be31827c730c138f605bf11931ff4144e9824a3ff5a29e5d3c"
             },
             "correct": {
-              "source_file": "매너스_식사_매너_퀴즈.png",
+              "source_file": "매너스_식사_매너_퀴즈.webp",
               "source_archive": null,
-              "requested_approval_filename": "image(20261204-140130).png",
+              "requested_approval_filename": "image(20261204-140130).webp",
               "source_identification": "conversation attachment alias, visually matched; timestamp filename not independently verified",
               "source_sha256": "78c8525c7f870c64eb06c092c8c501599044161d2efa6651cd247fd9673ee16a",
               "source_size_px": {
@@ -112,7 +112,7 @@
                 "width": 0.9596174282678002,
                 "height": 0.30801435406698563
               },
-              "asset_path": "assets/basic/basic_dang_correct.png",
+              "asset_path": "assets/basic/basic_dang_correct.webp",
               "scene_size_px": {
                 "width": 903,
                 "height": 515
@@ -164,12 +164,12 @@
           ],
           "initial_state": "initial",
           "incorrect_state": "initial",
-          "incorrect_asset_path": "assets/application/application_dang_initial.png",
+          "incorrect_asset_path": "assets/application/application_dang_initial.webp",
           "state_assets": {
             "initial": {
-              "source_file": "댕댕이의_식사_매너_퀴즈_2.png",
+              "source_file": "댕댕이의_식사_매너_퀴즈_2.webp",
               "source_archive": null,
-              "requested_approval_filename": "image(20261203-174051).png",
+              "requested_approval_filename": "image(20261203-174051).webp",
               "source_identification": "Recovered separate conversation attachment (2026-12-03T17:40:00Z), visually compared against superseded initial: chopsticks lowered, matched corrected states. Timestamp-named user download itself not available for byte-level comparison.",
               "source_sha256": "6644d738ce698b9207ecc26e3837a5bd2e41092a86d43dfac851289007e3db0e",
               "source_size_px": {
@@ -188,7 +188,7 @@
                 "width": 0.9574920297555791,
                 "height": 0.3026315789473684
               },
-              "asset_path": "assets/application/application_dang_initial.png",
+              "asset_path": "assets/application/application_dang_initial.webp",
               "scene_size_px": {
                 "width": 901,
                 "height": 506
@@ -220,9 +220,9 @@
               "source_attachment_id": "file_000000000f70820994158630ef33007b"
             },
             "correct_01": {
-              "source_file": "양해_구하는_귀여운_강아지_식사_매너.png",
+              "source_file": "양해_구하는_귀여운_강아지_식사_매너.webp",
               "source_archive": null,
-              "requested_approval_filename": "image(20261204-140102).png",
+              "requested_approval_filename": "image(20261204-140102).webp",
               "source_identification": "Final detail-edit output in this conversation, matched by displayed approved action and speech bubble; timestamp-named user download itself not available for byte-level comparison.",
               "source_sha256": "4e742aac013c2335e7006432ffae58758a35aff8152ee4dbeee00a945b3f7ed3",
               "source_size_px": {
@@ -241,7 +241,7 @@
                 "width": 0.9574920297555791,
                 "height": 0.3026315789473684
               },
-              "asset_path": "assets/application/application_dang_correct_01.png",
+              "asset_path": "assets/application/application_dang_correct_01.webp",
               "scene_size_px": {
                 "width": 901,
                 "height": 506
@@ -280,9 +280,9 @@
               "source_attachment_id": "file_00000000a8a08209ba335eea513326a7"
             },
             "correct_02": {
-              "source_file": "음식을_삼키기_매너스_화면.png",
+              "source_file": "음식을_삼키기_매너스_화면.webp",
               "source_archive": null,
-              "requested_approval_filename": "image(20261204-140110).png",
+              "requested_approval_filename": "image(20261204-140110).webp",
               "source_identification": "Final detail-edit output in this conversation, matched by displayed approved action and speech bubble; timestamp-named user download itself not available for byte-level comparison.",
               "source_sha256": "a7a9ee460f5ea82733a93eb8114f6dae6e59317c2e03249198e9cb693b4634a9",
               "source_size_px": {
@@ -301,7 +301,7 @@
                 "width": 0.9574920297555791,
                 "height": 0.3026315789473684
               },
-              "asset_path": "assets/application/application_dang_correct_02.png",
+              "asset_path": "assets/application/application_dang_correct_02.webp",
               "scene_size_px": {
                 "width": 901,
                 "height": 506
@@ -346,9 +346,9 @@
               "source_attachment_id": "file_000000002ab88209ba6323907bc234fc"
             },
             "correct_03": {
-              "source_file": "매너스_식사_예절_퀴즈.png",
+              "source_file": "매너스_식사_예절_퀴즈.webp",
               "source_archive": null,
-              "requested_approval_filename": "image(20261204-140123).png",
+              "requested_approval_filename": "image(20261204-140123).webp",
               "source_identification": "Final detail-edit output in this conversation, matched by displayed approved action and speech bubble; timestamp-named user download itself not available for byte-level comparison.",
               "source_sha256": "a73bd6e2da734874a8d8997a236ea7a41ed6288e52d191a3740e0296d9c3b35d",
               "source_size_px": {
@@ -367,7 +367,7 @@
                 "width": 0.9574920297555791,
                 "height": 0.3026315789473684
               },
-              "asset_path": "assets/application/application_dang_correct_03.png",
+              "asset_path": "assets/application/application_dang_correct_03.webp",
               "scene_size_px": {
                 "width": 901,
                 "height": 506
@@ -465,10 +465,10 @@
           ],
           "initial_state": "initial",
           "incorrect_state": "initial",
-          "incorrect_asset_path": "assets/basic/basic_nyang_initial.png",
+          "incorrect_asset_path": "assets/basic/basic_nyang_initial.webp",
           "state_assets": {
             "initial": {
-              "source_file": "nyangnyang/basic_04_nyang_initial.png",
+              "source_file": "nyangnyang/basic_04_nyang_initial.webp",
               "source_archive": "MANNERS_dining04_character_expansion_v4.zip",
               "requested_approval_filename": null,
               "source_identification": "exact ZIP member",
@@ -489,7 +489,7 @@
                 "width": 0.9596174282678002,
                 "height": 0.30801435406698563
               },
-              "asset_path": "assets/basic/basic_nyang_initial.png",
+              "asset_path": "assets/basic/basic_nyang_initial.webp",
               "scene_size_px": {
                 "width": 903,
                 "height": 515
@@ -507,7 +507,7 @@
               "asset_sha256": "b62628ea5e2d8642e0847001e322c2cbb2440512ca114aeda4bb50f8b9da5d3f"
             },
             "correct": {
-              "source_file": "nyangnyang/basic_04_nyang_correct.png",
+              "source_file": "nyangnyang/basic_04_nyang_correct.webp",
               "source_archive": "MANNERS_dining04_character_expansion_v4.zip",
               "requested_approval_filename": null,
               "source_identification": "exact ZIP member",
@@ -528,7 +528,7 @@
                 "width": 0.9596174282678002,
                 "height": 0.30801435406698563
               },
-              "asset_path": "assets/basic/basic_nyang_correct.png",
+              "asset_path": "assets/basic/basic_nyang_correct.webp",
               "scene_size_px": {
                 "width": 903,
                 "height": 515
@@ -580,10 +580,10 @@
           ],
           "initial_state": "initial",
           "incorrect_state": "initial",
-          "incorrect_asset_path": "assets/application/application_nyang_initial.png",
+          "incorrect_asset_path": "assets/application/application_nyang_initial.webp",
           "state_assets": {
             "initial": {
-              "source_file": "nyangnyang/application_04_nyang_initial.png",
+              "source_file": "nyangnyang/application_04_nyang_initial.webp",
               "source_archive": "MANNERS_dining04_character_expansion_v4.zip",
               "requested_approval_filename": null,
               "source_identification": "exact ZIP member",
@@ -604,7 +604,7 @@
                 "width": 0.9574920297555791,
                 "height": 0.3026315789473684
               },
-              "asset_path": "assets/application/application_nyang_initial.png",
+              "asset_path": "assets/application/application_nyang_initial.webp",
               "scene_size_px": {
                 "width": 901,
                 "height": 506
@@ -622,7 +622,7 @@
               "asset_sha256": "a6d951bc5d48e3ae215088401af87e34cd97a2aa724611b7c0638675ee95d668"
             },
             "correct_01": {
-              "source_file": "nyangnyang/application_04_nyang_correct_01.png",
+              "source_file": "nyangnyang/application_04_nyang_correct_01.webp",
               "source_archive": "MANNERS_dining04_character_expansion_v4.zip",
               "requested_approval_filename": null,
               "source_identification": "exact ZIP member",
@@ -643,7 +643,7 @@
                 "width": 0.9574920297555791,
                 "height": 0.3026315789473684
               },
-              "asset_path": "assets/application/application_nyang_correct_01.png",
+              "asset_path": "assets/application/application_nyang_correct_01.webp",
               "scene_size_px": {
                 "width": 901,
                 "height": 506
@@ -661,7 +661,7 @@
               "asset_sha256": "dc464d28f80c283d91593826b9c98bf0d79e0933b1c75cdb71ec324aed8da588"
             },
             "correct_02": {
-              "source_file": "nyangnyang/application_04_nyang_correct_02.png",
+              "source_file": "nyangnyang/application_04_nyang_correct_02.webp",
               "source_archive": "MANNERS_dining04_character_expansion_v4.zip",
               "requested_approval_filename": null,
               "source_identification": "exact ZIP member",
@@ -682,7 +682,7 @@
                 "width": 0.9574920297555791,
                 "height": 0.3026315789473684
               },
-              "asset_path": "assets/application/application_nyang_correct_02.png",
+              "asset_path": "assets/application/application_nyang_correct_02.webp",
               "scene_size_px": {
                 "width": 901,
                 "height": 506
@@ -700,7 +700,7 @@
               "asset_sha256": "7260cb09fc3807457ffc4e1d53ca0417bfe524de2266fc451e4853509c5f656a"
             },
             "correct_03": {
-              "source_file": "nyangnyang/application_04_nyang_correct_03.png",
+              "source_file": "nyangnyang/application_04_nyang_correct_03.webp",
               "source_archive": "MANNERS_dining04_character_expansion_v4.zip",
               "requested_approval_filename": null,
               "source_identification": "exact ZIP member",
@@ -721,7 +721,7 @@
                 "width": 0.9574920297555791,
                 "height": 0.3026315789473684
               },
-              "asset_path": "assets/application/application_nyang_correct_03.png",
+              "asset_path": "assets/application/application_nyang_correct_03.webp",
               "scene_size_px": {
                 "width": 901,
                 "height": 506
@@ -786,10 +786,10 @@
           ],
           "initial_state": "initial",
           "incorrect_state": "initial",
-          "incorrect_asset_path": "assets/basic/basic_mong_initial.png",
+          "incorrect_asset_path": "assets/basic/basic_mong_initial.webp",
           "state_assets": {
             "initial": {
-              "source_file": "mongmong/basic_04_mong_initial.png",
+              "source_file": "mongmong/basic_04_mong_initial.webp",
               "source_archive": "MANNERS_dining04_character_expansion_v4.zip",
               "requested_approval_filename": null,
               "source_identification": "exact ZIP member",
@@ -810,7 +810,7 @@
                 "width": 0.9596174282678002,
                 "height": 0.30801435406698563
               },
-              "asset_path": "assets/basic/basic_mong_initial.png",
+              "asset_path": "assets/basic/basic_mong_initial.webp",
               "scene_size_px": {
                 "width": 903,
                 "height": 515
@@ -828,7 +828,7 @@
               "asset_sha256": "9b332594c8f6054297830e9ed9c50cb885ea41afc20007f50ee9722a439b6e31"
             },
             "correct": {
-              "source_file": "mongmong/basic_04_mong_correct.png",
+              "source_file": "mongmong/basic_04_mong_correct.webp",
               "source_archive": "MANNERS_dining04_character_expansion_v4.zip",
               "requested_approval_filename": null,
               "source_identification": "exact ZIP member",
@@ -849,7 +849,7 @@
                 "width": 0.9596174282678002,
                 "height": 0.30801435406698563
               },
-              "asset_path": "assets/basic/basic_mong_correct.png",
+              "asset_path": "assets/basic/basic_mong_correct.webp",
               "scene_size_px": {
                 "width": 903,
                 "height": 515
@@ -901,10 +901,10 @@
           ],
           "initial_state": "initial",
           "incorrect_state": "initial",
-          "incorrect_asset_path": "assets/application/application_mong_initial.png",
+          "incorrect_asset_path": "assets/application/application_mong_initial.webp",
           "state_assets": {
             "initial": {
-              "source_file": "mongmong/application_04_mong_initial.png",
+              "source_file": "mongmong/application_04_mong_initial.webp",
               "source_archive": "MANNERS_dining04_character_expansion_v4.zip",
               "requested_approval_filename": null,
               "source_identification": "exact ZIP member",
@@ -925,7 +925,7 @@
                 "width": 0.9574920297555791,
                 "height": 0.3026315789473684
               },
-              "asset_path": "assets/application/application_mong_initial.png",
+              "asset_path": "assets/application/application_mong_initial.webp",
               "scene_size_px": {
                 "width": 901,
                 "height": 506
@@ -943,7 +943,7 @@
               "asset_sha256": "e28482412b23f68f4ac1e4e09e64f5712fad79dd77eecffc2b3837649e3a455c"
             },
             "correct_01": {
-              "source_file": "mongmong/application_04_mong_correct_01.png",
+              "source_file": "mongmong/application_04_mong_correct_01.webp",
               "source_archive": "MANNERS_dining04_character_expansion_v4.zip",
               "requested_approval_filename": null,
               "source_identification": "exact ZIP member",
@@ -964,7 +964,7 @@
                 "width": 0.9574920297555791,
                 "height": 0.3026315789473684
               },
-              "asset_path": "assets/application/application_mong_correct_01.png",
+              "asset_path": "assets/application/application_mong_correct_01.webp",
               "scene_size_px": {
                 "width": 901,
                 "height": 506
@@ -982,7 +982,7 @@
               "asset_sha256": "5d38f492982f0460d5954fe17e376c0d67b652638dc3546605f41d938baf7b56"
             },
             "correct_02": {
-              "source_file": "mongmong/application_04_mong_correct_02.png",
+              "source_file": "mongmong/application_04_mong_correct_02.webp",
               "source_archive": "MANNERS_dining04_character_expansion_v4.zip",
               "requested_approval_filename": null,
               "source_identification": "exact ZIP member",
@@ -1003,7 +1003,7 @@
                 "width": 0.9574920297555791,
                 "height": 0.3026315789473684
               },
-              "asset_path": "assets/application/application_mong_correct_02.png",
+              "asset_path": "assets/application/application_mong_correct_02.webp",
               "scene_size_px": {
                 "width": 901,
                 "height": 506
@@ -1021,7 +1021,7 @@
               "asset_sha256": "9c728272a73c97083094b359d214f078655371e0c0ff0bc163f8e12bbb8a605e"
             },
             "correct_03": {
-              "source_file": "mongmong/application_04_mong_correct_03.png",
+              "source_file": "mongmong/application_04_mong_correct_03.webp",
               "source_archive": "MANNERS_dining04_character_expansion_v4.zip",
               "requested_approval_filename": null,
               "source_identification": "exact ZIP member",
@@ -1042,7 +1042,7 @@
                 "width": 0.9574920297555791,
                 "height": 0.3026315789473684
               },
-              "asset_path": "assets/application/application_mong_correct_03.png",
+              "asset_path": "assets/application/application_mong_correct_03.webp",
               "scene_size_px": {
                 "width": 901,
                 "height": 506

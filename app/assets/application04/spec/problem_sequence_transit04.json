@@ -17,7 +17,7 @@
     "A": {
       "id": "A",
       "text": "손잡이를 잡고 버스가 멈추기를 기다린다.",
-      "image": "assets/cards/action_hold_handle.png",
+      "image": "assets/cards/action_hold_handle.webp",
       "sprite_size_px": [
         247,
         86
@@ -27,7 +27,7 @@
     "B": {
       "id": "B",
       "text": "버스 안내 화면에서 다음 정류장을 확인한다.",
-      "image": "assets/cards/action_check_next_stop.png",
+      "image": "assets/cards/action_check_next_stop.webp",
       "sprite_size_px": [
         247,
         86
@@ -37,7 +37,7 @@
     "C": {
       "id": "C",
       "text": "버스가 완전히 멈춘 뒤 차례대로 내린다.",
-      "image": "assets/cards/action_exit_after_stop.png",
+      "image": "assets/cards/action_exit_after_stop.webp",
       "sprite_size_px": [
         247,
         86
@@ -47,7 +47,7 @@
     "D": {
       "id": "D",
       "text": "다음 정류장에서 내리도록 하차벨을 누른다.",
-      "image": "assets/cards/action_press_stop_button.png",
+      "image": "assets/cards/action_press_stop_button.webp",
       "sprite_size_px": [
         247,
         85
@@ -149,9 +149,9 @@
   },
   "scene_mode": "character_specific_completed_scene_png_B",
   "scene_by_character": {
-    "nyangnyang": "assets/scenes/scene_nyangnyang.png",
-    "dangdang": "assets/scenes/scene_dangdang.png",
-    "mongmong": "assets/scenes/scene_mongmong.png"
+    "nyangnyang": "assets/scenes/scene_nyangnyang.webp",
+    "dangdang": "assets/scenes/scene_dangdang.webp",
+    "mongmong": "assets/scenes/scene_mongmong.webp"
   },
   "runtime_scene_reference": "spec/state_asset_mapping.json",
   "scene_crop_note": "Approval images are 1024x1536 full UI screenshots; each runtime scene is the exact unmodified [24,425,1000,822] crop, 976x397; do not show cropped UI components as raster.",

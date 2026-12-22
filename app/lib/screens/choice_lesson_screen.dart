@@ -146,15 +146,16 @@ class _ChoiceLessonScreenState extends State<ChoiceLessonScreen>
   }
 
   final _resultPopup = LessonResultPresenter();
-  late final _effect = AnimationController(
-    vsync: this,
-    duration: widget.enhancedFeedback
-        ? ResultFeedbackOverlay.duration
-        : const Duration(milliseconds: 200),
-  );
+  late final AnimationController _effect;
   @override
   void initState() {
     super.initState();
+    _effect = AnimationController(
+      vsync: this,
+      duration: widget.enhancedFeedback
+          ? ResultFeedbackOverlay.duration
+          : const Duration(milliseconds: 200),
+    );
     _load();
   }
 

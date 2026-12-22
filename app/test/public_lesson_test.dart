@@ -92,7 +92,7 @@ void main() {
       expect(store.complete('public-1'), 0);
     },
   );
-  // Topics 01 through 05 now have dedicated basic and application tests.
+  // Topics 01 through 06 now have dedicated basic and application tests.
   for (var i = 6; i < 10; i++) {
     testWidgets('public topic ${i + 1} opens, input and explanation', (
       t,

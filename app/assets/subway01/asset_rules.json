@@ -6,7 +6,7 @@
     "height": 1024,
     "origin": "top_left"
   },
-  "scene_background": "background.png",
+  "scene_background": "background.webp",
   "reference_ground_baseline_px": 864,
   "hit_test_anchor": "visual bounding box center of the backpack after its drag translation; not the finger-down position",
   "placement_units": "canvas pixels; x/y top-left of backpack visual rectangle after resampling; w/h are rendered size",
@@ -45,11 +45,11 @@
       "scale_relative_to_initial": 0.89375
     }
   },
-  "backpack_drag_asset": "backpack_drag.png",
+  "backpack_drag_asset": "backpack_drag.webp",
   "zones": {
     "backpack_drag_start": {
       "type": "alpha_mask",
-      "mask_file": "backpack_start_hit_mask.png",
+      "mask_file": "backpack_start_hit_mask.webp",
       "bounding_rect": [
         818,
         613,
@@ -189,12 +189,12 @@
   "states": {
     "initial": {
       "layers": [
-        "background.png",
-        "cat_uncomfortable.png",
-        "backpack_initial_layer.png",
-        "dog_default.png",
-        "strap_front_overlay.png",
-        "monkey_uncomfortable.png"
+        "background.webp",
+        "cat_uncomfortable.webp",
+        "backpack_initial_layer.webp",
+        "dog_default.webp",
+        "strap_front_overlay.webp",
+        "monkey_uncomfortable.webp"
       ],
       "effects": [],
       "hint_button": true,
@@ -202,15 +202,15 @@
     },
     "dragging": {
       "layers": [
-        "background.png",
-        "cat_uncomfortable.png",
-        "backpack_drag.png (at initial x/y + pointer delta, below dog until travel>20px)",
-        "dog_default.png",
-        "monkey_uncomfortable.png"
+        "background.webp",
+        "cat_uncomfortable.webp",
+        "backpack_drag.webp (at initial x/y + pointer delta, below dog until travel>20px)",
+        "dog_default.webp",
+        "monkey_uncomfortable.webp"
       ],
       "judge": false,
       "remove_on_pointer_down": [
-        "strap_front_overlay.png"
+        "strap_front_overlay.webp"
       ],
       "asset_size_px": [
         160,
@@ -224,74 +224,74 @@
     },
     "hint_1": {
       "layers": [
-        "background.png",
-        "cat_uncomfortable.png",
-        "backpack_initial_layer.png",
-        "dog_default.png",
-        "strap_front_overlay.png",
-        "monkey_uncomfortable.png"
+        "background.webp",
+        "cat_uncomfortable.webp",
+        "backpack_initial_layer.webp",
+        "dog_default.webp",
+        "strap_front_overlay.webp",
+        "monkey_uncomfortable.webp"
       ],
       "overlay": "contact highlight implemented in Flutter",
       "judge_after_drag": true
     },
     "hint_2": {
       "layers": [
-        "background.png",
-        "cat_uncomfortable.png",
-        "backpack_initial_layer.png",
-        "dog_default.png",
-        "strap_front_overlay.png",
-        "monkey_uncomfortable.png"
+        "background.webp",
+        "cat_uncomfortable.webp",
+        "backpack_initial_layer.webp",
+        "dog_default.webp",
+        "strap_front_overlay.webp",
+        "monkey_uncomfortable.webp"
       ],
       "overlay": "optional dashed front position in Flutter; not included in scene",
       "judge_after_drag": true
     },
     "correct_just_judged": {
       "layers": [
-        "background.png",
-        "cat_comfortable.png",
-        "dog_front_pose.png",
-        "backpack_correct_layer.png",
-        "dog_front_hands_overlay.png",
-        "monkey_comfortable.png"
+        "background.webp",
+        "cat_comfortable.webp",
+        "dog_front_pose.webp",
+        "backpack_correct_layer.webp",
+        "dog_front_hands_overlay.webp",
+        "monkey_comfortable.webp"
       ],
       "effects": [
-        "effect_correct.png"
+        "effect_correct.webp"
       ],
       "animation": "O popup 0.25s; reaction 0.4s"
     },
     "correct_complete": {
       "layers": [
-        "background.png",
-        "cat_comfortable.png",
-        "dog_front_pose.png",
-        "backpack_correct_layer.png",
-        "dog_front_hands_overlay.png",
-        "monkey_comfortable.png"
+        "background.webp",
+        "cat_comfortable.webp",
+        "dog_front_pose.webp",
+        "backpack_correct_layer.webp",
+        "dog_front_hands_overlay.webp",
+        "monkey_comfortable.webp"
       ],
       "effects": [],
       "footer": "해설 보기"
     },
     "wrong_just_judged": {
       "layers": [
-        "background.png",
-        "cat_uncomfortable.png",
-        "dog_default.png",
-        "monkey_blocked.png",
-        "backpack_wrong_layer.png"
+        "background.webp",
+        "cat_uncomfortable.webp",
+        "dog_default.webp",
+        "monkey_blocked.webp",
+        "backpack_wrong_layer.webp"
       ],
       "effects": [
-        "effect_wrong.png"
+        "effect_wrong.webp"
       ],
       "animation": "illustration-only shake 0.2s; haptic once"
     },
     "wrong_complete": {
       "layers": [
-        "background.png",
-        "cat_uncomfortable.png",
-        "dog_default.png",
-        "monkey_blocked.png",
-        "backpack_wrong_layer.png"
+        "background.webp",
+        "cat_uncomfortable.webp",
+        "dog_default.webp",
+        "monkey_blocked.webp",
+        "backpack_wrong_layer.webp"
       ],
       "effects": [],
       "footer": [
@@ -301,69 +301,69 @@
     },
     "retry_reset": {
       "layers": [
-        "background.png",
-        "cat_uncomfortable.png",
-        "backpack_initial_layer.png",
-        "dog_default.png",
-        "strap_front_overlay.png",
-        "monkey_uncomfortable.png"
+        "background.webp",
+        "cat_uncomfortable.webp",
+        "backpack_initial_layer.webp",
+        "dog_default.webp",
+        "strap_front_overlay.webp",
+        "monkey_uncomfortable.webp"
       ],
       "reset": "backpack alpha, pose, effects and passenger expressions"
     },
     "final_failure": {
       "layers": [
-        "background.png",
-        "cat_comfortable.png",
-        "dog_front_pose.png",
-        "backpack_correct_layer.png",
-        "dog_front_hands_overlay.png",
-        "monkey_comfortable.png"
+        "background.webp",
+        "cat_comfortable.webp",
+        "dog_front_pose.webp",
+        "backpack_correct_layer.webp",
+        "dog_front_hands_overlay.webp",
+        "monkey_comfortable.webp"
       ],
       "explanation": "front-holding is recommended; not counted as success"
     }
   },
   "layers_bottom_to_top": {
     "initial": [
-      "background.png",
-      "cat_uncomfortable.png",
-      "backpack_initial_layer.png",
-      "dog_default.png",
-      "strap_front_overlay.png",
-      "monkey_uncomfortable.png"
+      "background.webp",
+      "cat_uncomfortable.webp",
+      "backpack_initial_layer.webp",
+      "dog_default.webp",
+      "strap_front_overlay.webp",
+      "monkey_uncomfortable.webp"
     ],
     "correct": [
-      "background.png",
-      "cat_comfortable.png",
-      "dog_front_pose.png",
-      "backpack_correct_layer.png",
-      "dog_front_hands_overlay.png",
-      "monkey_comfortable.png"
+      "background.webp",
+      "cat_comfortable.webp",
+      "dog_front_pose.webp",
+      "backpack_correct_layer.webp",
+      "dog_front_hands_overlay.webp",
+      "monkey_comfortable.webp"
     ],
     "wrong": [
-      "background.png",
-      "cat_uncomfortable.png",
-      "dog_default.png",
-      "monkey_blocked.png",
-      "backpack_wrong_layer.png"
+      "background.webp",
+      "cat_uncomfortable.webp",
+      "dog_default.webp",
+      "monkey_blocked.webp",
+      "backpack_wrong_layer.webp"
     ],
     "drag_start_no_movement": [
-      "background.png",
-      "cat_uncomfortable.png",
-      "backpack_initial_layer.png",
-      "dog_default.png",
-      "monkey_uncomfortable.png"
+      "background.webp",
+      "cat_uncomfortable.webp",
+      "backpack_initial_layer.webp",
+      "dog_default.webp",
+      "monkey_uncomfortable.webp"
     ],
     "dragging_raised": [
-      "background.png",
-      "cat_uncomfortable.png",
-      "dog_default.png",
-      "monkey_uncomfortable.png",
-      "backpack_drag.png (positioned x+dx,y+dy)"
+      "background.webp",
+      "cat_uncomfortable.webp",
+      "dog_default.webp",
+      "monkey_uncomfortable.webp",
+      "backpack_drag.webp (positioned x+dx,y+dy)"
     ]
   },
   "characters": {
     "dog_default": {
-      "source": "선글라스_정장_강아지_마스코트.png",
+      "source": "선글라스_정장_강아지_마스코트.webp",
       "source_core_bbox": [
         534,
         329,
@@ -387,7 +387,7 @@
       ]
     },
     "dog_front_pose": {
-      "source": "정장_차림_선글라스_댕댕이.png",
+      "source": "정장_차림_선글라스_댕댕이.webp",
       "source_core_bbox": [
         485,
         209,
@@ -411,7 +411,7 @@
       ]
     },
     "cat_uncomfortable": {
-      "source": "불편한_표정의_선글라스_고양이_마스코트.png",
+      "source": "불편한_표정의_선글라스_고양이_마스코트.webp",
       "source_core_bbox": [
         75,
         437,
@@ -435,7 +435,7 @@
       ]
     },
     "cat_comfortable": {
-      "source": "편안한_선글라스_고양이_마스코트.png",
+      "source": "편안한_선글라스_고양이_마스코트.webp",
       "source_core_bbox": [
         60,
         422,
@@ -459,7 +459,7 @@
       ]
     },
     "monkey_uncomfortable": {
-      "source": "불편한_표정의_정장_원숭이.png",
+      "source": "불편한_표정의_정장_원숭이.webp",
       "source_core_bbox": [
         1018,
         411,
@@ -483,7 +483,7 @@
       ]
     },
     "monkey_comfortable": {
-      "source": "선글라스_쓴_뿌듯한_원숭이_마스코트.png",
+      "source": "선글라스_쓴_뿌듯한_원숭이_마스코트.webp",
       "source_core_bbox": [
         1015,
         414,
@@ -507,7 +507,7 @@
       ]
     },
     "monkey_blocked": {
-      "source": "차단된_길_앞의_긴장한_원숭이_마스코트.png",
+      "source": "차단된_길_앞의_긴장한_원숭이_마스코트.webp",
       "source_core_bbox": [
         1040,
         420,
@@ -532,7 +532,7 @@
     }
   },
   "backpack_source": {
-    "source": "매너스_스타일_백팩_아이콘.png",
+    "source": "매너스_스타일_백팩_아이콘.webp",
     "source_core_bbox": [
       492,
       268,
@@ -553,17 +553,17 @@
     "drop_center_in_wrong_polygon": "immediately wrong",
     "drop_elsewhere_inside_drag_bounds": "no score; restore bag initial and strap",
     "drop_outside_drag_bounds": "no score; restore bag initial and strap",
-    "pointer_cancel": "no score; reset exactly to (821,610) (160x174) with strap_front_overlay.png visible",
+    "pointer_cancel": "no score; reset exactly to (821,610) (160x174) with strap_front_overlay.webp visible",
     "while_pointer_down": "do not score",
     "while_feedback_animation": "ignore duplicate input",
     "hints": "do not count as attempts",
     "max_attempts": 4,
     "final_failure": "show answer, do not credit success",
-    "retry": "reset pack, front strap, faces and effects; preserve original dog_default.png"
+    "retry": "reset pack, front strap, faces and effects; preserve original dog_default.webp"
   },
   "notes": [
     "Scene only. UI, logos, texts, buttons implemented as Flutter widgets.",
-    "All character PNGs and backpack_*_layer PNGs use 1536x1024 RGBA and top-left origin. backpack_drag.png is tight/cropped for efficient drag rendering.",
+    "All character PNGs and backpack_*_layer PNGs use 1536x1024 RGBA and top-left origin. backpack_drag.webp is tight/cropped for efficient drag rendering.",
     "Correct state hands overlay derived from original dog pose, may need hand-level visual polish in Flutter on device.",
     "Only the cat/monkey variants with no extra bag are used.",
     "This is a reconstructed scene from previously generated raster assets; not a pixel-identical reproduction of the early full UI mockups.",
@@ -576,15 +576,15 @@
     160,
     174
   ],
-  "backpack_wear_asset": "backpack_initial_layer.png",
-  "front_strap_asset": "strap_front_overlay.png",
+  "backpack_wear_asset": "backpack_initial_layer.webp",
+  "front_strap_asset": "strap_front_overlay.webp",
   "front_strap_canvas_px": [
     1536,
     1024
   ],
   "drag_anchor": "backpack top-left + pointer displacement, retaining initial pointer-down offset; do not snap backpack center to pointer",
   "drag_visual_policy": {
-    "pointer_down": "leave backpack at initial x/y with original w/h; immediately hide wearer-only strap_front_overlay.png; keep bag behind dog to avoid instant pop",
+    "pointer_down": "leave backpack at initial x/y with original w/h; immediately hide wearer-only strap_front_overlay.webp; keep bag behind dog to avoid instant pop",
     "moving_0_to_20_px": "bag translation equals accumulated pointer delta, worn strap remains hidden; bag remains behind dog while near shoulder",
     "moving_beyond_20_px": "show bag above dog layer when pulled forward, transition its visibility over 80ms if needed; do not alter x/y/w/h beyond pointer delta",
     "release_correct": "replace movable bag with existing correct_pose + backpack_correct_layer + hands overlay, run success effect",

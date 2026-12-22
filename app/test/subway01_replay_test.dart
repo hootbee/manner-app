@@ -117,7 +117,7 @@ void main() {
               w is Image &&
               w.image is AssetImage &&
               (w.image as AssetImage).assetName.endsWith(
-                'strap_front_overlay.png',
+                'strap_front_overlay.webp',
               ),
         ),
         findsOneWidget,

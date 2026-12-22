@@ -264,7 +264,7 @@ void main() {
         };
         expect(
           imagePath,
-          endsWith('${app ? 'application' : 'basic'}_03_${id}_scene.png'),
+          endsWith('${app ? 'application' : 'basic'}_03_${id}_scene.webp'),
         );
         final stage = app ? 'application' : 'basic';
         await capture(t, '${partner.name}_${stage}_initial');

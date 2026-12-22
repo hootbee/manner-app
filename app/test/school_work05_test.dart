@@ -204,7 +204,7 @@ void main() {
                         .image
                     as AssetImage)
                 .assetName,
-            endsWith('${stage}_${character}_scene.png'),
+            endsWith('${stage}_${character}_scene.webp'),
           );
           expect(find.text('제출하기'), findsNothing);
           for (final (width, dpr) in [

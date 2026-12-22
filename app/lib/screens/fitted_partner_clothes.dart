@@ -56,7 +56,7 @@ class FittedPartnerClothes extends StatelessWidget {
                 child: Transform.translate(
                   offset: Offset(-partner.index * 793 / 3, -1205),
                   child: Image.asset(
-                    'assets/welcome/partner_design_v2.png',
+                    'assets/welcome/partner_design_v2.webp',
                     width: 793,
                     height: 1983,
                     fit: BoxFit.fill,

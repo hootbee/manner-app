@@ -87,7 +87,7 @@ Future<Application06Data> loadApplication06() async {
         },
         'profiles': {
           for (final species in ids.keys)
-            species: 'assets/subway01/${species}_thinking.png',
+            species: 'assets/subway01/${species}_thinking.webp',
         },
       },
     ),

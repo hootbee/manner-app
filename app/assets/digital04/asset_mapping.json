@@ -16,7 +16,7 @@
       "stage": "basic",
       "question_type": "choice",
       "character_id": "dangdang",
-      "asset_path": "assets/basic/basic_04_dangdang_scene.png",
+      "asset_path": "assets/basic/basic_04_dangdang_scene.webp",
       "width": 976,
       "height": 542,
       "aspect_ratio": 1.8007380073800738,
@@ -36,10 +36,17 @@
         1000,
         975
       ],
-      "asset_sha256": "43a397fa0a40fe7e338c7252bff88848e2d9ffe19f5c9ed466fae47058395024",
+      "asset_sha256": "5804d49b9cad581fbf7c29c3b832699cbf076bfa940a759a4e86d09b8eee9ec5",
       "video_character_id": "nyangnyang",
       "video_state": "not_played",
-      "video_duration": "0:48"
+      "video_duration": "0:48",
+      "runtime_webp": {
+        "lossless": true,
+        "size_bytes": 118278,
+        "sha256": "5804d49b9cad581fbf7c29c3b832699cbf076bfa940a759a4e86d09b8eee9ec5",
+        "approved_png_sha256": "43a397fa0a40fe7e338c7252bff88848e2d9ffe19f5c9ed466fae47058395024",
+        "changed_pixels_from_approved_png": 0
+      }
     },
     {
       "category_id": "digital",
@@ -47,7 +54,7 @@
       "stage": "basic",
       "question_type": "choice",
       "character_id": "nyangnyang",
-      "asset_path": "assets/basic/basic_04_nyangnyang_scene.png",
+      "asset_path": "assets/basic/basic_04_nyangnyang_scene.webp",
       "width": 976,
       "height": 542,
       "aspect_ratio": 1.8007380073800738,
@@ -67,10 +74,17 @@
         1000,
         975
       ],
-      "asset_sha256": "615eda0b0800c48c32462b4b235e3e96a5ea7f41e827763bdb39be1893fba2c1",
+      "asset_sha256": "3aa22d2e3805e2150e55786d29c16cc57cb8f2f93519653d2a04f62ebcabdc22",
       "video_character_id": "dangdang",
       "video_state": "not_played",
-      "video_duration": "0:48"
+      "video_duration": "0:48",
+      "runtime_webp": {
+        "lossless": true,
+        "size_bytes": 110906,
+        "sha256": "3aa22d2e3805e2150e55786d29c16cc57cb8f2f93519653d2a04f62ebcabdc22",
+        "approved_png_sha256": "615eda0b0800c48c32462b4b235e3e96a5ea7f41e827763bdb39be1893fba2c1",
+        "changed_pixels_from_approved_png": 0
+      }
     },
     {
       "category_id": "digital",
@@ -78,7 +92,7 @@
       "stage": "basic",
       "question_type": "choice",
       "character_id": "mongmong",
-      "asset_path": "assets/basic/basic_04_mongmong_scene.png",
+      "asset_path": "assets/basic/basic_04_mongmong_scene.webp",
       "width": 976,
       "height": 542,
       "aspect_ratio": 1.8007380073800738,
@@ -98,10 +112,17 @@
         1000,
         975
       ],
-      "asset_sha256": "c4c1af76009aaf32fc6a75d356a9c7d81c1fa9016cbf1fd969528fdd078bf00f",
+      "asset_sha256": "02a0ac5fb7d407c6a5ba751a4cea8f5542ac8fd68f6fc01ddde14e11fd266d3e",
       "video_character_id": "nyangnyang",
       "video_state": "not_played",
-      "video_duration": "0:48"
+      "video_duration": "0:48",
+      "runtime_webp": {
+        "lossless": true,
+        "size_bytes": 118964,
+        "sha256": "02a0ac5fb7d407c6a5ba751a4cea8f5542ac8fd68f6fc01ddde14e11fd266d3e",
+        "approved_png_sha256": "c4c1af76009aaf32fc6a75d356a9c7d81c1fa9016cbf1fd969528fdd078bf00f",
+        "changed_pixels_from_approved_png": 0
+      }
     },
     {
       "category_id": "digital",
@@ -109,7 +130,7 @@
       "stage": "application",
       "question_type": "choice",
       "character_id": "dangdang",
-      "asset_path": "assets/application/application_04_dangdang_scene.png",
+      "asset_path": "assets/application/application_04_dangdang_scene.webp",
       "width": 976,
       "height": 542,
       "aspect_ratio": 1.8007380073800738,
@@ -129,7 +150,7 @@
         1000,
         975
       ],
-      "asset_sha256": "5ffde015bac5a3e60fb93dcba2ec823e1603b20491e248658a409bc926c7f8e2",
+      "asset_sha256": "186feacb12c18ed5b8523422781f2c0c77984da904227618715cb806afc23bc7",
       "thought_bubble_included": true,
       "thought_connector_included": true,
       "comment_count": 247,
@@ -137,7 +158,14 @@
         82,
         153,
         124
-      ]
+      ],
+      "runtime_webp": {
+        "lossless": true,
+        "size_bytes": 82686,
+        "sha256": "186feacb12c18ed5b8523422781f2c0c77984da904227618715cb806afc23bc7",
+        "approved_png_sha256": "5ffde015bac5a3e60fb93dcba2ec823e1603b20491e248658a409bc926c7f8e2",
+        "changed_pixels_from_approved_png": 0
+      }
     },
     {
       "category_id": "digital",
@@ -145,7 +173,7 @@
       "stage": "application",
       "question_type": "choice",
       "character_id": "nyangnyang",
-      "asset_path": "assets/application/application_04_nyangnyang_scene.png",
+      "asset_path": "assets/application/application_04_nyangnyang_scene.webp",
       "width": 976,
       "height": 542,
       "aspect_ratio": 1.8007380073800738,
@@ -165,7 +193,7 @@
         1000,
         975
       ],
-      "asset_sha256": "0846ddf18968d6ca0397d7a83fc14252d5a33a4ca7c165e8563cdf54b57f5df7",
+      "asset_sha256": "acb2df32749b3ba188d69a5548ec0d393eab12e247a766291eca7ded5535c7b1",
       "thought_bubble_included": true,
       "thought_connector_included": true,
       "comment_count": 247,
@@ -173,7 +201,14 @@
         82,
         153,
         124
-      ]
+      ],
+      "runtime_webp": {
+        "lossless": true,
+        "size_bytes": 82834,
+        "sha256": "acb2df32749b3ba188d69a5548ec0d393eab12e247a766291eca7ded5535c7b1",
+        "approved_png_sha256": "0846ddf18968d6ca0397d7a83fc14252d5a33a4ca7c165e8563cdf54b57f5df7",
+        "changed_pixels_from_approved_png": 0
+      }
     },
     {
       "category_id": "digital",
@@ -181,7 +216,7 @@
       "stage": "application",
       "question_type": "choice",
       "character_id": "mongmong",
-      "asset_path": "assets/application/application_04_mongmong_scene.png",
+      "asset_path": "assets/application/application_04_mongmong_scene.webp",
       "width": 976,
       "height": 542,
       "aspect_ratio": 1.8007380073800738,
@@ -201,7 +236,7 @@
         1000,
         975
       ],
-      "asset_sha256": "9d929b4d6b06814d3f78c6f58ee3ead699f1ffe1d8a146f4e00365be76ee7ef4",
+      "asset_sha256": "fd6741a644260bc3627059f83663432cf096ef40550a17bde3cb8e2ca23b6c40",
       "thought_bubble_included": true,
       "thought_connector_included": true,
       "comment_count": 247,
@@ -209,7 +244,14 @@
         82,
         153,
         124
-      ]
+      ],
+      "runtime_webp": {
+        "lossless": true,
+        "size_bytes": 84900,
+        "sha256": "fd6741a644260bc3627059f83663432cf096ef40550a17bde3cb8e2ca23b6c40",
+        "approved_png_sha256": "9d929b4d6b06814d3f78c6f58ee3ead699f1ffe1d8a146f4e00365be76ee7ef4",
+        "changed_pixels_from_approved_png": 0
+      }
     }
   ]
 }

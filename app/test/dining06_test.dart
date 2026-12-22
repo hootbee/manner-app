@@ -116,7 +116,7 @@ void main() {
                       .image
                   as AssetImage)
               .assetName;
-      expect(asset, endsWith('_initial.png'));
+      expect(asset, endsWith('_initial.webp'));
       await t.ensureVisible(card);
       await t.pumpAndSettle();
       await t.tap(card);
@@ -222,7 +222,7 @@ void main() {
         expect(
           imagePath,
           endsWith(
-            '${app ? 'application' : 'basic'}_06_${character}_initial.png',
+            '${app ? 'application' : 'basic'}_06_${character}_initial.webp',
           ),
         );
         final stage = app ? 'application' : 'basic';
@@ -281,17 +281,17 @@ void main() {
               (t.widget<Image>(scene).image as AssetImage).assetName;
           final initialSize = t.getSize(scene);
           if (id == correct && app) {
-            expect(scenePath(), endsWith('_correct_01.png'));
+            expect(scenePath(), endsWith('_correct_01.webp'));
             expect(find.text('다음'), findsOneWidget);
             expect(t.widget<FilledButton>(primary).onPressed, isNull);
             final chosen = t.widget<InkWell>(card);
             expect(chosen.onTap, isNull);
             await capture(t, '${character}_application_correct_01');
             await t.pump(const Duration(milliseconds: 2499));
-            expect(scenePath(), endsWith('_correct_01.png'));
+            expect(scenePath(), endsWith('_correct_01.webp'));
             expect(find.byKey(const Key('common-result-popup')), findsNothing);
             await t.pump(const Duration(milliseconds: 1));
-            expect(scenePath(), endsWith('_correct_02.png'));
+            expect(scenePath(), endsWith('_correct_02.webp'));
             expect(t.getSize(scene), initialSize);
             expect(t.widget<FilledButton>(primary).onPressed, isNull);
             await capture(t, '${character}_application_correct_02_waiting');
@@ -301,7 +301,7 @@ void main() {
           } else {
             expect(
               scenePath(),
-              id == correct ? endsWith('_correct.png') : imagePath,
+              id == correct ? endsWith('_correct.webp') : imagePath,
             );
             await t.pump(const Duration(milliseconds: 1800));
           }

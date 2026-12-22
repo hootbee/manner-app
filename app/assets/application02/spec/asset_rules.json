@@ -28,18 +28,18 @@
     ]
   },
   "layers_back_to_front": [
-    "runtime/background/scene_background.png",
+    "runtime/background/scene_background.webp",
     "runtime/passengers/remain/* (fixed 5 individual sprite layers)",
     "runtime/passengers/exit/* (only until exiting ends)",
-    "runtime/characters/<selection>.png",
+    "runtime/characters/<selection>.webp",
     "Flutter native feedback/popup"
   ],
-  "approved_initial": "approved/approved_initial_full_screen_REFERENCE_ONLY.png",
-  "background": "runtime/background/scene_background.png",
+  "approved_initial": "approved/approved_initial_full_screen_REFERENCE_ONLY.webp",
+  "background": "runtime/background/scene_background.webp",
   "character_foot_anchor": "visual alpha bounding box bottom center",
   "characters": {
     "dangdang": {
-      "path": "runtime/characters/character_dangdang.png",
+      "path": "runtime/characters/character_dangdang.webp",
       "size_px": [
         341,
         430
@@ -47,7 +47,7 @@
       "source": "existing 07 confirmed adult transparent reference art; distress overlay only"
     },
     "nyangnyang": {
-      "path": "runtime/characters/character_nyangnyang.png",
+      "path": "runtime/characters/character_nyangnyang.webp",
       "size_px": [
         312,
         430
@@ -55,7 +55,7 @@
       "source": "existing 07 confirmed adult transparent reference art; distress overlay only"
     },
     "mongmong": {
-      "path": "runtime/characters/character_mongmong.png",
+      "path": "runtime/characters/character_mongmong.webp",
       "size_px": [
         326,
         430
@@ -65,15 +65,15 @@
   },
   "passengers": {
     "exit_office": {
-      "path": "runtime/passengers/exit/exit_office.png",
-      "walking_variant": "runtime/passengers/exit/exit_office_walk_b.png",
+      "path": "runtime/passengers/exit/exit_office.webp",
+      "walking_variant": "runtime/passengers/exit/exit_office_walk_b.webp",
       "start_foot_anchor_px": [
         450,
         830
       ],
       "render_height_px": 440,
       "moves": true,
-      "waiting_path": "runtime/passengers/exit/exit_office_waiting.png",
+      "waiting_path": "runtime/passengers/exit/exit_office_waiting.webp",
       "animation_start_delay_ms": 540,
       "animation_duration_ms": 670,
       "finish_foot_anchor_px": [
@@ -82,15 +82,15 @@
       ]
     },
     "exit_tote": {
-      "path": "runtime/passengers/exit/exit_tote.png",
-      "walking_variant": "runtime/passengers/exit/exit_tote_walk_b.png",
+      "path": "runtime/passengers/exit/exit_tote.webp",
+      "walking_variant": "runtime/passengers/exit/exit_tote_walk_b.webp",
       "start_foot_anchor_px": [
         825,
         830
       ],
       "render_height_px": 440,
       "moves": true,
-      "waiting_path": "runtime/passengers/exit/exit_tote_waiting.png",
+      "waiting_path": "runtime/passengers/exit/exit_tote_waiting.webp",
       "animation_start_delay_ms": 0,
       "animation_duration_ms": 670,
       "finish_foot_anchor_px": [
@@ -99,15 +99,15 @@
       ]
     },
     "exit_backpack": {
-      "path": "runtime/passengers/exit/exit_backpack.png",
-      "walking_variant": "runtime/passengers/exit/exit_backpack_walk_b.png",
+      "path": "runtime/passengers/exit/exit_backpack.webp",
+      "walking_variant": "runtime/passengers/exit/exit_backpack_walk_b.webp",
       "start_foot_anchor_px": [
         720,
         808
       ],
       "render_height_px": 418,
       "moves": true,
-      "waiting_path": "runtime/passengers/exit/exit_backpack_waiting.png",
+      "waiting_path": "runtime/passengers/exit/exit_backpack_waiting.webp",
       "animation_start_delay_ms": 270,
       "animation_duration_ms": 670,
       "finish_foot_anchor_px": [
@@ -116,15 +116,15 @@
       ]
     },
     "exit_woman": {
-      "path": "runtime/passengers/exit/exit_woman.png",
-      "walking_variant": "runtime/passengers/exit/exit_woman_walk_b.png",
+      "path": "runtime/passengers/exit/exit_woman.webp",
+      "walking_variant": "runtime/passengers/exit/exit_woman_walk_b.webp",
       "start_foot_anchor_px": [
         585,
         690
       ],
       "render_height_px": 303,
       "moves": true,
-      "waiting_path": "runtime/passengers/exit/exit_woman.png",
+      "waiting_path": "runtime/passengers/exit/exit_woman.webp",
       "animation_start_delay_ms": 810,
       "animation_duration_ms": 670,
       "finish_foot_anchor_px": [
@@ -133,15 +133,15 @@
       ]
     },
     "exit_man": {
-      "path": "runtime/passengers/exit/exit_man.png",
-      "walking_variant": "runtime/passengers/exit/exit_man_walk_b.png",
+      "path": "runtime/passengers/exit/exit_man.webp",
+      "walking_variant": "runtime/passengers/exit/exit_man_walk_b.webp",
       "start_foot_anchor_px": [
         790,
         700
       ],
       "render_height_px": 296,
       "moves": true,
-      "waiting_path": "runtime/passengers/exit/exit_man.png",
+      "waiting_path": "runtime/passengers/exit/exit_man.webp",
       "animation_start_delay_ms": 1080,
       "animation_duration_ms": 670,
       "finish_foot_anchor_px": [
@@ -183,7 +183,7 @@
   "common_popup": "Reuse installed MANNERS common O/X popup and SFX; not copied into this ZIP.",
   "remaining_passengers": {
     "remain_hoodie": {
-      "path": "runtime/passengers/remain/remain_hoodie.png",
+      "path": "runtime/passengers/remain/remain_hoodie.webp",
       "foot_anchor_px": [
         345,
         660
@@ -193,7 +193,7 @@
       "visible_all_stages": true
     },
     "remain_phone": {
-      "path": "runtime/passengers/remain/remain_phone.png",
+      "path": "runtime/passengers/remain/remain_phone.webp",
       "foot_anchor_px": [
         735,
         674
@@ -203,7 +203,7 @@
       "visible_all_stages": true
     },
     "remain_glasses": {
-      "path": "runtime/passengers/remain/remain_glasses.png",
+      "path": "runtime/passengers/remain/remain_glasses.webp",
       "foot_anchor_px": [
         855,
         680
@@ -213,7 +213,7 @@
       "visible_all_stages": true
     },
     "remain_man_glasses": {
-      "path": "runtime/passengers/remain/remain_man_glasses.png",
+      "path": "runtime/passengers/remain/remain_man_glasses.webp",
       "foot_anchor_px": [
         545,
         570
@@ -223,7 +223,7 @@
       "visible_all_stages": true
     },
     "remain_man_shirt": {
-      "path": "runtime/passengers/remain/remain_man_shirt.png",
+      "path": "runtime/passengers/remain/remain_man_shirt.webp",
       "foot_anchor_px": [
         680,
         583

@@ -40,7 +40,7 @@ class _Application02ScreenState extends State<Application02Screen>
   Map<String, dynamic>? rules;
   Application02State? lesson;
   String? error;
-  late final Ticker ticker = createTicker(tick);
+  late final Ticker ticker;
   Duration last = Duration.zero;
   bool resume = false;
   String get who => switch (widget.partner) {
@@ -53,7 +53,7 @@ class _Application02ScreenState extends State<Application02Screen>
         MannerPartner.dog => 'dog',
         MannerPartner.cat => 'cat',
         MannerPartner.monkey => 'monkey',
-      }}_thinking_avatar_256.png';
+      }}_thinking_avatar_256.webp';
   String get heroPath => rules!['characters'][who]['path'];
   Size get heroSize {
     final b = bounds[heroPath]!;
@@ -63,6 +63,7 @@ class _Application02ScreenState extends State<Application02Screen>
   @override
   void initState() {
     super.initState();
+    ticker = createTicker(tick);
     WidgetsBinding.instance.addObserver(this);
     load();
   }

@@ -48,7 +48,7 @@ class _Application01ScreenState extends State<Application01Screen> {
     MannerPartner.monkey => 'mongmong',
   };
   String charPath(String name) =>
-      '${root}runtime/characters/$who/${name}_1536x1024.png';
+      '${root}runtime/characters/$who/${name}_1536x1024.webp';
   @override
   void initState() {
     super.initState();
@@ -68,7 +68,7 @@ class _Application01ScreenState extends State<Application01Screen> {
       ]);
       final geom = ApplicationGeometry(jsonDecode(strings[0]));
       final sprite = await rootBundle.load(
-        '${root}runtime/luggage/suitcase_drag_sprite_274x410.png',
+        '${root}runtime/luggage/suitcase_drag_sprite_274x410.webp',
       );
       final codec = await ui.instantiateImageCodec(
         sprite.buffer.asUint8List(sprite.offsetInBytes, sprite.lengthInBytes),
@@ -87,8 +87,8 @@ class _Application01ScreenState extends State<Application01Screen> {
       if (!mounted) return;
       await Future.wait([
         for (final path in [
-          '${root}runtime/background_subway_no_hero_no_suitcase_1536x1024.png',
-          '${root}runtime/luggage/suitcase_drag_sprite_274x410.png',
+          '${root}runtime/background_subway_no_hero_no_suitcase_1536x1024.webp',
+          '${root}runtime/luggage/suitcase_drag_sprite_274x410.webp',
           charPath('seated_idle'),
           charPath('seated_correct_body'),
           charPath('correct_grasp_hand_FRONT'),
@@ -182,7 +182,7 @@ class _Application01ScreenState extends State<Application01Screen> {
                     children: [
                       Positioned.fill(
                         child: Image.asset(
-                          '${root}runtime/background_subway_no_hero_no_suitcase_1536x1024.png',
+                          '${root}runtime/background_subway_no_hero_no_suitcase_1536x1024.webp',
                         ),
                       ),
                       Positioned.fill(
@@ -201,7 +201,7 @@ class _Application01ScreenState extends State<Application01Screen> {
                         width: 274,
                         height: 410,
                         child: Image.asset(
-                          '${root}runtime/luggage/suitcase_drag_sprite_274x410.png',
+                          '${root}runtime/luggage/suitcase_drag_sprite_274x410.webp',
                           key: const Key('application-suitcase'),
                           fit: BoxFit.fill,
                         ),

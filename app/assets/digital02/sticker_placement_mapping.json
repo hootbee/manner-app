@@ -9,7 +9,7 @@
       "zone_id": "header_name",
       "status": "pass",
       "visual_approval": "not_required_for_shape_change",
-      "asset_path": "assets/stickers/sticker_rounded_rectangle.png",
+      "asset_path": "assets/stickers/sticker_rounded_rectangle.webp",
       "placement_xywh": [
         529,
         78,
@@ -53,7 +53,7 @@
       "zone_id": "first_profile",
       "status": "pass",
       "visual_approval": "not_required_for_shape_change",
-      "asset_path": "assets/stickers/sticker_rounded_rectangle.png",
+      "asset_path": "assets/stickers/sticker_rounded_rectangle.webp",
       "placement_xywh": [
         337,
         180,
@@ -97,7 +97,7 @@
       "zone_id": "first_name",
       "status": "pass",
       "visual_approval": "not_required_for_shape_change",
-      "asset_path": "assets/stickers/sticker_rounded_rectangle.png",
+      "asset_path": "assets/stickers/sticker_rounded_rectangle.webp",
       "placement_xywh": [
         433,
         178,
@@ -141,7 +141,7 @@
       "zone_id": "last_profile",
       "status": "pass",
       "visual_approval": "not_required_for_shape_change",
-      "asset_path": "assets/stickers/sticker_rounded_rectangle.png",
+      "asset_path": "assets/stickers/sticker_rounded_rectangle.webp",
       "placement_xywh": [
         337,
         578,
@@ -185,7 +185,7 @@
       "zone_id": "last_name",
       "status": "pass",
       "visual_approval": "not_required_for_shape_change",
-      "asset_path": "assets/stickers/sticker_rounded_rectangle.png",
+      "asset_path": "assets/stickers/sticker_rounded_rectangle.webp",
       "placement_xywh": [
         435,
         573,
@@ -229,7 +229,7 @@
       "zone_id": "header_name",
       "status": "pass",
       "visual_approval": "not_required_for_shape_change",
-      "asset_path": "assets/stickers/sticker_circle.png",
+      "asset_path": "assets/stickers/sticker_circle.webp",
       "placement_xywh": [
         521,
         70,
@@ -273,7 +273,7 @@
       "zone_id": "first_profile",
       "status": "pass",
       "visual_approval": "not_required_for_shape_change",
-      "asset_path": "assets/stickers/sticker_circle.png",
+      "asset_path": "assets/stickers/sticker_circle.webp",
       "placement_xywh": [
         337,
         180,
@@ -317,7 +317,7 @@
       "zone_id": "first_name",
       "status": "pass",
       "visual_approval": "not_required_for_shape_change",
-      "asset_path": "assets/stickers/sticker_circle.png",
+      "asset_path": "assets/stickers/sticker_circle.webp",
       "placement_xywh": [
         432,
         170,
@@ -361,7 +361,7 @@
       "zone_id": "last_profile",
       "status": "pass",
       "visual_approval": "not_required_for_shape_change",
-      "asset_path": "assets/stickers/sticker_circle.png",
+      "asset_path": "assets/stickers/sticker_circle.webp",
       "placement_xywh": [
         337,
         578,
@@ -405,7 +405,7 @@
       "zone_id": "last_name",
       "status": "pass",
       "visual_approval": "not_required_for_shape_change",
-      "asset_path": "assets/stickers/sticker_circle.png",
+      "asset_path": "assets/stickers/sticker_circle.webp",
       "placement_xywh": [
         432,
         564,
@@ -449,7 +449,7 @@
       "zone_id": "header_name",
       "status": "pass",
       "visual_approval": "not_required_for_shape_change",
-      "asset_path": "assets/stickers/sticker_cloud.png",
+      "asset_path": "assets/stickers/sticker_cloud.webp",
       "placement_xywh": [
         525,
         68,
@@ -493,7 +493,7 @@
       "zone_id": "first_profile",
       "status": "pass",
       "visual_approval": "not_required_for_shape_change",
-      "asset_path": "assets/stickers/sticker_cloud.png",
+      "asset_path": "assets/stickers/sticker_cloud.webp",
       "placement_xywh": [
         329,
         171,
@@ -537,7 +537,7 @@
       "zone_id": "first_name",
       "status": "pass",
       "visual_approval": "not_required_for_shape_change",
-      "asset_path": "assets/stickers/sticker_cloud.png",
+      "asset_path": "assets/stickers/sticker_cloud.webp",
       "placement_xywh": [
         432,
         168,
@@ -581,7 +581,7 @@
       "zone_id": "last_profile",
       "status": "pass",
       "visual_approval": "not_required_for_shape_change",
-      "asset_path": "assets/stickers/sticker_cloud.png",
+      "asset_path": "assets/stickers/sticker_cloud.webp",
       "placement_xywh": [
         329,
         569,
@@ -625,7 +625,7 @@
       "zone_id": "last_name",
       "status": "pass",
       "visual_approval": "not_required_for_shape_change",
-      "asset_path": "assets/stickers/sticker_cloud.png",
+      "asset_path": "assets/stickers/sticker_cloud.webp",
       "placement_xywh": [
         432,
         566,
@@ -669,7 +669,7 @@
       "zone_id": "header_name",
       "status": "pass",
       "visual_approval": "approved",
-      "asset_path": "assets/stickers/sticker_star.png",
+      "asset_path": "assets/stickers/sticker_star.webp",
       "placement_xywh": [
         527,
         70,
@@ -715,7 +715,7 @@
       "zone_id": "first_profile",
       "status": "pass",
       "visual_approval": "approved",
-      "asset_path": "assets/stickers/sticker_star.png",
+      "asset_path": "assets/stickers/sticker_star.webp",
       "placement_xywh": [
         331,
         175,
@@ -761,7 +761,7 @@
       "zone_id": "first_name",
       "status": "pass",
       "visual_approval": "approved",
-      "asset_path": "assets/stickers/sticker_star.png",
+      "asset_path": "assets/stickers/sticker_star.webp",
       "placement_xywh": [
         432,
         170,
@@ -807,7 +807,7 @@
       "zone_id": "last_profile",
       "status": "pass",
       "visual_approval": "approved",
-      "asset_path": "assets/stickers/sticker_star.png",
+      "asset_path": "assets/stickers/sticker_star.webp",
       "placement_xywh": [
         331,
         573,
@@ -853,7 +853,7 @@
       "zone_id": "last_name",
       "status": "pass",
       "visual_approval": "approved",
-      "asset_path": "assets/stickers/sticker_star.png",
+      "asset_path": "assets/stickers/sticker_star.webp",
       "placement_xywh": [
         432,
         567,
@@ -899,7 +899,7 @@
       "zone_id": "header_name",
       "status": "pass",
       "visual_approval": "not_required_for_shape_change",
-      "asset_path": "assets/stickers/sticker_speech_bubble.png",
+      "asset_path": "assets/stickers/sticker_speech_bubble.webp",
       "placement_xywh": [
         528,
         79,
@@ -943,7 +943,7 @@
       "zone_id": "first_profile",
       "status": "pass",
       "visual_approval": "not_required_for_shape_change",
-      "asset_path": "assets/stickers/sticker_speech_bubble.png",
+      "asset_path": "assets/stickers/sticker_speech_bubble.webp",
       "placement_xywh": [
         337,
         177,
@@ -987,7 +987,7 @@
       "zone_id": "first_name",
       "status": "pass",
       "visual_approval": "not_required_for_shape_change",
-      "asset_path": "assets/stickers/sticker_speech_bubble.png",
+      "asset_path": "assets/stickers/sticker_speech_bubble.webp",
       "placement_xywh": [
         437,
         175,
@@ -1031,7 +1031,7 @@
       "zone_id": "last_profile",
       "status": "pass",
       "visual_approval": "not_required_for_shape_change",
-      "asset_path": "assets/stickers/sticker_speech_bubble.png",
+      "asset_path": "assets/stickers/sticker_speech_bubble.webp",
       "placement_xywh": [
         337,
         575,
@@ -1075,7 +1075,7 @@
       "zone_id": "last_name",
       "status": "pass",
       "visual_approval": "not_required_for_shape_change",
-      "asset_path": "assets/stickers/sticker_speech_bubble.png",
+      "asset_path": "assets/stickers/sticker_speech_bubble.webp",
       "placement_xywh": [
         437,
         573,

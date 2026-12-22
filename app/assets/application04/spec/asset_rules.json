@@ -38,21 +38,21 @@
   "characters": {
     "nyangnyang": {
       "display_name": "냥냥이",
-      "scene_path": "assets/scenes/scene_nyangnyang.png"
+      "scene_path": "assets/scenes/scene_nyangnyang.webp"
     },
     "dangdang": {
       "display_name": "댕댕이",
-      "scene_path": "assets/scenes/scene_dangdang.png"
+      "scene_path": "assets/scenes/scene_dangdang.webp"
     },
     "mongmong": {
       "display_name": "몽몽이",
-      "scene_path": "assets/scenes/scene_mongmong.png"
+      "scene_path": "assets/scenes/scene_mongmong.webp"
     }
   },
   "default_selected_character": "nyangnyang",
   "cards": {
     "A": {
-      "path": "assets/cards/action_hold_handle.png",
+      "path": "assets/cards/action_hold_handle.webp",
       "native_C_sequence_card": true,
       "size_px": [
         247,
@@ -61,7 +61,7 @@
       "initial_slot": 1
     },
     "B": {
-      "path": "assets/cards/action_check_next_stop.png",
+      "path": "assets/cards/action_check_next_stop.webp",
       "native_C_sequence_card": true,
       "size_px": [
         247,
@@ -70,7 +70,7 @@
       "initial_slot": 2
     },
     "C": {
-      "path": "assets/cards/action_exit_after_stop.png",
+      "path": "assets/cards/action_exit_after_stop.webp",
       "native_C_sequence_card": true,
       "size_px": [
         247,
@@ -79,7 +79,7 @@
       "initial_slot": 3
     },
     "D": {
-      "path": "assets/cards/action_press_stop_button.png",
+      "path": "assets/cards/action_press_stop_button.webp",
       "native_C_sequence_card": true,
       "size_px": [
         247,

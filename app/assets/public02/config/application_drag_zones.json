@@ -15,7 +15,7 @@
   "anchor": "shoe ground center",
   "characters": {
     "dang": {
-      "asset": "assets/application/application_dang_character.png",
+      "asset": "assets/application/application_dang_character.webp",
       "source_bbox_full_screen_px": [
         382,
         764,
@@ -98,7 +98,7 @@
       ]
     },
     "nyang": {
-      "asset": "assets/application/application_nyang_character.png",
+      "asset": "assets/application/application_nyang_character.webp",
       "source_bbox_full_screen_px": [
         403,
         761,
@@ -181,7 +181,7 @@
       ]
     },
     "mong": {
-      "asset": "assets/application/application_mong_character.png",
+      "asset": "assets/application/application_mong_character.webp",
       "source_bbox_full_screen_px": [
         393,
         750,
@@ -264,7 +264,7 @@
       ]
     }
   },
-  "message_asset": "assets/application/application_message_effect.png",
+  "message_asset": "assets/application/application_message_effect.webp",
   "message_size_px": [
     85,
     127
@@ -273,7 +273,7 @@
     0.08891213,
     0.15155131
   ],
-  "shadow_asset": "assets/application/application_character_shadow.png",
+  "shadow_asset": "assets/application/application_character_shadow.webp",
   "zones": [
     {
       "id": "safe_wall_pocket",

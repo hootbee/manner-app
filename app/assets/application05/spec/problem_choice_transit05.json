@@ -94,9 +94,9 @@
     "granting_logic": "reuse existing MANNERS shared per-topic completion and XP policy; do not grant twice"
   },
   "scene_file_map": {
-    "mongmong": "assets/scenes/scene_mongmong.png",
-    "dangdang": "assets/scenes/scene_dangdang.png",
-    "nyangnyang": "assets/scenes/scene_nyangnyang.png"
+    "mongmong": "assets/scenes/scene_mongmong.webp",
+    "dangdang": "assets/scenes/scene_dangdang.webp",
+    "nyangnyang": "assets/scenes/scene_nyangnyang.webp"
   },
   "ui": "reuse approved Flutter Choice components",
   "feedback": {

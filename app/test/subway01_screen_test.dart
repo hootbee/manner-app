@@ -109,7 +109,7 @@ void main() {
             : profileProvider;
         expect(
           (profileAsset as AssetImage).assetName,
-          endsWith('monkey_thinking.png'),
+          endsWith('monkey_thinking.webp'),
         );
         await shot('hint1');
         await tapAfterResult(t, find.text('다음 힌트 보기'));

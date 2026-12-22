@@ -159,7 +159,7 @@ void main() {
           };
           expect(
             imagePath,
-            endsWith('${app ? 'application' : 'basic'}_${id}_scene.png'),
+            endsWith('${app ? 'application' : 'basic'}_${id}_scene.webp'),
           );
           final stage = app ? 'application' : 'basic';
           t.view.physicalSize = const Size(390, 1120);
@@ -365,7 +365,7 @@ void main() {
         );
         expect(
           (applicationScene.image as AssetImage).assetName,
-          endsWith('application_dang_scene.png'),
+          endsWith('application_dang_scene.webp'),
         );
         expect(t.widget<FilledButton>(primary).onPressed, isNull);
         if (reveal) {

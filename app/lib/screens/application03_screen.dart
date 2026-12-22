@@ -47,7 +47,7 @@ Future<ChoiceLessonData> loadApplication03() async {
     'speechBubble': art['speech_bubble_flutter_widget'],
     'profiles': {
       for (final name in ['dog', 'cat', 'monkey'])
-        name: 'assets/subway01/${name}_thinking.png',
+        name: 'assets/subway01/${name}_thinking.webp',
     },
     'characters': {
       for (final pair in {

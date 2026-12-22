@@ -189,9 +189,9 @@
     }
   },
   "profiles": {
-    "dog": "assets/subway01/dog_thinking.png",
-    "cat": "assets/subway01/cat_thinking.png",
-    "monkey": "assets/subway01/monkey_thinking.png"
+    "dog": "assets/subway01/dog_thinking.webp",
+    "cat": "assets/subway01/cat_thinking.webp",
+    "monkey": "assets/subway01/monkey_thinking.webp"
   },
   "staticCharacter": true
 }

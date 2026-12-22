@@ -13,6 +13,7 @@ import 'package:mannerfit/screens/partner_selection_screen.dart';
 import 'package:mannerfit/screens/subway03_scene.dart';
 import 'sequence_feedback_revision_test.dart' as fonts;
 import 'transit04_screen_test.dart' as fixture;
+import '../tool/check_assets.dart' show webpSize;
 import 'result_popup_test_helpers.dart';
 
 void evictApplication03() {
@@ -109,7 +110,7 @@ Future<void> capture(WidgetTester t, String name) async {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   test(
-    'v8 adapter uses original rules, exactly eight runtime PNGs, and complete educational draft',
+    'v8 adapter uses original rules, exactly eight runtime images, and complete educational draft',
     () async {
       evictApplication03();
       final data = await loadApplication03();
@@ -123,9 +124,9 @@ void main() {
       for (final asset in art.allAssets.toSet()) {
         expect(asset, startsWith('assets/application03/assets/'));
         expect(asset, isNot(contains('/qa/')));
-        final bytes = ByteData.sublistView(File(asset).readAsBytesSync());
-        expect(bytes.getUint32(16), 1620);
-        expect(bytes.getUint32(20), 938);
+        // ADR 0011 §5: 긴 변 1536px 이하로 줄였으니 크기 대신 캔버스 비율을 본다.
+        final size = webpSize(File(asset).readAsBytesSync())!;
+        expect(size.h, closeTo(size.w * 938 / 1620, 1));
       }
       for (final partner in MannerPartner.values) {
         for (final pose in Subway03Pose.values) {
@@ -235,12 +236,12 @@ void main() {
             MannerPartner.monkey => 'mongmong',
           };
           expect(paths, [
-            'assets/application03/assets/background/scene_background.png',
-            'assets/application03/assets/passengers/passenger_seated.png',
-            'assets/application03/assets/passengers/passenger_bystander.png',
-            'assets/application03/assets/characters/character_$who.png',
-            'assets/application03/assets/effects/emotion_bystander.png',
-            'assets/application03/assets/effects/emotion_hero.png',
+            'assets/application03/assets/background/scene_background.webp',
+            'assets/application03/assets/passengers/passenger_seated.webp',
+            'assets/application03/assets/passengers/passenger_bystander.webp',
+            'assets/application03/assets/characters/character_$who.webp',
+            'assets/application03/assets/effects/emotion_bystander.webp',
+            'assets/application03/assets/effects/emotion_hero.webp',
           ]);
           expect(
             t

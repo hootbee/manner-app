@@ -15,6 +15,7 @@ import 'package:mannerfit/sync/store.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' hide Session;
 
 /// 매너 3개, 매너마다 ox 문제 2개(정답은 모두 O), 하루 2개.
+/// 카테고리: 매너 1은 transport, 2는 dining, 3은 a가 transport·b가 dining(ADR 0013 §2의 두 카테고리 매너).
 final content = fixture('ox');
 
 /// [format]이 choice면 문제마다 보기 0 best, 1 ok, 2 avoid.
@@ -33,14 +34,15 @@ Content fixture(String format) => parseContent(jsonEncode({
         {
           'id': 'X-$m$k',
           'manner': m,
+          'tags': [m == 1 || (m == 3 && k == 'a') ? 'transport' : 'dining'],
           'format': format,
           'area': '연애',
           'prompt': '문제 $m$k',
           'answer': true,
           'options': [
-            {'text': '최선', 'grade': 'best'},
-            {'text': '괜찮음', 'grade': 'ok'},
-            {'text': '피함', 'grade': 'avoid'},
+            {'key': 'go', 'text': '최선', 'grade': 'best'},
+            {'key': 'wait', 'text': '괜찮음', 'grade': 'ok'},
+            {'key': 'run', 'text': '피함', 'grade': 'avoid'},
           ],
           'feedback': {'title': '제목', 'why': '이유'},
         },
@@ -233,12 +235,12 @@ void main() {
     final b = make(SupabaseClient('http://127.0.0.1:1', 'x'), fixture('choice'));
     final s = b.startDaily();
     final first = askNext(s);
-    s.answer(const PickOption('1'));
+    s.answer(const PickOption('wait'));
     expect((s.phase.value as Answered).e.grade, Grade.ok);
     expect((s.phase.value as Answered).last, isFalse);
     for (var i = 0; i < 5; i++) {
       askNext(s);
-      s.answer(const PickOption('0'));
+      s.answer(const PickOption('go'));
     }
     final again = askNext(s);
     expect([again.retry, again.q], [true, same(first.q)]);
@@ -357,6 +359,7 @@ void main() {
       expect(seen, 1);
       expect(rows('attempts'), hasLength(1));
       expect(b.home.value.xp, 10);
+      expect((b.challenges.value.daily[0].value, b.challenges.value.todayXp), (1, 10));
     });
 
     test('next는 Finished에서 무시한다. 하루 완료는 한 번만 쓰인다', () {
@@ -369,6 +372,31 @@ void main() {
       expect(rows('day_completions'), hasLength(1));
       expect(b.home.value.streak, 1);
     });
+  });
+
+  test('answer() 한 번에 challenges.daily[0].value가 1이 되고 todayXp가 10이다 (ADR 0010 작업 8)', () {
+    final b = guest();
+    expect(b.challenges.value.daily[0].value, 0);
+    final s = b.startDaily();
+    askNext(s);
+    s.answer(right);
+    expect(b.challenges.value.daily[0].id, MissionId.todayStart);
+    expect(b.challenges.value.daily[0].value, 1);
+    expect(b.challenges.value.todayXp, 10);
+  });
+
+  test('기기 두 대: pull로 어제 다른 기기의 day_completions가 들어오면 weekDays가 1 는다', () async {
+    final b = await signedIn((r) async => switch ((r.method, r.url.path)) {
+          ('GET', '/rest/v1/day_completions') => json([
+              {'id': '00000000-0000-4000-8000-000000000003', 'user_id': 'u1', 'day_id': 'day-01', 'completed_on': '2026-10-26', 'created_at': '2026-10-26T00:00:00Z'},
+            ]),
+          ('GET', _) => json([]),
+          _ => status(201),
+        });
+    int weekDays() => b.challenges.value.weekly.firstWhere((m) => m.id == MissionId.weekDays).value;
+    expect(weekDays(), 0);
+    await b.sync();
+    expect(weekDays(), 1);
   });
 
   test('기기 두 대: pull로 받은 다른 기기 기록으로 home과 stats를 다시 계산해 내보낸다', () async {
@@ -410,6 +438,7 @@ void main() {
       expect(file.existsSync(), isFalse);
       expect(b.account.value, isNull);
       expect(b.home.value.xp, 0);
+      expect(b.challenges.value.daily[0].value, 0);
       expect(log.last, 'google.signOut');
     });
 
@@ -446,6 +475,7 @@ void main() {
       expect(b.account.value, isNull);
       expect(file.existsSync(), isFalse);
       expect(b.home.value.xp, 0);
+      expect(b.challenges.value.daily[0].value, 0);
     });
 
     test('서버에 닿지 않으면 offline이고 기록과 로그인이 그대로이며 online이 거짓이 된다', () async {
@@ -878,6 +908,134 @@ void main() {
       await b.sync();
       expect(reported, [isA<StateError>()]);
       expect(file.existsSync(), isFalse);
+    });
+  });
+
+  group('카테고리 연습 (ADR 0013 작업 6)', () {
+    Topic topic(LiveBackend b, String category, int manner) =>
+        b.topics.value.firstWhere((t) => t.category == category && t.manner == manner);
+
+    /// 연습 세트를 끝까지 정답으로 풀고 마지막 next까지 부른다. 연습에는 Intro가 없다.
+    Finished finishPractice(Session s) {
+      while (true) {
+        s.answer(right);
+        if ((s.phase.value as Answered).last) break;
+        s.next();
+        expect(s.phase.value, isA<Asking>());
+      }
+      s.next();
+      return s.phase.value as Finished;
+    }
+
+    test('topics는 기록에서 계산한다: 카테고리 순서 다음 매너 id 순, 카테고리별 total', () {
+      expect([for (final t in guest().topics.value) (t.category, t.manner, t.title, t.solved, t.total)], [
+        ('transport', 1, '매너1', 0, 2),
+        ('transport', 3, '매너3', 0, 1),
+        ('dining', 2, '매너2', 0, 2),
+        ('dining', 3, '매너3', 0, 1),
+      ]);
+    });
+
+    test('첫 phase는 Asking이고, answer() 한 번에 로컬 attempts에 synced=false 행이 생기고 home.xp가 10 는다', () {
+      final b = guest();
+      final s = b.startPractice(topic(b, 'transport', 1));
+      expect(s.phase.value, isA<Asking>());
+      s.answer(right);
+      expect(rows('attempts'), hasLength(1));
+      expect(rows('attempts').single['synced'], false);
+      expect(b.home.value.xp, 10);
+    });
+
+    test('best로 답하면 그 주제의 solved가 1 늘고 다른 주제는 그대로다', () {
+      final b = guest();
+      final s = b.startPractice(topic(b, 'transport', 1));
+      s.answer(right);
+      expect([for (final t in b.topics.value) t.solved], [1, 0, 0, 0]);
+    });
+
+    test('세트를 끝내도 day_completions는 그대로이고 streak은 null, 분석 이벤트는 answer뿐이다', () {
+      final b = guest();
+      final s = b.startPractice(topic(b, 'transport', 1));
+      final f = finishPractice(s);
+      s.quit();
+      expect((f.streak, f.total, f.firstTry, f.xpGained), (null, 2, 2, 20));
+      expect(rowCount('day_completions'), 0);
+      expect([b.home.value.streak, b.home.value.today!.doneToday], [0, false]);
+      expect(topic(b, 'transport', 1).solved, 2);
+      expect(logged.map((e) => e.$1), ['answer', 'answer']);
+    });
+
+    test('세트 중간에 quit()하면 분석 이벤트는 answer뿐이다(daily_quit 없음)', () {
+      final b = guest();
+      final s = b.startPractice(topic(b, 'transport', 1));
+      s.answer(right);
+      s.quit();
+      expect(logged.map((e) => e.$1), ['answer']);
+    });
+
+    test('틀린 문제는 마지막 Asking에 retry로 다시 온다', () {
+      final b = guest();
+      final s = b.startPractice(topic(b, 'transport', 1));
+      final first = (s.phase.value as Asking).q;
+      s.answer(wrong);
+      s.next();
+      s.answer(right);
+      s.next();
+      final last = s.phase.value as Asking;
+      expect((last.q, last.retry), (first, true));
+      s.answer(right);
+      expect((s.phase.value as Answered).last, isTrue);
+    });
+
+    test('로그아웃하면 모든 주제의 solved가 0이다', () async {
+      final b = guest();
+      finishPractice(b.startPractice(topic(b, 'transport', 1)));
+      expect(topic(b, 'transport', 1).solved, 2);
+      await b.signOut(discardUnsynced: true);
+      expect(b.topics.value.every((t) => t.solved == 0), isTrue);
+    });
+
+    test('기기 두 대: pull로 다른 기기의 best 기록이 들어오면 solved가 는다', () async {
+      final b = await signedIn((r) async => switch ((r.method, r.url.path)) {
+            ('GET', '/rest/v1/attempts') => json([
+                {'id': '00000000-0000-4000-8000-000000000001', 'user_id': 'u1', 'scenario_id': 'X-3b', 'grade': 'best', 'solved_on': '2026-10-27', 'created_at': '2026-10-27T00:00:00Z'},
+              ]),
+            ('GET', _) => json([]),
+            _ => status(201),
+          });
+      expect(topic(b, 'dining', 3).solved, 0);
+      await b.sync();
+      expect([for (final t in b.topics.value) t.solved], [0, 0, 0, 1]);
+    });
+  });
+
+  group('고른 파트너 (ADR 0014 작업 3)', () {
+    test('choosePartner 뒤 같은 파일로 다시 만들면 그 파트너다', () {
+      final b = guest();
+      expect(b.partner.value, isNull);
+      b.choosePartner('dog');
+      expect(b.partner.value, 'dog');
+      expect(guest().partner.value, 'dog');
+    });
+
+    test('signOut() 뒤 null이다', () async {
+      final b = await signedIn(accepting);
+      b.choosePartner('dog');
+      expect(await b.signOut(), isA<SignedOut>());
+      expect(b.partner.value, isNull);
+      expect(guest().partner.value, isNull);
+    });
+
+    test('delete-account가 401이고 세션 갱신도 거절되면 failed이고 null이다(ADR 0002 작업 10)', () async {
+      final b = await signedIn((r) async => switch (r.url.path) {
+            '/auth/v1/token' => json({'code': 'refresh_token_not_found', 'msg': 'Invalid Refresh Token'}, 400),
+            '/functions/v1/delete-account' => status(401),
+            _ => status(204),
+          });
+      b.choosePartner('dog');
+      expect(await b.deleteAccount(), DeleteResult.failed);
+      expect(b.partner.value, isNull);
+      expect(guest().partner.value, isNull);
     });
   });
 }

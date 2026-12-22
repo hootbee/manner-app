@@ -40,7 +40,7 @@ class _StatShareScreenState extends State<StatShareScreen> {
     try {
       var imageFailed = false;
       await precacheImage(
-        const AssetImage('assets/welcome/partner_design_v2.png'),
+        const AssetImage('assets/welcome/partner_design_v2.webp'),
         context,
         onError: (error, stack) => imageFailed = true,
       );

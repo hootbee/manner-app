@@ -12,7 +12,7 @@
   "character": "몽몽이",
   "interaction": "drag_immediate_judgement",
   "draggable": {
-    "asset": "assets/characters/monkey_default.png",
+    "asset": "assets/characters/monkey_default.webp",
     "initial_top_left": [
       695,
       560
@@ -25,7 +25,7 @@
       830,
       902
     ],
-    "hit_mask": "assets/masks/monkey_initial_hit_mask.png",
+    "hit_mask": "assets/masks/monkey_initial_hit_mask.webp",
     "hit_alpha_threshold": 60,
     "movement_threshold_px": 26,
     "drag_delta_mode": "pointer_relative_no_snap_on_touch",
@@ -48,7 +48,7 @@
       ],
       "note": "Final developer request takes priority: judge the original foot anchor including x=0 first, then align inside. Do not clamp the judgement point."
     },
-    "start_hit_rule": "alpha hit of monkey_initial_hit_mask.png only; taps elsewhere cannot begin drag",
+    "start_hit_rule": "alpha hit of monkey_initial_hit_mask.webp only; taps elsewhere cannot begin drag",
     "drop_anchor_rule": "initial foot (830,902) plus pointer delta; judge before visual snap/clamp, never use the finger itself",
     "cancel_rule": "pointer leaves scene / gesture is cancelled: no judgement; restore initial (695,560), initial passengers, clear effects"
   },
@@ -106,10 +106,10 @@
   },
   "correct_snap": {
     "select_by_zone_id": true,
-    "sprite_source_reused": "assets/characters/monkey_correct.png",
+    "sprite_source_reused": "assets/characters/monkey_correct.webp",
     "variants": {
       "left_safe_standing": {
-        "asset": "assets/characters/monkey_correct_left.png",
+        "asset": "assets/characters/monkey_correct_left.webp",
         "top_left_px": [
           285,
           578
@@ -122,12 +122,12 @@
           420,
           902
         ],
-        "effect_asset": "assets/effects/effect_correct_left.png",
-        "preview": "verification/correct_left_composite.png",
+        "effect_asset": "assets/effects/effect_correct_left.webp",
+        "preview": "verification/correct_left_composite.webp",
         "layer_note": "monkey behind dog observer where silhouettes slightly overlap"
       },
       "right_safe_standing": {
-        "asset": "assets/characters/monkey_correct_right.png",
+        "asset": "assets/characters/monkey_correct_right.webp",
         "top_left_px": [
           990,
           578
@@ -140,8 +140,8 @@
           1125,
           902
         ],
-        "effect_asset": "assets/effects/effect_correct_right.png",
-        "preview": "verification/correct_right_composite.png",
+        "effect_asset": "assets/effects/effect_correct_right.webp",
+        "preview": "verification/correct_right_composite.webp",
         "layer_note": "monkey before cat observer; no bbox overlap with cat"
       }
     }
@@ -173,7 +173,7 @@
   ],
   "assets": [
     {
-      "file": "assets/background/subway_open_clean.png",
+      "file": "assets/background/subway_open_clean.webp",
       "canvas_px": [
         1536,
         1024
@@ -188,7 +188,7 @@
       "has_transparency": false
     },
     {
-      "file": "assets/characters/cat_observer.png",
+      "file": "assets/characters/cat_observer.webp",
       "canvas_px": [
         1536,
         1024
@@ -203,7 +203,7 @@
       "has_transparency": true
     },
     {
-      "file": "assets/characters/cat_positive.png",
+      "file": "assets/characters/cat_positive.webp",
       "canvas_px": [
         1536,
         1024
@@ -218,7 +218,7 @@
       "has_transparency": true
     },
     {
-      "file": "assets/characters/cat_thinking_avatar_256.png",
+      "file": "assets/characters/cat_thinking_avatar_256.webp",
       "canvas_px": [
         256,
         256
@@ -233,7 +233,7 @@
       "has_transparency": true
     },
     {
-      "file": "assets/characters/dog_observer.png",
+      "file": "assets/characters/dog_observer.webp",
       "canvas_px": [
         1536,
         1024
@@ -248,7 +248,7 @@
       "has_transparency": true
     },
     {
-      "file": "assets/characters/dog_positive.png",
+      "file": "assets/characters/dog_positive.webp",
       "canvas_px": [
         1536,
         1024
@@ -263,7 +263,7 @@
       "has_transparency": true
     },
     {
-      "file": "assets/characters/dog_thinking_avatar_256.png",
+      "file": "assets/characters/dog_thinking_avatar_256.webp",
       "canvas_px": [
         256,
         256
@@ -278,7 +278,7 @@
       "has_transparency": true
     },
     {
-      "file": "assets/characters/monkey_correct.png",
+      "file": "assets/characters/monkey_correct.webp",
       "canvas_px": [
         1536,
         1024
@@ -293,7 +293,7 @@
       "has_transparency": true
     },
     {
-      "file": "assets/characters/monkey_correct_left.png",
+      "file": "assets/characters/monkey_correct_left.webp",
       "canvas_px": [
         1536,
         1024
@@ -308,7 +308,7 @@
       "has_transparency": true
     },
     {
-      "file": "assets/characters/monkey_correct_right.png",
+      "file": "assets/characters/monkey_correct_right.webp",
       "canvas_px": [
         1536,
         1024
@@ -323,7 +323,7 @@
       "has_transparency": true
     },
     {
-      "file": "assets/characters/monkey_default.png",
+      "file": "assets/characters/monkey_default.webp",
       "canvas_px": [
         1536,
         1024
@@ -338,7 +338,7 @@
       "has_transparency": true
     },
     {
-      "file": "assets/characters/monkey_thinking_avatar_256.png",
+      "file": "assets/characters/monkey_thinking_avatar_256.webp",
       "canvas_px": [
         256,
         256
@@ -353,7 +353,7 @@
       "has_transparency": true
     },
     {
-      "file": "assets/characters/monkey_wrong.png",
+      "file": "assets/characters/monkey_wrong.webp",
       "canvas_px": [
         1536,
         1024
@@ -368,7 +368,7 @@
       "has_transparency": true
     },
     {
-      "file": "assets/effects/effect_correct.png",
+      "file": "assets/effects/effect_correct.webp",
       "canvas_px": [
         1536,
         1024
@@ -383,7 +383,7 @@
       "has_transparency": true
     },
     {
-      "file": "assets/effects/effect_correct_left.png",
+      "file": "assets/effects/effect_correct_left.webp",
       "canvas_px": [
         1536,
         1024
@@ -398,7 +398,7 @@
       "has_transparency": true
     },
     {
-      "file": "assets/effects/effect_correct_right.png",
+      "file": "assets/effects/effect_correct_right.webp",
       "canvas_px": [
         1536,
         1024
@@ -413,7 +413,7 @@
       "has_transparency": true
     },
     {
-      "file": "assets/effects/effect_wrong.png",
+      "file": "assets/effects/effect_wrong.webp",
       "canvas_px": [
         1536,
         1024
@@ -428,7 +428,7 @@
       "has_transparency": true
     },
     {
-      "file": "assets/effects/hint_1_overlay.png",
+      "file": "assets/effects/hint_1_overlay.webp",
       "canvas_px": [
         1536,
         1024
@@ -443,7 +443,7 @@
       "has_transparency": true
     },
     {
-      "file": "assets/effects/hint_2_overlay.png",
+      "file": "assets/effects/hint_2_overlay.webp",
       "canvas_px": [
         1536,
         1024
@@ -458,7 +458,7 @@
       "has_transparency": true
     },
     {
-      "file": "assets/masks/monkey_initial_hit_mask.png",
+      "file": "assets/masks/monkey_initial_hit_mask.webp",
       "canvas_px": [
         1536,
         1024
@@ -473,7 +473,7 @@
       "has_transparency": true
     },
     {
-      "file": "assets/passengers/exiting_passengers_relieved.png",
+      "file": "assets/passengers/exiting_passengers_relieved.webp",
       "canvas_px": [
         1536,
         1024
@@ -488,7 +488,7 @@
       "has_transparency": true
     },
     {
-      "file": "assets/passengers/exiting_passengers_stuck.png",
+      "file": "assets/passengers/exiting_passengers_stuck.webp",
       "canvas_px": [
         1536,
         1024
@@ -503,7 +503,7 @@
       "has_transparency": true
     },
     {
-      "file": "assets/passengers/exiting_passengers_waiting.png",
+      "file": "assets/passengers/exiting_passengers_waiting.webp",
       "canvas_px": [
         1536,
         1024

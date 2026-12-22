@@ -2,12 +2,12 @@
   {
     "state": "initial",
     "layers": [
-      "background.png",
-      "cat_uncomfortable.png",
-      "backpack_initial_layer.png",
-      "dog_default.png",
-      "strap_front_overlay.png",
-      "monkey_uncomfortable.png"
+      "background.webp",
+      "cat_uncomfortable.webp",
+      "backpack_initial_layer.webp",
+      "dog_default.webp",
+      "strap_front_overlay.webp",
+      "monkey_uncomfortable.webp"
     ],
     "effects": [],
     "button": null
@@ -15,11 +15,11 @@
   {
     "state": "dragging",
     "layers": [
-      "background.png",
-      "cat_uncomfortable.png",
-      "backpack_drag.png (at initial x/y + pointer delta, below dog until travel>20px)",
-      "dog_default.png",
-      "monkey_uncomfortable.png"
+      "background.webp",
+      "cat_uncomfortable.webp",
+      "backpack_drag.webp (at initial x/y + pointer delta, below dog until travel>20px)",
+      "dog_default.webp",
+      "monkey_uncomfortable.webp"
     ],
     "effects": [],
     "button": "힌트 보기"
@@ -27,12 +27,12 @@
   {
     "state": "hint_1",
     "layers": [
-      "background.png",
-      "cat_uncomfortable.png",
-      "backpack_initial_layer.png",
-      "dog_default.png",
-      "strap_front_overlay.png",
-      "monkey_uncomfortable.png"
+      "background.webp",
+      "cat_uncomfortable.webp",
+      "backpack_initial_layer.webp",
+      "dog_default.webp",
+      "strap_front_overlay.webp",
+      "monkey_uncomfortable.webp"
     ],
     "effects": [],
     "button": "힌트 보기"
@@ -40,12 +40,12 @@
   {
     "state": "hint_2",
     "layers": [
-      "background.png",
-      "cat_uncomfortable.png",
-      "backpack_initial_layer.png",
-      "dog_default.png",
-      "strap_front_overlay.png",
-      "monkey_uncomfortable.png"
+      "background.webp",
+      "cat_uncomfortable.webp",
+      "backpack_initial_layer.webp",
+      "dog_default.webp",
+      "strap_front_overlay.webp",
+      "monkey_uncomfortable.webp"
     ],
     "effects": [],
     "button": "힌트 보기"
@@ -53,27 +53,27 @@
   {
     "state": "correct_just_judged",
     "layers": [
-      "background.png",
-      "cat_comfortable.png",
-      "dog_front_pose.png",
-      "backpack_correct_layer.png",
-      "dog_front_hands_overlay.png",
-      "monkey_comfortable.png"
+      "background.webp",
+      "cat_comfortable.webp",
+      "dog_front_pose.webp",
+      "backpack_correct_layer.webp",
+      "dog_front_hands_overlay.webp",
+      "monkey_comfortable.webp"
     ],
     "effects": [
-      "effect_correct.png"
+      "effect_correct.webp"
     ],
     "button": "힌트 보기"
   },
   {
     "state": "correct_complete",
     "layers": [
-      "background.png",
-      "cat_comfortable.png",
-      "dog_front_pose.png",
-      "backpack_correct_layer.png",
-      "dog_front_hands_overlay.png",
-      "monkey_comfortable.png"
+      "background.webp",
+      "cat_comfortable.webp",
+      "dog_front_pose.webp",
+      "backpack_correct_layer.webp",
+      "dog_front_hands_overlay.webp",
+      "monkey_comfortable.webp"
     ],
     "effects": [],
     "button": "해설 보기"
@@ -81,25 +81,25 @@
   {
     "state": "wrong_just_judged",
     "layers": [
-      "background.png",
-      "cat_uncomfortable.png",
-      "dog_default.png",
-      "monkey_blocked.png",
-      "backpack_wrong_layer.png"
+      "background.webp",
+      "cat_uncomfortable.webp",
+      "dog_default.webp",
+      "monkey_blocked.webp",
+      "backpack_wrong_layer.webp"
     ],
     "effects": [
-      "effect_wrong.png"
+      "effect_wrong.webp"
     ],
     "button": "힌트 보기"
   },
   {
     "state": "wrong_complete",
     "layers": [
-      "background.png",
-      "cat_uncomfortable.png",
-      "dog_default.png",
-      "monkey_blocked.png",
-      "backpack_wrong_layer.png"
+      "background.webp",
+      "cat_uncomfortable.webp",
+      "dog_default.webp",
+      "monkey_blocked.webp",
+      "backpack_wrong_layer.webp"
     ],
     "effects": [],
     "button": [
@@ -110,12 +110,12 @@
   {
     "state": "retry_reset",
     "layers": [
-      "background.png",
-      "cat_uncomfortable.png",
-      "backpack_initial_layer.png",
-      "dog_default.png",
-      "strap_front_overlay.png",
-      "monkey_uncomfortable.png"
+      "background.webp",
+      "cat_uncomfortable.webp",
+      "backpack_initial_layer.webp",
+      "dog_default.webp",
+      "strap_front_overlay.webp",
+      "monkey_uncomfortable.webp"
     ],
     "effects": [],
     "button": "힌트 보기"
@@ -123,12 +123,12 @@
   {
     "state": "final_failure",
     "layers": [
-      "background.png",
-      "cat_comfortable.png",
-      "dog_front_pose.png",
-      "backpack_correct_layer.png",
-      "dog_front_hands_overlay.png",
-      "monkey_comfortable.png"
+      "background.webp",
+      "cat_comfortable.webp",
+      "dog_front_pose.webp",
+      "backpack_correct_layer.webp",
+      "dog_front_hands_overlay.webp",
+      "monkey_comfortable.webp"
     ],
     "effects": [],
     "button": "힌트 보기"

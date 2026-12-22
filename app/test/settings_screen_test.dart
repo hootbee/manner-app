@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mannerfit/backend.dart';
 import 'package:mannerfit/fake/fake_backend.dart';
+import 'package:mannerfit/screens/partner_selection_screen.dart';
 import 'package:mannerfit/screens/settings_screen.dart';
 import 'package:mannerfit/screens/welcome_screen.dart';
 
@@ -18,6 +19,21 @@ class PendingDelete extends FakeBackend {
   Future<DeleteResult> deleteAccount() {
     calls++;
     return result.future;
+  }
+}
+
+/// ADR 0014 작업 5: 로그인했고 파트너를 고른 사용자. signIn 호출 수를 센다.
+class SignedInWithPartner extends FakeBackend {
+  SignedInWithPartner()
+    : super(
+        account: const Account(name: 'test', email: 'test@example.com'),
+        partner: 'dog',
+      );
+  int signIns = 0;
+  @override
+  Future<SignInResult> signIn() {
+    signIns++;
+    return super.signIn();
   }
 }
 
@@ -172,5 +188,60 @@ void main() {
     await tester.tap(find.byKey(const Key('delete-account')));
     await tester.pumpAndSettle();
     expect(find.textContaining('보유한 코인'), findsOneWidget);
+  });
+
+  // ADR 0014 §3, 작업 5: 로그아웃·탈퇴 뒤 환영 화면은 main.dart와 같은 WelcomeRoute다.
+  group('로그아웃·탈퇴 뒤 환영 화면', () {
+    Future<SignedInWithPartner> mountPhone(WidgetTester t) async {
+      final fake = SignedInWithPartner();
+      backend = fake;
+      t.view.physicalSize = const Size(1080, 2340);
+      t.view.devicePixelRatio = 3;
+      addTearDown(t.view.reset);
+      await t.pumpWidget(const MaterialApp(home: SettingsScreen()));
+      return fake;
+    }
+
+    // 환영 화면은 그림을 읽은 뒤 등장 애니메이션이 끝나야 버튼을 받는다.
+    Future<void> settleWelcome(WidgetTester t) async {
+      await t.pump(const Duration(seconds: 1));
+      await t.pump(const Duration(milliseconds: 600));
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 400)),
+      );
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 1800));
+    }
+
+    Future<void> google(WidgetTester t, SignedInWithPartner fake) async {
+      expect(find.byType(WelcomeScreen), findsOneWidget);
+      expect(fake.partner.value, isNull);
+      await t.ensureVisible(find.text('구글로 계속하기'));
+      await t.tap(find.text('구글로 계속하기'));
+      for (
+        var i = 0;
+        i < 20 && find.byType(PartnerSelectionScreen).evaluate().isEmpty;
+        i++
+      ) {
+        await t.pump(const Duration(milliseconds: 100));
+      }
+      expect(fake.signIns, 1);
+      expect(find.byType(PartnerSelectionScreen), findsOneWidget);
+      await t.pumpWidget(const SizedBox());
+    }
+
+    testWidgets('로그아웃 뒤 구글로 계속하기는 로그인하고 파트너 고르기로 간다', (t) async {
+      final fake = await mountPhone(t);
+      await t.tap(find.byKey(const Key('sign-out')));
+      await settleWelcome(t);
+      await google(t, fake);
+    });
+
+    testWidgets('탈퇴 뒤 구글로 계속하기는 로그인하고 파트너 고르기로 간다', (t) async {
+      final fake = await mountPhone(t);
+      await confirmDelete(t);
+      await settleWelcome(t);
+      await google(t, fake);
+    });
   });
 }

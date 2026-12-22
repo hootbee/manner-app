@@ -15,6 +15,10 @@ class Issue {
 
 final _placeholder = RegExp(r'\{[^{}]*\}');
 
+/// 조사를 자리 표시 밖에 쓴 것: `{other}와`는 받침을 못 맞춘다. `{other와}`로 쓴다(ADR 0003).
+/// 이·가는 낱말 첫 글자일 수 있어(`{place}이용`) 뒤에 한글이 없을 때만 본다.
+final _josaOutside = RegExp(r'\{\w+\}(?:[와과은는을를]|[이가](?![가-힣]))');
+
 /// 금지 표현 (ADR 0009 §7). 펼친 문제의 문자열에 들어 있으면 오류다. 예외 표시는 없다.
 const bannedWords = <String>['여자친구', '남자친구', '여친', '남친', '여자', '남자', '여성', '남성', '밀당', '꼬시'];
 
@@ -46,6 +50,10 @@ List<Issue> validate(Content c) {
         if (!seen.add(o['key'])) err('중복 key: ${s['id']} 축 $a ${o['key']}');
       }
     }
+    final seen = <Object?>{};
+    for (final o in ((s['options'] as List?) ?? const []).cast<Json>()) {
+      if (!seen.add(o['key'])) err('중복 key: ${s['id']} 보기 ${o['key']}');
+    }
   }
 
   final principles = {for (final p in c.principles) p['id']};
@@ -53,8 +61,17 @@ List<Issue> validate(Content c) {
   for (final m in c.manners) {
     if (!principles.contains(m['principle'])) err('없는 원칙: 매너 ${m['id']} → ${m['principle']}');
   }
+  // 출제 가능한 펼친 문제가 하나라도 있는 기본 시나리오 id.
+  final live = {for (final q in c.selectable) (q['id'] as String).split('~').first};
   for (final s in c.scenarios) {
+    for (final p in {..._strings(s).expand((t) => _josaOutside.allMatches(t).map((m) => m[0]))}) {
+      err('조사 칸 밖: ${s['id']} $p');
+    }
     if (!manners.containsKey(s['manner'])) err('없는 매너: 시나리오 ${s['id']} → ${s['manner']}');
+    // 카테고리 (ADR 0010 §3): tags 중 카테고리 id는 하나다. 축 보기는 tags를 덮어쓸 수 없어 기본 시나리오만 본다.
+    final cats = [for (final t in (s['tags'] as List?) ?? const []) if (categories.contains(t)) t];
+    if (cats.length > 1) err('카테고리가 2개 이상: ${s['id']} (${cats.join(', ')})');
+    if (cats.isEmpty && live.contains(s['id'])) warn('카테고리 없음: ${s['id']}');
   }
   for (final d in c.days) {
     final scenes = (d['scenes'] as List).cast<Json>();
@@ -139,6 +156,21 @@ List<Issue> compare(Content prev, Content next) {
   gone('시나리오', prev.scenarios.map((s) => s['id']), next.scenarios.map((s) => s['id']));
   gone('펼친 문제', prev.questions.keys, next.questions.keys);
   gone('데일리', prev.days.map((d) => d['id']), next.days.map((d) => d['id']));
+
+  // choice 보기 key는 연출이 답을 묶는 id라 지우지 않는다(ADR 0011 §3). 시나리오가 사라진 경우는 위에서 알린다.
+  // key가 없던 이전 파일(key를 처음 붙이는 버전)은 비교할 것이 없다.
+  Set<Object?> keys(Json s) => {
+        for (final o in ((s['options'] as List?) ?? const []).cast<Json>())
+          if (o['key'] != null) o['key'],
+      };
+  final nextById = {for (final s in next.scenarios) s['id']: s};
+  for (final s in prev.scenarios) {
+    final now = nextById[s['id']];
+    if (now == null) continue;
+    for (final k in keys(s).difference(keys(now))) {
+      out.add(Issue(true, '사라진 key: ${s['id']} 보기 $k'));
+    }
+  }
 
   final before = {for (final s in prev.scenarios) s['id']: s['manner']};
   for (final s in next.scenarios) {

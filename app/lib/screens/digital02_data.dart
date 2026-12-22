@@ -16,7 +16,7 @@ const digital02Characters = {
 };
 
 String digital02Profile(MannerPartner partner) =>
-    'assets/subway01/${digital02Characters[partner]!.$1}_thinking.png';
+    'assets/subway01/${digital02Characters[partner]!.$1}_thinking.webp';
 
 Rect digital02Rect(List<dynamic> values) => Rect.fromLTWH(
   (values[0] as num).toDouble(),

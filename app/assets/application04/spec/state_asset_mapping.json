@@ -1,9 +1,9 @@
 {
   "common_card_art": {
-    "A": "assets/cards/action_hold_handle.png",
-    "B": "assets/cards/action_check_next_stop.png",
-    "C": "assets/cards/action_exit_after_stop.png",
-    "D": "assets/cards/action_press_stop_button.png"
+    "A": "assets/cards/action_hold_handle.webp",
+    "B": "assets/cards/action_check_next_stop.webp",
+    "C": "assets/cards/action_exit_after_stop.webp",
+    "D": "assets/cards/action_press_stop_button.webp"
   },
   "initial": {
     "cards": [
@@ -72,9 +72,9 @@
   "schema_version": "2.0-B",
   "scene_mode": "replace_whole_completed_scene_on_selected_character_change",
   "scene_by_character": {
-    "nyangnyang": "assets/scenes/scene_nyangnyang.png",
-    "dangdang": "assets/scenes/scene_dangdang.png",
-    "mongmong": "assets/scenes/scene_mongmong.png"
+    "nyangnyang": "assets/scenes/scene_nyangnyang.webp",
+    "dangdang": "assets/scenes/scene_dangdang.webp",
+    "mongmong": "assets/scenes/scene_mongmong.webp"
   },
   "scene_selection": {
     "source": "app.selected_character_id",

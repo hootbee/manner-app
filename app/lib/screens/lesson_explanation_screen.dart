@@ -249,7 +249,7 @@ class _LessonExplanationScreenState extends State<LessonExplanationScreen> {
         MannerPartner.dog => 'dog',
         MannerPartner.cat => 'cat',
         MannerPartner.monkey => 'monkey',
-      }}_thinking.png';
+      }}_thinking.webp';
 
   Widget _heading(String title, IconData icon) => Row(
     crossAxisAlignment: CrossAxisAlignment.start,

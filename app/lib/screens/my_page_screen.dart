@@ -69,10 +69,16 @@ class _RewardEmblem extends CustomPainter {
 
 class _MyPageScreenState extends State<MyPageScreen>
     with SingleTickerProviderStateMixin {
-  late final _laugh = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 1400),
-  );
+  late final AnimationController _laugh;
+  @override
+  void initState() {
+    super.initState();
+    _laugh = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1400),
+    );
+  }
+
   double _angle = 0;
   static const _ink = Color(0xFF191D1A);
   static const _menus = [

@@ -133,7 +133,7 @@ class Dining05Data {
         ],
         'profiles': {
           for (final value in dining05Characters.values)
-            value.$1: 'assets/subway01/${value.$1}_thinking.png',
+            value.$1: 'assets/subway01/${value.$1}_thinking.webp',
         },
       },
     );

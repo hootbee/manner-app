@@ -1,7 +1,7 @@
 {
   "basic": {
     "mongmong": {
-      "scene": "01_basic/scenes/basic_mongmong_scene.png",
+      "scene": "01_basic/scenes/basic_mongmong_scene.webp",
       "scene_size_px": [
         906,
         640
@@ -18,7 +18,7 @@
       "friend_seat_label_baked": true
     },
     "dangdang": {
-      "scene": "01_basic/scenes/basic_dangdang_scene.png",
+      "scene": "01_basic/scenes/basic_dangdang_scene.webp",
       "scene_size_px": [
         906,
         640
@@ -35,7 +35,7 @@
       "friend_seat_label_baked": true
     },
     "nyangnyang": {
-      "scene": "01_basic/scenes/basic_nyangnyang_scene.png",
+      "scene": "01_basic/scenes/basic_nyangnyang_scene.webp",
       "scene_size_px": [
         906,
         640
@@ -54,7 +54,7 @@
   },
   "application": {
     "mongmong": {
-      "scene": "02_application/scenes/application_mongmong_scene.png",
+      "scene": "02_application/scenes/application_mongmong_scene.webp",
       "scene_size_px": [
         906,
         604
@@ -71,7 +71,7 @@
       "friend_seat_label_baked": false
     },
     "dangdang": {
-      "scene": "02_application/scenes/application_dangdang_scene.png",
+      "scene": "02_application/scenes/application_dangdang_scene.webp",
       "scene_size_px": [
         906,
         604
@@ -88,7 +88,7 @@
       "friend_seat_label_baked": false
     },
     "nyangnyang": {
-      "scene": "02_application/scenes/application_nyangnyang_scene.png",
+      "scene": "02_application/scenes/application_nyangnyang_scene.webp",
       "scene_size_px": [
         906,
         604

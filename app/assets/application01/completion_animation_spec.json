@@ -66,12 +66,12 @@
   ],
   "sprite_configuration": {
     "asset_paths": {
-      "confetti_gold": "runtime/completion/decor/confetti_gold.png",
-      "confetti_gray": "runtime/completion/decor/confetti_gray.png",
-      "sparkle_gold": "runtime/completion/decor/sparkle_gold.png",
-      "ribbon_gold": "runtime/completion/decor/ribbon_gold.png",
-      "ribbon_gray": "runtime/completion/decor/ribbon_gray.png",
-      "burst_gold": "runtime/completion/decor/burst_gold.png"
+      "confetti_gold": "runtime/completion/decor/confetti_gold.webp",
+      "confetti_gray": "runtime/completion/decor/confetti_gray.webp",
+      "sparkle_gold": "runtime/completion/decor/sparkle_gold.webp",
+      "ribbon_gold": "runtime/completion/decor/ribbon_gold.webp",
+      "ribbon_gray": "runtime/completion/decor/ribbon_gray.webp",
+      "burst_gold": "runtime/completion/decor/burst_gold.webp"
     },
     "count_total_initial": 12,
     "colors": [

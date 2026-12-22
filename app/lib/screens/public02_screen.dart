@@ -29,7 +29,7 @@ class Public02Screen extends StatelessWidget {
         'completedScenes': {
           for (final entry in public02Characters.entries)
             public02Species(entry.key):
-                'assets/basic/basic_${entry.value}_scene.png',
+                'assets/basic/basic_${entry.value}_scene.webp',
         },
         'profiles': {
           for (final partner in MannerPartner.values)

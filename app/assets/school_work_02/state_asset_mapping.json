@@ -75,7 +75,7 @@
       "hint_count": 2,
       "assets": {
         "dangdang": {
-          "scene": "basic_dangdang_scene.png",
+          "scene": "basic_dangdang_scene.webp",
           "approved_screen_reference": "approved_full_screens/basic_dangdang_approved.png",
           "scene_size_px": [
             881,
@@ -86,10 +86,17 @@
             380,
             905,
             878
-          ]
+          ],
+          "runtime_webp": {
+            "lossless": false,
+            "size_bytes": 103928,
+            "sha256": "d1ba52c9fd204a84d7ef3883f3609f24b1b54a9fe1a51ddf9f7c5a074b2662be",
+            "approved_png_sha256": "cbc05cba03b7fcf7b1ff06d2ed515a1898f5a66699a02f905e4ed937f6e23628",
+            "changed_pixels_from_approved_png": 322990
+          }
         },
         "nyangnyang": {
-          "scene": "basic_nyangnyang_scene.png",
+          "scene": "basic_nyangnyang_scene.webp",
           "approved_screen_reference": "approved_full_screens/basic_nyangnyang_approved.png",
           "scene_size_px": [
             881,
@@ -100,10 +107,17 @@
             380,
             905,
             878
-          ]
+          ],
+          "runtime_webp": {
+            "lossless": false,
+            "size_bytes": 105990,
+            "sha256": "88ed43d7af63a8798f3ee868088266476ab03c35970d3f4e5ff321de04ab895c",
+            "approved_png_sha256": "30ec3984b2d0aca28c858fe4e0377a1d4f7aeb83a4ff66274f8875a1866182b9",
+            "changed_pixels_from_approved_png": 332057
+          }
         },
         "mongmong": {
-          "scene": "basic_mongmong_scene.png",
+          "scene": "basic_mongmong_scene.webp",
           "approved_screen_reference": "approved_full_screens/basic_mongmong_approved.png",
           "scene_size_px": [
             881,
@@ -114,7 +128,14 @@
             380,
             905,
             878
-          ]
+          ],
+          "runtime_webp": {
+            "lossless": false,
+            "size_bytes": 106986,
+            "sha256": "f76d62097fc33236c0c526088a982ee1cfb1730029207bbd8253403767d3c7b0",
+            "approved_png_sha256": "dd2a9393febb68254ff1c7d8581a03f216ad530c2266232d7ab46c973ebfc026",
+            "changed_pixels_from_approved_png": 332687
+          }
         }
       },
       "question": "자리를 비운 친구의 충전기를 빌리고 싶을 때 어떻게 행동하는 것이 가장 적절할까요?",
@@ -144,7 +165,7 @@
       "hint_count": 2,
       "assets": {
         "dangdang": {
-          "scene": "application_dangdang_scene.png",
+          "scene": "application_dangdang_scene.webp",
           "approved_screen_reference": "approved_full_screens/application_dangdang_approved.png",
           "scene_size_px": [
             885,
@@ -155,10 +176,17 @@
             393,
             907,
             864
-          ]
+          ],
+          "runtime_webp": {
+            "lossless": false,
+            "size_bytes": 107634,
+            "sha256": "4a61e1a7f84befabd5d7444757c833c4f505510f86f83f3e910163d50009a125",
+            "approved_png_sha256": "446937e685d540c89c4d4813b183df41fae240c7428440546496e0e19d31be77",
+            "changed_pixels_from_approved_png": 322908
+          }
         },
         "nyangnyang": {
-          "scene": "application_nyangnyang_scene.png",
+          "scene": "application_nyangnyang_scene.webp",
           "approved_screen_reference": "approved_full_screens/application_nyangnyang_approved.png",
           "scene_size_px": [
             885,
@@ -169,10 +197,17 @@
             393,
             907,
             864
-          ]
+          ],
+          "runtime_webp": {
+            "lossless": false,
+            "size_bytes": 110828,
+            "sha256": "067f41bf0733d1e74c8b6b7740f98ef3eef02cd0d4dae8e53e2f566422ffffdf",
+            "approved_png_sha256": "ede27a4f5a09de01ffbf79e0aec2856e55e3cf6567677edea2050992ab818d17",
+            "changed_pixels_from_approved_png": 330767
+          }
         },
         "mongmong": {
-          "scene": "application_mongmong_scene.png",
+          "scene": "application_mongmong_scene.webp",
           "approved_screen_reference": "approved_full_screens/application_mongmong_approved.png",
           "scene_size_px": [
             885,
@@ -183,7 +218,14 @@
             393,
             907,
             864
-          ]
+          ],
+          "runtime_webp": {
+            "lossless": false,
+            "size_bytes": 112316,
+            "sha256": "26e8d7e89d38e09a5640c99e177512ece250cbebefd42a383ba7520c428fbe1d",
+            "approved_png_sha256": "12e24c8b6473947fa376e08545aecbc4d6889aad10412c850b6959b8c61de3de",
+            "changed_pixels_from_approved_png": 331684
+          }
         }
       },
       "question": "회의에 필요한 서류가 자리를 비운 동료의 서랍에 있을 때 어떻게 행동하는 것이 가장 적절할까요?",

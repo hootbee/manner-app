@@ -3,7 +3,7 @@
     1536,
     1024
   ],
-  "background": "background.png",
+  "background": "background.webp",
   "footAnchor": [
     320,
     960
@@ -16,7 +16,7 @@
       "referenceFeetWidth": 343,
       "poses": {
         "tired": {
-          "asset": "characters/dog_tired.png",
+          "asset": "characters/dog_tired.webp",
           "sourceSize": [
             1254,
             1254
@@ -34,7 +34,7 @@
           "sourceFeetWidth": 343
         },
         "thinking": {
-          "asset": "characters/dog_thinking.png",
+          "asset": "characters/dog_thinking.webp",
           "sourceSize": [
             1254,
             1254
@@ -52,7 +52,7 @@
           "sourceFeetWidth": 322
         },
         "positive": {
-          "asset": "characters/dog_positive.png",
+          "asset": "characters/dog_positive.webp",
           "sourceSize": [
             1254,
             1254
@@ -76,7 +76,7 @@
       "referenceFeetWidth": 371,
       "poses": {
         "tired": {
-          "asset": "characters/cat_tired.png",
+          "asset": "characters/cat_tired.webp",
           "sourceSize": [
             1254,
             1254
@@ -94,7 +94,7 @@
           "sourceFeetWidth": 371
         },
         "thinking": {
-          "asset": "characters/cat_thinking.png",
+          "asset": "characters/cat_thinking.webp",
           "sourceSize": [
             1254,
             1254
@@ -112,7 +112,7 @@
           "sourceFeetWidth": 326
         },
         "positive": {
-          "asset": "characters/cat_positive.png",
+          "asset": "characters/cat_positive.webp",
           "sourceSize": [
             1254,
             1254
@@ -136,7 +136,7 @@
       "referenceFeetWidth": 447,
       "poses": {
         "tired": {
-          "asset": "characters/monkey_tired.png",
+          "asset": "characters/monkey_tired.webp",
           "sourceSize": [
             1254,
             1254
@@ -154,7 +154,7 @@
           "sourceFeetWidth": 447
         },
         "thinking": {
-          "asset": "characters/monkey_thinking.png",
+          "asset": "characters/monkey_thinking.webp",
           "sourceSize": [
             1254,
             1254
@@ -172,7 +172,7 @@
           "sourceFeetWidth": 427
         },
         "positive": {
-          "asset": "characters/monkey_positive.png",
+          "asset": "characters/monkey_positive.webp",
           "sourceSize": [
             1254,
             1254
@@ -193,8 +193,8 @@
     }
   },
   "profiles": {
-    "dog": "avatars/dog_thinking.png",
-    "cat": "avatars/cat_thinking.png",
-    "monkey": "avatars/monkey_thinking.png"
+    "dog": "avatars/dog_thinking.webp",
+    "cat": "avatars/cat_thinking.webp",
+    "monkey": "avatars/monkey_thinking.webp"
   }
 }

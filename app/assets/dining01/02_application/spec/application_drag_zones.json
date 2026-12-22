@@ -149,7 +149,7 @@
     {
       "asset_id": "cutlery_set",
       "label_ko": "수저 한 벌",
-      "png_path": "02_application/draggable/cutlery_set.png",
+      "png_path": "02_application/draggable/cutlery_set.webp",
       "png_size_px": [
         133,
         173
@@ -260,7 +260,7 @@
     {
       "asset_id": "water_cup",
       "label_ko": "물컵",
-      "png_path": "02_application/draggable/water_cup.png",
+      "png_path": "02_application/draggable/water_cup.webp",
       "png_size_px": [
         118,
         140

@@ -1,9 +1,9 @@
 {
   "dang": {
     "pour": {
-      "base": "assets/basic/pour/basic_dang_pour_base.png",
-      "paw": "assets/basic/pour/basic_dang_pour_drag_left_hand.png",
-      "patch": "assets/basic/pour/basic_dang_initial_static_patch.png",
+      "base": "assets/basic/pour/basic_dang_pour_base.webp",
+      "paw": "assets/basic/pour/basic_dang_pour_drag_left_hand.webp",
+      "patch": "assets/basic/pour/basic_dang_initial_static_patch.webp",
       "pawOrigin": [
         712,
         378
@@ -25,9 +25,9 @@
         81
       ],
       "correct": {
-        "correct_bottle": "assets/basic/pour/basic_dang_pour_correct_bottle.png",
-        "correct_wrist": "assets/basic/pour/basic_dang_pour_correct_wrist.png",
-        "correct_forearm": "assets/basic/pour/basic_dang_pour_correct_forearm.png"
+        "correct_bottle": "assets/basic/pour/basic_dang_pour_correct_bottle.webp",
+        "correct_wrist": "assets/basic/pour/basic_dang_pour_correct_wrist.webp",
+        "correct_forearm": "assets/basic/pour/basic_dang_pour_correct_forearm.webp"
       },
       "regions": [
         {
@@ -85,9 +85,9 @@
       ]
     },
     "receive": {
-      "base": "assets/basic/receive/basic_dang_receive_base.png",
-      "paw": "assets/basic/pour/basic_dang_pour_drag_left_hand.png",
-      "patch": "assets/basic/pour/basic_dang_initial_static_patch.png",
+      "base": "assets/basic/receive/basic_dang_receive_base.webp",
+      "paw": "assets/basic/pour/basic_dang_pour_drag_left_hand.webp",
+      "patch": "assets/basic/pour/basic_dang_initial_static_patch.webp",
       "pawOrigin": [
         712,
         378
@@ -109,9 +109,9 @@
         81
       ],
       "correct": {
-        "correct_bottom": "assets/basic/receive/basic_dang_receive_correct_bottom.png",
-        "correct_side": "assets/basic/receive/basic_dang_receive_correct_side.png",
-        "correct_wrist": "assets/basic/receive/basic_dang_receive_correct_wrist.png"
+        "correct_bottom": "assets/basic/receive/basic_dang_receive_correct_bottom.webp",
+        "correct_side": "assets/basic/receive/basic_dang_receive_correct_side.webp",
+        "correct_wrist": "assets/basic/receive/basic_dang_receive_correct_wrist.webp"
       },
       "regions": [
         {
@@ -169,15 +169,15 @@
       ]
     },
     "application": {
-      "initial": "assets/application/application_dang_initial.png",
-      "correct": "assets/application/application_dang_correct.png"
+      "initial": "assets/application/application_dang_initial.webp",
+      "correct": "assets/application/application_dang_correct.webp"
     }
   },
   "nyang": {
     "pour": {
-      "base": "assets/basic/pour/basic_nyang_pour_base.png",
-      "paw": "assets/basic/pour/basic_nyang_pour_drag_left_hand.png",
-      "patch": "assets/basic/pour/basic_nyang_initial_static_patch.png",
+      "base": "assets/basic/pour/basic_nyang_pour_base.webp",
+      "paw": "assets/basic/pour/basic_nyang_pour_drag_left_hand.webp",
+      "patch": "assets/basic/pour/basic_nyang_initial_static_patch.webp",
       "pawOrigin": [
         712,
         378
@@ -199,9 +199,9 @@
         81
       ],
       "correct": {
-        "correct_bottle": "assets/basic/pour/basic_nyang_pour_correct_bottle.png",
-        "correct_wrist": "assets/basic/pour/basic_nyang_pour_correct_wrist.png",
-        "correct_forearm": "assets/basic/pour/basic_nyang_pour_correct_forearm.png"
+        "correct_bottle": "assets/basic/pour/basic_nyang_pour_correct_bottle.webp",
+        "correct_wrist": "assets/basic/pour/basic_nyang_pour_correct_wrist.webp",
+        "correct_forearm": "assets/basic/pour/basic_nyang_pour_correct_forearm.webp"
       },
       "regions": [
         {
@@ -259,9 +259,9 @@
       ]
     },
     "receive": {
-      "base": "assets/basic/receive/basic_nyang_receive_base.png",
-      "paw": "assets/basic/pour/basic_nyang_pour_drag_left_hand.png",
-      "patch": "assets/basic/pour/basic_nyang_initial_static_patch.png",
+      "base": "assets/basic/receive/basic_nyang_receive_base.webp",
+      "paw": "assets/basic/pour/basic_nyang_pour_drag_left_hand.webp",
+      "patch": "assets/basic/pour/basic_nyang_initial_static_patch.webp",
       "pawOrigin": [
         712,
         378
@@ -283,9 +283,9 @@
         81
       ],
       "correct": {
-        "correct_bottom": "assets/basic/receive/basic_nyang_receive_correct_bottom.png",
-        "correct_side": "assets/basic/receive/basic_nyang_receive_correct_side.png",
-        "correct_wrist": "assets/basic/receive/basic_nyang_receive_correct_wrist.png"
+        "correct_bottom": "assets/basic/receive/basic_nyang_receive_correct_bottom.webp",
+        "correct_side": "assets/basic/receive/basic_nyang_receive_correct_side.webp",
+        "correct_wrist": "assets/basic/receive/basic_nyang_receive_correct_wrist.webp"
       },
       "regions": [
         {
@@ -343,15 +343,15 @@
       ]
     },
     "application": {
-      "initial": "assets/application/application_nyang_initial.png",
-      "correct": "assets/application/application_nyang_correct.png"
+      "initial": "assets/application/application_nyang_initial.webp",
+      "correct": "assets/application/application_nyang_correct.webp"
     }
   },
   "mong": {
     "pour": {
-      "base": "assets/basic/pour/basic_mong_pour_base.png",
-      "paw": "assets/basic/pour/basic_mong_pour_drag_left_hand.png",
-      "patch": "assets/basic/pour/basic_mong_initial_static_patch.png",
+      "base": "assets/basic/pour/basic_mong_pour_base.webp",
+      "paw": "assets/basic/pour/basic_mong_pour_drag_left_hand.webp",
+      "patch": "assets/basic/pour/basic_mong_initial_static_patch.webp",
       "pawOrigin": [
         712,
         378
@@ -373,9 +373,9 @@
         81
       ],
       "correct": {
-        "correct_bottle": "assets/basic/pour/basic_mong_pour_correct_bottle.png",
-        "correct_wrist": "assets/basic/pour/basic_mong_pour_correct_wrist.png",
-        "correct_forearm": "assets/basic/pour/basic_mong_pour_correct_forearm.png"
+        "correct_bottle": "assets/basic/pour/basic_mong_pour_correct_bottle.webp",
+        "correct_wrist": "assets/basic/pour/basic_mong_pour_correct_wrist.webp",
+        "correct_forearm": "assets/basic/pour/basic_mong_pour_correct_forearm.webp"
       },
       "regions": [
         {
@@ -433,9 +433,9 @@
       ]
     },
     "receive": {
-      "base": "assets/basic/receive/basic_mong_receive_base.png",
-      "paw": "assets/basic/pour/basic_mong_pour_drag_left_hand.png",
-      "patch": "assets/basic/pour/basic_mong_initial_static_patch.png",
+      "base": "assets/basic/receive/basic_mong_receive_base.webp",
+      "paw": "assets/basic/pour/basic_mong_pour_drag_left_hand.webp",
+      "patch": "assets/basic/pour/basic_mong_initial_static_patch.webp",
       "pawOrigin": [
         712,
         378
@@ -457,9 +457,9 @@
         81
       ],
       "correct": {
-        "correct_bottom": "assets/basic/receive/basic_mong_receive_correct_bottom.png",
-        "correct_side": "assets/basic/receive/basic_mong_receive_correct_side.png",
-        "correct_wrist": "assets/basic/receive/basic_mong_receive_correct_wrist.png"
+        "correct_bottom": "assets/basic/receive/basic_mong_receive_correct_bottom.webp",
+        "correct_side": "assets/basic/receive/basic_mong_receive_correct_side.webp",
+        "correct_wrist": "assets/basic/receive/basic_mong_receive_correct_wrist.webp"
       },
       "regions": [
         {
@@ -517,8 +517,8 @@
       ]
     },
     "application": {
-      "initial": "assets/application/application_mong_initial.png",
-      "correct": "assets/application/application_mong_correct.png"
+      "initial": "assets/application/application_mong_initial.webp",
+      "correct": "assets/application/application_mong_correct.webp"
     }
   }
 }

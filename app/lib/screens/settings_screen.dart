@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../backend.dart';
-import 'welcome_screen.dart';
-import 'partner_selection_screen.dart';
+import 'welcome_route.dart';
 
 /// Account operations go through Backend; notification scheduling awaits its contract.
 class SettingsScreen extends StatefulWidget {
@@ -48,13 +47,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   void _guestHome() {
     Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute<void>(
-        builder: (context) => WelcomeScreen(
-          onStart: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => PartnerSelectionScreen(preview: widget.preview),
-            ),
-          ),
-        ),
+        builder: (_) => WelcomeRoute(preview: widget.preview),
       ),
       (_) => false,
     );

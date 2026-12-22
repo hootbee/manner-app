@@ -10,7 +10,7 @@ void main() {
     late ui.Image reference;
     await tester.runAsync(() async {
       final bytes = await rootBundle.load(
-        'assets/welcome/welcome_dog_reference.png',
+        'assets/welcome/welcome_dog_reference.webp',
       );
       final codec = await ui.instantiateImageCodec(bytes.buffer.asUint8List());
       reference = (await codec.getNextFrame()).image;

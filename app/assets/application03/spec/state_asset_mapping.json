@@ -5,15 +5,15 @@
   "runtime_reuse_all_visual_states": true,
   "selected_hero_default": "dangdang",
   "hero_switcher": {
-    "dangdang": "assets/characters/character_dangdang.png",
-    "nyangnyang": "assets/characters/character_nyangnyang.png",
-    "mongmong": "assets/characters/character_mongmong.png"
+    "dangdang": "assets/characters/character_dangdang.webp",
+    "nyangnyang": "assets/characters/character_nyangnyang.webp",
+    "mongmong": "assets/characters/character_mongmong.webp"
   },
   "static_assets": [
-    "assets/background/scene_background.png",
-    "assets/passengers/passenger_seated.png",
-    "assets/passengers/passenger_bystander.png",
-    "assets/effects/emotion_bystander.png"
+    "assets/background/scene_background.webp",
+    "assets/passengers/passenger_seated.webp",
+    "assets/passengers/passenger_bystander.webp",
+    "assets/effects/emotion_bystander.webp"
   ],
   "speech_bubble": "Flutter overlay from asset_rules.json",
   "selection_and_result_ui": "Flutter existing common widgets",
@@ -80,6 +80,6 @@
     "mongmong": "approved_standing_pending_thinking_art"
   },
   "scene_art_version": "v8_background_local_repair_pending_visual_approval",
-  "selected_hero_reaction_overlay": "assets/effects/emotion_hero.png",
+  "selected_hero_reaction_overlay": "assets/effects/emotion_hero.webp",
   "overlay_rule": "render original black emotion marks after selected hero and bystander, before Flutter bubble; same full-canvas coordinates and BoxFit.contain transform"
 }

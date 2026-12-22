@@ -23,14 +23,8 @@ class WelcomeScreen extends StatefulWidget {
 
 class _WelcomeScreenState extends State<WelcomeScreen>
     with TickerProviderStateMixin {
-  late final _entrance = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 1700),
-  );
-  late final _ambient = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 4200),
-  );
+  late final AnimationController _entrance;
+  late final AnimationController _ambient;
   ui.Image? _reference;
   ui.Image? _characters;
   ui.Image? _welcomeDog;
@@ -39,16 +33,24 @@ class _WelcomeScreenState extends State<WelcomeScreen>
   @override
   void initState() {
     super.initState();
+    _entrance = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1700),
+    );
+    _ambient = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 4200),
+    );
     _load(
       'assets/welcome/design_reference.webp',
       (image) => _reference = image,
     );
     _load(
-      'assets/welcome/partner_design_v2.png',
+      'assets/welcome/partner_design_v2.webp',
       (image) => _characters = image,
     );
     _load(
-      'assets/welcome/welcome_dog_reference.png',
+      'assets/welcome/welcome_dog_reference.webp',
       (image) => _welcomeDog = image,
     );
   }
@@ -542,9 +544,11 @@ void paintWelcomeReferenceDog(Canvas canvas, ui.Image dog) {
   canvas.drawPath(ear, Paint()..color = const Color(0xFFFEFEFE));
   canvas.save();
   canvas.clipPath(silhouette, doAntiAlias: true);
-  canvas.drawImage(
+  // Paths above are in the 941x1672 reference space; the asset may be smaller.
+  canvas.drawImageRect(
     dog,
-    Offset.zero,
+    Offset.zero & Size(dog.width.toDouble(), dog.height.toDouble()),
+    const Rect.fromLTWH(0, 0, 941, 1672),
     Paint()..filterQuality = FilterQuality.high,
   );
   canvas.restore();

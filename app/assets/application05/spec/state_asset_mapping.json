@@ -2,16 +2,16 @@
   "schema_version": "1.0",
   "problem_id": "MANNERS_TRANSIT_05_APPLICATION",
   "selected_character_scene_map": {
-    "mongmong": "assets/scenes/scene_mongmong.png",
-    "dangdang": "assets/scenes/scene_dangdang.png",
-    "nyangnyang": "assets/scenes/scene_nyangnyang.png"
+    "mongmong": "assets/scenes/scene_mongmong.webp",
+    "dangdang": "assets/scenes/scene_dangdang.webp",
+    "nyangnyang": "assets/scenes/scene_nyangnyang.webp"
   },
   "selected_character_name_map": {
     "mongmong": "몽몽이",
     "dangdang": "댕댕이",
     "nyangnyang": "냥냥이"
   },
-  "scene_selection_rule": "assets/scenes/scene_${selectedCharacter}.png via map above. Do not build path from arbitrary untrusted names.",
+  "scene_selection_rule": "assets/scenes/scene_${selectedCharacter}.webp via map above. Do not build path from arbitrary untrusted names.",
   "scene_reuse_for_all_states": true,
   "states": {
     "initial": {

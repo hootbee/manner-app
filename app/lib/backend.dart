@@ -9,11 +9,30 @@ abstract interface class Backend {
   ValueListenable<List<AreaStat>> get stats; // 영역 6개, 고정 순서
   ValueListenable<Account?> get account; // null이면 게스트
   ValueListenable<bool> get online;
+  ValueListenable<Challenges> get challenges; // 도전과제 탭(ADR 0010)
   Session startDaily(); // home.value.today!.doneToday면 부르지 않는다
   Future<SignInResult> signIn();
   Future<SignOutResult> signOut({bool discardUnsynced = false});
   Future<DeleteResult> deleteAccount();
-  // 카테고리 연습: 기준이 정해지면 `Session startPractice(String categoryId)` 하나를 더한다.
+  ValueListenable<List<Topic>> get topics; // 카테고리 6개의 주제 전부. 카테고리 순서 다음 매너 id 순. 화면이 category로 거른다
+  Session startPractice(Topic topic); // 첫 Phase는 Asking. Finished.streak·coinsGained는 null. 기록은 answer()에서만 쓴다
+  ValueListenable<String?> get partner; // 고른 파트너의 enum 이름('cat'·'dog'·'monkey'). `partner.name`이 아니라 `EnumName(partner).name`으로 만든다(ADR 0014 §2). null이면 아직 안 골랐다
+  void choosePartner(String name); // 기기에만 저장한다. 로그아웃·탈퇴로 기기 기록이 지워지면 null로 돌아간다
+}
+
+/// 카테고리 연습의 주제(ADR 0013 §2). 화면은 받은 값을 그대로 startPractice에 돌려준다.
+class Topic {
+  const Topic({
+    required this.category,
+    required this.manner,
+    required this.title,
+    required this.solved,
+    required this.total,
+  });
+  final String category; // 카테고리 id(ADR 0010 §3)
+  final int manner; // 매너 id
+  final String title; // 매너 name
+  final int solved, total; // total: 출제 가능한 펼친 문제 수, solved: 그중 best 기록이 있는 수
 }
 
 /// today가 null이면 준비된 하루가 없다.
@@ -56,6 +75,46 @@ class AreaStat {
   const AreaStat(this.area, this.value);
   final String area;
   final int value;
+}
+
+/// 도전과제 탭(ADR 0010). 목록은 ADR 0010 §5 순서.
+class Challenges {
+  const Challenges({
+    required this.daily,
+    required this.weekly,
+    required this.achievements,
+    required this.todayXp,
+    required this.weekXp,
+  });
+  final List<Mission> daily, weekly, achievements;
+  final int todayXp, weekXp;
+}
+
+/// value == goal이면 달성. category는 categoryMaster만(카테고리 id).
+class Mission {
+  const Mission(this.id, this.value, this.goal, {this.category});
+  final MissionId id;
+  final int value, goal;
+  final String? category;
+}
+
+enum MissionId {
+  todayStart,
+  todayHalf,
+  todayDone,
+  weekDays,
+  weekManners,
+  weekCategories,
+  weekReviews,
+  firstStep,
+  collector,
+  steady,
+  explorer,
+  positionBest,
+  orderBest,
+  reviews,
+  categoryMaster,
+  allCategories,
 }
 
 class Account {
@@ -132,15 +191,16 @@ class Finished extends Phase {
   final List<String> retryTomorrow;
 }
 
-/// area: 영역 칩, motto: 원칙 문구.
+/// scenario: 기본 시나리오 id(연출을 찾는 키, ADR 0011 §3), area: 영역 칩, motto: 원칙 문구.
 sealed class Question {
-  const Question({required this.area, required this.prompt, required this.motto});
-  final String area, prompt, motto;
+  const Question({required this.scenario, required this.area, required this.prompt, required this.motto});
+  final String scenario, area, prompt, motto;
 }
 
 /// vars: mirror, direction 등.
 class PositionQuestion extends Question {
   const PositionQuestion({
+    required super.scenario,
     required super.area,
     required super.prompt,
     required super.motto,
@@ -157,17 +217,17 @@ class PositionQuestion extends Question {
 
 /// options는 이미 섞인 표시 순서.
 class ChoiceQuestion extends Question {
-  const ChoiceQuestion({required super.area, required super.prompt, required super.motto, required this.options});
+  const ChoiceQuestion({required super.scenario, required super.area, required super.prompt, required super.motto, required this.options});
   final List<Option> options;
 }
 
 class OxQuestion extends Question {
-  const OxQuestion({required super.area, required super.prompt, required super.motto});
+  const OxQuestion({required super.scenario, required super.area, required super.prompt, required super.motto});
 }
 
 /// cards는 이미 섞인 순서.
 class OrderQuestion extends Question {
-  const OrderQuestion({required super.area, required super.prompt, required super.motto, required this.cards});
+  const OrderQuestion({required super.scenario, required super.area, required super.prompt, required super.motto, required this.cards});
   final List<Option> cards;
 }
 
@@ -176,6 +236,7 @@ class Spot {
   final String id, label;
 }
 
+/// id: choice는 보기 key, order는 맞는 순서의 순번(ADR 0011 §3).
 class Option {
   const Option(this.id, this.text);
   final String id, text;

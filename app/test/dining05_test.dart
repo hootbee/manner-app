@@ -167,6 +167,7 @@ void main() {
               builder: (_, child) =>
                   RepaintBoundary(key: const Key('capture'), child: child!),
               home: LearningLessonScreen(
+                preview: true,
                 category: learningCategories.firstWhere(
                   (c) => c.id == 'dining',
                 ),
@@ -358,7 +359,7 @@ void main() {
           find.byKey(const Key('dining05-application-ready')),
         );
         final appArt = find.byKey(const Key('dining05-application-scene'));
-        expect(asset(appArt), endsWith('application_${id}_initial.png'));
+        expect(asset(appArt), endsWith('application_${id}_initial.webp'));
         final primary = find.byKey(const Key('dining05-application-primary'));
         expect(tester.widget<FilledButton>(primary).onPressed, isNull);
         if (!fail) await capture(tester, '${id}_application_initial');
@@ -375,7 +376,7 @@ void main() {
             await tester.tap(primary);
             await tester.pump();
             await dismiss();
-            expect(asset(appArt), endsWith('application_${id}_initial.png'));
+            expect(asset(appArt), endsWith('application_${id}_initial.webp'));
             await tester.tap(primary);
             await tester.pumpAndSettle();
           }
@@ -385,7 +386,7 @@ void main() {
         await tester.tap(primary);
         await tester.pump();
         await dismiss();
-        expect(asset(appArt), endsWith('application_${id}_correct.png'));
+        expect(asset(appArt), endsWith('application_${id}_correct.webp'));
         if (!fail) await capture(tester, '${id}_application_correct');
         await tester.tap(primary);
         await tester.pumpAndSettle();

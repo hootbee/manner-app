@@ -30,7 +30,7 @@ String public02Species(MannerPartner partner) => switch (partner) {
 };
 
 String public02Profile(MannerPartner partner) =>
-    'assets/subway01/${public02Species(partner)}_thinking.png';
+    'assets/subway01/${public02Species(partner)}_thinking.webp';
 
 Widget public02Progress({bool application = false}) => MannersLessonProgress(
   number: 2,
@@ -107,7 +107,7 @@ class _Public02ApplicationScreenState extends State<Public02ApplicationScreen>
       final sprite = placement.sprites[widget.partner]!;
       final assets = [
         sprite.asset,
-        '${public02Root}assets/application/application_background.png',
+        '${public02Root}assets/application/application_background.webp',
         '$public02Root${config['shadow_asset']}',
         '$public02Root${config['message_asset']}',
       ];
@@ -394,7 +394,7 @@ class _Public02ApplicationScreenState extends State<Public02ApplicationScreen>
                     children: [
                       image(
                         'public02-background',
-                        '${public02Root}assets/application/application_background.png',
+                        '${public02Root}assets/application/application_background.webp',
                         Offset.zero & size,
                       ),
                       image(

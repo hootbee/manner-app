@@ -61,13 +61,13 @@ class _SchoolWork05ScreenState extends State<SchoolWork05Screen>
     MannerPartner.cat => 'nyangnyang',
     MannerPartner.monkey => 'mongmong',
   };
-  String get _scenePath => '$schoolWork05Root${_stage}_${_character}_scene.png';
+  String get _scenePath => '$schoolWork05Root${_stage}_${_character}_scene.webp';
   String get _profile =>
       'assets/subway01/${switch (widget.partner) {
         MannerPartner.dog => 'dog',
         MannerPartner.cat => 'cat',
         MannerPartner.monkey => 'monkey',
-      }}_thinking.png';
+      }}_thinking.webp';
 
   Widget _progress() => MannersLessonProgress(
     number: 5,
@@ -173,7 +173,7 @@ class _SchoolWork05ScreenState extends State<SchoolWork05Screen>
   Widget _diagram(String name, String label) => AspectRatio(
     aspectRatio: 1,
     child: Image.asset(
-      '${schoolWork05Root}education_$name.png',
+      '${schoolWork05Root}education_$name.webp',
       key: ValueKey('school05-diagram-$name'),
       fit: BoxFit.contain,
       semanticLabel: label,

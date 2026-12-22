@@ -11,9 +11,9 @@
     "description_ko": "{name}는 친구와 함께 식당에 왔어요.\n{name}의 음식은 먼저 나왔지만, 친구의 음식은 아직 준비 중이에요.\n음식이 식기 전에 먹고 싶지만 친구도 신경 쓰여요. 어떻게 행동하는 것이 가장 좋을까요?",
     "instruction_ko": "가장 적절한 행동을 선택해 주세요.",
     "scenes": {
-      "mongmong": "01_basic/scenes/dining02_basic_mongmong_scene.png",
-      "dangdang": "01_basic/scenes/dining02_basic_dangdang_scene.png",
-      "nyangnyang": "01_basic/scenes/dining02_basic_nyangnyang_scene.png"
+      "mongmong": "01_basic/scenes/dining02_basic_mongmong_scene.webp",
+      "dangdang": "01_basic/scenes/dining02_basic_dangdang_scene.webp",
+      "nyangnyang": "01_basic/scenes/dining02_basic_nyangnyang_scene.webp"
     },
     "choices": [
       {
@@ -48,25 +48,25 @@
     "description_ko": "{name}는 학과 선배 두 명과 식사하러 왔어요.\n{name}와 선배 A의 음식은 나왔지만, 선배 B의 음식은 한참이 지나도 나오지 않고 있어요.\n선배 B는 주문이 누락된 것 같다며 난처해하고 있어요.\n이 상황을 배려하며 해결하려면 어떤 순서로 행동하면 좋을까요?",
     "instruction_ko": "행동 카드를 적절한 순서로 정렬해 보세요.",
     "scenes": {
-      "mongmong": "02_application/scenes/dining02_application_mongmong_scene.png",
-      "dangdang": "02_application/scenes/dining02_application_dangdang_scene.png",
-      "nyangnyang": "02_application/scenes/dining02_application_nyangnyang_scene.png"
+      "mongmong": "02_application/scenes/dining02_application_mongmong_scene.webp",
+      "dangdang": "02_application/scenes/dining02_application_dangdang_scene.webp",
+      "nyangnyang": "02_application/scenes/dining02_application_nyangnyang_scene.webp"
     },
     "cards": [
       {
         "id": "A",
         "text_ko": "선배 B에게 함께 주문을 확인해 볼지 먼저 물어본다.",
-        "icon_path": "02_application/order_icons/order_ask_senior.png"
+        "icon_path": "02_application/order_icons/order_ask_senior.webp"
       },
       {
         "id": "B",
         "text_ko": "선배가 확인을 원하면 직원에게 주문 상태를 정중히 문의한다.",
-        "icon_path": "02_application/order_icons/order_check_with_staff.png"
+        "icon_path": "02_application/order_icons/order_check_with_staff.webp"
       },
       {
         "id": "C",
         "text_ko": "확인한 내용을 바탕으로 함께 식사를 어떻게 시작할지 조율한다.",
-        "icon_path": "02_application/order_icons/order_coordinate_meal.png"
+        "icon_path": "02_application/order_icons/order_coordinate_meal.webp"
       }
     ],
     "initial_order": [

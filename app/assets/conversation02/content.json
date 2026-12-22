@@ -14,9 +14,9 @@
       508
     ],
     "images": {
-      "dang": "assets/basic_dang_scene.png",
-      "nyang": "assets/basic_nyang_scene.png",
-      "mong": "assets/basic_mong_scene.png"
+      "dang": "assets/basic_dang_scene.webp",
+      "nyang": "assets/basic_nyang_scene.webp",
+      "mong": "assets/basic_mong_scene.webp"
     },
     "hints": [
       "두 사람이 계속 동시에 이야기하면 서로의 말을 제대로 들을 수 있을까요?",
@@ -77,9 +77,9 @@
       507
     ],
     "images": {
-      "dang": "assets/application_dang_scene.png",
-      "nyang": "assets/application_nyang_scene.png",
-      "mong": "assets/application_mong_scene.png"
+      "dang": "assets/application_dang_scene.webp",
+      "nyang": "assets/application_nyang_scene.webp",
+      "mong": "assets/application_mong_scene.webp"
     },
     "hints": [
       "친구는 댕댕이가 지금 출발해야 한다는 사실을 알고 있을까요?",

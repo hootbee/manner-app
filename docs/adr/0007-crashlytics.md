@@ -174,7 +174,7 @@ class LoggedBackend implements Backend {
 | 예외가 나면 | `signIn threw PostgrestException 40ms` 뒤 같은 예외를 다시 던진다(1절 처리기로 간다) |
 
 - **결과 종류**: enum이면 이름(`offline`), 클래스면 클래스 이름(`WouldLose`). 돌려주는 값이 없는 `Session` 메서드와 `startDaily`는 호출 뒤 `phase` 값의 클래스 이름이다.
-- **남기지 않는 것**: 메서드 인자(답 내용), 결과 안의 값(`WouldLose.count`, 문제 문장, XP), `Account`의 이름·이메일, 예외 메시지(타입 이름만). 값 읽기(`home`, `stats`, `account`, `online`)도 남기지 않는다.
+- **남기지 않는 것**: 메서드 인자(답 내용. `startPractice`의 카테고리·매너 id는 남긴다, ADR 0013 §3. `choosePartner`의 파트너 이름(`cat`·`dog`·`monkey`)도 남긴다. 개인정보가 아닌 고정 값이다, ADR 0014 §2), 결과 안의 값(`WouldLose.count`, 문제 문장, XP), `Account`의 이름·이메일, 예외 메시지(타입 이름만). 값 읽기(`home`, `stats`, `account`, `online`)도 남기지 않는다.
 - 기록은 Crashlytics `log()`로 보낸다. 로그는 다음 fatal·non-fatal 보고에 붙어서만 보이고, 세션마다 64KB를 넘으면 오래된 줄부터 지워진다([보고서 맞춤 설정](https://firebase.google.com/docs/crashlytics/flutter/customize-crash-reports)). 한 줄은 약 30바이트라 데일리 하나(약 30줄)는 1KB 안쪽이다.
 - 로그는 보고의 맥락이다. 실패가 일어났다는 사실은 3절의 non-fatal 보고가 알린다. 예: 탈퇴가 `failed`로 끝나면 3절이 non-fatal을 보내고, 그 보고에 이 줄들이 붙는다.
 - `log`는 함수로 받는다. 그래서 `logged_backend.dart`는 `firebase_crashlytics`를 import하지 않는다.

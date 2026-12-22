@@ -369,7 +369,7 @@ void main() {
             (w) =>
                 w is Image &&
                 w.image is AssetImage &&
-                (w.image as AssetImage).assetName.endsWith('/initial.png'),
+                (w.image as AssetImage).assetName.endsWith('/initial.webp'),
           );
           await t.ensureVisible(image);
           await t.pump();
@@ -383,7 +383,7 @@ void main() {
             (w) =>
                 w is Image &&
                 w.image is AssetImage &&
-                (w.image as AssetImage).assetName.endsWith('/shared_tongs.png'),
+                (w.image as AssetImage).assetName.endsWith('/shared_tongs.webp'),
           );
           expect(sprite, findsOneWidget);
           await gesture.moveTo(box.topLeft + const Offset(323, 353) * scale);
@@ -397,7 +397,7 @@ void main() {
                   w is Image &&
                   w.image is AssetImage &&
                   (w.image as AssetImage).assetName.endsWith(
-                    '/success_serving_kimchi.png',
+                    '/success_serving_kimchi.webp',
                   ),
             ),
             findsOneWidget,

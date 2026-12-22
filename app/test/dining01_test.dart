@@ -235,7 +235,7 @@ void main() {
           (w) =>
               w is Image &&
               w.image is AssetImage &&
-              (w.image as AssetImage).assetName.endsWith('_scene.png'),
+              (w.image as AssetImage).assetName.endsWith('_scene.webp'),
         );
         final rect = tester.getRect(scene);
         final goal = rect.topLeft + target(first) * (rect.width / 906);

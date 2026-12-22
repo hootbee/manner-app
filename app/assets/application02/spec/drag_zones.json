@@ -14,7 +14,7 @@
       1406
     ],
     "responsive_formula": "scene_x=(pointer_x-scene_rect.left)*1536/scene_rect.width; scene_y=(pointer_y-scene_rect.top)*1024/scene_rect.height. Scene must use BoxFit.contain and ignore letterbox.",
-    "background_reference": "runtime/background/scene_background.png"
+    "background_reference": "runtime/background/scene_background.webp"
   },
   "anchor_kind": "foot_bottom_center+preserved_drag_pointer_offset",
   "drop_footprint": {

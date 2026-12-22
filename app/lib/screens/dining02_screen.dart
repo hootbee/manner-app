@@ -106,7 +106,7 @@ ChoiceLessonData dining02Choice(Dining02Data d) {
       },
       'profiles': {
         for (final id in dining02CharacterIds.keys)
-          id: 'assets/subway01/${id}_thinking.png',
+          id: 'assets/subway01/${id}_thinking.webp',
       },
     },
   );
@@ -277,7 +277,7 @@ class _Dining02ScreenState extends State<Dining02Screen> {
         application: true,
         partner: widget.partner,
         progressHeader: dining02Progress(true),
-        profileAsset: 'assets/subway01/${species}_thinking.png',
+        profileAsset: 'assets/subway01/${species}_thinking.webp',
         fitLongestHint: true,
         showRemainingAttempts: true,
         inlineExplanation: true,

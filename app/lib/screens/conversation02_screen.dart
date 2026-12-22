@@ -57,7 +57,7 @@ ChoiceLessonData conversation02Choice(Map<String, dynamic> data, bool app) {
       },
       'profiles': {
         for (final species in ['dog', 'cat', 'monkey'])
-          species: 'assets/subway01/${species}_thinking.png',
+          species: 'assets/subway01/${species}_thinking.webp',
       },
     },
   );

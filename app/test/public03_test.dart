@@ -179,6 +179,7 @@ void main() {
             builder: (_, child) =>
                 RepaintBoundary(key: const Key('capture'), child: child!),
             home: LearningLessonScreen(
+              preview: true,
               category: learningCategories.firstWhere((c) => c.id == 'public'),
               partner: partner,
             ),
@@ -209,7 +210,7 @@ void main() {
       }
 
       final initialRect = tester.getRect(base);
-      expect(image(baseImage), endsWith('basic_${id}_initial_scene.png'));
+      expect(image(baseImage), endsWith('basic_${id}_initial_scene.webp'));
       if (!fail) await capture(tester, '${id}_basic_initial');
       await tester.tapAt(local(base, const Offset(150, 200)));
       await tester.pumpAndSettle();
@@ -304,7 +305,7 @@ void main() {
         expect(popup, findsNothing);
         await capture(tester, '${id}_basic_correct');
       }
-      expect(image(baseImage), endsWith('basic_${id}_correct_scene.png'));
+      expect(image(baseImage), endsWith('basic_${id}_correct_scene.webp'));
       await tap(tester, find.text('해설 보기'));
       await tester.pumpAndSettle();
       if (partner == MannerPartner.dog) {
@@ -323,7 +324,7 @@ void main() {
       );
       final appImage = find.byKey(const Key('public03-application-image'));
       final primary = find.byKey(const Key('public03-application-primary'));
-      expect(image(appImage), endsWith('application_${id}_scene.png'));
+      expect(image(appImage), endsWith('application_${id}_scene.webp'));
       expect(tester.widget<FilledButton>(primary).onPressed, isNull);
       if (!fail) await capture(tester, '${id}_application_initial');
       if (partner == MannerPartner.dog) {
@@ -346,7 +347,7 @@ void main() {
       await tester.tap(primary);
       await tester.pump();
       await dismiss();
-      expect(image(appImage), endsWith('application_${id}_scene.png'));
+      expect(image(appImage), endsWith('application_${id}_scene.webp'));
       if (!fail) await capture(tester, '${id}_application_correct');
       await tester.tap(primary);
       await tester.pumpAndSettle();

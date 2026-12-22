@@ -14,7 +14,10 @@ void main() {
     (t) async {
       await t.pumpWidget(
         const MaterialApp(
-          home: LearningCategoryScreen(partner: MannerPartner.cat),
+          home: LearningCategoryScreen(
+            partner: MannerPartner.cat,
+            preview: true,
+          ),
         ),
       );
       await t.tap(find.text('대중교통 매너'));

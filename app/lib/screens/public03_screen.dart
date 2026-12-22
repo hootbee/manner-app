@@ -39,7 +39,7 @@ Map<String, dynamic> _education(Map data, String stage) => {
 };
 
 String _profile(MannerPartner partner) =>
-    'assets/subway01/${_characters[partner]!.$1}_thinking.png';
+    'assets/subway01/${_characters[partner]!.$1}_thinking.webp';
 
 Widget _progress(bool application) => MannersLessonProgress(
   number: 3,
@@ -61,8 +61,8 @@ class _Public03ScreenState extends State<Public03Screen>
     with SingleTickerProviderStateMixin {
   late final _assetPrefix =
       '${public03Root}assets/basic/basic_${_characters[widget.partner]!.$2}';
-  String get _initial => '${_assetPrefix}_initial_scene.png';
-  String get _correct => '${_assetPrefix}_correct_scene.png';
+  String get _initial => '${_assetPrefix}_initial_scene.webp';
+  String get _correct => '${_assetPrefix}_correct_scene.webp';
   late Public03Touch _touch;
   late Map<String, dynamic> _data;
   ChoiceLessonState? _state;
@@ -583,7 +583,7 @@ class _Public03ApplicationState extends State<_Public03Application> {
         'completedScenes': {
           for (final entry in _characters.entries)
             entry.value.$1:
-                'assets/application/application_${entry.value.$2}_scene.png',
+                'assets/application/application_${entry.value.$2}_scene.webp',
         },
         'profiles': {
           for (final entry in _characters.entries)

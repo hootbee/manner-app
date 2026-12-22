@@ -42,10 +42,7 @@ class _Transit06ScreenState extends State<Transit06Screen>
   final _resultPopup = LessonResultPresenter();
   int? talkPointer;
   Offset? talkDown;
-  late final AnimationController demo = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 900),
-  )..addListener(() => lesson.demo(demo.value));
+  late final AnimationController demo;
   String get who => switch (widget.partner) {
     MannerPartner.dog => 'dangdang',
     MannerPartner.cat => 'nyangnyang',
@@ -55,6 +52,10 @@ class _Transit06ScreenState extends State<Transit06Screen>
   @override
   void initState() {
     super.initState();
+    demo = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 900),
+    )..addListener(() => lesson.demo(demo.value));
     load();
   }
 

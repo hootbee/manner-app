@@ -10,7 +10,7 @@ const _fb = {'title': 't', 'why': 'w'};
 /// 장면용 매너 [m]의 ox 문제 3개(기본 시나리오 3개 경고를 피한다).
 List<Map<String, Object>> _ox(int m) => [
       for (var i = 1; i <= 3; i++)
-        {'id': 'ox-$m-$i', 'manner': m, 'format': 'ox', 'area': '친구', 'prompt': 'p', 'answer': true, 'feedback': _fb},
+        {'id': 'ox-$m-$i', 'manner': m, 'format': 'ox', 'area': '친구', 'tags': ['transport'], 'prompt': 'p', 'answer': true, 'feedback': _fb},
     ];
 
 /// 오류도 경고도 없는 가장 작은 콘텐츠. 매너 1에 기본 시나리오 3개, 펼친 문제 3개.
@@ -32,6 +32,7 @@ final _fixture = {
       'manner': 1,
       'format': 'ox',
       'area': '친구',
+      'tags': ['transport'],
       'prompt': 'p',
       'answer': true,
       'feedback': _fb,
@@ -41,10 +42,11 @@ final _fixture = {
       'manner': 1,
       'format': 'choice',
       'area': '친구',
+      'tags': ['transport'],
       'prompt': 'p',
       'options': [
-        {'text': '짧다', 'grade': 'best'},
-        {'text': '조금 더 길다', 'grade': 'avoid'},
+        {'key': 'go', 'text': '짧다', 'grade': 'best'},
+        {'key': 'wait', 'text': '조금 더 길다', 'grade': 'avoid'},
       ],
       'feedback': _fb,
     },
@@ -52,6 +54,7 @@ final _fixture = {
       'id': 'pos-1',
       'manner': 1,
       'format': 'position',
+      'tags': ['transport'],
       'template': 'stairs',
       'prompt': '{other와} 계단',
       'spots': [
@@ -124,6 +127,16 @@ void main() {
     test('금지 낱말 오류가 없다', () {
       expect(issues.map((i) => '$i'), isNot(has('오류: 금지 낱말')));
     });
+    test('출제 가능한 시나리오마다 카테고리가 있다(ADR 0010 작업 9)', () {
+      expect(issues.map((i) => '$i'), isNot(has('경고: 카테고리 없음')));
+    });
+    test('원칙 A~H마다 매너를 붙여도 없는 원칙 오류가 없다(ADR 0009 작업 A12)', () {
+      final c = jsonDecode(File('assets/content.json').readAsStringSync());
+      for (final (i, p) in 'ABCDEFGH'.split('').indexed) {
+        c['manners'].add({'id': 901 + i, 'name': 'n', 'principle': p, 'places': []});
+      }
+      expect(validate(parseContent(jsonEncode(c))).map((i) => '$i'), isNot(has('오류: 없는 원칙')));
+    });
   });
 
   test('CLI는 오류가 없으면 0, 있으면 1로 끝난다', () async {
@@ -156,6 +169,26 @@ void main() {
 
     test('내용과 version이 같으면 통과한다', () {
       expect(diff(same, same), isEmpty);
+    });
+    test('choice 보기 key가 사라지면 오류다 (ADR 0011 §3)', () {
+      expect(diff(same, (c) {
+        bump(c);
+        scenario(c, 'choice-1')['options'][1]['key'] = 'stay';
+      }), ['오류: 사라진 key: choice-1 보기 wait']);
+    });
+    test('이전 파일에 key가 없던 보기는 비교하지 않는다 (key를 처음 붙일 때)', () {
+      expect(diff((c) {
+        for (final o in scenario(c, 'choice-1')['options']) {
+          o.remove('key');
+        }
+      }, bump), isEmpty);
+    });
+    test('choice 보기 순서를 바꾸는 것은 오류가 아니다', () {
+      expect(diff(same, (c) {
+        bump(c);
+        final o = scenario(c, 'choice-1')['options'] as List;
+        o.add(o.removeAt(0));
+      }), isEmpty);
     });
     test('매너·기본 시나리오·펼친 문제·데일리 id가 사라지면 오류다', () {
       final out = diff((c) {
@@ -248,6 +281,39 @@ void main() {
     expect(r.exitCode, 1);
     expect((await cli('assets/content.json')).exitCode, 0);
   }, timeout: const Timeout(Duration(minutes: 2)));
+
+  group('카테고리 (ADR 0010 §3)', () {
+    test('categories는 6개, 이 순서다', () {
+      expect(categories, ['transport', 'public', 'dining', 'conversation', 'school-work', 'digital']);
+    });
+    test('tags에 카테고리 id가 둘이면 오류다', () {
+      expect(run((c) => scenario(c, 'ox-1')['tags'] = ['transport', 'dining']),
+          has('오류: 카테고리가 2개 이상: ox-1 (transport, dining)'));
+    });
+    test('카테고리가 아닌 tags는 세지 않는다', () {
+      expect(run((c) => scenario(c, 'ox-1')['tags'] = ['transport', 'night']), isEmpty);
+    });
+    test('출제 가능한 시나리오에 카테고리 id가 없으면 경고다', () {
+      expect(run((c) => scenario(c, 'ox-1').remove('tags')), ['경고: 카테고리 없음: ox-1']);
+      expect(run((c) => scenario(c, 'ox-1')['tags'] = ['night']), ['경고: 카테고리 없음: ox-1']);
+    });
+    test('축 보기가 모두 은퇴해 출제되지 않는 시나리오는 카테고리가 없어도 경고가 없다', () {
+      expect(run((c) => scenario(c, 'pos-1')
+        ..remove('tags')
+        ..['vary'][0][0]['retired'] = true), isNot(has('경고: 카테고리 없음')));
+    });
+    test('은퇴한 시나리오나 은퇴한 매너의 시나리오는 카테고리가 없어도 경고가 없다', () {
+      expect(run((c) => scenario(c, 'ox-11-1')
+        ..remove('tags')
+        ..['retired'] = true), isNot(has('경고: 카테고리 없음')));
+      expect(
+          run((c) {
+            c['manners'].add({'id': 13, 'principle': 'A', 'retired': true});
+            c['scenarios'].add({..._ox(13).first, 'tags': <String>[]});
+          }),
+          isNot(has('경고: 카테고리 없음')));
+    });
+  });
 
   group('checkSources (ADR 0009 §6)', () {
     const doc = {
@@ -366,6 +432,9 @@ void main() {
         has('오류: 중복 key: pos-1 축 0 dad'),
       );
     });
+    test('choice 보기 key (ADR 0011 §3)', () {
+      expect(run((c) => scenario(c, 'choice-1')['options'][1]['key'] = 'go'), has('오류: 중복 key: choice-1 보기 go'));
+    });
     test('다른 축의 같은 key는 오류가 아니다', () {
       expect(
         run((c) => scenario(c, 'pos-1')['vary'].add([
@@ -423,6 +492,22 @@ void main() {
           has('오류: 남은 자리 표시: pos-1~dad {other랑}'));
       expect(run((c) => scenario(c, 'choice-1')['options'][0]['text'] = '{who} 간다'),
           has('오류: 남은 자리 표시: choice-1 {who}'));
+    });
+    test('조사를 자리 표시 밖에 쓰면 오류다 ({other}와 대신 {other와})', () {
+      expect(run((c) => scenario(c, 'pos-1')['feedback']['why'] = '{other}와 간다'),
+          has('오류: 조사 칸 밖: pos-1 {other}와'));
+      expect(run((c) => scenario(c, 'pos-1')['feedback']['why'] = '{other}와의 약속'),
+          has('오류: 조사 칸 밖: pos-1 {other}와'));
+      expect(run((c) => scenario(c, 'pos-1')['feedback']['why'] = '({other}를)'),
+          has('오류: 조사 칸 밖: pos-1 {other}를'));
+      expect(run((c) => scenario(c, 'pos-1')['feedback']['why'] = '{other}가.'),
+          has('오류: 조사 칸 밖: pos-1 {other}가'));
+      expect(run((c) => scenario(c, 'pos-1')['vary'][0][0]['feedback'] = {'title': 't', 'why': '{other}과 간다'}),
+          has('오류: 조사 칸 밖: pos-1 {other}과'));
+      expect(run((c) => scenario(c, 'pos-1')['feedback']['why'] = '{other와} 간다'),
+          isNot(has('오류: 조사 칸 밖')));
+      expect(run((c) => scenario(c, 'pos-1')['feedback']['why'] = '{other}이용 안내'),
+          isNot(has('오류: 조사 칸 밖')));
     });
     test('position에 vars.other가 없으면 오류다', () {
       expect(run((c) => scenario(c, 'pos-1')['vary'][0][0].remove('vars')),

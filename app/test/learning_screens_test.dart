@@ -4,12 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mannerfit/backend.dart';
+import 'package:mannerfit/fake/fake_backend.dart';
 import 'package:mannerfit/screens/home_screen.dart';
 import 'package:mannerfit/screens/partner_selection_screen.dart';
 import 'package:mannerfit/screens/learning_catalog.dart';
 import 'package:mannerfit/screens/learning_screens.dart';
 
 void main() {
+  setUp(() => backend = FakeBackend());
   const output = String.fromEnvironment('CAPTURE_DIR');
   final capture = GlobalKey();
   Future<void> mount(
@@ -99,7 +102,7 @@ void main() {
   testWidgets('global topic search opens only matching topics and clears', (
     tester,
   ) async {
-    await mount(tester, const LearningCategoryScreen());
+    await mount(tester, const LearningCategoryScreen(preview: true));
     await shot(tester, 'learning_categories');
     await tester.enterText(find.byType(TextField), '분실물');
     await tester.pumpAndSettle();
@@ -131,7 +134,7 @@ void main() {
     (tester) async {
       await mount(
         tester,
-        LearningLessonScreen(category: learningCategories.first),
+        LearningLessonScreen(category: learningCategories.first, preview: true),
       );
       await tester.enterText(find.byType(TextField), '임산부');
       await tester.pumpAndSettle();
@@ -157,7 +160,11 @@ void main() {
         final calls = <LearningLesson>[];
         await mount(
           tester,
-          LearningLessonScreen(category: category, onLessonSelected: calls.add),
+          LearningLessonScreen(
+            category: category,
+            onLessonSelected: calls.add,
+            preview: true,
+          ),
         );
         await shot(tester, 'learning_${category.id}');
         final last = category.lessons.last;
@@ -195,7 +202,7 @@ void main() {
   testWidgets('small phone can search and reach last topic', (tester) async {
     await mount(
       tester,
-      LearningLessonScreen(category: learningCategories[4]),
+      LearningLessonScreen(category: learningCategories[4], preview: true),
       size: const Size(320, 568),
     );
     final last = find.byKey(const ValueKey('lesson-school-work-10'));

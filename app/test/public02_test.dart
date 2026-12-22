@@ -180,6 +180,7 @@ void main() {
                   RepaintBoundary(key: const Key('capture'), child: child!),
               home: full
                   ? LearningLessonScreen(
+                      preview: true,
                       category: learningCategories.firstWhere(
                         (c) => c.id == 'public',
                       ),
