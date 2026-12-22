@@ -23,7 +23,7 @@ const digitalQuestions = <TransportQuestion>[
   TransportQuestion(
     2,
     QuestionKind.touch,
-    '개인정보를 가리고 사진 공유하기',
+    '타인의 사생활 존중',
     'SNS에 택배 사진을 올리려는데 이름·주소·연락처가 보입니다.',
     '공유 전에 가려야 할 정보를 터치해 보세요.',
     [],
@@ -34,7 +34,7 @@ const digitalQuestions = <TransportQuestion>[
   TransportQuestion(
     3,
     QuestionKind.sequence,
-    '사진 게시 전 동의 구하기',
+    'AI·딥페이크 이용 윤리',
     '친구들과 찍은 사진을 SNS에 올리려 합니다.',
     '사진을 배려 있게 게시하는 과정을 순서대로 배열해 보세요.',
     [
@@ -51,7 +51,7 @@ const digitalQuestions = <TransportQuestion>[
   TransportQuestion(
     4,
     QuestionKind.choice,
-    '존중하는 표현으로 댓글 쓰기',
+    '악성 댓글과 책임 있는 표현',
     '온라인 커뮤니티에서 자신의 생각과 다른 의견의 글을 발견했습니다.',
     '가장 적절한 댓글은 무엇일까요?',
     [
@@ -66,7 +66,7 @@ const digitalQuestions = <TransportQuestion>[
   TransportQuestion(
     5,
     QuestionKind.sequence,
-    '온라인 정보 공유 전 확인하기',
+    '온라인 여론과 비판적 사고',
     '친구가 단체 채팅방에 올린 뉴스 내용을 다른 사람에게 공유하려 합니다.',
     '책임 있게 공유하기 위한 순서를 배열해 보세요.',
     [
@@ -83,7 +83,7 @@ const digitalQuestions = <TransportQuestion>[
   TransportQuestion(
     6,
     QuestionKind.choice,
-    '의심스러운 메시지에 대처하기',
+    '온라인 중고거래 매너',
     '택배 회사라고 주장하는 번호로 배송 정보를 입력하라는 링크가 도착했습니다.',
     '가장 안전하고 적절한 행동은 무엇일까요?',
     [

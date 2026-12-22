@@ -1,4 +1,12 @@
 import 'transport_progress.dart';
+import 'conversation04_screen.dart' show conversation04Title;
+import 'conversation05_screen.dart'
+    show conversation05Title, conversation06Title;
+import 'public_choice_lesson_screen.dart' show PublicChoiceLesson;
+import 'dining06_screen.dart' show dining06Title;
+import 'digital_choice_lesson_screen.dart' show DigitalChoiceLesson;
+import 'school_work_lesson_screen.dart' show SchoolWorkLesson;
+import 'school_work05_screen.dart' show schoolWork05Title;
 
 enum LessonStatus { notStarted, inProgress, completed }
 
@@ -28,9 +36,22 @@ class LearningLesson {
             id == 'dining-2' ||
             id == 'dining-3' ||
             id == 'dining-4' ||
+            id == 'dining-5' ||
+            id == 'dining-6' ||
             id == 'public-1' ||
+            id == 'public-2' ||
+            id == 'public-3' ||
+            PublicChoiceLesson.values.any((lesson) => lesson.id == id) ||
             id == 'digital-1' ||
-            id == 'conversation-1') &&
+            id == 'digital-2' ||
+            DigitalChoiceLesson.values.any((lesson) => lesson.id == id) ||
+            id == 'conversation-1' ||
+            id == 'conversation-2' ||
+            id == 'conversation-4' ||
+            id == 'conversation-5' ||
+            id == 'conversation-6' ||
+            id == 'school-work-5' ||
+            SchoolWorkLesson.values.any((lesson) => lesson.id == id)) &&
         session?.phase == 'complete') {
       return LessonStatus.completed;
     }
@@ -130,8 +151,8 @@ final List<LearningCategory> learningCategories = List.unmodifiable([
       ('음식이 나오는 시간 차이를 배려하기', '식사 시작 의사 확인 주문 누락 직원 문의'),
       ('공용 반찬과 집게 위생 지키기', '공용 집게 개인 젓가락 떨어진 도구 김치'),
       ('식사 중 대화 예절', '식사 중 대화 예절 지키기'),
-      ('상대방에게 물 따라주기', '상대방에게 물 따라주기'),
-      ('자리 비울 때 배려하기', '식사 도중 자리 비울 때 배려하기'),
+      ('술을 따르고 받고 마시는 예절', '식사 술자리 주도 따르기 받기'),
+      (dining06Title, '술자리 음주 거절 선택 존중'),
       ('식사 중 기침 예절', '식사 중 기침 예절 지키기'),
       ('흘린 음식 대처하기', '식탁에서 음식을 흘렸을 때 대처하기'),
       ('식사 후 자리 정돈하기', '식사 후 자리 정돈하기'),
@@ -145,11 +166,11 @@ final List<LearningCategory> learningCategories = List.unmodifiable([
     description: '여럿이 함께 쓰는 공간에서\n모두가 편안해지는 배려를 배워요.',
     lessons: _lessons('public', [
       ('공공장소에서 줄 서기', '공공장소에서 줄 서기'),
-      ('공용 통로 비워두기', '공용 통로에 물건 놓지 않기'),
+      ('보행 공간 배려', '좁은 인도에서 다른 사람의 통행 공간 확보하기'),
       ('엘리베이터 이용 예절', '엘리베이터 이용 예절 지키기'),
-      ('도서관에서 소음 줄이기', '도서관에서 소음 줄이기'),
-      ('쓰레기 올바르게 배출하기', '공공장소에서 쓰레기 올바르게 배출하기'),
-      ('공원 시설 함께 사용하기', '공원 시설을 함께 사용하기'),
+      (PublicChoiceLesson.four.title, '도서관 정숙 열람실 키보드 소음 노트북 대화 관리자'),
+      (PublicChoiceLesson.five.title, '쓰레기 무단투기 영화관 수거함 공동체 청소'),
+      (PublicChoiceLesson.six.title, '흡연구역 금연 전자담배 간접흡연 골목 보행'),
       ('사진 촬영 권리 존중하기', '다른 사람의 사진 촬영 권리 존중하기'),
       ('공용 좌석 함께 쓰기', '공용 좌석을 혼자 차지하지 않기'),
       ('공중화장실 청결 지키기', '공중화장실을 청결하게 이용하기'),
@@ -163,11 +184,11 @@ final List<LearningCategory> learningCategories = List.unmodifiable([
     description: '말 한마디에 배려를 담아\n기분 좋은 대화를 시작해 봐요.',
     lessons: _lessons('conversation', [
       ('호칭과 말 놓기', '동갑 존댓말 반말 상대방 의사 확인 존중'),
-      ('말할 차례 존중하기', '상대방이 말할 차례 존중하기'),
+      ('대화 참여와 발언 순서', '말할 차례 존중하기 동시에 말하기 막차'),
       ('오해를 차분히 확인하기', '오해가 생겼을 때 차분하게 확인하기'),
-      ('서로 다른 의견 존중하기', '서로 다른 의견 존중하기'),
-      ('관심을 보이며 대화하기', '상대방에게 관심을 보이며 대화하기'),
-      ('대화 중 방해 요소 치우기', '대화 중 방해 요소 치우기'),
+      (conversation04Title, '대화 사생활 취미 첫인사 연봉 질문'),
+      (conversation05Title, '외모 평가 농담 욕설 존중 중재'),
+      (conversation06Title, '비밀 신뢰 휴학 전과 동의 사생활'),
       ('진심으로 사과하기', '실수했을 때 진심으로 사과하기'),
       ('감사한 마음 표현하기', '감사한 마음을 적절하게 표현하기'),
       ('정중히 부탁하고 거절하기', '정중하게 부탁하고 거절하기'),
@@ -180,12 +201,12 @@ final List<LearningCategory> learningCategories = List.unmodifiable([
     artIndex: 4,
     description: '함께 배우고 일하는 공간에서\n믿음을 만드는 기본 매너를 배워요.',
     lessons: _lessons('school-work', [
-      ('지각 전 미리 연락하기', '지각이 예상될 때 미리 연락하기'),
-      ('학교·직장에서 인사하기', '학교와 직장에서 먼저 인사하기'),
-      ('회의 발언 순서 지키기', '회의에서 발언 순서 지키기'),
-      ('공동 자료와 정보 보호하기', '공동 자료와 개인정보 보호하기'),
-      ('공용 책상과 공간 정리하기', '공용 책상과 업무 공간 정리하기'),
-      ('팀 일정 조율하기', '팀 일정 조율하기'),
+      (SchoolWorkLesson.one.title, '학교·직장 호칭 예절'),
+      (SchoolWorkLesson.two.title, '학교·직장 충전기 허락 업무 공간 서랍'),
+      (SchoolWorkLesson.three.title, '학교·직장 인사 교수님 상사 목례'),
+      (SchoolWorkLesson.four.title, '수업 강의 지각 회의 조기 퇴실 집중 시간 배려'),
+      (schoolWork05Title, '상석 좌석 자리 안내 차량 조수석 회의실'),
+      (SchoolWorkLesson.six.title, '약속 시간 이동 계획 보고서 업무 마감 지연 협의'),
       ('업무 메일·메신저 예절', '업무 메일과 메신저 예절 지키기'),
       ('팀원 의견과 역할 존중하기', '팀원의 의견과 역할 존중하기'),
       ('공용 기기 사용 후 정리하기', '공용 기기 사용 후 정리하기'),
@@ -199,11 +220,11 @@ final List<LearningCategory> learningCategories = List.unmodifiable([
     description: '화면 너머에도 사람이 있어요.\n서로를 존중하는 디지털 매너를 배워요.',
     lessons: _lessons('digital', [
       ('단체 채팅방 소통 예절', '단체 채팅방에서 배려하며 소통하기'),
-      ('사진 속 개인정보 가리기', '개인정보가 보이지 않도록 사진 공유하기'),
-      ('사진 게시 전 동의 구하기', '다른 사람의 사진을 올리기 전 동의 구하기'),
-      ('존중하는 댓글 작성하기', '온라인 댓글을 존중하는 표현으로 작성하기'),
-      ('정보 확인 후 공유하기', '온라인 정보를 공유하기 전 확인하기'),
-      ('의심 메시지와 링크 대처', '의심스러운 메시지와 링크 대처하기'),
+      ('타인의 사생활 존중', '사진 게시 전 동의와 채팅 캡처 개인정보 가리기'),
+      ('AI·딥페이크 이용 윤리', 'AI 합성 동의 딥페이크 신고'),
+      (DigitalChoiceLesson.four.title, '악플 비판 조롱 댓글 책임 있는 표현'),
+      (DigitalChoiceLesson.five.title, '여론 군중심리 확증편향 영상 맥락 출처 검증'),
+      (DigitalChoiceLesson.six.title, '중고거래 약속 시간 지각 상품 하자 정직'),
       ('화면 공유 전 정보 정리하기', '화면 공유 전에 개인정보 정리하기'),
       ('콘텐츠 저작권 존중하기', '다른 사람의 콘텐츠 저작권 존중하기'),
       ('온라인 괴롭힘에 대응하기', '온라인 괴롭힘 상황에 안전하게 대응하기'),

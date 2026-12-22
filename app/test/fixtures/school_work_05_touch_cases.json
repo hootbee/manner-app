@@ -1,0 +1,1462 @@
+{
+  "test_count": 75,
+  "passed": 75,
+  "failed": 0,
+  "results": [
+    {
+      "stage": "basic",
+      "test": "front_passenger_center",
+      "pixel_xy": [
+        648.0,
+        538.5
+      ],
+      "normalized_xy": [
+        0.735527809307605,
+        0.5202898550724637
+      ],
+      "expected_result": "correct",
+      "expected_region_id": "front_passenger",
+      "actual_result": "correct",
+      "actual_region_id": "front_passenger",
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "front_passenger_backrest",
+      "pixel_xy": [
+        648.0,
+        620
+      ],
+      "normalized_xy": [
+        0.735527809307605,
+        0.5990338164251208
+      ],
+      "expected_result": "correct",
+      "expected_region_id": "front_passenger",
+      "actual_result": "correct",
+      "actual_region_id": "front_passenger",
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "front_passenger_inside_edge",
+      "pixel_xy": [
+        650.57108,
+        447.0
+      ],
+      "normalized_xy": [
+        0.7384461724967643,
+        0.4318840579710145
+      ],
+      "expected_result": "correct",
+      "expected_region_id": "front_passenger",
+      "actual_result": "correct",
+      "actual_region_id": "front_passenger",
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "front_passenger_outside_edge",
+      "pixel_xy": [
+        650.57108,
+        443.0
+      ],
+      "normalized_xy": [
+        0.7384461724967643,
+        0.4280193236714976
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "front_passenger_boundary_vertex",
+      "pixel_xy": [
+        577,
+        448
+      ],
+      "normalized_xy": [
+        0.6549375709421112,
+        0.43285024154589374
+      ],
+      "expected_result": "correct",
+      "expected_region_id": "front_passenger",
+      "actual_result": "correct",
+      "actual_region_id": "front_passenger",
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "rear_left_center",
+      "pixel_xy": [
+        417.0,
+        777.5
+      ],
+      "normalized_xy": [
+        0.4733257661748014,
+        0.751207729468599
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "rear_left",
+      "actual_result": "incorrect",
+      "actual_region_id": "rear_left",
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "rear_left_backrest",
+      "pixel_xy": [
+        417.0,
+        853
+      ],
+      "normalized_xy": [
+        0.4733257661748014,
+        0.8241545893719807
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "rear_left",
+      "actual_result": "incorrect",
+      "actual_region_id": "rear_left",
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "rear_left_inside_edge",
+      "pixel_xy": [
+        419.47956,
+        692.0
+      ],
+      "normalized_xy": [
+        0.4761402467075439,
+        0.6685990338164252
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "rear_left",
+      "actual_result": "incorrect",
+      "actual_region_id": "rear_left",
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "rear_left_outside_edge",
+      "pixel_xy": [
+        419.47956,
+        688.0
+      ],
+      "normalized_xy": [
+        0.4761402467075439,
+        0.6647342995169082
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "rear_left_boundary_vertex",
+      "pixel_xy": [
+        371,
+        693
+      ],
+      "normalized_xy": [
+        0.4211123723041998,
+        0.6695652173913044
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "rear_left",
+      "actual_result": "incorrect",
+      "actual_region_id": "rear_left",
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "rear_center_center",
+      "pixel_xy": [
+        546.0,
+        777.5
+      ],
+      "normalized_xy": [
+        0.619750283768445,
+        0.751207729468599
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "rear_center",
+      "actual_result": "incorrect",
+      "actual_region_id": "rear_center",
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "rear_center_backrest",
+      "pixel_xy": [
+        546.0,
+        853
+      ],
+      "normalized_xy": [
+        0.619750283768445,
+        0.8241545893719807
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "rear_center",
+      "actual_result": "incorrect",
+      "actual_region_id": "rear_center",
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "rear_center_inside_edge",
+      "pixel_xy": [
+        548.31395,
+        692.0
+      ],
+      "normalized_xy": [
+        0.6223767882494895,
+        0.6685990338164252
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "rear_center",
+      "actual_result": "incorrect",
+      "actual_region_id": "rear_center",
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "rear_center_outside_edge",
+      "pixel_xy": [
+        548.31395,
+        688.0
+      ],
+      "normalized_xy": [
+        0.6223767882494895,
+        0.6647342995169082
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "rear_center_boundary_vertex",
+      "pixel_xy": [
+        502,
+        692
+      ],
+      "normalized_xy": [
+        0.5698070374574348,
+        0.6685990338164252
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "rear_center",
+      "actual_result": "incorrect",
+      "actual_region_id": "rear_center",
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "rear_right_center",
+      "pixel_xy": [
+        675.0,
+        777.5
+      ],
+      "normalized_xy": [
+        0.7661748013620885,
+        0.751207729468599
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "rear_right",
+      "actual_result": "incorrect",
+      "actual_region_id": "rear_right",
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "rear_right_backrest",
+      "pixel_xy": [
+        675.0,
+        853
+      ],
+      "normalized_xy": [
+        0.7661748013620885,
+        0.8241545893719807
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "rear_right",
+      "actual_result": "incorrect",
+      "actual_region_id": "rear_right",
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "rear_right_inside_edge",
+      "pixel_xy": [
+        677.51729,
+        692.0
+      ],
+      "normalized_xy": [
+        0.7690321057744226,
+        0.6685990338164252
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "rear_right",
+      "actual_result": "incorrect",
+      "actual_region_id": "rear_right",
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "rear_right_outside_edge",
+      "pixel_xy": [
+        677.51729,
+        688.0
+      ],
+      "normalized_xy": [
+        0.7690321057744226,
+        0.6647342995169082
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "rear_right_boundary_vertex",
+      "pixel_xy": [
+        631,
+        692
+      ],
+      "normalized_xy": [
+        0.7162315550510783,
+        0.6685990338164252
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "rear_right",
+      "actual_result": "incorrect",
+      "actual_region_id": "rear_right",
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "driver",
+      "pixel_xy": [
+        441,
+        544
+      ],
+      "normalized_xy": [
+        0.5005675368898979,
+        0.5256038647342995
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "steering_wheel",
+      "pixel_xy": [
+        449,
+        445
+      ],
+      "normalized_xy": [
+        0.5096481271282634,
+        0.42995169082125606
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "dashboard",
+      "pixel_xy": [
+        541,
+        400
+      ],
+      "normalized_xy": [
+        0.6140749148694665,
+        0.3864734299516908
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "front_gap",
+      "pixel_xy": [
+        550,
+        570
+      ],
+      "normalized_xy": [
+        0.6242905788876277,
+        0.5507246376811594
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "rear_gap_left_center",
+      "pixel_xy": [
+        486,
+        780
+      ],
+      "normalized_xy": [
+        0.5516458569807038,
+        0.7536231884057971
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "rear_gap_center_right",
+      "pixel_xy": [
+        616,
+        780
+      ],
+      "normalized_xy": [
+        0.699205448354143,
+        0.7536231884057971
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "car_body",
+      "pixel_xy": [
+        786,
+        660
+      ],
+      "normalized_xy": [
+        0.8921679909194098,
+        0.6376811594202898
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "windshield",
+      "pixel_xy": [
+        556,
+        330
+      ],
+      "normalized_xy": [
+        0.6311010215664018,
+        0.3188405797101449
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "rear_window",
+      "pixel_xy": [
+        551,
+        980
+      ],
+      "normalized_xy": [
+        0.6254256526674233,
+        0.9468599033816425
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "parking",
+      "pixel_xy": [
+        76,
+        910
+      ],
+      "normalized_xy": [
+        0.08626560726447219,
+        0.8792270531400966
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "character",
+      "pixel_xy": [
+        136,
+        610
+      ],
+      "normalized_xy": [
+        0.1543700340522134,
+        0.5893719806763285
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "thought",
+      "pixel_xy": [
+        131,
+        335
+      ],
+      "normalized_xy": [
+        0.14869466515323496,
+        0.32367149758454106
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "info",
+      "pixel_xy": [
+        441,
+        55
+      ],
+      "normalized_xy": [
+        0.5005675368898979,
+        0.05314009661835749
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "basic",
+      "test": "rear_seat_shadow",
+      "pixel_xy": [
+        426,
+        877
+      ],
+      "normalized_xy": [
+        0.48354143019296253,
+        0.8473429951690822
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "far_left_center",
+      "pixel_xy": [
+        230.5,
+        215.0
+      ],
+      "normalized_xy": [
+        0.2616345062429058,
+        0.20772946859903382
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "far_left",
+      "actual_result": "incorrect",
+      "actual_region_id": "far_left",
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "far_left_backrest",
+      "pixel_xy": [
+        230.5,
+        171
+      ],
+      "normalized_xy": [
+        0.2616345062429058,
+        0.16521739130434782
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "far_left",
+      "actual_result": "incorrect",
+      "actual_region_id": "far_left",
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "far_left_inside_edge",
+      "pixel_xy": [
+        230.95093,
+        158.0
+      ],
+      "normalized_xy": [
+        0.2621463481095452,
+        0.15265700483091788
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "far_left",
+      "actual_result": "incorrect",
+      "actual_region_id": "far_left",
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "far_left_outside_edge",
+      "pixel_xy": [
+        230.95093,
+        154.0
+      ],
+      "normalized_xy": [
+        0.2621463481095452,
+        0.14879227053140096
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "far_left_boundary_vertex",
+      "pixel_xy": [
+        160,
+        173
+      ],
+      "normalized_xy": [
+        0.18161180476730987,
+        0.1671497584541063
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "far_left",
+      "actual_result": "incorrect",
+      "actual_region_id": "far_left",
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "far_center_center",
+      "pixel_xy": [
+        439.0,
+        215.0
+      ],
+      "normalized_xy": [
+        0.4982973893303065,
+        0.20772946859903382
+      ],
+      "expected_result": "correct",
+      "expected_region_id": "far_center",
+      "actual_result": "correct",
+      "actual_region_id": "far_center",
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "far_center_backrest",
+      "pixel_xy": [
+        439.0,
+        171
+      ],
+      "normalized_xy": [
+        0.4982973893303065,
+        0.16521739130434782
+      ],
+      "expected_result": "correct",
+      "expected_region_id": "far_center",
+      "actual_result": "correct",
+      "actual_region_id": "far_center",
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "far_center_inside_edge",
+      "pixel_xy": [
+        439.30258,
+        158.0
+      ],
+      "normalized_xy": [
+        0.49864084539480047,
+        0.15265700483091788
+      ],
+      "expected_result": "correct",
+      "expected_region_id": "far_center",
+      "actual_result": "correct",
+      "actual_region_id": "far_center",
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "far_center_outside_edge",
+      "pixel_xy": [
+        439.30258,
+        154.0
+      ],
+      "normalized_xy": [
+        0.49864084539480047,
+        0.14879227053140096
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "far_center_boundary_vertex",
+      "pixel_xy": [
+        369,
+        168
+      ],
+      "normalized_xy": [
+        0.4188422247446084,
+        0.16231884057971013
+      ],
+      "expected_result": "correct",
+      "expected_region_id": "far_center",
+      "actual_result": "correct",
+      "actual_region_id": "far_center",
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "far_right_center",
+      "pixel_xy": [
+        647.0,
+        215.0
+      ],
+      "normalized_xy": [
+        0.7343927355278093,
+        0.20772946859903382
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "far_right",
+      "actual_result": "incorrect",
+      "actual_region_id": "far_right",
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "far_right_backrest",
+      "pixel_xy": [
+        647.0,
+        171
+      ],
+      "normalized_xy": [
+        0.7343927355278093,
+        0.16521739130434782
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "far_right",
+      "actual_result": "incorrect",
+      "actual_region_id": "far_right",
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "far_right_inside_edge",
+      "pixel_xy": [
+        647.31721,
+        158.0
+      ],
+      "normalized_xy": [
+        0.7347527943947968,
+        0.15265700483091788
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "far_right",
+      "actual_result": "incorrect",
+      "actual_region_id": "far_right",
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "far_right_outside_edge",
+      "pixel_xy": [
+        647.31721,
+        154.0
+      ],
+      "normalized_xy": [
+        0.7347527943947968,
+        0.14879227053140096
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "far_right_boundary_vertex",
+      "pixel_xy": [
+        577,
+        169
+      ],
+      "normalized_xy": [
+        0.6549375709421112,
+        0.16328502415458937
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "far_right",
+      "actual_result": "incorrect",
+      "actual_region_id": "far_right",
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "near_left_center",
+      "pixel_xy": [
+        230.5,
+        538.0
+      ],
+      "normalized_xy": [
+        0.2616345062429058,
+        0.5198067632850242
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "near_left",
+      "actual_result": "incorrect",
+      "actual_region_id": "near_left",
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "near_left_backrest",
+      "pixel_xy": [
+        230.5,
+        585
+      ],
+      "normalized_xy": [
+        0.2616345062429058,
+        0.5652173913043478
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "near_left",
+      "actual_result": "incorrect",
+      "actual_region_id": "near_left",
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "near_left_inside_edge",
+      "pixel_xy": [
+        230.89936,
+        481.0
+      ],
+      "normalized_xy": [
+        0.26208780385008135,
+        0.4647342995169082
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "near_left",
+      "actual_result": "incorrect",
+      "actual_region_id": "near_left",
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "near_left_outside_edge",
+      "pixel_xy": [
+        230.89936,
+        477.0
+      ],
+      "normalized_xy": [
+        0.26208780385008135,
+        0.4608695652173913
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "near_left_boundary_vertex",
+      "pixel_xy": [
+        161,
+        491
+      ],
+      "normalized_xy": [
+        0.18274687854710556,
+        0.47439613526570046
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "near_left",
+      "actual_result": "incorrect",
+      "actual_region_id": "near_left",
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "near_center_center",
+      "pixel_xy": [
+        439.0,
+        538.0
+      ],
+      "normalized_xy": [
+        0.4982973893303065,
+        0.5198067632850242
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "near_center",
+      "actual_result": "incorrect",
+      "actual_region_id": "near_center",
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "near_center_backrest",
+      "pixel_xy": [
+        439.0,
+        585
+      ],
+      "normalized_xy": [
+        0.4982973893303065,
+        0.5652173913043478
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "near_center",
+      "actual_result": "incorrect",
+      "actual_region_id": "near_center",
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "near_center_inside_edge",
+      "pixel_xy": [
+        439.28354,
+        481.0
+      ],
+      "normalized_xy": [
+        0.4986192255083692,
+        0.4647342995169082
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "near_center",
+      "actual_result": "incorrect",
+      "actual_region_id": "near_center",
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "near_center_outside_edge",
+      "pixel_xy": [
+        439.28354,
+        477.0
+      ],
+      "normalized_xy": [
+        0.4986192255083692,
+        0.4608695652173913
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "near_center_boundary_vertex",
+      "pixel_xy": [
+        369,
+        492
+      ],
+      "normalized_xy": [
+        0.4188422247446084,
+        0.4753623188405797
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "near_center",
+      "actual_result": "incorrect",
+      "actual_region_id": "near_center",
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "near_right_center",
+      "pixel_xy": [
+        647.0,
+        538.0
+      ],
+      "normalized_xy": [
+        0.7343927355278093,
+        0.5198067632850242
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "near_right",
+      "actual_result": "incorrect",
+      "actual_region_id": "near_right",
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "near_right_backrest",
+      "pixel_xy": [
+        647.0,
+        585
+      ],
+      "normalized_xy": [
+        0.7343927355278093,
+        0.5652173913043478
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "near_right",
+      "actual_result": "incorrect",
+      "actual_region_id": "near_right",
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "near_right_inside_edge",
+      "pixel_xy": [
+        647.30347,
+        481.0
+      ],
+      "normalized_xy": [
+        0.7347371968415067,
+        0.4647342995169082
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "near_right",
+      "actual_result": "incorrect",
+      "actual_region_id": "near_right",
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "near_right_outside_edge",
+      "pixel_xy": [
+        647.30347,
+        477.0
+      ],
+      "normalized_xy": [
+        0.7347371968415067,
+        0.4608695652173913
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "near_right_boundary_vertex",
+      "pixel_xy": [
+        577,
+        492
+      ],
+      "normalized_xy": [
+        0.6549375709421112,
+        0.4753623188405797
+      ],
+      "expected_result": "incorrect",
+      "expected_region_id": "near_right",
+      "actual_result": "incorrect",
+      "actual_region_id": "near_right",
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "table",
+      "pixel_xy": [
+        440,
+        365
+      ],
+      "normalized_xy": [
+        0.49943246311010214,
+        0.3526570048309179
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "door",
+      "pixel_xy": [
+        431,
+        728
+      ],
+      "normalized_xy": [
+        0.489216799091941,
+        0.7033816425120772
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "far_gap",
+      "pixel_xy": [
+        336,
+        220
+      ],
+      "normalized_xy": [
+        0.3813847900113507,
+        0.21256038647342995
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "near_gap",
+      "pixel_xy": [
+        546,
+        535
+      ],
+      "normalized_xy": [
+        0.619750283768445,
+        0.5169082125603864
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "table_gap",
+      "pixel_xy": [
+        436,
+        287
+      ],
+      "normalized_xy": [
+        0.4948921679909194,
+        0.2772946859903382
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "floor",
+      "pixel_xy": [
+        106,
+        630
+      ],
+      "normalized_xy": [
+        0.12031782065834279,
+        0.6086956521739131
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "wall",
+      "pixel_xy": [
+        46,
+        410
+      ],
+      "normalized_xy": [
+        0.05221339387060159,
+        0.3961352657004831
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "character",
+      "pixel_xy": [
+        146,
+        890
+      ],
+      "normalized_xy": [
+        0.16572077185017026,
+        0.8599033816425121
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "guest",
+      "pixel_xy": [
+        731,
+        890
+      ],
+      "normalized_xy": [
+        0.8297389330306469,
+        0.8599033816425121
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "thought",
+      "pixel_xy": [
+        456,
+        860
+      ],
+      "normalized_xy": [
+        0.5175936435868331,
+        0.8309178743961353
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    },
+    {
+      "stage": "application",
+      "test": "chair_shadow",
+      "pixel_xy": [
+        236,
+        278
+      ],
+      "normalized_xy": [
+        0.26787741203178206,
+        0.26859903381642514
+      ],
+      "expected_result": "invalid",
+      "expected_region_id": null,
+      "actual_result": "invalid",
+      "actual_region_id": null,
+      "pass_": true
+    }
+  ],
+  "geometry": {
+    "basic": {
+      "region_count": 4,
+      "pairwise_overlap_count": 0,
+      "all_in_bounds": true,
+      "all_valid_polygons": true,
+      "normalization_roundtrip_max_error_px": 1.1368683772161603e-13
+    },
+    "application": {
+      "region_count": 6,
+      "pairwise_overlap_count": 0,
+      "all_in_bounds": true,
+      "all_valid_polygons": true,
+      "normalization_roundtrip_max_error_px": 5.684341886080802e-14
+    }
+  },
+  "seat_pixel_checks": [
+    {
+      "stage": "basic",
+      "region_id": "front_passenger",
+      "character": "nyangnyang",
+      "rgb_changed": 0,
+      "rgba_changed": 0,
+      "mask_raster_pixels": 32182
+    },
+    {
+      "stage": "basic",
+      "region_id": "front_passenger",
+      "character": "mongmong",
+      "rgb_changed": 0,
+      "rgba_changed": 0,
+      "mask_raster_pixels": 32182
+    },
+    {
+      "stage": "basic",
+      "region_id": "rear_left",
+      "character": "nyangnyang",
+      "rgb_changed": 0,
+      "rgba_changed": 0,
+      "mask_raster_pixels": 20588
+    },
+    {
+      "stage": "basic",
+      "region_id": "rear_left",
+      "character": "mongmong",
+      "rgb_changed": 0,
+      "rgba_changed": 0,
+      "mask_raster_pixels": 20588
+    },
+    {
+      "stage": "basic",
+      "region_id": "rear_center",
+      "character": "nyangnyang",
+      "rgb_changed": 0,
+      "rgba_changed": 0,
+      "mask_raster_pixels": 20672
+    },
+    {
+      "stage": "basic",
+      "region_id": "rear_center",
+      "character": "mongmong",
+      "rgb_changed": 0,
+      "rgba_changed": 0,
+      "mask_raster_pixels": 20672
+    },
+    {
+      "stage": "basic",
+      "region_id": "rear_right",
+      "character": "nyangnyang",
+      "rgb_changed": 0,
+      "rgba_changed": 0,
+      "mask_raster_pixels": 20742
+    },
+    {
+      "stage": "basic",
+      "region_id": "rear_right",
+      "character": "mongmong",
+      "rgb_changed": 0,
+      "rgba_changed": 0,
+      "mask_raster_pixels": 20742
+    },
+    {
+      "stage": "application",
+      "region_id": "far_left",
+      "character": "nyangnyang",
+      "rgb_changed": 0,
+      "rgba_changed": 0,
+      "mask_raster_pixels": 16685
+    },
+    {
+      "stage": "application",
+      "region_id": "far_left",
+      "character": "mongmong",
+      "rgb_changed": 0,
+      "rgba_changed": 0,
+      "mask_raster_pixels": 16685
+    },
+    {
+      "stage": "application",
+      "region_id": "far_center",
+      "character": "nyangnyang",
+      "rgb_changed": 0,
+      "rgba_changed": 0,
+      "mask_raster_pixels": 16603
+    },
+    {
+      "stage": "application",
+      "region_id": "far_center",
+      "character": "mongmong",
+      "rgb_changed": 0,
+      "rgba_changed": 0,
+      "mask_raster_pixels": 16603
+    },
+    {
+      "stage": "application",
+      "region_id": "far_right",
+      "character": "nyangnyang",
+      "rgb_changed": 0,
+      "rgba_changed": 0,
+      "mask_raster_pixels": 16599
+    },
+    {
+      "stage": "application",
+      "region_id": "far_right",
+      "character": "mongmong",
+      "rgb_changed": 0,
+      "rgba_changed": 0,
+      "mask_raster_pixels": 16599
+    },
+    {
+      "stage": "application",
+      "region_id": "near_left",
+      "character": "nyangnyang",
+      "rgb_changed": 0,
+      "rgba_changed": 0,
+      "mask_raster_pixels": 16684
+    },
+    {
+      "stage": "application",
+      "region_id": "near_left",
+      "character": "mongmong",
+      "rgb_changed": 0,
+      "rgba_changed": 0,
+      "mask_raster_pixels": 16684
+    },
+    {
+      "stage": "application",
+      "region_id": "near_center",
+      "character": "nyangnyang",
+      "rgb_changed": 0,
+      "rgba_changed": 0,
+      "mask_raster_pixels": 16600
+    },
+    {
+      "stage": "application",
+      "region_id": "near_center",
+      "character": "mongmong",
+      "rgb_changed": 0,
+      "rgba_changed": 0,
+      "mask_raster_pixels": 16600
+    },
+    {
+      "stage": "application",
+      "region_id": "near_right",
+      "character": "nyangnyang",
+      "rgb_changed": 0,
+      "rgba_changed": 0,
+      "mask_raster_pixels": 16596
+    },
+    {
+      "stage": "application",
+      "region_id": "near_right",
+      "character": "mongmong",
+      "rgb_changed": 0,
+      "rgba_changed": 0,
+      "mask_raster_pixels": 16596
+    }
+  ],
+  "flutter_execution_test": "not_performed",
+  "method": "manual semantic points and polygon edge points; Shapely covers boundary; QA overlays visual review"
+}

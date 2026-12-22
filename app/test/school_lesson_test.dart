@@ -5,6 +5,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mannerfit/screens/school_questions.dart';
+import 'package:mannerfit/screens/school_work_lesson_screen.dart';
 import 'package:mannerfit/screens/school_action_scene.dart';
 import 'package:mannerfit/screens/transport_questions.dart';
 import 'package:mannerfit/screens/transport_progress.dart';
@@ -93,42 +94,6 @@ void main() {
     },
   );
 
-  testWidgets(
-    'wrong sorting returns object; third error requires retry and clears placements',
-    (t) async {
-      final store = TransportProgress(persist: false);
-      await mount(t, 4, store);
-      Future<void> drag(String id, Offset delta) async {
-        final f = find.byKey(ValueKey('school-object-$id'));
-        await t.ensureVisible(f);
-        await t.pumpAndSettle();
-        final g = await t.startGesture(t.getCenter(f));
-        await t.pump(const Duration(milliseconds: 600));
-        await g.moveBy(delta);
-        await t.pump();
-        await g.up();
-        await t.pumpAndSettle();
-      }
-
-      await drag('laptop', const Offset(0, 100));
-      for (var i = 0; i < 3; i++) {
-        await drag('cup', const Offset(-200, 100));
-      }
-      expect(store.session('school-work-5').phase, 'review');
-      expect(store.session('school-work-5').hasFailed, isTrue);
-      expect(store.xp, 320);
-      expect(find.text('학습 완료'), findsNothing);
-      await t.ensureVisible(find.text('다시 풀기'));
-      await t.tap(find.text('다시 풀기'));
-      await t.pumpAndSettle();
-      expect(store.session('school-work-5').placements, isEmpty);
-      expect(
-        find.byKey(const ValueKey('school-object-laptop')),
-        findsOneWidget,
-      );
-      expect(t.takeException(), isNull);
-    },
-  );
   testWidgets('another person printout cannot be stored as own', (t) async {
     final store = TransportProgress(persist: false);
     await mount(t, 8, store);
@@ -150,7 +115,12 @@ void main() {
     );
     expect(t.takeException(), isNull);
   });
-  for (var i = 0; i < 10; i++) {
+  // Dedicated school-work lessons are covered in school_work_lesson_test.
+  for (
+    var i = SchoolWorkLesson.six.number;
+    i < schoolQuestions.length;
+    i++
+  ) {
     testWidgets('school topic ${i + 1} opens, input and explanation', (
       t,
     ) async {

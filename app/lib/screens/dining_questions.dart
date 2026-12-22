@@ -62,7 +62,7 @@ const diningQuestions = <TransportQuestion>[
   TransportQuestion(
     5,
     QuestionKind.drag,
-    '상대방에게 물 따라주기',
+    '술을 따르고 받고 마시는 예절',
     '맞은편 사람의 컵이 비어 있고 상대방이 물을 원한다고 말했습니다.',
     '물병을 상대방의 컵으로 옮겨 물을 따라주세요.',
     [],
@@ -73,7 +73,7 @@ const diningQuestions = <TransportQuestion>[
   TransportQuestion(
     6,
     QuestionKind.choice,
-    '자리 비울 때 배려하기',
+    '정중한 음주 거절 및 상대방의 음주 의사 존중',
     '여러 사람과 식사하다가 잠시 화장실에 가야 합니다.',
     '어떤 행동이 가장 적절할까요?',
     [

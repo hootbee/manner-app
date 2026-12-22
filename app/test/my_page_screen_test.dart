@@ -165,4 +165,31 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.byType(SettingsScreen), findsOneWidget);
   });
+  testWidgets('profile shows backend level, XP and area stats', (tester) async {
+    tester.view.physicalSize = const Size(360, 780);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final home = backend.home.value;
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: MyPageScreen(partner: MannerPartner.dog, preview: true),
+      ),
+    );
+    expect(find.text('Lv. ${home.level} · ${home.xp} XP'), findsOneWidget);
+    expect(find.textContaining('연결 대기'), findsNothing);
+    await tester.ensureVisible(find.text('나의 매너 스탯'));
+    await tester.pump();
+    await tester.tap(find.text('나의 매너 스탯'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(
+      find.bySemanticsLabel(
+        '매너 스탯: ${backend.stats.value.map((s) => '${s.area} ${s.value}점').join(', ')}',
+      ),
+      findsOneWidget,
+    );
+    expect(find.textContaining('연결 대기'), findsNothing);
+  });
 }
