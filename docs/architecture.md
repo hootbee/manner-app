@@ -9,7 +9,7 @@ flowchart TB
   learner(["학습자"])
   operator(["운영자"])
 
-  subgraph mannerfit["매너핏"]
+  subgraph mannerfit["매너스"]
     app["Flutter 앱 (Android)"]
 
     subgraph supabase["Supabase"]

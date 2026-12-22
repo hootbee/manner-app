@@ -13,6 +13,10 @@ Iterable<String> _metaData(String manifest) {
 }
 
 void main() {
+  test('홈 화면에 보이는 앱 이름은 매너스다(docs/decisions.md)', () {
+    expect(File('android/app/src/main/AndroidManifest.xml').readAsStringSync(), contains('android:label="매너스"'));
+  });
+
   test('디버그 manifest는 Crashlytics 수집을 끈다', () {
     final tags = _metaData(File('android/app/src/debug/AndroidManifest.xml').readAsStringSync())
         .where((t) => t.contains('android:name="$_name"'));
