@@ -8,7 +8,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'partner_selection_screen.dart';
 
-/// Profile presentation only. Account assets and XP await the backend contract.
+/// Profile presentation. Level and XP come from backend.home.
 class MyPageScreen extends StatefulWidget {
   const MyPageScreen({super.key, required this.partner, this.preview = false});
   final MannerPartner partner;
@@ -223,11 +223,14 @@ class _MyPageScreenState extends State<MyPageScreen>
                             ),
                           ),
                           const SizedBox(height: 8),
-                          const Text(
-                            '레벨 · XP 연결 대기',
-                            style: TextStyle(
-                              fontSize: 11,
-                              color: Colors.black54,
+                          ValueListenableBuilder<Home>(
+                            valueListenable: backend.home,
+                            builder: (_, home, _) => Text(
+                              'Lv. ${home.level} · ${home.xp} XP',
+                              style: const TextStyle(
+                                fontSize: 11,
+                                color: Colors.black54,
+                              ),
                             ),
                           ),
                           SizedBox(
