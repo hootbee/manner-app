@@ -1,4 +1,4 @@
-# 매너핏 (가칭)
+# 매너스
 
 매너 트레이닝 앱. Flutter(Android 먼저) + Supabase. 설계 결정은 [`docs/adr/`](docs/adr/)에 있다.
 
