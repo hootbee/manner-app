@@ -284,7 +284,12 @@ void main() {
             final before = fingerprint(lessonState(t, n));
             expect(find.text(correct ? '정답입니다!' : '오답입니다!'), findsOneWidget);
             if (!correct && attempt == 4) {
-              expect(find.text('정답을 함께 확인해 볼까요?'), findsOneWidget);
+              expect(
+                find.byWidgetPredicate(
+                  (w) => w is Text && w.semanticsLabel == '정답을 함께 확인해 볼까요?',
+                ),
+                findsOneWidget,
+              );
             }
             expect(
               find.byKey(const Key('popup-confetti')),

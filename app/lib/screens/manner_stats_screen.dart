@@ -92,13 +92,6 @@ class _MannerStatsScreenState extends State<MannerStatsScreen> {
               ),
             ),
             const SizedBox(height: 12),
-            if (widget.preview) ...[
-              const Text(
-                '미리보기 데이터 · 실제 풀이 기록 연결 대기',
-                style: TextStyle(fontSize: 11, color: Colors.black54),
-              ),
-              const SizedBox(height: 10),
-            ],
             if (stats.isEmpty)
               _panel(
                 const Padding(

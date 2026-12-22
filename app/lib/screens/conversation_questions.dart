@@ -19,7 +19,7 @@ const conversationQuestions = <TransportQuestion>[
   TransportQuestion(
     2,
     QuestionKind.touch,
-    '말할 차례 존중하기',
+    '대화 참여와 발언 순서',
     '친구 두 명이 대화하고 있습니다. 한 친구가 아직 이야기를 마치지 않았습니다.',
     '상대방의 말이 끝난 뒤 내 말풍선을 터치해 보세요.',
     [],
@@ -47,7 +47,7 @@ const conversationQuestions = <TransportQuestion>[
   TransportQuestion(
     4,
     QuestionKind.choice,
-    '서로 다른 의견 존중하기',
+    '대화 중 사생활 존중',
     '친구와 여행 장소를 정하는데 원하는 여행지가 다릅니다.',
     '어떤 대화 태도가 가장 적절할까요?',
     ['자신의 의견만 옳다고 주장한다.', '친구의 의견을 듣고 각자의 이유를 비교하며 함께 결정한다.', '친구의 취향을 비웃는다.'],
@@ -58,7 +58,7 @@ const conversationQuestions = <TransportQuestion>[
   TransportQuestion(
     5,
     QuestionKind.touch,
-    '관심을 보이며 대화하기',
+    '농담과 외모 평가',
     '친구가 중요한 고민을 이야기하려고 하는데 나는 휴대전화를 보고 있습니다.',
     '휴대전화 화면을 꺼서 대화에 집중해 보세요.',
     [],
@@ -73,7 +73,7 @@ const conversationQuestions = <TransportQuestion>[
   TransportQuestion(
     6,
     QuestionKind.drag,
-    '대화 중 방해 요소 치우기',
+    '비밀과 신뢰',
     '친구가 진지하게 이야기하는데 휴대전화 알림이 계속 옵니다.',
     '휴대전화를 가방 쪽으로 드래그해 보세요.',
     [],

@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "category_id": "digital",
+  "question_number": "06",
+  "question_type": "choice",
+  "learning_topic": "온라인 중고거래 매너",
+  "path_base": "handoff_root",
+  "crop_box_convention": "[left, top, right, bottom), source pixels",
+  "source_archives": {
+    "MANNERS_digital_06_character_v2_review(1).zip": {
+      "sha256": "51e04870f81b81f5c1e49acc6dc20fffb2dd51ef558307c6a1b84d375bcd6595",
+      "matches_previous_delivery": true
+    },
+    "MANNERS_digital_06_character_v3_review(1).zip": {
+      "sha256": "ff813d193fb5a00aa73fb5bdea59832e5a1213fa75795dfada191ccc9eadd02e",
+      "matches_previous_delivery": true
+    },
+    "MANNERS_digital_06_application_v2_review(1).zip": {
+      "sha256": "f611fe6b8ff8a83d28aa3a0f11f8a44305366286866fa6e72b172bac45d882a1",
+      "matches_previous_delivery": true
+    },
+    "MANNERS_digital_06_character_review(1).zip": {
+      "sha256": "bcb2208379e60416d9759b4c57a53a5bcc7d5309c7929cc7fd7fb30862c8dbd7",
+      "matches_previous_delivery": true
+    }
+  },
+  "source_identity_note": "실제 시간 표시 기본 원본과 요청된 (1) ZIP 3개를 사용. 3개 ZIP 모두 직전 제출본과 바이트 동일. 기본 원본은 직전 제작 PNG와 SHA-256은 다르지만 RGB 불일치 0개로 재확인.",
+  "assets": [
+    {
+      "category_id": "digital",
+      "question_number": "06",
+      "stage": "basic",
+      "question_type": "choice",
+      "character_id": "dangdang",
+      "asset_path": "assets/basic/basic_06_dangdang_scene.webp",
+      "width": 976,
+      "height": 542,
+      "aspect_ratio": 1.8007380073800738,
+      "aspect_ratio_fraction": "976:542",
+      "aspect_ratio_reduced": "488:271",
+      "approved_source_filename": "image(20261213-161443).png",
+      "available_source_filename": "image(20261213-161443).png",
+      "source_container": "image(20261213-161443).png",
+      "source_width": 1024,
+      "source_height": 1536,
+      "source_sha256": "c71a0c998756bba76c88d9f2eb707b34a00e8717f5b5d2fa9cdee893ef2c2ad7",
+      "previous_review_sha256": "c71a0c998756bba76c88d9f2eb707b34a00e8717f5b5d2fa9cdee893ef2c2ad7",
+      "previous_review_sha256_matches": true,
+      "crop_box_xyxy": [
+        24,
+        433,
+        1000,
+        975
+      ],
+      "asset_sha256": "574281c210e559eb747de2c7e8bc5172feafceb0cca5bc9a712926453fa87848",
+      "source_version": "approved_original",
+      "keyboard_version": null,
+      "runtime_webp": {
+        "lossless": true,
+        "size_bytes": 138012,
+        "sha256": "574281c210e559eb747de2c7e8bc5172feafceb0cca5bc9a712926453fa87848",
+        "approved_png_sha256": "e02fb2028c1860a06ab28b1e8909fcacc976f7f27c6f6fd9cfc5dc2b4a4d71c3",
+        "changed_pixels_from_approved_png": 0
+      }
+    },
+    {
+      "category_id": "digital",
+      "question_number": "06",
+      "stage": "basic",
+      "question_type": "choice",
+      "character_id": "nyangnyang",
+      "asset_path": "assets/basic/basic_06_nyangnyang_scene.webp",
+      "width": 976,
+      "height": 542,
+      "aspect_ratio": 1.8007380073800738,
+      "aspect_ratio_fraction": "976:542",
+      "aspect_ratio_reduced": "488:271",
+      "approved_source_filename": "basic_06_nyangnyang_initial_v2.png",
+      "available_source_filename": "basic_06_nyangnyang_initial_v2.png",
+      "source_container": "MANNERS_digital_06_character_v2_review(1).zip::MANNERS_digital_06_character_v2_review/basic_06_nyangnyang_initial_v2.png",
+      "source_width": 1024,
+      "source_height": 1536,
+      "source_sha256": "ef7c70c0c70fdf27ee5e49f56bbb995f6e1ee09361f6f14d918dbdbecb89b54e",
+      "previous_review_sha256": "ef7c70c0c70fdf27ee5e49f56bbb995f6e1ee09361f6f14d918dbdbecb89b54e",
+      "previous_review_sha256_matches": true,
+      "crop_box_xyxy": [
+        24,
+        433,
+        1000,
+        975
+      ],
+      "asset_sha256": "ffcffd11e1504631b9fc6e8f5103871a992d8529c35b8429c67da26f3b9593f3",
+      "source_version": "character_v2",
+      "keyboard_version": null,
+      "runtime_webp": {
+        "lossless": true,
+        "size_bytes": 143076,
+        "sha256": "ffcffd11e1504631b9fc6e8f5103871a992d8529c35b8429c67da26f3b9593f3",
+        "approved_png_sha256": "ac156be98623a4a807c18cacae685d1779c3e0aebdb43dffc003f15dc8ca49de",
+        "changed_pixels_from_approved_png": 0
+      }
+    },
+    {
+      "category_id": "digital",
+      "question_number": "06",
+      "stage": "basic",
+      "question_type": "choice",
+      "character_id": "mongmong",
+      "asset_path": "assets/basic/basic_06_mongmong_scene.webp",
+      "width": 976,
+      "height": 542,
+      "aspect_ratio": 1.8007380073800738,
+      "aspect_ratio_fraction": "976:542",
+      "aspect_ratio_reduced": "488:271",
+      "approved_source_filename": "basic_06_mongmong_initial_v3.png",
+      "available_source_filename": "basic_06_mongmong_initial_v3.png",
+      "source_container": "MANNERS_digital_06_character_v3_review(1).zip::MANNERS_digital_06_character_v3_review/basic_06_mongmong_initial_v3.png",
+      "source_width": 1024,
+      "source_height": 1536,
+      "source_sha256": "1d5bd430cc5fb651e41b53ac46352e31000947376adcab0a634b58d726aeae7d",
+      "previous_review_sha256": "1d5bd430cc5fb651e41b53ac46352e31000947376adcab0a634b58d726aeae7d",
+      "previous_review_sha256_matches": true,
+      "crop_box_xyxy": [
+        24,
+        433,
+        1000,
+        975
+      ],
+      "asset_sha256": "347520efbc8698d198b631fe4186de57f2881e2c37e207210d4b924be18cacb8",
+      "source_version": "character_v3",
+      "keyboard_version": null,
+      "runtime_webp": {
+        "lossless": true,
+        "size_bytes": 148088,
+        "sha256": "347520efbc8698d198b631fe4186de57f2881e2c37e207210d4b924be18cacb8",
+        "approved_png_sha256": "4a6c0dee6b638e2a61fb483dec364b93f83c5b50c7528242c8140559fad26228",
+        "changed_pixels_from_approved_png": 0
+      }
+    },
+    {
+      "category_id": "digital",
+      "question_number": "06",
+      "stage": "application",
+      "question_type": "choice",
+      "character_id": "dangdang",
+      "asset_path": "assets/application/application_06_dangdang_scene.webp",
+      "width": 976,
+      "height": 542,
+      "aspect_ratio": 1.8007380073800738,
+      "aspect_ratio_fraction": "976:542",
+      "aspect_ratio_reduced": "488:271",
+      "approved_source_filename": "application_06_dangdang_initial_v2.png",
+      "available_source_filename": "application_06_dangdang_initial_v2.png",
+      "source_container": "MANNERS_digital_06_application_v2_review(1).zip::MANNERS_digital_06_application_v2_review/application_06_dangdang_initial_v2.png",
+      "source_width": 1024,
+      "source_height": 1536,
+      "source_sha256": "7941eebdcd7ae0581bf52663a32eb32fddf08a8bd5c4150947d0f0f0f2fdbc59",
+      "previous_review_sha256": "7941eebdcd7ae0581bf52663a32eb32fddf08a8bd5c4150947d0f0f0f2fdbc59",
+      "previous_review_sha256_matches": true,
+      "crop_box_xyxy": [
+        24,
+        433,
+        1000,
+        975
+      ],
+      "asset_sha256": "5a8aeb175154e35cad13619f029c20984581799a87dd74a4bbce75f6c5c6dab8",
+      "source_version": "application_v2",
+      "keyboard_version": "V2",
+      "runtime_webp": {
+        "lossless": true,
+        "size_bytes": 136430,
+        "sha256": "5a8aeb175154e35cad13619f029c20984581799a87dd74a4bbce75f6c5c6dab8",
+        "approved_png_sha256": "0faa1f2076cf571a8edf7fb297f810eaadd9ffcc8049d5c513fa93a113b6a005",
+        "changed_pixels_from_approved_png": 0
+      }
+    },
+    {
+      "category_id": "digital",
+      "question_number": "06",
+      "stage": "application",
+      "question_type": "choice",
+      "character_id": "nyangnyang",
+      "asset_path": "assets/application/application_06_nyangnyang_scene.webp",
+      "width": 976,
+      "height": 542,
+      "aspect_ratio": 1.8007380073800738,
+      "aspect_ratio_fraction": "976:542",
+      "aspect_ratio_reduced": "488:271",
+      "approved_source_filename": "application_06_nyangnyang_initial_v2.png",
+      "available_source_filename": "application_06_nyangnyang_initial_v2.png",
+      "source_container": "MANNERS_digital_06_character_v2_review(1).zip::MANNERS_digital_06_character_v2_review/application_06_nyangnyang_initial_v2.png",
+      "source_width": 1024,
+      "source_height": 1536,
+      "source_sha256": "1fba61bfa000e3f6c481de3a051b98a30af33db1ebd5c7f2611c6c94cf381451",
+      "previous_review_sha256": "1fba61bfa000e3f6c481de3a051b98a30af33db1ebd5c7f2611c6c94cf381451",
+      "previous_review_sha256_matches": true,
+      "crop_box_xyxy": [
+        24,
+        433,
+        1000,
+        975
+      ],
+      "asset_sha256": "6502a8e17843a1648fc0843ad022a90cc51d13e7c89ab4c7eef5be93a0293a07",
+      "source_version": "character_v2_application_v2_keyboard",
+      "keyboard_version": "V2",
+      "runtime_webp": {
+        "lossless": true,
+        "size_bytes": 144074,
+        "sha256": "6502a8e17843a1648fc0843ad022a90cc51d13e7c89ab4c7eef5be93a0293a07",
+        "approved_png_sha256": "3a9d3901732e14a5709c84259b8bb6e9dab498f860a8df143b0703e49df26c52",
+        "changed_pixels_from_approved_png": 0
+      }
+    },
+    {
+      "category_id": "digital",
+      "question_number": "06",
+      "stage": "application",
+      "question_type": "choice",
+      "character_id": "mongmong",
+      "asset_path": "assets/application/application_06_mongmong_scene.webp",
+      "width": 976,
+      "height": 542,
+      "aspect_ratio": 1.8007380073800738,
+      "aspect_ratio_fraction": "976:542",
+      "aspect_ratio_reduced": "488:271",
+      "approved_source_filename": "application_06_mongmong_initial_v2.png",
+      "available_source_filename": "application_06_mongmong_initial_v2.png",
+      "source_container": "MANNERS_digital_06_character_v2_review(1).zip::MANNERS_digital_06_character_v2_review/application_06_mongmong_initial_v2.png",
+      "source_width": 1024,
+      "source_height": 1536,
+      "source_sha256": "3c2c4a8673ccc8e45784c59b27efbf890ae6f686ad6d6673cc2ab977c895d3f2",
+      "previous_review_sha256": "3c2c4a8673ccc8e45784c59b27efbf890ae6f686ad6d6673cc2ab977c895d3f2",
+      "previous_review_sha256_matches": true,
+      "crop_box_xyxy": [
+        24,
+        433,
+        1000,
+        975
+      ],
+      "asset_sha256": "466e5e02476dc66d00065fc4185205ce03970dfe244a3ba9bda3dcfd84c95e29",
+      "source_version": "character_v2_application_v2_keyboard",
+      "keyboard_version": "V2",
+      "runtime_webp": {
+        "lossless": true,
+        "size_bytes": 145112,
+        "sha256": "466e5e02476dc66d00065fc4185205ce03970dfe244a3ba9bda3dcfd84c95e29",
+        "approved_png_sha256": "3e69a88064f0ca84d5b58c1c7cb33841005a8c1495577fda719353b01883d267",
+        "changed_pixels_from_approved_png": 0
+      }
+    }
+  ]
+}

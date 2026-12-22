@@ -108,7 +108,7 @@ class _SessionScreenState extends State<SessionScreen> {
         const SizedBox(height: 8),
         Text(keepWords('${p.scene.time}  ${p.scene.title}'), semanticsLabel: '${p.scene.time}  ${p.scene.title}', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
         const SizedBox(height: 12),
-        Text(p.intro, style: const TextStyle(fontSize: 16)),
+        Text(keepWords(p.intro), semanticsLabel: p.intro, style: const TextStyle(fontSize: 16)),
       ];
 
   List<Widget> _question(Question q, {bool retry = false}) => [
@@ -117,9 +117,9 @@ class _SessionScreenState extends State<SessionScreen> {
           if (retry) const Chip(label: Text('다시 풀기')),
         ]),
         const SizedBox(height: 12),
-        Text(q.prompt, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+        Text(keepWords(q.prompt), semanticsLabel: q.prompt, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
         const SizedBox(height: 8),
-        Text(q.motto, style: const TextStyle(color: Colors.black54)),
+        Text(keepWords(q.motto), semanticsLabel: q.motto, style: const TextStyle(color: Colors.black54)),
         const SizedBox(height: 20),
       ];
 
@@ -140,14 +140,14 @@ class _SessionScreenState extends State<SessionScreen> {
         Expanded(child: Text(keepWords(e.title), semanticsLabel: e.title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700))),
       ]),
       const SizedBox(height: 8),
-      Text(e.why),
+      Text(keepWords(e.why), semanticsLabel: e.why),
       if (p.q case ChoiceQuestion(:final options))
         for (final o in options)
           if (e.options[o.id] case final g?)
             ListTile(
               contentPadding: EdgeInsets.zero,
-              title: Text(o.text),
-              subtitle: g.note == null ? null : Text(g.note!),
+              title: Text(keepWords(o.text), semanticsLabel: o.text),
+              subtitle: g.note == null ? null : Text(keepWords(g.note!), semanticsLabel: g.note),
               trailing: Text(_gradeLabel[g.grade]!),
             ),
       if (e.evidence case final ev?)
@@ -168,7 +168,7 @@ class _SessionScreenState extends State<SessionScreen> {
             shrinkWrap: true,
             padding: const EdgeInsets.all(20),
             children: [
-              Text(ev.summary),
+              Text(keepWords(ev.summary), semanticsLabel: ev.summary),
               for (final s in ev.sources)
                 ListTile(
                   contentPadding: EdgeInsets.zero,
@@ -191,7 +191,7 @@ class _SessionScreenState extends State<SessionScreen> {
         if (p.retryTomorrow.isNotEmpty) ...[
           const SizedBox(height: 20),
           const Text('내일 다시 볼 매너', style: TextStyle(fontWeight: FontWeight.w700)),
-          for (final m in p.retryTomorrow) Text('· $m'),
+          for (final m in p.retryTomorrow) Text(keepWords('· $m'), semanticsLabel: '· $m'),
         ],
       ];
 }

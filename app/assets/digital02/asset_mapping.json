@@ -1,0 +1,448 @@
+{
+  "category_id": "digital",
+  "problem_id": "02",
+  "topic": "타인의 사생활 존중",
+  "basic_type": "choice",
+  "application_type": "drag",
+  "assets": [
+    {
+      "category_id": "digital",
+      "problem_id": "02",
+      "stage": "basic",
+      "character_id": "dangdang",
+      "path": "assets/basic/basic_02_dangdang_scene.webp",
+      "width": 978,
+      "height": 525,
+      "aspect_ratio": 1.8628571428571428,
+      "approved_source_filename": "image(20261207-133956).png",
+      "resolved_source_path": "basic_02_dangdang_initial_v3.png",
+      "source_sha256": "555f3b3bb9bfd2b49ca9cb71e96dcf113ceaacb5a919c652e0090c23af3367c9",
+      "source_resolution": [
+        1024,
+        1536
+      ],
+      "crop_xywh": [
+        23,
+        397,
+        978,
+        525
+      ],
+      "sha256": "aae6857167c1aeedcc8e48c163000bd18685e3d4c1198c53eb728682cf338600",
+      "runtime_webp": {
+        "lossless": false,
+        "size_bytes": 140456,
+        "sha256": "aae6857167c1aeedcc8e48c163000bd18685e3d4c1198c53eb728682cf338600",
+        "approved_png_sha256": "d45da1a179e6127761bccb42195ca993a3e961c21e84f8250dd890a9a4dd7fc2",
+        "changed_pixels_from_approved_png": 365591
+      }
+    },
+    {
+      "category_id": "digital",
+      "problem_id": "02",
+      "stage": "basic",
+      "character_id": "nyangnyang",
+      "path": "assets/basic/basic_02_nyangnyang_scene.webp",
+      "width": 978,
+      "height": 525,
+      "aspect_ratio": 1.8628571428571428,
+      "approved_source_filename": "basic_02_nyangnyang_initial_v7.png",
+      "resolved_source_path": "MANNERS_digital_02_basic_v7_review/basic_02_nyangnyang_initial_v7.png",
+      "source_sha256": "169fef666e295933d3e50c89836707b34f2fb4f129c7b30730a8567c0ea1ce16",
+      "source_resolution": [
+        1024,
+        1536
+      ],
+      "crop_xywh": [
+        23,
+        397,
+        978,
+        525
+      ],
+      "sha256": "2f479f98bebcefd6be9f7860add5edf37fad678453719500210b2b1dc0375969",
+      "runtime_webp": {
+        "lossless": false,
+        "size_bytes": 152484,
+        "sha256": "2f479f98bebcefd6be9f7860add5edf37fad678453719500210b2b1dc0375969",
+        "approved_png_sha256": "4398a122d1490a9427cf8ffb50ff7072a80a903dbc1f6da1340fdf2a4194601b",
+        "changed_pixels_from_approved_png": 377638
+      }
+    },
+    {
+      "category_id": "digital",
+      "problem_id": "02",
+      "stage": "basic",
+      "character_id": "mongmong",
+      "path": "assets/basic/basic_02_mongmong_scene.webp",
+      "width": 978,
+      "height": 525,
+      "aspect_ratio": 1.8628571428571428,
+      "approved_source_filename": "basic_02_mongmong_initial_v7.png",
+      "resolved_source_path": "MANNERS_digital_02_basic_v7_review/basic_02_mongmong_initial_v7.png",
+      "source_sha256": "866142fade76dd59908e9e29f0611ae9898aedad8e6cfa0428ba3c1b1f57d443",
+      "source_resolution": [
+        1024,
+        1536
+      ],
+      "crop_xywh": [
+        23,
+        397,
+        978,
+        525
+      ],
+      "sha256": "98bb939d43be25f69fe7099d8cecd020d6008ba4f9d77fe36905017bce5b4795",
+      "runtime_webp": {
+        "lossless": false,
+        "size_bytes": 152714,
+        "sha256": "98bb939d43be25f69fe7099d8cecd020d6008ba4f9d77fe36905017bce5b4795",
+        "approved_png_sha256": "e7ef74816832b00cae46067fe1b8aa218a7ca9d3521daaa423d9d894be5db373",
+        "changed_pixels_from_approved_png": 378263
+      }
+    },
+    {
+      "category_id": "digital",
+      "problem_id": "02",
+      "stage": "application",
+      "character_id": "dangdang",
+      "path": "assets/application/application_02_dangdang_scene.webp",
+      "width": 976,
+      "height": 761,
+      "aspect_ratio": 1.2825229960578186,
+      "approved_source_filename": "image(20261207-145327).png",
+      "resolved_source_path": "application_02_dangdang_initial_final_v2.png",
+      "source_sha256": "e8a77431c7bcb629561b0ff9f617d301b35695e09023adcda2f9dc70400dc0a1",
+      "source_resolution": [
+        1024,
+        1536
+      ],
+      "crop_xywh": [
+        24,
+        453,
+        976,
+        761
+      ],
+      "sha256": "c4fd0b74df94a790c9dd9106d1a3f9fc4738cb8aa71b522b39ef86508fa07f98",
+      "runtime_webp": {
+        "lossless": false,
+        "size_bytes": 108462,
+        "sha256": "c4fd0b74df94a790c9dd9106d1a3f9fc4738cb8aa71b522b39ef86508fa07f98",
+        "approved_png_sha256": "d0ebf88f858f0d3f4a3a077baf7b8d1da37d1cbcc066831a320603ab0800519a",
+        "changed_pixels_from_approved_png": 478501
+      }
+    },
+    {
+      "category_id": "digital",
+      "problem_id": "02",
+      "stage": "application",
+      "character_id": "nyangnyang",
+      "path": "assets/application/application_02_nyangnyang_scene.webp",
+      "width": 976,
+      "height": 761,
+      "aspect_ratio": 1.2825229960578186,
+      "approved_source_filename": "application_02_nyangnyang_initial_v3.png",
+      "resolved_source_path": "application_02_nyangnyang_initial_v3.png",
+      "source_sha256": "1581ff7f218b3d391d657712644ebcfa49a9d8ad9386dd7a700ff14b7c2a2331",
+      "source_resolution": [
+        1024,
+        1536
+      ],
+      "crop_xywh": [
+        24,
+        453,
+        976,
+        761
+      ],
+      "sha256": "9812b16329f42b446750d5f3ba0642ba750ee7b7404d383eb5101cacb9d14c8a",
+      "runtime_webp": {
+        "lossless": false,
+        "size_bytes": 110708,
+        "sha256": "9812b16329f42b446750d5f3ba0642ba750ee7b7404d383eb5101cacb9d14c8a",
+        "approved_png_sha256": "4b414fe9850e3a0dbfce71409c8cf04a2fa005dc5f6e9e345e63e20f73270384",
+        "changed_pixels_from_approved_png": 498912
+      }
+    },
+    {
+      "category_id": "digital",
+      "problem_id": "02",
+      "stage": "application",
+      "character_id": "mongmong",
+      "path": "assets/application/application_02_mongmong_scene.webp",
+      "width": 976,
+      "height": 761,
+      "aspect_ratio": 1.2825229960578186,
+      "approved_source_filename": "application_02_mongmong_initial_v4.png",
+      "resolved_source_path": "MANNERS_digital_02_character_v4_review/application_02_mongmong_initial_v4.png",
+      "source_sha256": "af848e85f09a0a2f6fe2196babb572b6d2bb12bfe7984b59eaa6d5f3f7c62b66",
+      "source_resolution": [
+        1024,
+        1536
+      ],
+      "crop_xywh": [
+        24,
+        453,
+        976,
+        761
+      ],
+      "sha256": "262aaf5711f6e52f8afe1be7852b229958c11704897d96f120e068ccfecd6403",
+      "runtime_webp": {
+        "lossless": false,
+        "size_bytes": 112378,
+        "sha256": "262aaf5711f6e52f8afe1be7852b229958c11704897d96f120e068ccfecd6403",
+        "approved_png_sha256": "3d203c97104ae40fe62d217e0c26f184a8a27746e0c50edf00c23a34fc9529e9",
+        "changed_pixels_from_approved_png": 498430
+      }
+    }
+  ],
+  "shared_stickers": [
+    {
+      "sticker_id": "rounded_rectangle",
+      "path": "assets/stickers/sticker_rounded_rectangle.webp",
+      "width": 139,
+      "height": 75,
+      "source_crop_xywh": [
+        159,
+        1280,
+        139,
+        75
+      ],
+      "sha256": "3d00921dc9b70b0442fcdc660fc09ee22a2579c33a77ea679bf3db26cd84d38c",
+      "fully_opaque_pixels": 9611,
+      "transparent_pixels": 539,
+      "source_core_rgb_median": [
+        44.0,
+        44.0,
+        44.0
+      ],
+      "alpha_method": "estimated gray matte; interior RGB unchanged; antialias decontaminated",
+      "tray_reference_full_xywh": [
+        159,
+        1280,
+        139,
+        75
+      ],
+      "tray_local_xywh": [
+        14,
+        57,
+        139,
+        75
+      ],
+      "tray_normalized_xywh": [
+        0.019099590723055934,
+        0.3,
+        0.18963165075034105,
+        0.39473684210526316
+      ],
+      "runtime_webp": {
+        "lossless": true,
+        "size_bytes": 6862,
+        "sha256": "3d00921dc9b70b0442fcdc660fc09ee22a2579c33a77ea679bf3db26cd84d38c",
+        "approved_png_sha256": "89369920889de08bda3d819160595051e8912a543c665a3de9f5bd34ae6c7c64",
+        "changed_pixels_from_approved_png": 0
+      }
+    },
+    {
+      "sticker_id": "circle",
+      "path": "assets/stickers/sticker_circle.webp",
+      "width": 110,
+      "height": 114,
+      "source_crop_xywh": [
+        315,
+        1262,
+        110,
+        114
+      ],
+      "sha256": "b8dbd1584a25e51f7e724b6b13c11616de58587533c2db59cbed88fedc89a894",
+      "fully_opaque_pixels": 9615,
+      "transparent_pixels": 2668,
+      "source_core_rgb_median": [
+        42.0,
+        42.0,
+        42.0
+      ],
+      "alpha_method": "estimated gray matte; interior RGB unchanged; antialias decontaminated",
+      "tray_reference_full_xywh": [
+        315,
+        1262,
+        110,
+        114
+      ],
+      "tray_local_xywh": [
+        170,
+        39,
+        110,
+        114
+      ],
+      "tray_normalized_xywh": [
+        0.23192360163710776,
+        0.20526315789473684,
+        0.15006821282401092,
+        0.6
+      ],
+      "runtime_webp": {
+        "lossless": true,
+        "size_bytes": 7020,
+        "sha256": "b8dbd1584a25e51f7e724b6b13c11616de58587533c2db59cbed88fedc89a894",
+        "approved_png_sha256": "c125dbb650014330466ef73945e5bcb059bae70345b59279a2107d52664ca230",
+        "changed_pixels_from_approved_png": 0
+      }
+    },
+    {
+      "sticker_id": "cloud",
+      "path": "assets/stickers/sticker_cloud.webp",
+      "width": 137,
+      "height": 109,
+      "source_crop_xywh": [
+        440,
+        1263,
+        137,
+        109
+      ],
+      "sha256": "8e0acf2d85e8e60f68ca5720e63bd2226ee0d3be7faa2174e29416fbfcdc1206",
+      "fully_opaque_pixels": 10967,
+      "transparent_pixels": 3685,
+      "source_core_rgb_median": [
+        44.0,
+        44.0,
+        44.0
+      ],
+      "alpha_method": "estimated gray matte; interior RGB unchanged; antialias decontaminated",
+      "tray_reference_full_xywh": [
+        440,
+        1263,
+        137,
+        109
+      ],
+      "tray_local_xywh": [
+        295,
+        40,
+        137,
+        109
+      ],
+      "tray_normalized_xywh": [
+        0.4024556616643929,
+        0.21052631578947367,
+        0.1869031377899045,
+        0.5736842105263158
+      ],
+      "runtime_webp": {
+        "lossless": true,
+        "size_bytes": 8140,
+        "sha256": "8e0acf2d85e8e60f68ca5720e63bd2226ee0d3be7faa2174e29416fbfcdc1206",
+        "approved_png_sha256": "eed587f98473cb283fac27018d7af7eed9f9290ed29d5374ad2604dfb806ccc4",
+        "changed_pixels_from_approved_png": 0
+      }
+    },
+    {
+      "sticker_id": "star",
+      "path": "assets/stickers/sticker_star.webp",
+      "width": 125,
+      "height": 127,
+      "source_crop_xywh": null,
+      "sha256": "787f8b488ecd3b958dc7ea48f607406ccba2af968cdbcc4f6dff82c596656b7a",
+      "fully_opaque_pixels": 10951,
+      "transparent_pixels": 4481,
+      "source_core_rgb_median": [
+        44.0,
+        44.0,
+        44.0
+      ],
+      "alpha_method": "approved shallow70 RGBA PNG, copied byte for byte; baked shape, no further adjustment",
+      "tray_reference_full_xywh": [
+        591,
+        1253,
+        125,
+        127
+      ],
+      "tray_local_xywh": [
+        446,
+        30,
+        125,
+        127
+      ],
+      "tray_normalized_xywh": [
+        0.6084583901773534,
+        0.15789473684210525,
+        0.17053206002728513,
+        0.6684210526315789
+      ],
+      "approved_source_filename": "candidate/sticker_star_shallow70_review.png",
+      "design_approved": true,
+      "runtime_webp": {
+        "lossless": true,
+        "size_bytes": 800,
+        "sha256": "787f8b488ecd3b958dc7ea48f607406ccba2af968cdbcc4f6dff82c596656b7a",
+        "approved_png_sha256": "c73098a8bf8c66528aff4069e7f610cd5f0f81e0ee53b3b11eada429b3b89c74",
+        "changed_pixels_from_approved_png": 0
+      }
+    },
+    {
+      "sticker_id": "speech_bubble",
+      "path": "assets/stickers/sticker_speech_bubble.webp",
+      "width": 131,
+      "height": 92,
+      "source_crop_xywh": [
+        731,
+        1274,
+        131,
+        92
+      ],
+      "sha256": "a1f4b7dfd73010847dc0e423565fff155eddc358f4ab1ffdec30611fab3828e0",
+      "fully_opaque_pixels": 9477,
+      "transparent_pixels": 2293,
+      "source_core_rgb_median": [
+        44.0,
+        44.0,
+        44.0
+      ],
+      "alpha_method": "estimated gray matte; interior RGB unchanged; antialias decontaminated",
+      "tray_reference_full_xywh": [
+        731,
+        1274,
+        131,
+        92
+      ],
+      "tray_local_xywh": [
+        586,
+        51,
+        131,
+        92
+      ],
+      "tray_normalized_xywh": [
+        0.7994542974079127,
+        0.26842105263157895,
+        0.17871759890859482,
+        0.4842105263157895
+      ],
+      "runtime_webp": {
+        "lossless": true,
+        "size_bytes": 6434,
+        "sha256": "a1f4b7dfd73010847dc0e423565fff155eddc358f4ab1ffdec30611fab3828e0",
+        "approved_png_sha256": "eac1e886f1f965e2380005e4d0d05fe058ae1c41e3d199e38e53fcdbc684dac4",
+        "changed_pixels_from_approved_png": 0
+      }
+    }
+  ],
+  "drop_zones_path": "drop_zones.json",
+  "placement_mapping_path": "sticker_placement_mapping.json",
+  "runtime_image_count": 11,
+  "approved_correct_usage": "qa only",
+  "source_approval_mapping_note": "댕댕이 시간명은 대화 내 승인본과 저장명 매핑; 응용 SHA 일치. 냥냥이/몽몽이 기본 V7 ZIP과 바이트 일치.",
+  "runtime_placement_status": "25/25 approved",
+  "tray_reference": {
+    "full_screen_xywh": [
+      145,
+      1223,
+      733,
+      190
+    ],
+    "normalized_to_full_screen": [
+      0.1416015625,
+      0.7962239583333334,
+      0.7158203125,
+      0.12369791666666667
+    ],
+    "asset": null,
+    "implementation": "reuse common drag tray; rounded grayscale backdrop; sizes from sticker reference positions; remove one sticker per correct zone"
+  },
+  "visual_status": "approved",
+  "design_approval_pending": 0
+}

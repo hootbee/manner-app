@@ -1,0 +1,244 @@
+{
+  "schema_version": "1.0",
+  "state_asset_policy": {
+    "initial": {
+      "scene": "same stage/character scene",
+      "ui": "Flutter common component"
+    },
+    "selected": {
+      "scene": "same stage/character scene",
+      "ui": "Flutter common component"
+    },
+    "hint_1": {
+      "scene": "same stage/character scene",
+      "ui": "Flutter common component"
+    },
+    "hint_2": {
+      "scene": "same stage/character scene",
+      "ui": "Flutter common component"
+    },
+    "correct": {
+      "scene": "same stage/character scene",
+      "ui": "Flutter common component"
+    },
+    "wrong": {
+      "scene": "same stage/character scene",
+      "ui": "Flutter common component"
+    },
+    "retry": {
+      "scene": "same stage/character scene",
+      "ui": "Flutter common component"
+    },
+    "solution_revealed": {
+      "scene": "same stage/character scene",
+      "ui": "Flutter common component"
+    }
+  },
+  "initial": {
+    "selected_choice": null,
+    "submit_enabled": false,
+    "hint_visible": false,
+    "feedback_visible": false
+  },
+  "flow": [
+    "basic_initial",
+    "basic_judgment",
+    "basic_explanation",
+    "application_initial",
+    "application_judgment",
+    "application_explanation",
+    "completion_reward"
+  ],
+  "reward": "reuse existing common reward for selected character; actual asset path not supplied",
+  "explanation": "existing approved planning content/common UI; no newly authored explanation asset",
+  "attempt_limit": 4,
+  "category": "school_work",
+  "category_ko": "학교·직장 매너",
+  "problem_number": 2,
+  "topic": "타인의 개인 공간과 물건 존중하기",
+  "path_base": "school_work_02/",
+  "type": "choice_single",
+  "content_source": "상세 학습 콘텐츠는 별도 최종 통합 개발 구현 요청서에서 제공. 이 패키지는 에셋 및 상태 매핑만 제공.",
+  "questions": {
+    "basic": {
+      "step": 1,
+      "progress_label": "기본 02/20 · 1/2",
+      "choice_order": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct": "C",
+      "correct_index_zero_based": 2,
+      "type": "choice_single",
+      "hint_count": 2,
+      "assets": {
+        "dangdang": {
+          "scene": "basic_dangdang_scene.webp",
+          "approved_screen_reference": "approved_full_screens/basic_dangdang_approved.png",
+          "scene_size_px": [
+            881,
+            498
+          ],
+          "crop_xyxy_exclusive": [
+            24,
+            380,
+            905,
+            878
+          ],
+          "runtime_webp": {
+            "lossless": false,
+            "size_bytes": 103928,
+            "sha256": "d1ba52c9fd204a84d7ef3883f3609f24b1b54a9fe1a51ddf9f7c5a074b2662be",
+            "approved_png_sha256": "cbc05cba03b7fcf7b1ff06d2ed515a1898f5a66699a02f905e4ed937f6e23628",
+            "changed_pixels_from_approved_png": 322990
+          }
+        },
+        "nyangnyang": {
+          "scene": "basic_nyangnyang_scene.webp",
+          "approved_screen_reference": "approved_full_screens/basic_nyangnyang_approved.png",
+          "scene_size_px": [
+            881,
+            498
+          ],
+          "crop_xyxy_exclusive": [
+            24,
+            380,
+            905,
+            878
+          ],
+          "runtime_webp": {
+            "lossless": false,
+            "size_bytes": 105990,
+            "sha256": "88ed43d7af63a8798f3ee868088266476ab03c35970d3f4e5ff321de04ab895c",
+            "approved_png_sha256": "30ec3984b2d0aca28c858fe4e0377a1d4f7aeb83a4ff66274f8875a1866182b9",
+            "changed_pixels_from_approved_png": 332057
+          }
+        },
+        "mongmong": {
+          "scene": "basic_mongmong_scene.webp",
+          "approved_screen_reference": "approved_full_screens/basic_mongmong_approved.png",
+          "scene_size_px": [
+            881,
+            498
+          ],
+          "crop_xyxy_exclusive": [
+            24,
+            380,
+            905,
+            878
+          ],
+          "runtime_webp": {
+            "lossless": false,
+            "size_bytes": 106986,
+            "sha256": "f76d62097fc33236c0c526088a982ee1cfb1730029207bbd8253403767d3c7b0",
+            "approved_png_sha256": "dd2a9393febb68254ff1c7d8581a03f216ad530c2266232d7ab46c973ebfc026",
+            "changed_pixels_from_approved_png": 332687
+          }
+        }
+      },
+      "question": "자리를 비운 친구의 충전기를 빌리고 싶을 때 어떻게 행동하는 것이 가장 적절할까요?",
+      "choices": {
+        "A": "이전에도 허락받고 사용한 적이 있으므로 이번에도 잠깐 사용하고 제자리에 돌려놓는다.",
+        "B": "친구에게 충전기를 사용하겠다는 메시지를 남긴 뒤 답장이 오기 전에 사용한다.",
+        "C": "친구에게 사용해도 되는지 물어보고, 허락을 받은 뒤 사용한다. 답장이 없다면 다른 방법을 찾아본다.",
+        "D": "충전기를 다른 곳으로 가져가는 것은 아니므로 친구의 자리에서만 사용하고 나중에 알린다."
+      },
+      "hints": [
+        "이전에 빌려 쓴 경험이 이번에도 사용할 수 있다는 의미일까요?",
+        "사용 사실을 알리는 것과 사용해도 된다는 허락을 받는 것은 달라요."
+      ]
+    },
+    "application": {
+      "step": 2,
+      "progress_label": "응용 02/20 · 2/2",
+      "choice_order": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct": "B",
+      "correct_index_zero_based": 1,
+      "type": "choice_single",
+      "hint_count": 2,
+      "assets": {
+        "dangdang": {
+          "scene": "application_dangdang_scene.webp",
+          "approved_screen_reference": "approved_full_screens/application_dangdang_approved.png",
+          "scene_size_px": [
+            885,
+            471
+          ],
+          "crop_xyxy_exclusive": [
+            22,
+            393,
+            907,
+            864
+          ],
+          "runtime_webp": {
+            "lossless": false,
+            "size_bytes": 107634,
+            "sha256": "4a61e1a7f84befabd5d7444757c833c4f505510f86f83f3e910163d50009a125",
+            "approved_png_sha256": "446937e685d540c89c4d4813b183df41fae240c7428440546496e0e19d31be77",
+            "changed_pixels_from_approved_png": 322908
+          }
+        },
+        "nyangnyang": {
+          "scene": "application_nyangnyang_scene.webp",
+          "approved_screen_reference": "approved_full_screens/application_nyangnyang_approved.png",
+          "scene_size_px": [
+            885,
+            471
+          ],
+          "crop_xyxy_exclusive": [
+            22,
+            393,
+            907,
+            864
+          ],
+          "runtime_webp": {
+            "lossless": false,
+            "size_bytes": 110828,
+            "sha256": "067f41bf0733d1e74c8b6b7740f98ef3eef02cd0d4dae8e53e2f566422ffffdf",
+            "approved_png_sha256": "ede27a4f5a09de01ffbf79e0aec2856e55e3cf6567677edea2050992ab818d17",
+            "changed_pixels_from_approved_png": 330767
+          }
+        },
+        "mongmong": {
+          "scene": "application_mongmong_scene.webp",
+          "approved_screen_reference": "approved_full_screens/application_mongmong_approved.png",
+          "scene_size_px": [
+            885,
+            471
+          ],
+          "crop_xyxy_exclusive": [
+            22,
+            393,
+            907,
+            864
+          ],
+          "runtime_webp": {
+            "lossless": false,
+            "size_bytes": 112316,
+            "sha256": "26e8d7e89d38e09a5640c99e177512ece250cbebefd42a383ba7520c428fbe1d",
+            "approved_png_sha256": "12e24c8b6473947fa376e08545aecbc4d6889aad10412c850b6959b8c61de3de",
+            "changed_pixels_from_approved_png": 331684
+          }
+        }
+      },
+      "question": "회의에 필요한 서류가 자리를 비운 동료의 서랍에 있을 때 어떻게 행동하는 것이 가장 적절할까요?",
+      "choices": {
+        "A": "개인 물건이 아닌 회사 업무 서류이므로 필요한 서류만 찾아서 가져온다.",
+        "B": "동료에게 연락해 허락과 서류 위치를 확인한다. 연락이 어렵다면 담당 책임자에게 적절한 방법을 문의한다.",
+        "C": "다른 직원이 직접 찾아보라고 했으므로 그 직원과 함께 서랍을 열어 서류를 찾는다.",
+        "D": "개인 공간을 침범하지 않기 위해 회의 준비가 늦어지더라도 동료가 돌아올 때까지 별다른 조치 없이 기다린다."
+      },
+      "hints": [
+        "회사 소유의 서류와 동료에게 배정된 업무 공간은 구분할 필요가 있어요.",
+        "개인 공간을 존중하면서도 회의에 필요한 서류를 확보할 수 있는 방법을 생각해 보세요."
+      ]
+    }
+  }
+}

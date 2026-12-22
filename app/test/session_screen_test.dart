@@ -1,6 +1,7 @@
 // ADR 0013 작업 2: 공통 문제 화면과 빈 연출 목록.
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mannerfit/backend.dart';
 import 'package:mannerfit/fake/fake_backend.dart';
@@ -9,8 +10,36 @@ import 'package:mannerfit/screens/partner_selection_screen.dart';
 import 'package:mannerfit/screens/session_screen.dart';
 import 'package:mannerfit/screens/stages/stages.dart';
 
+/// 화면에 보이는 Text. 어절 줄바꿈용 문자를 넣은 Text도 semanticsLabel로 원문을 읽는다.
+Finder textOf(String text) => find.byWidgetPredicate(
+      (w) => w is Text && (w.semanticsLabel ?? w.data) == text,
+    );
+
+/// 화면의 한글 문단이 여러 줄이면 공백에서만 줄을 바꾸는지 본다. 여러 줄인 한글 문단 수를 돌려준다.
+int expectBreaksAtSpaces(WidgetTester t) {
+  var wrapped = 0;
+  for (final p in t.renderObjectList<RenderParagraph>(find.byType(RichText))) {
+    final text = p.text.toPlainText();
+    final lines = {
+      for (final b in p.getBoxesForSelection(TextSelection(baseOffset: 0, extentOffset: text.length)))
+        (b.top + b.bottom) / 2,
+    }.toList()..sort(); // 줄마다 가운데 y
+    if (lines.length < 2 || !RegExp('[가-힣]').hasMatch(text)) continue;
+    wrapped++;
+    for (final y in lines.take(lines.length - 1)) {
+      final end = p.getPositionForOffset(Offset(p.size.width, y)).offset;
+      expect(
+        [if (end > 0) text[end - 1], if (end < text.length) text[end]],
+        contains(' '),
+        reason: '"$text" 줄 끝: "${text.substring(0, end).replaceAll('\u2060', '')}"',
+      );
+    }
+  }
+  return wrapped;
+}
+
 Future<void> tapText(WidgetTester t, String text) async {
-  final f = find.text(text);
+  final f = textOf(text);
   await t.ensureVisible(f);
   await t.tap(f);
   await t.pumpAndSettle();
@@ -159,7 +188,32 @@ void main() {
 
     expect((s.phase.value as Asking).q, same(first));
     expect(find.text('다시 풀기'), findsOneWidget);
-    expect(find.text(first.prompt), findsOneWidget);
+    expect(textOf(first.prompt), findsOneWidget);
+  });
+
+  testWidgets('360폭에서 지문·보기·해설·팝업이 어절 중간에서 줄을 바꾸지 않는다', (t) async {
+    t.view.physicalSize = const Size(360, 1600);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final s = await open(t);
+    var wrapped = 0;
+    while (s.phase.value is! Finished) {
+      wrapped += expectBreaksAtSpaces(t);
+      switch (s.phase.value) {
+        case Intro():
+          await tapText(t, '시작');
+        case Asking(:final q):
+          await answerRight(t, q);
+          wrapped += expectBreaksAtSpaces(t); // 결과 팝업
+          await t.tap(find.byKey(const Key('common-result-popup')));
+          await t.pumpAndSettle();
+          wrapped += expectBreaksAtSpaces(t); // 해설
+          await tapText(t, '다음');
+        default:
+          fail('예상하지 못한 단계: ${s.phase.value}');
+      }
+    }
+    expect(wrapped, greaterThan(0)); // 360폭에서 접히는 문단이 실제로 있었다
   });
 
   testWidgets('목록에 없는 시나리오의 choice 문제는 기본 보기 버튼이 보인다', (t) async {
@@ -170,9 +224,9 @@ void main() {
       home: Scaffold(body: answerArea(q, null, (a) => got = a)),
     ));
     for (final o in q.options) {
-      expect(find.widgetWithText(OutlinedButton, o.text), findsOneWidget);
+      expect(find.descendant(of: find.byType(OutlinedButton), matching: textOf(o.text)), findsOneWidget);
     }
-    await t.tap(find.text(q.options.first.text));
+    await t.tap(textOf(q.options.first.text));
     expect(got, isA<PickOption>().having((a) => a.id, 'id', q.options.first.id));
   });
 }
