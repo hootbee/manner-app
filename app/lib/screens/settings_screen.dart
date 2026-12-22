@@ -21,7 +21,7 @@ class SettingsScreen extends StatefulWidget {
 
 class _SettingsScreenState extends State<SettingsScreen> {
   static const _ink = Color(0xFF191D1A);
-  // GitHub Pages가 main의 docs/를 띄운다(ADR 0001 §6)
+  // GitHub Pages가 dev의 docs/를 띄운다(ADR 0001 §6)
   static final _privacyUrl = Uri.parse(
     'https://hootbee.github.io/manner-app/privacy/',
   );
