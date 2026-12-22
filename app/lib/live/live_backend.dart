@@ -189,8 +189,7 @@ class LiveBackend implements Backend {
     _online.value = error == null || !isOffline(error); // 게스트는 요청을 보내지 않으므로 늘 true다
     final gone = error is PostgrestException && error.code == '23503';
     // 세션이 없는데 서버에서 온 행(synced=true)이 있으면 세션이 사라진 것이다. 게스트 행은 synced가 될 수 없다.
-    final lost = _client.auth.currentUser == null &&
-        _store.attempts.length + _store.dayCompletions.length > _store.unsynced;
+    final lost = _client.auth.currentUser == null && _store.hasSynced;
     if (lost) _report(StateError('session lost with synced rows'), StackTrace.current);
     if (gone || lost) {
       await _forget();

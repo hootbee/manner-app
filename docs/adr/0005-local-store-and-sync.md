@@ -64,6 +64,7 @@ class Store {
   List<Purchase> get purchases;            // ADR 0012
   List<Equip> get equips;                  // ADR 0012
   int get unsynced;                        // 모든 테이블의 synced=false 행 수. 로그아웃 확인의 N
+  bool get hasSynced;                      // 서버에 있는 행이 하나라도 있는지. 세션 유실 판정에 쓴다(ADR 0001 §5-5)
 
   void addAttempt(Attempt a);              // synced=false로 파일에 쓰고 돌아온다. 이미 있는 id면 아무것도 안 한다
   void addDayCompletion(DayCompletion d);  // 위와 같다
