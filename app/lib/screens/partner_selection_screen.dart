@@ -167,199 +167,187 @@ class _PartnerSelectionScreenState extends State<PartnerSelectionScreen>
     final partner = MannerPartner.values[_selected];
     return Scaffold(
       backgroundColor: const Color(0xFFF8F8F8),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 2, 20, 20),
+          child: WelcomeButton(
+            label: '이 캐릭터로 시작하기',
+            primary: true,
+            onPressed: _confirm,
+          ),
+        ),
+      ),
       body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            return SingleChildScrollView(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: constraints.maxHeight),
-                child: Column(
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              SizedBox(
+                height: 120,
+                child: Stack(
                   children: [
-                    SizedBox(
-                      height: 120,
-                      child: Stack(
+                    Positioned(
+                      left: 8,
+                      top: 8,
+                      child: IconButton(
+                        tooltip: '뒤로 가기',
+                        icon: const Icon(Icons.chevron_left),
+                        onPressed: () => Navigator.of(context).pop(),
+                      ),
+                    ),
+                    const Positioned(
+                      left: 50,
+                      right: 50,
+                      top: 22,
+                      child: Column(
                         children: [
-                          Positioned(
-                            left: 8,
-                            top: 8,
-                            child: IconButton(
-                              tooltip: '뒤로 가기',
-                              icon: const Icon(Icons.chevron_left),
-                              onPressed: () => Navigator.of(context).pop(),
+                          Text(
+                            '나의 매너 파트너를\n선택해 주세요!',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 20,
+                              height: 1.3,
+                              fontWeight: FontWeight.w800,
+                              color: _ink,
                             ),
                           ),
-                          const Positioned(
-                            left: 50,
-                            right: 50,
-                            top: 22,
-                            child: Column(
-                              children: [
-                                Text(
-                                  '나의 매너 파트너를\n선택해 주세요!',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontSize: 20,
-                                    height: 1.3,
-                                    fontWeight: FontWeight.w800,
-                                    color: _ink,
-                                  ),
-                                ),
-                                SizedBox(height: 6),
-                                Text(
-                                  '함께할 캐릭터를 선택하고\n매너를 배워보세요.',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontSize: 13,
-                                    height: 1.4,
-                                    color: _muted,
-                                  ),
-                                ),
-                              ],
+                          SizedBox(height: 6),
+                          Text(
+                            '함께할 캐릭터를 선택하고\n매너를 배워보세요.',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 13,
+                              height: 1.4,
+                              color: _muted,
                             ),
                           ),
                         ],
-                      ),
-                    ),
-                    SizedBox(
-                      height: 212,
-                      width: double.infinity,
-                      child: GestureDetector(
-                        key: const ValueKey('partner-carousel'),
-                        behavior: HitTestBehavior.opaque,
-                        onTapUp: _tapCharacter,
-                        child: AnimatedBuilder(
-                          animation: Listenable.merge([_turn, _ambient]),
-                          builder: (_, _) => CustomPaint(
-                            painter: _PartnerCarousel(
-                              _image,
-                              _from +
-                                  (_to - _from) *
-                                      Curves.easeInOutCubic.transform(
-                                        _turn.value,
-                                      ),
-                              _ambient.value,
-                              _reduceMotion ?? false,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    SizedBox(
-                      height: 54,
-                      child: Stack(
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 44),
-                            child: Row(
-                              children: List.generate(3, (slot) {
-                                final index = (_selected + slot - 1) % 3;
-                                final p = MannerPartner.values[index];
-                                return Expanded(
-                                  child: AnimatedSwitcher(
-                                    duration: Duration(
-                                      milliseconds: _reduceMotion == true
-                                          ? 0
-                                          : 220,
-                                    ),
-                                    child: Column(
-                                      key: ValueKey(index),
-                                      children: [
-                                        Text(
-                                          p.name,
-                                          style: TextStyle(
-                                            fontSize: slot == 1 ? 19 : 15,
-                                            fontWeight: slot == 1
-                                                ? FontWeight.w800
-                                                : FontWeight.w500,
-                                            color: slot == 1 ? _ink : _muted,
-                                          ),
-                                        ),
-                                        Text(
-                                          p.type,
-                                          style: const TextStyle(
-                                            fontSize: 13,
-                                            color: _muted,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                );
-                              }),
-                            ),
-                          ),
-                          Positioned(
-                            left: 8,
-                            top: 0,
-                            child: _Arrow(
-                              label: '이전 캐릭터',
-                              icon: Icons.chevron_left,
-                              onTap: () => _rotate(-1),
-                            ),
-                          ),
-                          Positioned(
-                            right: 8,
-                            top: 0,
-                            child: _Arrow(
-                              label: '다음 캐릭터',
-                              icon: Icons.chevron_right,
-                              onTap: () => _rotate(1),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      child: AnimatedSwitcher(
-                        duration: Duration(
-                          milliseconds: _reduceMotion == true ? 0 : 220,
-                        ),
-                        child: _PartnerDetails(
-                          key: ValueKey(partner),
-                          partner: partner,
-                        ),
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 10),
-                      child: Semantics(
-                        label: '${_selected + 1}/3, ${partner.name} 선택됨',
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: List.generate(
-                            3,
-                            (i) => Container(
-                              margin: const EdgeInsets.symmetric(horizontal: 3),
-                              width: 7,
-                              height: 7,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: i == _selected
-                                    ? _ink
-                                    : const Color(0xFFD4D6D8),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 2, 20, 20),
-                      child: SizedBox(
-                        width: double.infinity,
-                        child: WelcomeButton(
-                          label: '이 캐릭터로 시작하기',
-                          primary: true,
-                          onPressed: _confirm,
-                        ),
                       ),
                     ),
                   ],
                 ),
               ),
-            );
-          },
+              SizedBox(
+                height: 212,
+                width: double.infinity,
+                child: GestureDetector(
+                  key: const ValueKey('partner-carousel'),
+                  behavior: HitTestBehavior.opaque,
+                  onTapUp: _tapCharacter,
+                  child: AnimatedBuilder(
+                    animation: Listenable.merge([_turn, _ambient]),
+                    builder: (_, _) => CustomPaint(
+                      painter: _PartnerCarousel(
+                        _image,
+                        _from +
+                            (_to - _from) *
+                                Curves.easeInOutCubic.transform(_turn.value),
+                        _ambient.value,
+                        _reduceMotion ?? false,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(
+                height: 54,
+                child: Stack(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 44),
+                      child: Row(
+                        children: List.generate(3, (slot) {
+                          final index = (_selected + slot - 1) % 3;
+                          final p = MannerPartner.values[index];
+                          return Expanded(
+                            child: AnimatedSwitcher(
+                              duration: Duration(
+                                milliseconds: _reduceMotion == true ? 0 : 220,
+                              ),
+                              child: Column(
+                                key: ValueKey(index),
+                                children: [
+                                  Text(
+                                    p.name,
+                                    style: TextStyle(
+                                      fontSize: slot == 1 ? 19 : 15,
+                                      fontWeight: slot == 1
+                                          ? FontWeight.w800
+                                          : FontWeight.w500,
+                                      color: slot == 1 ? _ink : _muted,
+                                    ),
+                                  ),
+                                  Text(
+                                    p.type,
+                                    style: const TextStyle(
+                                      fontSize: 13,
+                                      color: _muted,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        }),
+                      ),
+                    ),
+                    Positioned(
+                      left: 8,
+                      top: 0,
+                      child: _Arrow(
+                        label: '이전 캐릭터',
+                        icon: Icons.chevron_left,
+                        onTap: () => _rotate(-1),
+                      ),
+                    ),
+                    Positioned(
+                      right: 8,
+                      top: 0,
+                      child: _Arrow(
+                        label: '다음 캐릭터',
+                        icon: Icons.chevron_right,
+                        onTap: () => _rotate(1),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: AnimatedSwitcher(
+                  duration: Duration(
+                    milliseconds: _reduceMotion == true ? 0 : 220,
+                  ),
+                  child: _PartnerDetails(
+                    key: ValueKey(partner),
+                    partner: partner,
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                child: Semantics(
+                  label: '${_selected + 1}/3, ${partner.name} 선택됨',
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: List.generate(
+                      3,
+                      (i) => Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 3),
+                        width: 7,
+                        height: 7,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: i == _selected
+                              ? _ink
+                              : const Color(0xFFD4D6D8),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
