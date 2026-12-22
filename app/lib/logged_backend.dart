@@ -23,6 +23,16 @@ class LoggedBackend implements Backend {
   get topics => _inner.topics;
   @override
   get partner => _inner.partner;
+  @override
+  get activity => _inner.activity;
+  @override
+  get wardrobe => _inner.wardrobe;
+
+  /// 아이템 id와 슬롯은 남기지 않는다(ADR 0007 §4).
+  @override
+  BuyResult buy(String itemId) => _timed(_log, 'buy', () => _inner.buy(itemId), (r) => r.name);
+  @override
+  void equip(String slot, String itemId) => _timed(_log, 'equip', () => _inner.equip(slot, itemId), (_) => 'void');
 
   /// 돌려주는 값이 없으므로 결과 종류 자리에 고른 이름을 적는다(ADR 0014 §2 "이름만 적는다").
   @override

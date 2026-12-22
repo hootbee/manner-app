@@ -116,4 +116,18 @@ void main() {
     expect(b.partner, same(inner.partner));
     expect(lines, [matches(RegExp(r'^choosePartner dog \d+ms$'))]);
   });
+
+  test('buy는 결과를, equip은 void를 남기고 아이템 id와 슬롯은 남기지 않는다. 값 읽기는 기록하지 않는다 (ADR 0012 §8)', () {
+    final lines = <String>[];
+    final inner = FakeBackend(coins: 80);
+    final b = LoggedBackend(inner, log: lines.add);
+    expect(b.activity, same(inner.activity));
+    expect(b.wardrobe, same(inner.wardrobe));
+    expect(lines, isEmpty);
+
+    expect(b.buy('hat-beret'), BuyResult.ok);
+    b.equip('dog:hat', 'hat-beret');
+    expect(inner.wardrobe.value.equipped, {'dog:hat': 'hat-beret'});
+    expect(lines, [matches(RegExp(r'^buy ok \d+ms$')), matches(RegExp(r'^equip void \d+ms$'))]);
+  });
 }
