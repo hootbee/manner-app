@@ -83,11 +83,66 @@ flutter:
     - assets/dining03/education_content.json
     - assets/public01/
     - assets/public01/assets/
+    - assets/public03/
+    - assets/public03/assets/basic/
+    - assets/public03/assets/application/
+    - assets/public04/
+    - assets/public04/assets/basic/
+    - assets/public04/assets/application/
+    - assets/public05/
+    - assets/public05/assets/basic/
+    - assets/public05/assets/application/
+    - assets/public06/
+    - assets/public06/assets/basic/
+    - assets/public06/assets/application/
+    - assets/public02/
+    - assets/public02/config/
+    - assets/public02/assets/basic/
+    - assets/public02/assets/application/
     - assets/digital01/content.json
+    - assets/digital03/
+    - assets/digital03/assets/basic/
+    - assets/digital03/assets/application/
+    - assets/digital04/
+    - assets/digital04/assets/basic/
+    - assets/digital04/assets/application/
+    - assets/digital05/
+    - assets/digital05/assets/basic/
+    - assets/digital05/assets/application/
+    - assets/digital05/assets/explanation/
+    - assets/digital06/
+    - assets/digital06/assets/basic/
+    - assets/digital06/assets/application/
+    - assets/digital02/
+    - assets/digital02/assets/basic/
+    - assets/digital02/assets/application/
+    - assets/digital02/assets/stickers/
+    - assets/dining06/
+    - assets/dining06/assets/basic/
+    - assets/dining06/assets/application/
     - assets/dining04/content.json
+    - assets/dining05/
+    - assets/dining05/assets/basic/pour/
+    - assets/dining05/assets/basic/receive/
+    - assets/dining05/assets/application/
+    - assets/conversation02/
+    - assets/conversation02/assets/
+    - assets/conversation04/
+    - assets/conversation04/assets/
+    - assets/conversation05/
+    - assets/conversation05/assets/
+    - assets/conversation06/
+    - assets/conversation06/assets/
     - assets/conversation01/content.json
     - assets/conversation01/scene_asset_mapping.json
     - assets/conversation01/assets/
+    - assets/school_work_01/
+    - assets/school_work_02/
+    - assets/school_work_03/
+    - assets/school_work_04/
+    - assets/school_work_05/
+    - assets/school_work_05/interaction/
+    - assets/school_work_06/
     - assets/dining04/state_mapping.json
     - assets/dining04/assets/basic/
     - assets/dining04/assets/application/

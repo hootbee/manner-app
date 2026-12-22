@@ -22,6 +22,8 @@ class LessonExplanationScreen extends StatefulWidget {
     this.nextLabel = '다음 문제로 이동',
     this.shortDetails,
     this.inlineDetails = false,
+    this.illustration,
+    this.sectionIllustrations = const {},
   });
   final LessonExplanationContent content;
   final MannerPartner partner;
@@ -32,6 +34,8 @@ class LessonExplanationScreen extends StatefulWidget {
   final String nextLabel;
   final List<ExplanationReason>? shortDetails;
   final bool inlineDetails;
+  final Widget? illustration;
+  final Map<String, Widget> sectionIllustrations;
   @override
   State<LessonExplanationScreen> createState() =>
       _LessonExplanationScreenState();
@@ -80,6 +84,10 @@ class _LessonExplanationScreenState extends State<LessonExplanationScreen> {
                 ),
               ],
             ),
+            if (widget.illustration case final illustration?) ...[
+              const SizedBox(height: 16),
+              illustration,
+            ],
             if (widget.inlineDetails)
               for (final section
                   in widget.shortDetails ?? <ExplanationReason>[]) ...[
@@ -88,27 +96,16 @@ class _LessonExplanationScreenState extends State<LessonExplanationScreen> {
                   children: [
                     _heading(section.title, Icons.menu_book_outlined),
                     const SizedBox(height: 12),
+                    if (widget.sectionIllustrations[section.title]
+                        case final image?) ...[
+                      image,
+                      const SizedBox(height: 12),
+                    ],
                     _educationText(section.body),
                   ],
                 ),
               ],
-            if (widget.inlineDetails && data.sources.isNotEmpty) ...[
-              const SizedBox(height: 16),
-              _heading('근거 및 출처', Icons.link),
-              const SizedBox(height: 12),
-              for (var i = 0; i < data.sources.length; i++) ...[
-                _sourceCard(data.sources[i], i),
-                const SizedBox(height: 16),
-              ],
-              for (final section in data.extraSections)
-                _card(
-                  children: [
-                    _heading(section.title, Icons.info_outline),
-                    const SizedBox(height: 12),
-                    _educationText(section.body),
-                  ],
-                ),
-            ],
+            if (widget.illustration == null) ..._inlineSources(),
             SizedBox(height: widget.inlineDetails ? 16 : 28),
             _card(
               key: const Key('explanation-learning'),
@@ -116,39 +113,42 @@ class _LessonExplanationScreenState extends State<LessonExplanationScreen> {
                 _heading('학습 핵심', Icons.star_border_rounded),
                 const SizedBox(height: 12),
                 _educationText(data.learningCore),
-                const Divider(height: 32, thickness: 1),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    ClipOval(
-                      child: Image.asset(
-                        widget.profileAsset ?? _profile,
-                        key: const Key('explanation-profile'),
-                        width: 48,
-                        height: 48,
-                        cacheWidth: 192,
-                        cacheHeight: 192,
-                        fit: BoxFit.contain,
-                        semanticLabel: widget.partner.name,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        data.practice,
-                        key: const Key('explanation-practice'),
-                        style: const TextStyle(
-                          fontSize: 15,
-                          height: 1.5,
-                          fontWeight: FontWeight.w600,
-                          color: _ink,
+                if (data.practice.isNotEmpty) ...[
+                  const Divider(height: 32, thickness: 1),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      ClipOval(
+                        child: Image.asset(
+                          widget.profileAsset ?? _profile,
+                          key: const Key('explanation-profile'),
+                          width: 48,
+                          height: 48,
+                          cacheWidth: 192,
+                          cacheHeight: 192,
+                          fit: BoxFit.contain,
+                          semanticLabel: widget.partner.name,
                         ),
                       ),
-                    ),
-                  ],
-                ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          data.practice,
+                          key: const Key('explanation-practice'),
+                          style: const TextStyle(
+                            fontSize: 15,
+                            height: 1.5,
+                            fontWeight: FontWeight.w600,
+                            color: _ink,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ],
             ),
+            if (widget.illustration != null) ..._inlineSources(),
             if (!widget.inlineDetails) ...[
               const SizedBox(height: 28),
               Semantics(
@@ -223,6 +223,26 @@ class _LessonExplanationScreenState extends State<LessonExplanationScreen> {
       ),
     ),
   );
+
+  List<Widget> _inlineSources() => [
+    if (widget.inlineDetails && data.sources.isNotEmpty) ...[
+      const SizedBox(height: 16),
+      _heading('근거 및 출처', Icons.link),
+      const SizedBox(height: 12),
+      for (var i = 0; i < data.sources.length; i++) ...[
+        _sourceCard(data.sources[i], i),
+        const SizedBox(height: 16),
+      ],
+      for (final section in data.extraSections)
+        _card(
+          children: [
+            _heading(section.title, Icons.info_outline),
+            const SizedBox(height: 12),
+            _educationText(section.body),
+          ],
+        ),
+    ],
+  ];
 
   String get _profile =>
       'assets/subway01/${switch (widget.partner) {
@@ -357,8 +377,10 @@ class _LessonExplanationScreenState extends State<LessonExplanationScreen> {
                 ),
               ),
             const SizedBox(height: 8),
-            _sectionTitle('상황별 응용 및 주의사항'),
-            const SizedBox(height: 16),
+            if (data.showFaqHeading) ...[
+              _sectionTitle('상황별 응용 및 주의사항'),
+              const SizedBox(height: 16),
+            ],
             for (var i = 0; i < data.faqs.length; i++)
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
@@ -404,13 +426,29 @@ class _LessonExplanationScreenState extends State<LessonExplanationScreen> {
               ),
             const SizedBox(height: 16),
             for (var i = 0; i < data.extraSections.length; i++) ...[
-              _sectionTitle(data.extraSections[i].title),
+              if (switch (data.extraSections[i].icon) {
+                    'map' => Icons.map_outlined,
+                    'location' => Icons.location_on_outlined,
+                    'support' => Icons.support_agent,
+                    _ => null,
+                  }
+                  case final icon?)
+                _heading(data.extraSections[i].title, icon)
+              else
+                _sectionTitle(data.extraSections[i].title),
               const SizedBox(height: 16),
-              KeyedSubtree(
-                key: ValueKey('explanation-extra-$i'),
-                child: _educationText(data.extraSections[i].body),
-              ),
-              const SizedBox(height: 28),
+              if (widget.sectionIllustrations[data.extraSections[i].title]
+                  case final image?) ...[
+                image,
+                const SizedBox(height: 16),
+              ],
+              if (data.extraSections[i].body.isNotEmpty) ...[
+                KeyedSubtree(
+                  key: ValueKey('explanation-extra-$i'),
+                  child: _educationText(data.extraSections[i].body),
+                ),
+                const SizedBox(height: 28),
+              ],
             ],
             _sectionTitle('근거 및 출처'),
             const SizedBox(height: 16),

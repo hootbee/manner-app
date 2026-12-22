@@ -1,5 +1,6 @@
 import 'package:mannerfit/screens/digital_questions.dart';
 import 'package:mannerfit/screens/school_questions.dart';
+import 'package:mannerfit/screens/school_work_lesson_screen.dart';
 import 'package:mannerfit/screens/conversation_questions.dart';
 import 'package:mannerfit/screens/dining_questions.dart';
 import 'package:mannerfit/screens/public_questions.dart';
@@ -21,11 +22,19 @@ void main() {
     digitalQuestions,
   ]) {
     for (final kind in [QuestionKind.sequence, QuestionKind.drag]) {
-      final index = questions.indexWhere(
-        (q) => q.kind == kind && (q.categoryId != 'transport' || q.number >= 7),
-      );
-      // Dedicated 01/02 drag lessons have their own retry tests; there may be
-      // no remaining legacy drag question in this category after replacing 05.
+      // Dedicated lesson routes have their own retry tests.
+      final index = questions.indexWhere((q) {
+        if (q.kind != kind) return false;
+        return switch (q.categoryId) {
+          'transport' => q.number > 6,
+          'public' => q.number > 6,
+          'digital' => q.number > 6,
+          'school-work' => q.number > SchoolWorkLesson.six.number,
+          'conversation' => q.number == 3 || q.number > 6,
+          'dining' => q.number > 6,
+          _ => true,
+        };
+      });
       if (index < 0) continue;
       final q = questions[index];
       testWidgets(

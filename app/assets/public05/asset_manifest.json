@@ -1,0 +1,304 @@
+{
+  "project": "MANNERS",
+  "category": "public",
+  "problem": "05",
+  "topic": "쓰레기 배출 책임과 공동체 배려",
+  "runtime_asset_count": 6,
+  "hash_method": "SHA-256 of file bytes or raw row-major decoded RGB/RGBA bytes; dimensions recorded separately",
+  "assets": [
+    {
+      "path": "assets/basic/basic_dang_scene.webp",
+      "character_id": "dang",
+      "stage": "basic",
+      "problem_type": "choice",
+      "answer": "C",
+      "resolution": [
+        960,
+        520
+      ],
+      "aspect_ratio": "24:13",
+      "mode": "RGB",
+      "alpha_min_max": [
+        255,
+        255
+      ],
+      "transparent": false,
+      "source_filename": "public_05_basic_dang_initial.png",
+      "requested_source_filename": "image(20261213-165939).png",
+      "source_zip": null,
+      "requested_source_zip": null,
+      "source_reference_path": "references/public_05_basic_dang_initial.png",
+      "source_resolution": [
+        1024,
+        1536
+      ],
+      "crop_xyxy": [
+        32,
+        394,
+        992,
+        914
+      ],
+      "coordinate_convention": "top-left origin; left/top inclusive, right/bottom exclusive",
+      "border_and_rounded_corners_included": true,
+      "source_sha256": "fe5cbf31e6ce713e25263df8516ec0fca38a1186384f7569175ce0bd23144ac6",
+      "source_rgb_sha256": "9aea325240834409d499e0f8b2d49d482cb372019e5b68084d3dcfd53261129f",
+      "source_rgba_sha256": "04fc1ccdb19dc636189dde6a17d1008dae81bc339db30b25746a0fce4b5f300b",
+      "sha256": "e72848796055da1785302727662ec4a443ba20a988ba711e529cbae681532833",
+      "rgb_sha256": "09c31ab5e42dc55891bf1d664680b82545a6d07b6ac68f20decdccc0c237060d",
+      "rgba_sha256": "7b5bf5157f9d11e342e5987471b63ca49881180da8a1b02cedde9c558af27c74",
+      "runtime": true,
+      "runtime_webp": {
+        "lossless": false,
+        "size_bytes": 140372,
+        "sha256": "e72848796055da1785302727662ec4a443ba20a988ba711e529cbae681532833",
+        "approved_png_sha256": "e4c1a45d653cc5d88b16ede9921cc3e0ebbe997b04dea24aeecf308ba3f83773",
+        "changed_pixels_from_approved_png": 398710
+      }
+    },
+    {
+      "path": "assets/basic/basic_nyang_scene.webp",
+      "character_id": "nyang",
+      "stage": "basic",
+      "problem_type": "choice",
+      "answer": "C",
+      "resolution": [
+        960,
+        520
+      ],
+      "aspect_ratio": "24:13",
+      "mode": "RGB",
+      "alpha_min_max": [
+        255,
+        255
+      ],
+      "transparent": false,
+      "source_filename": "public_05_basic_nyang_initial.png",
+      "requested_source_filename": "public_05_basic_nyang_initial.png",
+      "source_zip": "MANNERS_public_05_character_expansion_revision_QA.zip",
+      "requested_source_zip": "MANNERS_public_05_character_expansion_revision_QA(1).zip",
+      "source_reference_path": "references/public_05_basic_nyang_initial.png",
+      "source_resolution": [
+        1024,
+        1536
+      ],
+      "crop_xyxy": [
+        32,
+        394,
+        992,
+        914
+      ],
+      "coordinate_convention": "top-left origin; left/top inclusive, right/bottom exclusive",
+      "border_and_rounded_corners_included": true,
+      "source_sha256": "67215bebd89b172ca3a698b788397ba8ab0da4764904e00edc66940ccf5f7b7f",
+      "source_rgb_sha256": "5b2b9a6c24a37ff321a5647a3f30fd6c0cac19ff6387e872a93159032e79e7e3",
+      "source_rgba_sha256": "b1c380e353c0d0e78c9bfc476a1fd70ddf8d17b69a99cbe97bce80440c4ffb48",
+      "sha256": "0a221efbd623f79f865d1e068704e9c569803ec520d468d933b2928e085e1f8d",
+      "rgb_sha256": "6c29c9b85a463277527dbd14a2aea2ffabb4d654dc7ec180a28d9b7b7572fe52",
+      "rgba_sha256": "5f84d84eb7136afafff28adea3b130b4f50f76c2b81dc9afe1a4f8d12e6281a0",
+      "runtime": true,
+      "runtime_webp": {
+        "lossless": false,
+        "size_bytes": 144534,
+        "sha256": "0a221efbd623f79f865d1e068704e9c569803ec520d468d933b2928e085e1f8d",
+        "approved_png_sha256": "dd63c626f23b99dd3162c44de6ebc7e2b3426e280c51a031ff40b7d49407f16e",
+        "changed_pixels_from_approved_png": 404812
+      }
+    },
+    {
+      "path": "assets/basic/basic_mong_scene.webp",
+      "character_id": "mong",
+      "stage": "basic",
+      "problem_type": "choice",
+      "answer": "C",
+      "resolution": [
+        960,
+        520
+      ],
+      "aspect_ratio": "24:13",
+      "mode": "RGB",
+      "alpha_min_max": [
+        255,
+        255
+      ],
+      "transparent": false,
+      "source_filename": "public_05_basic_mong_initial.png",
+      "requested_source_filename": "public_05_basic_mong_initial.png",
+      "source_zip": "MANNERS_public_05_character_expansion_revision_QA.zip",
+      "requested_source_zip": "MANNERS_public_05_character_expansion_revision_QA(1).zip",
+      "source_reference_path": "references/public_05_basic_mong_initial.png",
+      "source_resolution": [
+        1024,
+        1536
+      ],
+      "crop_xyxy": [
+        32,
+        394,
+        992,
+        914
+      ],
+      "coordinate_convention": "top-left origin; left/top inclusive, right/bottom exclusive",
+      "border_and_rounded_corners_included": true,
+      "source_sha256": "ffc5a0fb80791145f4c3e0d001e3570f6cdc0cfe7d2562690ae7e9d54db0029c",
+      "source_rgb_sha256": "bcf1e207db97347605d9f2f8fc4297ced921b7bf42f2c797c66ce8bad7accaef",
+      "source_rgba_sha256": "cf7984853c4d2260e7639164354e555fe268f7dfea0457228f3e38da62bd448b",
+      "sha256": "8c01c5f189939c04b45a39775c2b25b9c0ca691c2c1a72e919d7490daeb23713",
+      "rgb_sha256": "1642a306b71ad4ea0ab598eb34fd18bff681f841ae8d7dbbad6ba7cbfbe3a755",
+      "rgba_sha256": "342717adf5e032a847fed21b194c2f096c4e06a829367aff23ef3f653735c5cd",
+      "runtime": true,
+      "runtime_webp": {
+        "lossless": false,
+        "size_bytes": 148620,
+        "sha256": "8c01c5f189939c04b45a39775c2b25b9c0ca691c2c1a72e919d7490daeb23713",
+        "approved_png_sha256": "e8d484c5d28366e4b3f1c3aba41b4063fcc05f739de3382ad099320455736660",
+        "changed_pixels_from_approved_png": 403279
+      }
+    },
+    {
+      "path": "assets/application/application_dang_scene.webp",
+      "character_id": "dang",
+      "stage": "application",
+      "problem_type": "choice",
+      "answer": "B",
+      "resolution": [
+        960,
+        520
+      ],
+      "aspect_ratio": "24:13",
+      "mode": "RGB",
+      "alpha_min_max": [
+        255,
+        255
+      ],
+      "transparent": false,
+      "source_filename": "public_05_application_dang_initial_v4.png",
+      "requested_source_filename": "public_05_application_dang_initial_v4.png",
+      "source_zip": "MANNERS_public_05_application_v4_QA.zip",
+      "requested_source_zip": "MANNERS_public_05_application_v4_QA(1).zip",
+      "source_reference_path": "references/public_05_application_dang_initial_v4.png",
+      "source_resolution": [
+        1024,
+        1536
+      ],
+      "crop_xyxy": [
+        32,
+        394,
+        992,
+        914
+      ],
+      "coordinate_convention": "top-left origin; left/top inclusive, right/bottom exclusive",
+      "border_and_rounded_corners_included": true,
+      "source_sha256": "2e4fc83abd06aef4162ee8902ac6d5dbdb1d3d615c9521a351193540bc004e2c",
+      "source_rgb_sha256": "1f998825d2a12676726ddad4e95ea3f5f7f1e43be5bb2259c20fd8d1c7620c4e",
+      "source_rgba_sha256": "11c1461c44e1823b7911ca53eaa3e13643eab00889f5240efe143b11cb202115",
+      "sha256": "402aeacd23572651f92fd19355d7a99df5f7bad9866f56b818a52ac8d885c9d8",
+      "rgb_sha256": "28bb50fce6a4c2088efcee0ee68f96e43b4adadfd4f57525bc98fad7420567e2",
+      "rgba_sha256": "ac654d65b9b95f6c92b4541e19e7a287044de3b096e34de615a1bafd60b77930",
+      "runtime": true,
+      "runtime_webp": {
+        "lossless": false,
+        "size_bytes": 134854,
+        "sha256": "402aeacd23572651f92fd19355d7a99df5f7bad9866f56b818a52ac8d885c9d8",
+        "approved_png_sha256": "779670deded249181c92ff70c2ea01e17921cdc8d790f4acb5196d526b450cdf",
+        "changed_pixels_from_approved_png": 325946
+      }
+    },
+    {
+      "path": "assets/application/application_nyang_scene.webp",
+      "character_id": "nyang",
+      "stage": "application",
+      "problem_type": "choice",
+      "answer": "B",
+      "resolution": [
+        960,
+        520
+      ],
+      "aspect_ratio": "24:13",
+      "mode": "RGB",
+      "alpha_min_max": [
+        255,
+        255
+      ],
+      "transparent": false,
+      "source_filename": "public_05_application_nyang_initial.png",
+      "requested_source_filename": "public_05_application_nyang_initial.png",
+      "source_zip": "MANNERS_public_05_character_expansion_revision_QA.zip",
+      "requested_source_zip": "MANNERS_public_05_character_expansion_revision_QA(1).zip",
+      "source_reference_path": "references/public_05_application_nyang_initial.png",
+      "source_resolution": [
+        1024,
+        1536
+      ],
+      "crop_xyxy": [
+        32,
+        394,
+        992,
+        914
+      ],
+      "coordinate_convention": "top-left origin; left/top inclusive, right/bottom exclusive",
+      "border_and_rounded_corners_included": true,
+      "source_sha256": "87c00ed6bf0e3f8bc95e3af7226934932579c45ebea6decabe14b3cda57551e3",
+      "source_rgb_sha256": "bda2057c400d3f00748f56a1ccc40e9bb0e5912131733fa10c22463e6444926b",
+      "source_rgba_sha256": "732d5a23ad0541dc10995a738546b47ab233dca78c15b0f395dd69dc5c519e01",
+      "sha256": "e95c8d8c7f02ca79e18a25a3d264a7abc6fb253053dbe74c4ce61047853165bb",
+      "rgb_sha256": "07be40630f1d45a2f95222c10829672ccf417d41de7e2797a4c80974a392c585",
+      "rgba_sha256": "7c4bca30b910a80ce2202199971d4e9c5dfd6de09aaf9d9cba66749c685a0f11",
+      "runtime": true,
+      "runtime_webp": {
+        "lossless": false,
+        "size_bytes": 137074,
+        "sha256": "e95c8d8c7f02ca79e18a25a3d264a7abc6fb253053dbe74c4ce61047853165bb",
+        "approved_png_sha256": "79fc576fba5f47dadd940e70bc7921c7b6a6f977c5321fc5c05b84c8462c091c",
+        "changed_pixels_from_approved_png": 326775
+      }
+    },
+    {
+      "path": "assets/application/application_mong_scene.webp",
+      "character_id": "mong",
+      "stage": "application",
+      "problem_type": "choice",
+      "answer": "B",
+      "resolution": [
+        960,
+        520
+      ],
+      "aspect_ratio": "24:13",
+      "mode": "RGB",
+      "alpha_min_max": [
+        255,
+        255
+      ],
+      "transparent": false,
+      "source_filename": "public_05_application_mong_initial.png",
+      "requested_source_filename": "public_05_application_mong_initial.png",
+      "source_zip": "MANNERS_public_05_character_expansion_revision_QA.zip",
+      "requested_source_zip": "MANNERS_public_05_character_expansion_revision_QA(1).zip",
+      "source_reference_path": "references/public_05_application_mong_initial.png",
+      "source_resolution": [
+        1024,
+        1536
+      ],
+      "crop_xyxy": [
+        32,
+        394,
+        992,
+        914
+      ],
+      "coordinate_convention": "top-left origin; left/top inclusive, right/bottom exclusive",
+      "border_and_rounded_corners_included": true,
+      "source_sha256": "3135ac4cd396d5d9b4c8c501436e7a78b37ede9cf8493accf4659ae9015f71c5",
+      "source_rgb_sha256": "e5e4f326fcc404c72adbe20becd85c58bd7b7a5adfb5b5459813feaa47b8c2f3",
+      "source_rgba_sha256": "91b392f29dd4419ef5aaf33c449b4b7c75d407ef827174bd3a7ea26394bd9e56",
+      "sha256": "1e0af1cf29a376bd4d1d6e6340b8c4ae17122c6d71377d3395f7345f7322a652",
+      "rgb_sha256": "68af33e1bcf35ec9cee60df57e9899c19685bbedf37a73e76ffa9eb45b86accc",
+      "rgba_sha256": "b0b949b442e49dc2c2f8216c9a96558f20723d5c9ddd7f50e2450fc8d2ca9eb6",
+      "runtime": true,
+      "runtime_webp": {
+        "lossless": false,
+        "size_bytes": 138666,
+        "sha256": "1e0af1cf29a376bd4d1d6e6340b8c4ae17122c6d71377d3395f7345f7322a652",
+        "approved_png_sha256": "f3a2d411fc1e32900525e2b80e7088b0da53282396a96f71c5e1c5a9b67fe9c5",
+        "changed_pixels_from_approved_png": 325958
+      }
+    }
+  ]
+}

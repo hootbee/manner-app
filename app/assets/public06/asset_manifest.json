@@ -1,0 +1,58 @@
+{
+  "assets": [
+    {
+      "path": "assets/basic/basic_dang_scene.webp",
+      "character_id": "dang",
+      "stage": "basic",
+      "resolution": [
+        960,
+        520
+      ]
+    },
+    {
+      "path": "assets/basic/basic_nyang_scene.webp",
+      "character_id": "nyang",
+      "stage": "basic",
+      "resolution": [
+        960,
+        520
+      ]
+    },
+    {
+      "path": "assets/basic/basic_mong_scene.webp",
+      "character_id": "mong",
+      "stage": "basic",
+      "resolution": [
+        960,
+        520
+      ]
+    },
+    {
+      "path": "assets/application/application_dang_scene.webp",
+      "character_id": "dang",
+      "stage": "application",
+      "resolution": [
+        960,
+        520
+      ]
+    },
+    {
+      "path": "assets/application/application_nyang_scene.webp",
+      "character_id": "nyang",
+      "stage": "application",
+      "resolution": [
+        960,
+        520
+      ]
+    },
+    {
+      "path": "assets/application/application_mong_scene.webp",
+      "character_id": "mong",
+      "stage": "application",
+      "resolution": [
+        960,
+        520
+      ]
+    }
+  ]
+}

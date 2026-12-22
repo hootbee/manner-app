@@ -1,0 +1,153 @@
+{
+  "basic": {
+    "number": 11,
+    "title": "비밀로 해 달라고 부탁받은 친구의 휴학 계획을 다른 친구가 물어봐요. 어떻게 대답하는 것이 좋을까요?",
+    "choices": {
+      "A": "너한테만 말하는 건데, 걔 다음 학기에 휴학할 수도 있대.",
+      "B": "걔는 아마 다음 학기에 같이 수업 듣기 힘들걸?",
+      "C": "너도 걔랑 친하니까 알아도 될 것 같은데, 휴학 고민 중이래.",
+      "D": "글쎄, 다음 학기 계획은 걔한테 직접 물어봐!"
+    },
+    "correct": "D",
+    "size": [
+      972,
+      450
+    ],
+    "images": {
+      "dang": "assets/basic_dang_scene.webp",
+      "nyang": "assets/basic_nyang_scene.webp",
+      "mong": "assets/basic_mong_scene.webp"
+    },
+    "hints": [
+      "두 친구 모두와 친하다는 이유로 비밀을 공유해도 괜찮을까요?",
+      "개인적인 계획을 언제 누구에게 알릴지는 당사자가 결정할 수 있도록 해 주세요."
+    ],
+    "choiceRationales": {
+      "A": "한 사람에게만 이야기하더라도 비밀을 공유하는 행동입니다.",
+      "B": "직접적으로 휴학을 언급하지 않더라도 비밀을 간접적으로 암시하는 행동입니다.",
+      "C": "친밀한 관계는 개인적인 정보를 공유해도 된다는 동의를 의미하지 않습니다.",
+      "D": "비밀을 노출하지 않으면서 당사자가 직접 이야기할 수 있도록 존중하는 행동입니다."
+    },
+    "dialogue": {
+      "thought": "아직 다른 애들한테 말하지 말라고 했는데…",
+      "friend_speech": "우리 다음 학기에 같이 수업 듣자! 걔도 같이 듣겠지?"
+    },
+    "sceneDescription": "대학교 휴게실에서 다음 학기 수업을 이야기하는 두 친구",
+    "education": {
+      "problemId": "conversation-6",
+      "core": "**나를 믿고 이야기한 비밀은 소중하게 지켜요!**\n\n친구가 자신의 개인적인 이야기를 비밀로 해 달라고 부탁했다면 그만큼 나를 믿고 있다는 뜻이에요.\n\n아무리 친한 친구에게라도 허락 없이 비밀을 전달하면 상대방과의 신뢰가 깨질 수 있어요.\n\n“너한테만 말하는 건데”라며 한 사람에게만 이야기하거나, 직접 말하지 않고 눈치챌 수 있도록 힌트를 주는 행동도 조심해야 해요.\n\n다른 사람이 궁금해하더라도 굳이 비밀이 있다는 사실을 알려 주지 않고 자연스럽게 대화를 이어가 보세요.",
+      "learningCore": "신뢰는 누군가가 나에게 맡긴 이야기를 소중하게 지키는 태도에서 시작돼요.",
+      "practice": "",
+      "reasons": [
+        {
+          "title": "실생활에서는 이렇게 말해 보세요.",
+          "body": "“글쎄, 그건 걔한테 직접 물어봐!”\n\n“다음에 만나면 한번 물어봐!”\n\n“그건 내가 대신 이야기할 내용은 아닌 것 같아.”"
+        },
+        {
+          "title": "이런 생각도 조심해요.",
+          "body": "**한 명한테만 말하는 건 괜찮겠지?**\n한 사람에게 말하는 것도 비밀을 공유하는 행동이에요.\n\n**둘이 친하니까 괜찮겠지?**\n친밀함이 정보 공유에 대한 동의를 의미하지 않아요.\n\n**어차피 나중에 알게 될 텐데?**\n공개 시점은 당사자가 결정할 일이에요."
+        },
+        {
+          "title": "비밀보다 안전이 우선인 상황도 있어요.",
+          "body": "폭력, 학대 또는 자신이나 다른 사람을 심각하게 다치게 할 위험이 있다면 혼자서 비밀을 감당하지 않고 도움을 요청해도 괜찮아요."
+        }
+      ],
+      "faqs": [],
+      "showFaqHeading": false,
+      "extraSections": [],
+      "sources": [
+        {
+          "agency": "Lili Nemec Zlatolas 외 4명 · Entropy",
+          "title": "A Model of Perception of Privacy, Trust, and Self-Disclosure on Online Social Networks",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7515301/",
+          "kind": "학술 연구 · CPM 이론 2.2절",
+          "body": "개인적인 정보의 공개 범위와 정보 공유 규칙 존중.",
+          "date": "2019년 8월 7일 · DOI 10.3390/e21080772"
+        },
+        {
+          "agency": "Mind",
+          "title": "Sharing your mental health information",
+          "url": "https://www.mind.org.uk/for-young-people/your-rights/understanding-confidentiality/",
+          "kind": "사생활 및 안전 참고 자료",
+          "body": "비밀 유지의 원리 및 심각한 위험이 발생했을 때 안전을 우선하는 예외.",
+          "date": "원문 재확인일 2026년 12월 14일"
+        }
+      ],
+      "disclaimer": "위 자료의 의사소통 원리를 일상적인 대화 매너에 적용한 MANNERS 자체 교육 콘텐츠입니다. Mind의 영국 전문직 비밀 유지 지침은 한국의 일반적인 친구 관계에 대한 법적 기준으로 적용하지 않습니다."
+    }
+  },
+  "application": {
+    "number": 12,
+    "title": "전과를 고민하는 친구에게 도움을 줄 수 있는 사람을 만났어요. 어떻게 행동하는 것이 좋을까요?",
+    "choices": {
+      "A": "마침 잘됐다! A도 요즘 전과 때문에 고민하고 있거든.",
+      "B": "너도 아는 애 중에 전과 고민하는 친구가 있는데, 지금 걔 전공이랑 상황이 말이야…",
+      "C": "나중에 A한테 B의 전과 경험을 알려 주고, 연결해 줘도 괜찮을지 물어본다.",
+      "D": "B야, A한테 먼저 연락해서 전과 관련해서 궁금한 거 없는지 물어봐 줄래?"
+    },
+    "correct": "C",
+    "size": [
+      972,
+      450
+    ],
+    "images": {
+      "dang": "assets/application_dang_scene.webp",
+      "nyang": "assets/application_nyang_scene.webp",
+      "mong": "assets/application_mong_scene.webp"
+    },
+    "hints": [
+      "친구를 도와주려는 마음과 친구의 고민을 대신 공개하는 것은 같은 행동일까요?",
+      "친구에게 도움을 받을 기회를 알려 주고, 실제로 도움을 받을지는 직접 결정하도록 해 주세요."
+    ],
+    "choiceRationales": {
+      "A": "도움을 주려는 의도가 있더라도 당사자의 동의 없이 개인적인 고민을 공개하는 행동입니다.",
+      "B": "이름을 밝히지 않더라도 구체적인 정보를 통해 당사자를 알아볼 수 있습니다.",
+      "C": "도움을 받을 기회를 제공하면서 당사자가 직접 결정할 수 있도록 존중하는 행동입니다.",
+      "D": "당사자의 의사를 확인하지 않고 연락이나 도움을 먼저 주선하면 부담을 줄 수 있습니다."
+    },
+    "dialogue": {
+      "thought": "A도 전과 고민 중인데… 둘이 연결해 주면 좋지 않을까?",
+      "friend_1_speech": "나도 전과하기 전에 고민 진짜 많이 했잖아. 지금은 만족해!",
+      "friend_2_speech": "오, 전과하고 나서는 괜찮아?"
+    },
+    "sceneDescription": "학생식당에서 전과 경험을 이야기하는 세 친구",
+    "education": {
+      "problemId": "conversation06_application",
+      "core": "**좋은 의도에도 상대방의 동의가 필요해요!**\n\n친구에게 도움을 주고 싶은 마음에서 다른 사람에게 친구의 고민을 이야기하고 싶을 때가 있어요.\n\n하지만 비밀로 해 달라는 부탁이 없었더라도 개인적인 고민은 상대방이 공개하고 싶지 않은 이야기일 수 있어요.\n\n좋은 방법이 떠올랐다면 먼저 친구에게 알려 주고, 도움을 받고 싶은지 물어보세요.",
+      "learningCore": "진정한 배려는 상대방을 대신해 결정하는 것이 아니라, 상대방이 스스로 결정할 수 있도록 도와주는 것이에요.",
+      "practice": "",
+      "reasons": [
+        {
+          "title": "실생활에서는 이렇게 말해 보세요.",
+          "body": "**도움을 줄 수 있는 사람을 만났을 때**\n“오늘 B 만났는데 걔도 전과했었대! 괜찮으면 내가 연결해 줄까?”\n\n**다른 사람에게 조언을 구하고 싶을 때**\n“혹시 내가 B한테 네 상황 이야기하고 좀 물어봐도 돼?”\n\n**비밀로 해야 할 이야기인지 확실하지 않을 때**\n“근데 이 얘기는 우리끼리만 알고 있으면 되는 거지?”"
+        },
+        {
+          "title": "친구가 도움을 원하지 않는다면?",
+          "body": "좋은 방법이라고 생각하더라도 친구의 결정을 존중해 주세요. 동의를 받았더라도 친구가 허락한 범위까지만 이야기하는 것이 중요해요."
+        }
+      ],
+      "faqs": [],
+      "showFaqHeading": false,
+      "extraSections": [],
+      "sources": [
+        {
+          "agency": "Lili Nemec Zlatolas 외 4명 · Entropy",
+          "title": "A Model of Perception of Privacy, Trust, and Self-Disclosure on Online Social Networks",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7515301/",
+          "kind": "학술 연구 · CPM 이론 2.2절",
+          "body": "개인적인 정보의 공개 범위와 정보 공유 규칙 존중.",
+          "date": "2019년 8월 7일 · DOI 10.3390/e21080772"
+        },
+        {
+          "agency": "Mind",
+          "title": "Helping someone else with trauma",
+          "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/trauma/for-friends-and-family/",
+          "kind": "사생활 및 안전 참고 자료",
+          "body": "상대방을 돕는 과정에서 사생활과 당사자의 의사 존중.",
+          "date": "원문 재확인일 2026년 12월 14일"
+        }
+      ],
+      "disclaimer": "위 자료의 의사소통 원리를 일상적인 대화 매너에 적용한 MANNERS 자체 교육 콘텐츠입니다. Mind의 영국 전문직 비밀 유지 지침은 한국의 일반적인 친구 관계에 대한 법적 기준으로 적용하지 않습니다."
+    }
+  }
+}

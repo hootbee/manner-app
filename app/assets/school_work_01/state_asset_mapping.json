@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.0",
+  "path_base": "school_work_01/",
+  "questions": {
+    "basic": {
+      "step": 1,
+      "progress_label": "기본 01/20 · 1/2",
+      "question": "나보다 나이가 어린 학과 선배에게 어떤 호칭을 사용하는 것이 가장 적절할까요?",
+      "choices": {
+        "A": "학번보다 실제 나이를 기준으로 관계를 정하고, 상대방의 이름에 '씨'를 붙여 부른다.",
+        "B": "처음에는 선배님이라는 호칭과 존댓말을 사용하고, 이후 서로 편한 호칭과 말투를 의논하여 정한다.",
+        "C": "상대방에게 선배님이라는 호칭을 사용하되, 상대방은 나이가 많은 자신에게 형이나 누나라는 호칭을 사용하도록 한다.",
+        "D": "학교에서는 나이보다 학번이 우선이므로, 친해지거나 서로 편한 호칭에 합의하더라도 계속 선배님이라고 부른다."
+      },
+      "correct": "B",
+      "hints": [
+        "나이와 학번 중 하나만으로 상대방과의 관계를 결정해도 될까요?",
+        "처음에는 정중한 호칭을 사용하고, 이후 서로 편한 호칭과 말투를 확인해 보세요."
+      ],
+      "choice_order": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct_index_zero_based": 1,
+      "type": "choice_single",
+      "assets": {
+        "dangdang": {
+          "scene": "basic_dangdang_scene.webp",
+          "approved_screen_reference": "approved_full_screens/basic_dangdang_approved.png",
+          "scene_size_px": [
+            881,
+            490
+          ],
+          "runtime_webp": {
+            "lossless": false,
+            "size_bytes": 114330,
+            "sha256": "1cb1161c3975c1a3287b1a753f54054abef23789ecf755e0023c47277bbeff4b",
+            "approved_png_sha256": "76736575dcafb031f6328ef12a862889fc2553307f9a6756cd4c047246e38e23",
+            "changed_pixels_from_approved_png": 291150
+          }
+        },
+        "nyangnyang": {
+          "scene": "basic_nyangnyang_scene.webp",
+          "approved_screen_reference": "approved_full_screens/basic_nyangnyang_approved.png",
+          "scene_size_px": [
+            881,
+            490
+          ],
+          "runtime_webp": {
+            "lossless": false,
+            "size_bytes": 118600,
+            "sha256": "e6e1945491ae7b093b95a8e7644d7c7b9c1cd71c32daa0779aab2081c42991be",
+            "approved_png_sha256": "9e4679df13b07769aa11261d471d145c31337c4ddd6a01db0757ccbd0e6c4f3a",
+            "changed_pixels_from_approved_png": 303756
+          }
+        },
+        "mongmong": {
+          "scene": "basic_mongmong_scene.webp",
+          "approved_screen_reference": "approved_full_screens/basic_mongmong_approved.png",
+          "scene_size_px": [
+            881,
+            490
+          ],
+          "runtime_webp": {
+            "lossless": false,
+            "size_bytes": 119220,
+            "sha256": "9a74a208962377bb4be759cde12a6eeda90a622ef2148327635e442e7202dde5",
+            "approved_png_sha256": "09db6e0e580e9b9cba631f20c53451fb21743a11c2468781895497705258acd7",
+            "changed_pixels_from_approved_png": 303679
+          }
+        }
+      }
+    },
+    "application": {
+      "step": 2,
+      "progress_label": "응용 01/20 · 2/2",
+      "question": "앞으로 함께 업무를 진행할 직원에게 어떻게 말을 걸고 호칭을 정하는 것이 좋을까요?",
+      "choices": {
+        "A": "직급을 모르는 직원에게는 '선생님'이라는 호칭이 무난하다고 생각하여 계속 사용한다.",
+        "B": "상대방의 이름을 확인한 뒤, 회사의 호칭 문화와 관계없이 이름에 '씨'를 붙여 부른다.",
+        "C": "특정 호칭 없이 정중하게 대화를 시작하고, 상대방의 이름과 직책 및 회사에서 사용하는 호칭 방식을 확인한 뒤 그에 맞게 부른다.",
+        "D": "다른 직원들이 상대방을 부르는 호칭을 듣고, 그 직원과 자신의 관계가 다른지 확인하지 않고 동일한 호칭을 사용한다."
+      },
+      "correct": "C",
+      "hints": [
+        "상대방의 직급이나 나이를 추측하지 않고 말을 걸 수 있을까요?",
+        "특정 호칭 없이 정중하게 대화를 시작한 뒤 회사에서 사용하는 호칭을 확인해 보세요."
+      ],
+      "choice_order": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct_index_zero_based": 2,
+      "type": "choice_single",
+      "assets": {
+        "dangdang": {
+          "scene": "application_dangdang_scene.webp",
+          "approved_screen_reference": "approved_full_screens/application_dangdang_approved.png",
+          "scene_size_px": [
+            882,
+            494
+          ],
+          "runtime_webp": {
+            "lossless": false,
+            "size_bytes": 103054,
+            "sha256": "43ff5ea495e4c7f44b0f9e31aa7e7f9966aa18b3bc068e767ac160159669bc39",
+            "approved_png_sha256": "9114bb7f18fc957ad356228db0032ed8e786826e61efca806c0a1cdbd739a1ae",
+            "changed_pixels_from_approved_png": 290606
+          }
+        },
+        "nyangnyang": {
+          "scene": "application_nyangnyang_scene.webp",
+          "approved_screen_reference": "approved_full_screens/application_nyangnyang_approved.png",
+          "scene_size_px": [
+            882,
+            494
+          ],
+          "runtime_webp": {
+            "lossless": false,
+            "size_bytes": 106818,
+            "sha256": "756b0c4a81010bbe78641777ba827bb8c0c1e7073f2536f7750cf8d188bf3a24",
+            "approved_png_sha256": "7b83d1e12b7233a64916086f382efc65fe0f1edf7951bca01390ce84835dc657",
+            "changed_pixels_from_approved_png": 302446
+          }
+        },
+        "mongmong": {
+          "scene": "application_mongmong_scene.webp",
+          "approved_screen_reference": "approved_full_screens/application_mongmong_approved.png",
+          "scene_size_px": [
+            882,
+            494
+          ],
+          "runtime_webp": {
+            "lossless": false,
+            "size_bytes": 108670,
+            "sha256": "3db314178f224194ae61b3ea6285968d56ba027cad51c5047415e627babe1535",
+            "approved_png_sha256": "6a61072f3ea1b347fdf167b3a65f8e2ab13ff5d563ace9d777d68d08d1cae32d",
+            "changed_pixels_from_approved_png": 303464
+          }
+        }
+      }
+    }
+  },
+  "state_asset_policy": {
+    "initial": {
+      "scene": "same stage/character scene",
+      "ui": "Flutter common component"
+    },
+    "selected": {
+      "scene": "same stage/character scene",
+      "ui": "Flutter common component"
+    },
+    "hint_1": {
+      "scene": "same stage/character scene",
+      "ui": "Flutter common component"
+    },
+    "hint_2": {
+      "scene": "same stage/character scene",
+      "ui": "Flutter common component"
+    },
+    "correct": {
+      "scene": "same stage/character scene",
+      "ui": "Flutter common component"
+    },
+    "wrong": {
+      "scene": "same stage/character scene",
+      "ui": "Flutter common component"
+    },
+    "retry": {
+      "scene": "same stage/character scene",
+      "ui": "Flutter common component"
+    },
+    "solution_revealed": {
+      "scene": "same stage/character scene",
+      "ui": "Flutter common component"
+    }
+  },
+  "initial": {
+    "selected_choice": null,
+    "submit_enabled": false,
+    "hint_visible": false,
+    "feedback_visible": false
+  },
+  "flow": [
+    "basic_initial",
+    "basic_judgment",
+    "basic_explanation",
+    "application_initial",
+    "application_judgment",
+    "application_explanation",
+    "completion_reward"
+  ],
+  "reward": "reuse existing common reward for selected character; actual asset path not supplied",
+  "explanation": "existing approved planning content/common UI; no newly authored explanation asset",
+  "attempt_limit": 4
+}
