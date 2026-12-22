@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
+
 import '../backend.dart';
 import 'welcome_route.dart';
 
@@ -9,17 +10,21 @@ class SettingsScreen extends StatefulWidget {
     super.key,
     this.includeWardrobeCoins = false,
     this.preview = false,
+    this.openUrl = launchUrl,
   });
   final bool includeWardrobeCoins;
   final bool preview;
+  final Future<bool> Function(Uri) openUrl; // 테스트에서 바꾼다
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
   static const _ink = Color(0xFF191D1A);
-  static const privacyUrl =
-      'https://github.com/hootbee/manner-app/blob/dev/docs/privacy/index.html';
+  // GitHub Pages가 dev의 docs/를 띄운다(ADR 0001 §6)
+  static final _privacyUrl = Uri.parse(
+    'https://hootbee.github.io/manner-app/privacy/',
+  );
   bool _busy = false;
   void _notice(String text) =>
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
@@ -111,26 +116,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
   }
 
-  Future<void> _privacy() => showDialog<void>(
-    context: context,
-    builder: (context) => AlertDialog(
-      title: const Text('개인정보 처리방침'),
-      content: const SelectableText(privacyUrl),
-      actions: [
-        TextButton(
-          onPressed: () async {
-            await Clipboard.setData(const ClipboardData(text: privacyUrl));
-            if (context.mounted) Navigator.pop(context);
-          },
-          child: const Text('주소 복사'),
-        ),
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: const Text('닫기'),
-        ),
-      ],
-    ),
-  );
+  Future<void> _privacy() async {
+    var opened = false;
+    try {
+      opened = await widget.openUrl(_privacyUrl);
+    } catch (_) {
+      // 아래에서 안내한다
+    }
+    if (!opened && mounted) _notice('페이지를 열지 못했어요. 잠시 후 다시 시도해 주세요.');
+  }
 
   Widget _section(IconData icon, String title, List<Widget> children) =>
       Padding(

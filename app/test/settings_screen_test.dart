@@ -152,34 +152,40 @@ void main() {
     expect(find.byType(WelcomeScreen), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
-  testWidgets('privacy address can be copied on a small screen', (
+  testWidgets('개인정보 처리방침을 누르면 공개 페이지가 열린다(ADR 0001 §6, ADR 0008 G2-6)', (
     tester,
   ) async {
-    await mount(tester);
-    String? copied;
-    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-      SystemChannels.platform,
-      (call) async {
-        if (call.method == 'Clipboard.setData') {
-          copied = (call.arguments as Map)['text'] as String;
-        }
-        return null;
-      },
-    );
-    addTearDown(
-      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-        SystemChannels.platform,
-        null,
+    final opened = <Uri>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SettingsScreen(
+          openUrl: (url) async {
+            opened.add(url);
+            return true;
+          },
+        ),
       ),
     );
     await tester.ensureVisible(find.text('개인정보 처리방침'));
     await tester.tap(find.text('개인정보 처리방침'));
     await tester.pumpAndSettle();
-    expect(find.byType(SelectableText), findsOneWidget);
-    await tester.tap(find.text('주소 복사'));
-    await tester.pumpAndSettle();
-    expect(copied, contains('/docs/privacy/index.html'));
+    expect(opened, [Uri.parse('https://hootbee.github.io/manner-app/privacy/')]);
+    expect(find.byType(SnackBar), findsNothing);
   });
+  for (final (name, openUrl) in <(String, Future<bool> Function(Uri))>[
+    ('false면', (_) async => false),
+    ('던지면', (_) async => throw PlatformException(code: 'x')),
+  ]) {
+    testWidgets('처리방침 열기가 $name 안내를 띄운다', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(home: SettingsScreen(openUrl: openUrl)),
+      );
+      await tester.ensureVisible(find.text('개인정보 처리방침'));
+      await tester.tap(find.text('개인정보 처리방침'));
+      await tester.pump();
+      expect(find.text('페이지를 열지 못했어요. 잠시 후 다시 시도해 주세요.'), findsOneWidget);
+    });
+  }
   testWidgets('coin deletion wording is restricted to wardrobe preview', (
     tester,
   ) async {
