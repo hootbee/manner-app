@@ -6,7 +6,7 @@
 ## 배경
 2026-12-01 사용자 결정: 출석과 코인을 MVP에 넣는다. 코인은 꾸미기 아이템에만 쓴다. 번 코인은 XP처럼 기존 기록에서 계산하고, 쓴 코인만 새 추가 전용 기록(구매)으로 저장한다. 구매 기록은 `attempts`처럼 동기화한다(UUID id, 합집합, RLS 본인 행). 잔액은 번 코인 − 쓴 코인이다. 7일 출석 보상판은 `day_completions`의 순수 뷰로 정한다. 주제 완료 보상과 별도 원장은 뺀다.
 
-팀원 PR에 이미 화면이 있다. #85(`activity_screen.dart`)는 앱을 열 때 "오늘도 출석했어요 +N" 팝업, 연속 출석과 연속 학습을 따로 세는 달력, 7칸 보상판을 그린다. 꾸미기(#69, `codex/publish-20261127-02`의 `wardrobe_*.dart`)는 아이템 60개(30~300코인, 대부분 50~150), 체험 코인 150, 메모리 안 구매·장착을 둔다. 둘 다 가짜 값이다.
+팀원 PR에 이미 화면이 있다. #85(`activity_screen.dart`)는 앱을 열 때 "오늘도 출석했어요 +N" 팝업, 연속 출석과 연속 학습을 따로 세는 달력, 7칸 보상판을 그린다. 꾸미기(#69, `codex/publish-20261127-02`의 `wardrobe_*.dart`)는 아이템 56개(30~300코인, 대부분 50~150), 체험 코인 150, 메모리 안 구매·장착을 둔다. 둘 다 가짜 값이다.
 
 원칙은 "언제나 단순한 시스템"이다(ADR 0004). 계산할 수 있는 값은 저장하지 않는다.
 
@@ -122,7 +122,7 @@ const slots = ['hat', 'outfit', 'acc', 'furniture', 'prop', 'bg']; // 화면 순
 const wardrobe = <({String id, String slot, String name, int price})>[
   (id: 'hat-none', slot: 'hat', name: '모자 벗기', price: 0),
   (id: 'hat-beret', slot: 'hat', name: '베레모', price: 80),
-  // …스택 wardrobe_samples.dart의 60개. 가격은 카탈로그를 확정할 때 정한다
+  // …스택 wardrobe_samples.dart의 56개. 가격은 카탈로그를 확정할 때 정한다
 ];
 ```
 - 코드 상수 하나다. 아이템 그림은 화면 코드와 번들에 있으므로 앱을 새로 낼 때만 바뀐다. Storage로 받지 않는다.
