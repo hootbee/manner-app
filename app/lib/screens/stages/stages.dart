@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 import '../../backend.dart';
+import '../keep_words.dart';
 
 typedef StageBuilder = Widget Function(Question q, Explanation? e, void Function(Answer) answer); // e는 답한 뒤에만 있다
 
@@ -52,7 +53,7 @@ class _Buttons extends StatelessWidget {
               child: OutlinedButton.icon(
                 onPressed: e == null ? () => pick(id) : null,
                 icon: e != null && e!.correct.contains(id) ? const Icon(Icons.check_circle, color: Colors.green) : null,
-                label: Text(text),
+                label: Text(keepWords(text), semanticsLabel: text),
               ),
             ),
         ],
@@ -82,7 +83,7 @@ class _OrderState extends State<_Order> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           for (final (i, id) in e.correct.indexed)
-            ListTile(leading: CircleAvatar(child: Text('${i + 1}')), title: Text(text[id] ?? id)),
+            ListTile(leading: CircleAvatar(child: Text('${i + 1}')), title: Text(keepWords(text[id] ?? id), semanticsLabel: text[id] ?? id)),
         ],
       );
     }
@@ -95,7 +96,7 @@ class _OrderState extends State<_Order> {
             child: OutlinedButton.icon(
               onPressed: () => setState(() => _picked.contains(c.id) ? _picked.remove(c.id) : _picked.add(c.id)),
               icon: _picked.contains(c.id) ? CircleAvatar(radius: 12, child: Text('${_picked.indexOf(c.id) + 1}')) : null,
-              label: Text(c.text),
+              label: Text(keepWords(c.text), semanticsLabel: c.text),
             ),
           ),
         FilledButton(
