@@ -16,6 +16,7 @@ void main() {
     xp: 75,
     level: 1,
     levelProgress: .75,
+    coins: 0,
   );
   testWidgets(
     'exports a decodable card PNG; save permission denial and share cancellation handled',

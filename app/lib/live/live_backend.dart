@@ -86,7 +86,7 @@ class LiveBackend implements Backend {
   final LogEvent _log;
   final _rng = Random();
 
-  final _home = ValueNotifier(const Home(today: null, streak: 0, reviewsDue: 0, xp: 0, level: 1, levelProgress: 0));
+  final _home = ValueNotifier(const Home(today: null, streak: 0, reviewsDue: 0, xp: 0, level: 1, levelProgress: 0, coins: 0));
   final _stats = ValueNotifier(const <AreaStat>[]);
   final _challenges = ValueNotifier(const Challenges(daily: [], weekly: [], achievements: [], todayXp: 0, weekXp: 0));
   final _topics = ValueNotifier(const <Topic>[]);
@@ -116,6 +116,18 @@ class LiveBackend implements Backend {
     _partner.value = _store.partner;
   }
 
+  // ADR 0012 작업 6에서 Store와 engine/coins.dart에 잇는다. 그때까지는 비어 있고 살 수 없다.
+  @override
+  ValueListenable<Activity> get activity => _activity;
+  final _activity = ValueNotifier(const Activity(days: [], board: 0));
+  @override
+  ValueListenable<Wardrobe> get wardrobe => _wardrobe;
+  final _wardrobe = ValueNotifier(const Wardrobe(items: [], owned: {}, equipped: {}));
+  @override
+  BuyResult buy(String itemId) => BuyResult.notEnough;
+  @override
+  void equip(String slot, String itemId) {}
+
   void _refresh() {
     _partner.value = _store.partner;
     final today = _now(), attempts = _store.attempts, done = _store.dayCompletions;
@@ -137,6 +149,7 @@ class LiveBackend implements Backend {
       xp: xp,
       level: engine.level(xp),
       levelProgress: engine.levelProgress(xp),
+      coins: 0, // ADR 0012 작업 6
     );
     _stats.value = [for (final (area, value) in engine.areaStats(_content, attempts, boxes, today)) AreaStat(area, value)];
     final c = engine.challenges(_content, attempts, done, today);
@@ -328,6 +341,7 @@ class _LiveSession implements Session {
           total: _total,
           bestCombo: _bestCombo,
           streak: _day == null ? null : _b._home.value.streak,
+          coinsGained: null, // ADR 0012 작업 6
           retryTomorrow: engine.retryTomorrow(_b._content, _attempts),
         );
         unawaited(_b.sync());

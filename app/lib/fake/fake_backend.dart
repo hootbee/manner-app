@@ -6,6 +6,8 @@ import 'package:flutter/foundation.dart';
 import '../backend.dart';
 import 'samples.dart' as data;
 
+const _dayCoins = 10; // 가짜는 연속 7째 날 보너스를 주지 않는다(ADR 0012 §8)
+
 class FakeBackend implements Backend {
   FakeBackend({
     bool online = true,
@@ -16,6 +18,7 @@ class FakeBackend implements Backend {
     SignInResult signIn = SignInResult.ok,
     int unsynced = 0,
     DeleteResult delete = DeleteResult.ok,
+    int coins = 150,
     Duration delay = const Duration(milliseconds: 300),
     String? partner,
   })  : _online = ValueNotifier(online),
@@ -31,6 +34,7 @@ class FakeBackend implements Backend {
         _signIn = signIn,
         _unsynced = unsynced,
         _delete = delete,
+        _coins = coins,
         _delay = delay;
 
   /// `flutter run --dart-define=FAKE=<이름>`으로 고르는 묶음.
@@ -57,7 +61,9 @@ class FakeBackend implements Backend {
   final DeleteResult _delete;
   final Duration _delay;
   bool _done;
-  int _streak, _xp;
+  int _streak, _xp, _coins;
+  final _bought = <String>{};
+  final _equipped = <String, String>{}; // 화면이 정한 슬롯 키 → 아이템 id
   int _solves, _todayXp; // 도전과제 일일: 오늘 풀이 수(다시 풀기 포함), 오늘 XP
   final Set<String> _best; // best로 푼 적 있는 문제(scenario). 데일리와 연습을 같이 센다
 
@@ -65,6 +71,8 @@ class FakeBackend implements Backend {
 
   late final _home = ValueNotifier(_build());
   late final _topics = ValueNotifier(_buildTopics());
+  late final _activity = ValueNotifier(_buildActivity());
+  late final _wardrobe = ValueNotifier(_buildWardrobe());
   final _stats = ValueNotifier(data.stats);
 
   @override
@@ -83,6 +91,29 @@ class FakeBackend implements Backend {
   ValueListenable<String?> get partner => _partner;
   @override
   void choosePartner(String name) => _partner.value = name;
+  @override
+  ValueListenable<Activity> get activity => _activity;
+  @override
+  ValueListenable<Wardrobe> get wardrobe => _wardrobe;
+
+  @override
+  BuyResult buy(String itemId) {
+    if (_wardrobe.value.owned.contains(itemId)) return BuyResult.owned;
+    final price = data.items.firstWhere((i) => i.id == itemId).price;
+    if (_coins < price) return BuyResult.notEnough;
+    _coins -= price;
+    _bought.add(itemId);
+    _home.value = _build();
+    _wardrobe.value = _buildWardrobe();
+    return BuyResult.ok;
+  }
+
+  @override
+  void equip(String slot, String itemId) {
+    if (!_wardrobe.value.owned.contains(itemId) || _equipped[slot] == itemId) return;
+    _equipped[slot] = itemId;
+    _wardrobe.value = _buildWardrobe();
+  }
 
   void setOnline(bool v) => _online.value = v;
 
@@ -101,7 +132,28 @@ class FakeBackend implements Backend {
         xp: _xp,
         level: _xp ~/ 100 + 1,
         levelProgress: _xp % 100 / 100,
+        coins: _coins,
       );
+
+  Wardrobe _buildWardrobe() => Wardrobe(
+        items: data.items,
+        owned: {for (final i in data.items) if (i.price == 0) i.id, ..._bought},
+        equipped: {..._equipped},
+      );
+
+  /// 연속 학습일만큼 지난 날을 출석으로 채운다. 오늘 문제만 풀고 데일리를 안 마쳤으면 출석이 아닌 오늘이 붙는다.
+  Activity _buildActivity() {
+    final now = DateTime.now();
+    DateTime ago(int n) => DateTime.utc(now.year, now.month, now.day - n);
+    return Activity(
+      days: [
+        for (var n = _done ? _streak - 1 : _streak; n > 0; n--)
+          ActivityDay(date: ago(n), problems: data.samples.length, attended: true),
+        if (_done || _solves > 0) ActivityDay(date: ago(0), problems: _solves, attended: _done),
+      ],
+      board: _streak == 0 ? 0 : (_streak - 1) % 7 + 1,
+    );
+  }
 
   Challenges _buildChallenges() => Challenges(
         daily: [
@@ -143,6 +195,7 @@ class FakeBackend implements Backend {
     _todayXp += xp;
     _home.value = _build();
     _challenges.value = _buildChallenges();
+    _activity.value = _buildActivity();
   }
 
   /// 실제 구현은 로그아웃·탈퇴 때 로컬 기록을 지운다(ADR 0001 §3·§5-3). 기록이 없으면 처음 상태다.
@@ -156,16 +209,23 @@ class FakeBackend implements Backend {
     _solves = 0;
     _todayXp = 0;
     _best.clear();
+    _coins = 0;
+    _bought.clear();
+    _equipped.clear();
     _topics.value = _buildTopics();
     _home.value = _build();
     _challenges.value = _buildChallenges();
+    _activity.value = _buildActivity();
+    _wardrobe.value = _buildWardrobe();
   }
 
   void _finishDay() {
     _streak++;
     _done = true;
+    _coins += _dayCoins;
     _home.value = _build();
     _challenges.value = _buildChallenges();
+    _activity.value = _buildActivity();
   }
 
   @override
@@ -281,6 +341,7 @@ class _FakeSession implements Session {
           total: _queue.where((x) => !x.retry).length,
           bestCombo: _bestCombo,
           streak: _topic == null ? _b._streak : null,
+          coinsGained: _topic == null ? _dayCoins : null,
           retryTomorrow: _missed.toList(),
         );
       case Answered():

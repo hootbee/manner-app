@@ -13,6 +13,23 @@ const scenes = <(SceneCard, String)>[
   (SceneCard(time: '18:50', title: '퇴근길 비', short: '퇴근길'), '퇴근하려는데 비가 쏟아진다. 우산은 하나뿐.'),
 ];
 
+/// 꾸미기 아이템 몇 개(ADR 0012 §8). 슬롯마다 가격 0인 기본 아이템이 하나 있다. 실제 목록은 content/wardrobe.dart.
+const items = [
+  Item(id: 'hat-none', slot: 'hat', name: '모자 벗기', price: 0),
+  Item(id: 'hat-beret', slot: 'hat', name: '베레모', price: 80),
+  Item(id: 'hat-fedora', slot: 'hat', name: '페도라', price: 100),
+  Item(id: 'suit', slot: 'outfit', name: '기본 정장', price: 0),
+  Item(id: 'varsity', slot: 'outfit', name: '야구 점퍼', price: 50),
+  Item(id: 'acc-none', slot: 'acc', name: '액세서리 해제', price: 0),
+  Item(id: 'acc-bow', slot: 'acc', name: '나비넥타이', price: 40),
+  Item(id: 'furniture-none', slot: 'furniture', name: '가구 치우기', price: 0),
+  Item(id: 'furniture-chair', slot: 'furniture', name: '원목 의자', price: 60),
+  Item(id: 'prop-none', slot: 'prop', name: '소품 치우기', price: 0),
+  Item(id: 'prop-mug', slot: 'prop', name: '머그컵', price: 30),
+  Item(id: 'bg-room', slot: 'bg', name: '기본 방', price: 0),
+  Item(id: 'bg-office', slot: 'bg', name: '모던 오피스', price: 200),
+];
+
 /// 영역 6개, ADR 0004 §3 순서. 육각형을 그려 볼 수 있게 값을 넣었다.
 const stats = [
   AreaStat('연애', 40),

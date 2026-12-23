@@ -191,6 +191,122 @@ void main() {
     });
   });
 
+  group('출석, 코인, 꾸미기 (ADR 0012 작업 5)', () {
+    void finishDaily(Backend b) {
+      final s = b.startDaily();
+      while (s.phase.value is! Finished) {
+        if (s.phase.value is Asking) s.answer(right((s.phase.value as Asking).q));
+        s.next();
+      }
+      final f = s.phase.value as Finished;
+      expect(f.coinsGained, 10);
+    }
+
+    Item at(Backend b, int price) => b.wardrobe.value.items.firstWhere((i) => i.price == price);
+
+    test('시작 코인은 150이고, 아이템은 슬롯마다 가격 0이 하나씩 있고 그것만 가졌다', () {
+      final b = FakeBackend();
+      expect(b.home.value.coins, 150);
+      final w = b.wardrobe.value;
+      expect([for (final i in w.items) if (i.price == 0) i.slot], ['hat', 'outfit', 'acc', 'furniture', 'prop', 'bg']);
+      expect(w.owned, {for (final i in w.items) if (i.price == 0) i.id});
+      expect(w.equipped, isEmpty);
+    });
+
+    test('buy: 80짜리는 ok이고 20이 남는다. 다시 사면 owned, 100짜리는 notEnough이고 둘 다 코인이 그대로다', () {
+      final b = FakeBackend(coins: 100);
+      final cheap = at(b, 80), dear = at(b, 100);
+      expect(b.buy(cheap.id), BuyResult.ok);
+      expect(b.home.value.coins, 20);
+      expect(b.wardrobe.value.owned, contains(cheap.id));
+
+      expect(b.buy(cheap.id), BuyResult.owned);
+      expect(b.buy(dear.id), BuyResult.notEnough);
+      expect(b.home.value.coins, 20);
+      expect(b.wardrobe.value.owned, isNot(contains(dear.id)));
+    });
+
+    test('가격과 코인이 같으면 산다. 가격 0은 이미 가진 것이다', () {
+      final b = FakeBackend(coins: 80);
+      expect(b.buy(at(b, 0).id), BuyResult.owned);
+      expect(b.buy(at(b, 80).id), BuyResult.ok);
+      expect(b.home.value.coins, 0);
+    });
+
+    test('equip: 산 아이템은 그 슬롯에 입고, 안 산 아이템은 그대로다. 슬롯 키는 화면이 정한다', () {
+      final b = FakeBackend(coins: 100);
+      final cheap = at(b, 80), dear = at(b, 100);
+      b.buy(cheap.id);
+      b.equip('dog:hat', cheap.id);
+      expect(b.wardrobe.value.equipped, {'dog:hat': cheap.id});
+      b.equip('dog:hat', dear.id);
+      expect(b.wardrobe.value.equipped, {'dog:hat': cheap.id});
+      b.equip('dog:hat', 'hat-none'); // 벗기
+      expect(b.wardrobe.value.equipped, {'dog:hat': 'hat-none'});
+    });
+
+    test('같은 아이템을 다시 입으면 알림도 없다', () {
+      final b = FakeBackend();
+      b.equip('hat', 'hat-none');
+      var notified = 0;
+      b.wardrobe.addListener(() => notified++);
+      b.equip('hat', 'hat-none');
+      expect(notified, 0);
+    });
+
+    test('데일리를 끝내면 coinsGained가 10이고 코인이 10 는다', () {
+      final b = FakeBackend(coins: 20, delay: Duration.zero);
+      finishDaily(b);
+      expect(b.home.value.coins, 30);
+    });
+
+    test('연습은 coinsGained가 null이고 코인과 출석이 그대로다. 푼 문제 수는 는다', () {
+      final b = FakeBackend(coins: 20);
+      final s = b.startPractice(b.topics.value.first);
+      while (s.phase.value is! Finished) {
+        if (s.phase.value is Asking) s.answer(right((s.phase.value as Asking).q));
+        s.next();
+      }
+      expect((s.phase.value as Finished).coinsGained, isNull);
+      expect(b.home.value.coins, 20);
+      expect(b.activity.value.board, 0);
+      expect((b.activity.value.days.single.attended, b.activity.value.days.single.problems > 0), (false, true));
+    });
+
+    test('activity: 기록이 없으면 빈 목록과 0칸이고, 데일리를 끝내면 오늘이 출석이고 1칸이다', () {
+      final b = FakeBackend(delay: Duration.zero);
+      expect((b.activity.value.days.length, b.activity.value.board), (0, 0));
+      finishDaily(b);
+      final d = b.activity.value.days.single, now = DateTime.now();
+      expect((d.date, d.problems, d.attended), (DateTime.utc(now.year, now.month, now.day), 6, true));
+      expect(b.activity.value.board, 1);
+    });
+
+    test('activity: 연속 학습일만큼 지난 날이 날짜순으로 있고 보상판은 7칸을 돈다', () {
+      final b = FakeBackend(streak: 6, delay: Duration.zero);
+      expect((b.activity.value.days.length, b.activity.value.board), (6, 6));
+      finishDaily(b);
+      final days = b.activity.value.days;
+      expect((days.length, b.activity.value.board), (7, 7));
+      for (var i = 1; i < days.length; i++) {
+        expect(days[i].date.difference(days[i - 1].date).inDays, 1);
+      }
+      expect(FakeBackend(streak: 8).activity.value.board, 1);
+    });
+
+    test('로그아웃하면 코인 0, 가진 것은 기본뿐, 입은 것과 출석은 비어 있다', () async {
+      final b = FakeBackend(doneToday: true, delay: Duration.zero);
+      b.buy(at(b, 80).id);
+      b.equip('hat', at(b, 80).id);
+      await b.signOut();
+      final w = b.wardrobe.value;
+      expect(b.home.value.coins, 0);
+      expect(w.owned, {for (final i in w.items) if (i.price == 0) i.id});
+      expect(w.equipped, isEmpty);
+      expect((b.activity.value.days.length, b.activity.value.board), (0, 0));
+    });
+  });
+
   group('카테고리 연습 (ADR 0013 작업 5)', () {
     test('주제는 두세 개이고 처음에는 모두 solved 0이다', () {
       final t = FakeBackend().topics.value;

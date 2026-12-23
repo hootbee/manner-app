@@ -18,6 +18,10 @@ abstract interface class Backend {
   Session startPractice(Topic topic); // 첫 Phase는 Asking. Finished.streak·coinsGained는 null. 기록은 answer()에서만 쓴다
   ValueListenable<String?> get partner; // 고른 파트너의 enum 이름('cat'·'dog'·'monkey'). `partner.name`이 아니라 `EnumName(partner).name`으로 만든다(ADR 0014 §2). null이면 아직 안 골랐다
   void choosePartner(String name); // 기기에만 저장한다. 로그아웃·탈퇴로 기기 기록이 지워지면 null로 돌아간다
+  ValueListenable<Activity> get activity; // 출석 화면(ADR 0012 §8)
+  ValueListenable<Wardrobe> get wardrobe; // 꾸미기(ADR 0012 §8)
+  BuyResult buy(String itemId); // 로컬에 쓰고 바로 돌아온다. 네트워크를 기다리지 않는다
+  void equip(String slot, String itemId); // slot은 화면이 정한 키(예: 'dog:hat'). 가지지 않았거나 이미 장착한 아이템이면 아무것도 안 한다
 }
 
 /// 카테고리 연습의 주제(ADR 0013 §2). 화면은 받은 값을 그대로 startPractice에 돌려준다.
@@ -44,9 +48,11 @@ class Home {
     required this.xp,
     required this.level,
     required this.levelProgress,
+    required this.coins,
   });
   final DayCard? today;
   final int streak, reviewsDue, xp, level;
+  final int coins; // 잔액. 음수일 수 있다(ADR 0012 §1)
   final double levelProgress;
 }
 
@@ -117,6 +123,39 @@ enum MissionId {
   allCategories,
 }
 
+/// 출석 화면(ADR 0012 §8). board는 7칸 보상판의 0~7. 연속 학습일은 Home.streak을 쓴다.
+class Activity {
+  const Activity({required this.days, required this.board});
+  final List<ActivityDay> days; // 기록이 있는 날만, 날짜순
+  final int board;
+}
+
+/// date는 연월일만 있는 UTC 날짜(DateTime.utc). attended: 그날 데일리를 마쳤다. problems: 그날 푼 문제 수(연습 포함).
+class ActivityDay {
+  const ActivityDay({required this.date, required this.problems, required this.attended});
+  final DateTime date;
+  final int problems;
+  final bool attended;
+}
+
+/// owned: 가격 0인 아이템과 산 아이템. equipped: 화면이 정한 슬롯 키 → 아이템 id.
+/// equipped에는 가진 아이템만 있다. 빠진 슬롯은 기본(가격 0) 아이템으로 그린다(ADR 0012 §4).
+class Wardrobe {
+  const Wardrobe({required this.items, required this.owned, required this.equipped});
+  final List<Item> items;
+  final Set<String> owned;
+  final Map<String, String> equipped;
+}
+
+/// slot: 'hat', 'outfit', 'acc', 'furniture', 'prop', 'bg' 중 하나(ADR 0012 §7).
+class Item {
+  const Item({required this.id, required this.slot, required this.name, required this.price});
+  final String id, slot, name;
+  final int price;
+}
+
+enum BuyResult { ok, notEnough, owned }
+
 class Account {
   const Account({required this.name, required this.email});
   final String name, email;
@@ -176,7 +215,7 @@ class Answered extends Phase {
   final bool last;
 }
 
-/// streak: 데일리만.
+/// streak, coinsGained: 데일리만. coinsGained는 이 세트로 새로 출석해서 번 코인(10 또는 30, ADR 0012 §2).
 class Finished extends Phase {
   const Finished({
     required this.xpGained,
@@ -184,10 +223,11 @@ class Finished extends Phase {
     required this.total,
     required this.bestCombo,
     required this.streak,
+    required this.coinsGained,
     required this.retryTomorrow,
   }) : super(1);
   final int xpGained, firstTry, total, bestCombo;
-  final int? streak;
+  final int? streak, coinsGained;
   final List<String> retryTomorrow;
 }
 
