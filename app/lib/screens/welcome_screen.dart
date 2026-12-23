@@ -149,183 +149,172 @@ class _WelcomeScreenState extends State<WelcomeScreen>
           return Center(
             child: SizedBox(
               width: width,
-              child: ScrollConfiguration(
-                // 짧은 폰에서 조금만 스크롤되는데, 당기면 캐릭터까지 늘어나 보인다.
-                behavior: ScrollConfiguration.of(
-                  context,
-                ).copyWith(overscroll: false),
-                child: SingleChildScrollView(
-                  child: SizedBox(
-                    height: height,
-                    child: AnimatedBuilder(
-                      animation: Listenable.merge([_entrance, _ambient]),
-                      builder: (context, _) {
-                        final sx = width / 360;
-                        final sy = height / 732;
-                        return Stack(
-                          clipBehavior: Clip.hardEdge,
-                          children: [
-                            const Positioned.fill(
-                              child: CustomPaint(painter: _Backdrop()),
+              child: SingleChildScrollView(
+                child: SizedBox(
+                  height: height,
+                  child: AnimatedBuilder(
+                    animation: Listenable.merge([_entrance, _ambient]),
+                    builder: (context, _) {
+                      final sx = width / 360;
+                      final sy = height / 732;
+                      return Stack(
+                        clipBehavior: Clip.hardEdge,
+                        children: [
+                          const Positioned.fill(
+                            child: CustomPaint(painter: _Backdrop()),
+                          ),
+                          Positioned(
+                            left: 80 * sx,
+                            top: 49 * sy,
+                            width: 200 * sx,
+                            height: 96 * sy,
+                            child: _reveal(
+                              Semantics(
+                                label: '매너스 MANNERS',
+                                header: true,
+                                child: CustomPaint(painter: _Logo(_reference)),
+                              ),
+                              0,
+                              0.42,
                             ),
-                            Positioned(
-                              left: 80 * sx,
-                              top: 49 * sy,
-                              width: 200 * sx,
-                              height: 96 * sy,
-                              child: _reveal(
-                                Semantics(
-                                  label: '매너스 MANNERS',
-                                  header: true,
-                                  child: CustomPaint(
-                                    painter: _Logo(_reference),
+                          ),
+                          Positioned(
+                            top: 160 * sy,
+                            left: 0,
+                            right: 0,
+                            child: _reveal(
+                              const Text(
+                                '작은 배려가 만드는\n더 좋은 일상',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 19,
+                                  height: 1.4,
+                                  fontWeight: FontWeight.w700,
+                                  color: _ink,
+                                ),
+                              ),
+                              0.07,
+                              0.47,
+                            ),
+                          ),
+                          Positioned(
+                            top: 210 * sy,
+                            left: 0,
+                            right: 0,
+                            height: 300 * sy,
+                            child: _reveal(
+                              ExcludeSemantics(
+                                child: CustomPaint(
+                                  painter: _Cast(
+                                    _characters,
+                                    _welcomeDog,
+                                    _ambient.value,
+                                    _reduceMotion ?? false,
                                   ),
                                 ),
-                                0,
-                                0.42,
                               ),
+                              0.03,
+                              0.5,
                             ),
-                            Positioned(
-                              top: 160 * sy,
-                              left: 0,
-                              right: 0,
-                              child: _reveal(
-                                const Text(
-                                  '작은 배려가 만드는\n더 좋은 일상',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontSize: 19,
-                                    height: 1.4,
-                                    fontWeight: FontWeight.w700,
-                                    color: _ink,
+                          ),
+                          Positioned(
+                            left: 0,
+                            right: 0,
+                            top: 452 * sy,
+                            height: 70 * sy,
+                            child: CustomPaint(painter: _Foreground()),
+                          ),
+                          Positioned(
+                            bottom: 0,
+                            left: 20 * sx,
+                            right: 20 * sx,
+                            child: _reveal(
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  WelcomeButton(
+                                    label: '시작하기',
+                                    primary: true,
+                                    onPressed: () => _activate(widget.onStart),
                                   ),
-                                ),
-                                0.07,
-                                0.47,
-                              ),
-                            ),
-                            Positioned(
-                              top: 210 * sy,
-                              left: 0,
-                              right: 0,
-                              height: 300 * sy,
-                              child: _reveal(
-                                ExcludeSemantics(
-                                  child: CustomPaint(
-                                    painter: _Cast(
-                                      _characters,
-                                      _welcomeDog,
-                                      _ambient.value,
-                                      _reduceMotion ?? false,
-                                    ),
-                                  ),
-                                ),
-                                0.03,
-                                0.5,
-                              ),
-                            ),
-                            Positioned(
-                              left: 0,
-                              right: 0,
-                              top: 452 * sy,
-                              height: 70 * sy,
-                              child: CustomPaint(painter: _Foreground()),
-                            ),
-                            Positioned(
-                              bottom: 0,
-                              left: 20 * sx,
-                              right: 20 * sx,
-                              child: _reveal(
-                                Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: [
-                                    WelcomeButton(
-                                      label: '시작하기',
-                                      primary: true,
-                                      onPressed: () =>
-                                          _activate(widget.onStart),
-                                    ),
-                                    const SizedBox(height: 10),
-                                    const Row(
-                                      children: [
-                                        Expanded(
-                                          child: Divider(
-                                            color: Color(0xFFE0E2E4),
+                                  const SizedBox(height: 10),
+                                  const Row(
+                                    children: [
+                                      Expanded(
+                                        child: Divider(
+                                          color: Color(0xFFE0E2E4),
+                                        ),
+                                      ),
+                                      Padding(
+                                        padding: EdgeInsets.symmetric(
+                                          horizontal: 12,
+                                        ),
+                                        child: Text(
+                                          '또는',
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            color: _muted,
                                           ),
                                         ),
-                                        Padding(
-                                          padding: EdgeInsets.symmetric(
-                                            horizontal: 12,
-                                          ),
-                                          child: Text(
-                                            '또는',
-                                            style: TextStyle(
-                                              fontSize: 12,
-                                              color: _muted,
+                                      ),
+                                      Expanded(
+                                        child: Divider(
+                                          color: Color(0xFFE0E2E4),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 10),
+                                  WelcomeButton(
+                                    label: '구글로 계속하기',
+                                    icon: const CustomPaint(
+                                      size: Size(23, 23),
+                                      painter: _GoogleMark(),
+                                    ),
+                                    onPressed: () => _activate(widget.onGoogle),
+                                  ),
+                                  Center(
+                                    child: TextButton(
+                                      style: TextButton.styleFrom(
+                                        foregroundColor: _muted,
+                                        minimumSize: const Size(48, 48),
+                                      ),
+                                      onPressed: () =>
+                                          _activate(widget.onLogin),
+                                      child: const Text.rich(
+                                        TextSpan(
+                                          children: [
+                                            TextSpan(
+                                              text: '이미 계정이 있으신가요?  ',
+                                              style: TextStyle(
+                                                decoration:
+                                                    TextDecoration.underline,
+                                              ),
                                             ),
-                                          ),
-                                        ),
-                                        Expanded(
-                                          child: Divider(
-                                            color: Color(0xFFE0E2E4),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    const SizedBox(height: 10),
-                                    WelcomeButton(
-                                      label: '구글로 계속하기',
-                                      icon: const CustomPaint(
-                                        size: Size(23, 23),
-                                        painter: _GoogleMark(),
-                                      ),
-                                      onPressed: () =>
-                                          _activate(widget.onGoogle),
-                                    ),
-                                    Center(
-                                      child: TextButton(
-                                        style: TextButton.styleFrom(
-                                          foregroundColor: _muted,
-                                          minimumSize: const Size(48, 48),
-                                        ),
-                                        onPressed: () =>
-                                            _activate(widget.onLogin),
-                                        child: const Text.rich(
-                                          TextSpan(
-                                            children: [
-                                              TextSpan(
-                                                text: '이미 계정이 있으신가요?  ',
-                                                style: TextStyle(
-                                                  decoration:
-                                                      TextDecoration.underline,
-                                                ),
+                                            TextSpan(
+                                              text: '로그인',
+                                              style: TextStyle(
+                                                color: _ink,
+                                                fontWeight: FontWeight.w700,
+                                                decoration:
+                                                    TextDecoration.underline,
                                               ),
-                                              TextSpan(
-                                                text: '로그인',
-                                                style: TextStyle(
-                                                  color: _ink,
-                                                  fontWeight: FontWeight.w700,
-                                                  decoration:
-                                                      TextDecoration.underline,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                          style: TextStyle(fontSize: 13),
+                                            ),
+                                          ],
                                         ),
+                                        style: TextStyle(fontSize: 13),
                                       ),
                                     ),
-                                  ],
-                                ),
-                                0.53,
-                                0.94,
+                                  ),
+                                ],
                               ),
+                              0.53,
+                              0.94,
                             ),
-                          ],
-                        );
-                      },
-                    ),
+                          ),
+                        ],
+                      );
+                    },
                   ),
                 ),
               ),
