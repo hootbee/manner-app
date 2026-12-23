@@ -15,8 +15,10 @@ import '../auth/auth.dart';
 import '../auth/offline.dart';
 import '../backend.dart';
 import '../content/content.dart';
+import '../content/wardrobe.dart' as catalog;
 import '../engine/areas.dart' as engine;
 import '../engine/challenges.dart' as engine;
+import '../engine/coins.dart' as engine;
 import '../engine/daily.dart' as engine;
 import '../engine/engine.dart' as engine;
 import '../engine/leitner.dart' as engine;
@@ -116,21 +118,43 @@ class LiveBackend implements Backend {
     _partner.value = _store.partner;
   }
 
-  // ADR 0012 작업 6에서 Store와 engine/coins.dart에 잇는다. 그때까지는 비어 있고 살 수 없다.
   @override
   ValueListenable<Activity> get activity => _activity;
   final _activity = ValueNotifier(const Activity(days: [], board: 0));
   @override
   ValueListenable<Wardrobe> get wardrobe => _wardrobe;
   final _wardrobe = ValueNotifier(const Wardrobe(items: [], owned: {}, equipped: {}));
+  /// ADR 0012 §8: 가진 아이템 → 잔액 → 구매 행 쓰기 순서로 본다.
   @override
-  BuyResult buy(String itemId) => BuyResult.notEnough;
+  BuyResult buy(String itemId) {
+    _refresh(); // sync나 로그아웃 도중에는 Store가 화면 값보다 새것이다
+    if (_wardrobe.value.owned.contains(itemId)) return BuyResult.owned;
+    final price = catalog.wardrobe.firstWhere((i) => i.id == itemId).price;
+    if (_home.value.coins < price) return BuyResult.notEnough;
+    _store.addPurchase(engine.Purchase(id: newId(), itemId: itemId, price: price));
+    _refresh();
+    _push('purchases');
+    return BuyResult.ok;
+  }
+
   @override
-  void equip(String slot, String itemId) {}
+  void equip(String slot, String itemId) {
+    _refresh(); // buy와 같다
+    final w = _wardrobe.value;
+    if (!w.owned.contains(itemId) || w.equipped[slot] == itemId) return;
+    _store.addEquip(engine.Equip(id: newId(), slot: slot, itemId: itemId, equippedAt: _now()));
+    _refresh();
+    _push('equips');
+  }
+
+  /// 방금 쓴 테이블만 올리고 받는다. 실패는 무시한다. 다음 [sync]가 다시 하고 보고한다(ADR 0012 §5).
+  void _push(String table) {
+    if (!_deleting) _store.sync(table).then((_) => _refresh()).ignore();
+  }
 
   void _refresh() {
     _partner.value = _store.partner;
-    final today = _now(), attempts = _store.attempts, done = _store.dayCompletions;
+    final today = _now(), attempts = _store.attempts, done = _store.dayCompletions, purchases = _store.purchases;
     final boxes = engine.boxes(_content, attempts);
     final pos = engine.dailyPosition(_content, done, today);
     final xp = engine.xp(attempts);
@@ -149,7 +173,7 @@ class LiveBackend implements Backend {
       xp: xp,
       level: engine.level(xp),
       levelProgress: engine.levelProgress(xp),
-      coins: 0, // ADR 0012 작업 6
+      coins: engine.earned(done) - engine.spent(purchases),
     );
     _stats.value = [for (final (area, value) in engine.areaStats(_content, attempts, boxes, today)) AreaStat(area, value)];
     final c = engine.challenges(_content, attempts, done, today);
@@ -166,6 +190,26 @@ class LiveBackend implements Backend {
       for (final t in engine.topics(_content, attempts))
         Topic(category: t.category, manner: t.manner, title: t.title, solved: t.solved, total: t.total),
     ];
+    final problems = <DateTime, int>{};
+    for (final a in attempts) {
+      problems.update(engine.day(a.solvedOn), (n) => n + 1, ifAbsent: () => 1);
+    }
+    final attended = {for (final d in done) engine.day(d.completedOn)};
+    _activity.value = Activity(
+      days: [
+        for (final d in {...problems.keys, ...attended}.toList()..sort())
+          ActivityDay(date: d, problems: problems[d] ?? 0, attended: attended.contains(d)),
+      ],
+      board: engine.board(done, today),
+    );
+    // 카탈로그에 없는 구매는 쓴 코인에만 들어간다. 가지지 않은 장착은 빼서 기본 아이템으로 그리게 한다(ADR 0012 §4·§7).
+    final bought = {for (final p in purchases) p.itemId};
+    final owned = {for (final i in catalog.wardrobe) if (i.price == 0 || bought.contains(i.id)) i.id};
+    _wardrobe.value = Wardrobe(
+      items: _items,
+      owned: owned,
+      equipped: engine.equipped(_store.equips)..removeWhere((_, id) => !owned.contains(id)),
+    );
   }
 
   @override
@@ -262,6 +306,8 @@ Account? _accountOf(User? u) => u == null
     ? null
     : Account(name: (u.userMetadata?['full_name'] ?? u.userMetadata?['name'] ?? '') as String, email: u.email ?? '');
 
+final _items = [for (final i in catalog.wardrobe) Item(id: i.id, slot: i.slot, name: i.name, price: i.price)];
+
 List<Json> _scenes(Json day) => (day['scenes'] as List).cast<Json>();
 
 SceneCard _card(Json s) => SceneCard(time: s['time'] as String, title: s['title'] as String, short: s['short'] as String);
@@ -330,8 +376,11 @@ class _LiveSession implements Session {
       case Intro():
         _phase.value = _asking();
       case Answered(last: true):
+        int? coinsGained;
         if (_day case final day?) {
+          final before = engine.earned(_b._store.dayCompletions);
           _b._store.addDayCompletion(engine.DayCompletion(id: newId(), dayId: day['id'] as String, completedOn: _b._now()));
+          coinsGained = engine.earned(_b._store.dayCompletions) - before;
           _b._log('daily_complete', {'day_id': day['id'] as String});
           _b._refresh();
         }
@@ -341,7 +390,7 @@ class _LiveSession implements Session {
           total: _total,
           bestCombo: _bestCombo,
           streak: _day == null ? null : _b._home.value.streak,
-          coinsGained: null, // ADR 0012 작업 6
+          coinsGained: coinsGained,
           retryTomorrow: engine.retryTomorrow(_b._content, _attempts),
         );
         unawaited(_b.sync());

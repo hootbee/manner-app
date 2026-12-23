@@ -216,6 +216,7 @@ class Answered extends Phase {
 }
 
 /// streak, coinsGained: 데일리만. coinsGained는 이 세트로 새로 출석해서 번 코인(10 또는 30, ADR 0012 §2).
+/// 푸는 사이 다른 기기의 오늘 출석이 들어왔으면 0이다.
 class Finished extends Phase {
   const Finished({
     required this.xpGained,
