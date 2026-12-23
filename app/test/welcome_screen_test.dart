@@ -44,6 +44,22 @@ void main() {
     },
   );
 
+  testWidgets('short screen scrolls to login without stretching', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(411, 683);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(const MaterialApp(home: WelcomeScreen()));
+    expect(find.byType(StretchingOverscrollIndicator), findsNothing);
+    final scroll = tester.state<ScrollableState>(find.byType(Scrollable));
+    await tester.drag(find.byType(WelcomeScreen), const Offset(0, -300));
+    await tester.pump();
+    expect(scroll.position.pixels, 49);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   for (final size in [
     const Size(360, 780),
     const Size(320, 568),
