@@ -10,6 +10,8 @@ import 'package:http/testing.dart';
 import 'package:mannerfit/auth/auth.dart';
 import 'package:mannerfit/backend.dart';
 import 'package:mannerfit/content/content.dart';
+import 'package:mannerfit/content/wardrobe.dart' as catalog;
+import 'package:mannerfit/engine/engine.dart' as engine;
 import 'package:mannerfit/live/live_backend.dart';
 import 'package:mannerfit/sync/store.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' hide Session;
@@ -938,6 +940,197 @@ void main() {
       await b.sync();
       expect(reported, [isA<StateError>()]);
       expect(file.existsSync(), isFalse);
+    });
+  });
+
+  group('출석, 코인, 꾸미기 (ADR 0012 작업 6)', () {
+    /// 오늘에서 [ago]일 전마다 출석한 기록을 파일에 넣는다. day_id는 콘텐츠에 없는 것이라 날짜로만 센다.
+    void attended(Iterable<int> ago) {
+      final store = Store(file, SupabaseClient('http://127.0.0.1:1', 'x'));
+      for (final n in ago) {
+        store.addDayCompletion(engine.DayCompletion(
+            id: newId(), dayId: 'old-$n', completedOn: DateTime(today.year, today.month, today.day - n)));
+      }
+    }
+
+    test('처음에는 코인 0, 보상판 0, 카탈로그 전부가 보이고 가격 0인 아이템만 가졌다', () {
+      final b = guest();
+      expect(b.home.value.coins, 0);
+      expect([b.activity.value.days, b.activity.value.board], [isEmpty, 0]);
+      final w = b.wardrobe.value;
+      expect([for (final i in w.items) (id: i.id, slot: i.slot, name: i.name, price: i.price)], catalog.wardrobe);
+      expect(w.owned, {for (final i in catalog.wardrobe) if (i.price == 0) i.id});
+      expect(w.equipped, isEmpty);
+    });
+
+    test('buy() 한 번에 synced=false 행이 하나 생기고 가격만큼 코인이 준다. 두 번째는 owned다', () {
+      attended([for (var n = 1; n <= 8; n++) n]); // 연속 8일: 100
+      final b = guest();
+      expect(b.home.value.coins, 100);
+
+      expect(b.buy('hat-beret'), BuyResult.ok);
+      expect(b.home.value.coins, 20);
+      expect(b.wardrobe.value.owned, contains('hat-beret'));
+      expect(b.buy('hat-beret'), BuyResult.owned);
+      expect(b.buy('hat-none'), BuyResult.owned); // 가격 0
+      expect(rows('purchases'), hasLength(1));
+      expect(rows('purchases').single, containsPair('synced', false));
+      expect(rows('purchases').single, containsPair('price', 80));
+    });
+
+    test('잔액이 가격보다 작으면 notEnough이고 행을 쓰지 않는다. 같으면 산다', () {
+      attended([for (var n = 1; n <= 7; n++) n]); // 90
+      final b = guest();
+      expect(b.buy('hat-fedora'), BuyResult.notEnough); // 100
+      expect(rows('purchases'), isEmpty);
+      expect(b.home.value.coins, 90);
+      expect(b.buy('hat-cap'), BuyResult.ok); // 90
+      expect(b.home.value.coins, 0);
+    });
+
+    test('어제까지 6일 연속이면 오늘 데일리로 30을 벌고 보상판이 7이다', () {
+      attended([1, 2, 3, 4, 5, 6]);
+      final b = guest();
+      expect([b.home.value.coins, b.activity.value.board], [60, 6]);
+      expect(finishDay(b.startDaily()).coinsGained, 30);
+      expect([b.home.value.coins, b.activity.value.board], [90, 7]);
+    });
+
+    test('어제 빠졌으면 오늘 데일리로 10을 벌고 보상판이 1이다', () {
+      attended([2, 3, 4, 5, 6, 7]);
+      final b = guest();
+      expect(finishDay(b.startDaily()).coinsGained, 10);
+      expect([b.home.value.coins, b.activity.value.board], [70, 1]);
+    });
+
+    test('카테고리 연습은 출석이 아니다. coinsGained는 null이고 그날 문제 수만 는다', () {
+      attended([1]);
+      final b = guest();
+      final s = b.startPractice(b.topics.value.first);
+      s.answer(right);
+      while (s.phase.value is! Finished) {
+        s.next();
+        s.answer(right);
+      }
+      expect((s.phase.value as Finished).coinsGained, isNull);
+      expect(b.home.value.coins, 10);
+      expect([for (final d in b.activity.value.days) (d.date, d.problems, d.attended)], [
+        (DateTime.utc(2026, 10, 26), 0, true),
+        (DateTime.utc(2026, 10, 27), rows('attempts').length, false),
+      ]);
+    });
+
+    test('equip: 같은 아이템을 두 번 장착해도 행은 하나다. 가지지 않은 아이템은 무시한다', () {
+      attended([for (var n = 1; n <= 8; n++) n]);
+      final b = guest();
+      b.equip('dog:hat', 'hat-beret'); // 아직 안 샀다
+      expect(rows('equips'), isEmpty);
+      b.buy('hat-beret');
+      b.equip('dog:hat', 'hat-beret');
+      b.equip('dog:hat', 'hat-beret');
+      expect(rows('equips'), hasLength(1));
+      expect(rows('equips').single, containsPair('synced', false));
+      expect(b.wardrobe.value.equipped, {'dog:hat': 'hat-beret'});
+    });
+
+    test('기기 두 대: 다른 기기의 구매와 더 늦은 장착이 pull로 들어와 보인다. 산 기록이 없는 장착은 빠진다', () async {
+      Map<String, Object> equip(int n, String slot, String item) => {
+            'id': '00000000-0000-4000-8000-00000000000$n', 'user_id': 'u1', 'slot': slot, 'item_id': item,
+            'equipped_at': '2026-10-28T00:00:00Z', 'created_at': '2026-10-28T00:00:00Z',
+          };
+      attended([1]);
+      final b = await signedIn((r) async => switch ((r.method, r.url.path)) {
+            ('GET', '/rest/v1/purchases') => json([
+                {'id': '00000000-0000-4000-8000-000000000001', 'user_id': 'u1', 'item_id': 'hat-beret', 'price': 80, 'created_at': '2026-10-27T00:00:00Z'},
+                {'id': '00000000-0000-4000-8000-000000000002', 'user_id': 'u1', 'item_id': 'hat-from-new-app', 'price': 5, 'created_at': '2026-10-27T00:00:00Z'},
+              ]),
+            ('GET', '/rest/v1/equips') => json([
+                equip(3, 'dog:hat', 'hat-beret'),
+                equip(4, 'cat:hat', 'hat-fedora'), // 산 기록이 없다
+                equip(5, 'monkey:hat', 'hat-from-new-app'), // 카탈로그에 없다
+              ]),
+            ('GET', _) => json([]),
+            _ => status(201),
+          });
+      b.equip('dog:hat', 'hat-none');
+      expect(b.wardrobe.value.equipped, {'dog:hat': 'hat-none'});
+
+      await b.sync();
+      expect(b.wardrobe.value.equipped, {'dog:hat': 'hat-beret'});
+      expect(b.home.value.coins, 10 - 85); // 카탈로그에 없는 구매도 쓴 코인이다. 음수일 수 있다
+      expect(b.buy('hat-party'), BuyResult.notEnough);
+    });
+
+    test('로그인 상태면 buy와 equip이 자기 테이블만 바로 올린다', () async {
+      attended([for (var n = 1; n <= 8; n++) n]);
+      final b = await signedIn(accepting);
+      b.buy('hat-beret');
+      b.equip('dog:hat', 'hat-beret');
+      await pumpEventQueue();
+      expect(log, ['POST /rest/v1/purchases', 'GET /rest/v1/purchases', 'POST /rest/v1/equips', 'GET /rest/v1/equips']);
+      expect([rows('purchases').single['synced'], rows('equips').single['synced']], [true, true]);
+    });
+
+    test('네트워크 없음: 올리기에 실패해도 구매와 장착은 남고 오류를 보고하지 않는다', () async {
+      attended([for (var n = 1; n <= 8; n++) n]);
+      final b = await signedIn(down);
+      expect(b.buy('hat-beret'), BuyResult.ok);
+      b.equip('dog:hat', 'hat-beret');
+      await pumpEventQueue();
+      expect([rows('purchases').single['synced'], rows('equips').single['synced']], [false, false]);
+      expect(b.home.value.coins, 20);
+      expect(b.wardrobe.value.equipped, {'dog:hat': 'hat-beret'});
+      expect(reported, isEmpty);
+    });
+
+    test('기기 두 대: sync가 다른 기기의 구매를 받고 아직 안 끝났을 때 같은 아이템을 사면 owned다', () async {
+      attended([for (var n = 1; n <= 16; n++) n]); // 200
+      final equips = Completer<http.Response>();
+      final b = await signedIn((r) async => switch ((r.method, r.url.path)) {
+            ('GET', '/rest/v1/purchases') => json([
+                {'id': '00000000-0000-4000-8000-000000000001', 'user_id': 'u1', 'item_id': 'hat-beret', 'price': 80, 'created_at': '2026-10-27T00:00:00Z'},
+              ]),
+            ('GET', '/rest/v1/equips') => await equips.future,
+            ('GET', _) => json([]),
+            _ => status(201),
+          });
+      final syncing = b.sync();
+      await pumpEventQueue();
+      expect(rows('purchases'), hasLength(1)); // 받았지만 sync는 equips를 기다린다
+
+      expect(b.buy('hat-beret'), BuyResult.owned);
+      b.equip('dog:hat', 'hat-beret');
+      expect(b.wardrobe.value.equipped, {'dog:hat': 'hat-beret'});
+      equips.complete(json([]));
+      await syncing;
+      expect(rows('purchases'), hasLength(1));
+    });
+
+    test('로그아웃이 기록을 지우고 아직 안 끝났을 때는 살 수도 산 옷을 입을 수도 없다', () async {
+      attended([for (var n = 1; n <= 16; n++) n]);
+      final logout = Completer<http.Response>();
+      final b = await signedIn((r) => r.url.path == '/auth/v1/logout' ? logout.future : accepting(r));
+      b.buy('hat-beret');
+      final out = b.signOut();
+      await pumpEventQueue();
+      expect(log, contains('POST /auth/v1/logout'));
+
+      expect(b.buy('hat-party'), BuyResult.notEnough);
+      b.equip('dog:hat', 'hat-beret');
+      logout.complete(status(204));
+      expect(await out, isA<SignedOut>());
+      expect([rowCount('purchases'), rowCount('equips'), b.home.value.coins], [0, 0, 0]);
+    });
+
+    test('탈퇴 중에는 산 것을 올리지 않는다 (ADR 0001 §5-2)', () async {
+      attended([for (var n = 1; n <= 8; n++) n]);
+      final b = await signedIn(accepting);
+      final f = b.deleteAccount();
+      b.buy('hat-beret');
+      await f;
+      await pumpEventQueue();
+      expect(log.where((l) => l.contains('purchases')), isEmpty);
+      expect([b.home.value.coins, b.activity.value.days, b.wardrobe.value.owned.contains('hat-beret')], [0, isEmpty, false]);
     });
   });
 
