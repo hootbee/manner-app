@@ -143,6 +143,10 @@ class _MannersPrototypeState extends State<MannersPrototype> {
     final app = MaterialApp(
       title: '매너스',
       debugShowCheckedModeBanner: false,
+      // 스크롤 끝에서 화면을 늘리는 Android 기본 효과를 끈다. 캐릭터 그림이 찌그러져 보인다.
+      scrollBehavior: const MaterialScrollBehavior().copyWith(
+        overscroll: false,
+      ),
       builder: (context, child) {
         // Desktop browsers preview the same 360 x 780 mobile canvas.
         final page = kIsWeb

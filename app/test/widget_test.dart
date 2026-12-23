@@ -27,6 +27,18 @@ void main() {
     expect(find.byType(WelcomeScreen), findsOneWidget);
   });
 
+  testWidgets('스크롤이 끝에 닿아도 화면이 늘어나지 않는다', (t) async {
+    phone(t);
+    // 홈: 실제로 스크롤되는 화면. 환영 화면도 같은 앱 설정을 쓴다.
+    backend = FakeBackend(partner: 'cat');
+    await t.pumpWidget(const MannersPrototype(preview: false));
+    await t.pump();
+    expect(find.byType(Scrollable), findsWidgets);
+    expect(find.byType(StretchingOverscrollIndicator), findsNothing);
+    expect(find.byType(GlowingOverscrollIndicator), findsNothing);
+    await t.pumpWidget(const SizedBox());
+  });
+
   testWidgets('구글로 계속하기는 로그인하고 파트너 선택으로 간다', (t) async {
     final fake = FakeBackend.preset('guest');
     backend = fake;
